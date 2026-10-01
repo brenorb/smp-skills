@@ -13,7 +13,9 @@ simf_files = ["*.simf"]
 out_dir = "./src/artifacts"
 ```
 
-Place the spending program in `simf/contract.simf`. Run `simplex build` in the project directory. This command resolves/typechecks the source, compiles using default parameters, flattens imports, and emits Rust bindings plus `src/artifacts/metadata.json`. No chain daemon or network is required for a self-contained program. The metadata CMR uses default arguments, and is not the deployed CMR of a contract with real public keys. Instantiate with actual arguments to derive its deployment commitment/address.
+Place the spending program in `simf/contract.simf`. Run `simplex build` in the project directory. For valid discovered source files, this command resolves/typechecks the source, compiles using default parameters, flattens imports, and emits Rust bindings plus `src/artifacts/metadata.json`. No chain daemon or network is required for a self-contained program. The metadata CMR uses default arguments, and is not the deployed CMR of a contract with real public keys. Instantiate with actual arguments to derive its deployment commitment/address.
+
+**Check artifact coverage, not just the exit code.** Simplex 0.0.12's source discovery silently skips files that its parser rejects, including files redeclaring built-in aliases. With no valid discovered sources, a fresh project may report a misleading output-path IO error; if the output directory already exists, it can return success with `"sources": {}`. A successful build must include every intended entrypoint (for example `contract.simf`) in `metadata.json` and generate its matching Rust binding. Missing coverage is a failed build. Use the SimplicityHL compiler directly to obtain the real source diagnostic if available; do not "fix" a skipped source by creating an empty output directory and declaring success.
 
 `simplex build` does not require a Cargo project when only generating artifacts. For a Rust SDK project, add these files:
 
@@ -43,7 +45,7 @@ Only exported symbols can be imported. Use `pub fn helper(...) { ... }` in a mod
 
 ## Testing levels
 
-- Build: `simplex build`. Confirm exit status and fresh artifacts.
+- Build: `simplex build`. Confirm exit status, fresh artifacts, and an entry in metadata for every intended contract. Never accept an empty `sources` map for a project containing an entrypoint.
 - Rust bindings: `cargo check --offline` only with pre-provisioned dependencies. Missing caches are an environment issue, not evidence that contract syntax is wrong.
 - Execution: instantiate a `simplicityhl::TemplateProgram` with `Arguments`, resolve its `WitnessValues`, build an `ElementsEnv` with the spending transaction/UTXOs/CMR/control block/genesis hash, then execute the satisfied redeem node with `BitMachine`. Real Schnorr signatures must be calculated over that environment's `sig_all_hash`.
 - Integration: Rust functions marked `#[simplex::test]` receive a `simplex::TestContext`; `simplex test` orchestrates local Elements/Electrs and requires the corresponding binaries/cargo dependencies. It may start services and is distinct from the offline build.

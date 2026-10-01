@@ -5,7 +5,7 @@
 - Entry point: `fn main() { ... }` with no arguments and a unit result.
 - All `let` bindings require explicit types, including destructuring: `let (carry, total): (bool, u8) = jet::add_8(a, b);`.
 - Fixed integers: `u1`, `u2`, `u4`, `u8`, `u16`, `u32`, `u64`, `u128`, `u256`; `bool` is distinct from `u1`.
-- Aliases include `Pubkey = u256`, `Signature = [u8; 64]`, `Message = u256`, `Height = u32`, `Time = u32`, `Distance = u16`, `Duration = u16`, and `Ctx8` (SHA256 context).
+- Built-in aliases include `Pubkey = u256`, `Signature = [u8; 64]`, `Message = u256`, `Height = u32`, `Time = u32`, `Distance = u16`, `Duration = u16`, and `Ctx8` (SHA256 context). These names are already available: use them directly. **Do not declare `type Pubkey = ...`, `type Signature = ...`, or redefine another built-in alias.** The equals signs here explain the types; they are not declarations to copy into a `.simf` file. Redeclaration is a compiler error.
 - Tuples `(A, B)`, arrays `[T; N]`, `Option<T>` (`None`, `Some(value)`), `Either<A, B>` (`Left(value)`, `Right(value)`). Destructure fixed arrays with `let [a, b, c]: [T; 3] = values;`.
 - `match` payload bindings need types: `Some(sig: Signature) => ...`, `Left(sig: Signature) => ...`. For ordinary sum types, use two exhaustive arms. Nested sums need nested matches.
 - No Rust arithmetic/comparison/boolean operators, `if`, `while`, `for`, indexing syntax, methods, early `return`, or recursive calls. Use jets and `match`. Bindings are immutable; shadowing is supported.
