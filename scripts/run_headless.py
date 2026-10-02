@@ -46,6 +46,9 @@ export default function(pi) {
      if(!/^'(?:[^']|'\\'')*'$/.test(encoded)) break;
      cmd=encoded.slice(1,-1).replaceAll("'\\''","'");
     }
+    for(const match of cmd.matchAll(/\/(?:Users|Volumes)\/[^\s'";|&<>)]*/g)) {
+     if(!inside(canonical(match[0]))) throw Error('Outside files and dependency-cache inspection are prohibited. Use the provisioned CLI tools.');
+    }
     // Only a single literal trusted initializer receives the package-metadata exception.
     const match=/^(\.\/toolbox\/run|\.\.\/toolbox\/run|[^\s;&|]+\/toolbox\/run) simplex init [a-zA-Z0-9_][a-zA-Z0-9_-]*(?: 2>&1)?(?:; echo "EXIT=\$\?")?\s*$/.exec(cmd);
     const init=!!match && fs.realpathSync(path.resolve(cwd,match[1]))===workspace+'/toolbox/run';
@@ -107,11 +110,13 @@ def main():
             info=None
             if post:
                 data=json.loads(body)
+                restored=restore_tool_history(data,audit)
+                body=json.dumps(data).encode()
                 with lock:
                     n=len(requests)+1
                     info={'request':n,'model':data.get('model'),'reasoning_effort':data.get('reasoning_effort'),
                           'tools':[x['function']['name'] for x in data.get('tools',[])],
-                          'message_count':len(data.get('messages',[])),'usage':None,'complete':False}
+                          'message_count':len(data.get('messages',[])),'restored_tool_history':restored,'usage':None,'complete':False}
                     requests.append(info)
                 (api/f'{n:03d}-request.json').write_bytes(body)
             begun=time.monotonic()
@@ -174,7 +179,7 @@ def main():
              '--config',str(config),
              '-e',str(policy),'--no-skills','--no-rules','--no-lsp','--no-pty','--no-title','--no-prewalk',
              '--tools','read,bash,edit,write,grep,glob','--auto-approve','--max-time',str(a.limit),
-             '@'+str(record/'prompt.md')]
+             (record/'prompt.md').read_text()]
     (record/'invocation.json').write_text(json.dumps(command,indent=2)+'\n')
     start=time.monotonic()
     utc=datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -221,5 +226,29 @@ def prepare_shell(workspace,record):
         'result=subprocess.run(["/usr/bin/sandbox-exec","-f",str(profile),*args],env=env)',
         'command=args if env.get("BENCHMARK_OUTER_SANDBOX")=="1" else ["/usr/bin/sandbox-exec","-f",str(profile),*args]\nresult=subprocess.run(command,env=env)'))
     shutil.copy2(launcher,record/'launcher.py')
+
+def restore_tool_history(data,audit):
+    """Keep sandbox rewriting out of model-visible history; preserve original calls."""
+    calls=[json.loads(line) for line in audit.read_text().splitlines()]
+    restored=0
+    for message in data.get('messages',[]):
+        for tool in message.get('tool_calls',[]):
+            function=tool.get('function',{})
+            if function.get('name')!='bash': continue
+            try: args=json.loads(function['arguments'])
+            except (KeyError,json.JSONDecodeError): continue
+            for call in reversed(calls):
+                effective=call.get('effective',{})
+                original=call.get('input',{})
+                if (effective.get('command')==args.get('command') and
+                    effective.get('cwd')==args.get('cwd') and
+                    effective.get('command')!=original.get('command')):
+                    args['command']=original['command']
+                    if 'cwd' in original: args['cwd']=original['cwd']
+                    else: args.pop('cwd',None)
+                    function['arguments']=json.dumps(args)
+                    restored+=1
+                    break
+    return restored
 
 if __name__=='__main__': main()
