@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "contract.simf": {
+      "cmr": "32188d2e04ed45b6ad0888d4aac7773f5bd429ed9db6090865bb2b3d999a7daf",
+      "content": "mod unit_0 {\n    fn verify_transaction(pk: Pubkey, sig: Signature) {\n    let digest: u256 = jet::sig_all_hash();\n        jet::bip_0340_verify((pk, digest), sig);\n    }\n    fn main() {\n    let pk: Pubkey = param::PUBKEY;\n        let sig: Signature = witness::SIG;\n        verify_transaction(pk, sig);\n    }\n}\n"
+    }
+  }
+}

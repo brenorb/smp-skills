@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "contract.simf": {
+      "cmr": "c2966ea3aae94acac9f36719c9bbc4e1ac072ae296049ca5fbe8fb439eb7af63",
+      "content": "mod unit_0 {\n    fn verify_transaction(pk: Pubkey, sig: Signature) {\n    let digest: u256 = jet::sig_all_hash();\n        jet::bip_0340_verify((pk, digest), sig);\n    }\n    fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {\n    match maybe_sig{\n    None => 0,\n    Some(sig: Signature) => {\n    verify_transaction(pk, sig);\n        1}\n    ,\n    }}\n    fn main() {\n    let key_1: Pubkey = param::KEY_1;\n        let key_2: Pubkey = param::KEY_2;\n        let key_3: Pubkey = param::KEY_3;\n        let threshold: u8 = param::THRESHOLD;\n        let sig_1: Option<Signature> = witness::SIG_1;\n        let sig_2: Option<Signature> = witness::SIG_2;\n        let sig_3: Option<Signature> = witness::SIG_3;\n        assert!(jet::eq_8(threshold, 2));\n        let count_1: u8 = optional_count(key_1, sig_1);\n        let count_2: u8 = optional_count(key_2, sig_2);\n        let count_3: u8 = optional_count(key_3, sig_3);\n        let (carry_12, count_12): (bool, u8) = jet::add_8(count_1, count_2);\n        let (carry_total, count_total): (bool, u8) = jet::add_8(count_12, count_3);\n        assert!(jet::eq_8(count_total, threshold));\n    }\n}\n"
+    }
+  }
+}

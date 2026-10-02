@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "command": "simplex build",
+  "parent_executed": true,
+  "artifact_coverage_passed": true,
+  "sources": [
+    "contract.simf"
+  ]
+}

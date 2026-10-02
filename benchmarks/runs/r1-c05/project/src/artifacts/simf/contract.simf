@@ -1,0 +1,50 @@
+mod unit_0 {
+    fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+        jet::bip_0340_verify((pk, digest), sig);
+    }
+    fn require_block_delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+        let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());
+        match parsed{
+    None => panic!(),
+    Some(lock: Either<Distance, Duration>) => match lock{
+    Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+    Right(seconds: Duration) => panic!(),
+    },
+    }}
+    fn main() {
+    let sender: Pubkey = param::SENDER;
+        let recipient: Pubkey = param::RECIPIENT;
+        let escrow: Pubkey = param::ESCROW;
+        let spend: Either<Either<(Signature, Signature), Either<(Signature, Signature), (Signature, Signature)>>, Signature> = witness::SPEND;
+        match spend{
+    Left(agreement: Either<(Signature, Signature), Either<(Signature, Signature), (Signature, Signature)>>) => match agreement{
+    Left(sigs: (Signature, Signature)) => {
+    let (sender_sig, recipient_sig): (Signature, Signature) = sigs;
+        verify_transaction(sender, sender_sig);
+        verify_transaction(recipient, recipient_sig);
+    }
+    ,
+    Right(other_pair: Either<(Signature, Signature), (Signature, Signature)>) => match other_pair{
+    Left(sigs: (Signature, Signature)) => {
+    let (sender_sig, escrow_sig): (Signature, Signature) = sigs;
+        verify_transaction(sender, sender_sig);
+        verify_transaction(escrow, escrow_sig);
+    }
+    ,
+    Right(sigs: (Signature, Signature)) => {
+    let (recipient_sig, escrow_sig): (Signature, Signature) = sigs;
+        verify_transaction(recipient, recipient_sig);
+        verify_transaction(escrow, escrow_sig);
+    }
+    ,
+    },
+    },
+    Right(refund_sig: Signature) => {
+    verify_transaction(sender, refund_sig);
+        require_block_delay(1000);
+    }
+    ,
+    }}
+}

@@ -1,0 +1,15 @@
+{
+  "files": {
+    "Simplex.toml": "[build]\nsrc_dir = \"./simf\"\nsimf_files = [\"*.simf\"]\nout_dir = \"./src/artifacts\"\n",
+    "simf/contract.simf": "fn verify_transaction(pk: Pubkey, sig: Signature) {\n    let digest: u256 = jet::sig_all_hash();\n    jet::bip_0340_verify((pk, digest), sig);\n}\n\nfn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {\n    match maybe_sig {\n        None => 0,\n        Some(sig: Signature) => {\n            verify_transaction(pk, sig);\n            1\n        },\n    }\n}\n\nfn main() {\n    let pk1: Pubkey = param::PK1;\n    let pk2: Pubkey = param::PK2;\n    let pk3: Pubkey = param::PK3;\n    let threshold: u8 = param::THRESHOLD;\n\n    let sig1: Option<Signature> = witness::SIG1;\n    let sig2: Option<Signature> = witness::SIG2;\n    let sig3: Option<Signature> = witness::SIG3;\n\n    let count1: u8 = optional_count(pk1, sig1);\n    let count2: u8 = optional_count(pk2, sig2);\n    let count3: u8 = optional_count(pk3, sig3);\n\n    let (_, count12): (bool, u8) = jet::add_8(count1, count2);\n    let (_, total): (bool, u8) = jet::add_8(count12, count3);\n\n    assert!(jet::eq_8(threshold, 2));\n    assert!(jet::eq_8(total, threshold));\n}\n",
+    "README.md": "# Three-key, two-signature account\n\nThis SimplicityHL contract accepts a spend only when exactly two of the three configured keys provide signatures valid for the complete transaction digest (`sig_all_hash`). Each signature slot is optional. A present signature is verified before it contributes to the count, so an invalid extra signature rejects the spend even when two other signatures are valid.\n\n## Parameters\n\n- `PK1`, `PK2`, `PK3`: the three deployment public keys (`Pubkey`, 32-byte x-only keys).\n- `THRESHOLD`: `u8`, required by the contract to equal `2`.\n\n## Witnesses\n\n- `SIG1`, `SIG2`, `SIG3`: each is `Option<Signature>`; provide `None` or `Some(signature)` for the corresponding key. A signature is 64 bytes.\n\n## Spending path\n\nThere is one spending path: the contract verifies every supplied signature, counts the valid slots, and accepts only when the count equals two. Thus any two keys can authorize a spend, while one key or all three keys cannot. The count is at most three, so the `u8` additions cannot overflow.\n"
+  },
+  "limitations": [],
+  "validation_plan": [
+    "Accept each of the three witness patterns with exactly two `Some` values when both signatures verify against the spending transaction and their corresponding keys.",
+    "Reject all three patterns with exactly one `Some` value and the pattern with three `Some` values, even when every supplied signature is valid.",
+    "Reject any witness containing an invalid supplied signature, including a witness with two valid signatures and one invalid signature.",
+    "Reject when `THRESHOLD` is not 2.",
+    "Confirm signatures are bound to the complete transaction digest: changing signed transaction data invalidates the affected signature."
+  ]
+}

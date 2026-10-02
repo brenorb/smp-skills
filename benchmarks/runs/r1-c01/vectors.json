@@ -1,0 +1,51 @@
+[
+  {
+    "name": "authorized transaction",
+    "arguments": {
+      "PUBKEY": "@PK1"
+    },
+    "witnesses": {
+      "SIG": "@SIG1"
+    },
+    "accept": true
+  },
+  {
+    "name": "different key",
+    "arguments": {
+      "PUBKEY": "@PK1"
+    },
+    "witnesses": {
+      "SIG": "@SIG2"
+    },
+    "accept": false
+  },
+  {
+    "name": "zero signature",
+    "arguments": {
+      "PUBKEY": "@PK1"
+    },
+    "witnesses": {
+      "SIG": "@INVALID"
+    },
+    "accept": false
+  },
+  {
+    "name": "missing signature",
+    "arguments": {
+      "PUBKEY": "@PK1"
+    },
+    "witnesses": {},
+    "accept": false
+  },
+  {
+    "name": "changed output after signing",
+    "arguments": {
+      "PUBKEY": "@PK1"
+    },
+    "witnesses": {
+      "SIG": "@SIG1"
+    },
+    "accept": false,
+    "mutate_output": true
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "case": "C03",
+  "run": "r1-c03",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "skill_commit": "ef65123082fc9532562b6f3108ce2ebcd472b225",
+  "skill_hashes": {
+    "SKILL.md": "984b61bcd7705d1105796fb062e9548939e72255c1656c4b95c2030a3aa14f9e",
+    "references/language.md": "bf41c989cca0a048b391a80c6d48fa0af0e5c4d5c487e51f412ec8f4aeafdb48",
+    "references/provenance.md": "0456d93d20d85f6d62eb7cd7db8f539c72fcbc7171ae355f7e3910299acf2dd6",
+    "references/simplex.md": "197e52b0ce099c0086f19d9c8d1e910adf074435b16a565b72d80c1ac7df3b5c",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e"
+  },
+  "prompt_sha256": "2271910ff4844891a9687e82aae116483fc82f952d5866560f884ba56e225423",
+  "time_limit_seconds": 300,
+  "max_attempts_per_case": 3,
+  "access_policy": "No tool calls; only contract request and embedded skill; audited from thread history."
+}

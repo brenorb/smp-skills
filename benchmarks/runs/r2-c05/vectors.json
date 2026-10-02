@@ -1,0 +1,554 @@
+[
+  {
+    "name": "agreement pair 1 sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), None))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 1 sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), None))"
+    },
+    "accept": true,
+    "sequence": 999
+  },
+  {
+    "name": "agreement pair 1 sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), None))"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "agreement pair 1 sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), None))"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "agreement pair 1 zero first signature",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@INVALID), Some(@SIG2), None))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 1 mutated transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), None))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "mutate_output": true
+  },
+  {
+    "name": "agreement pair 2 sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), None, Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 2 sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), None, Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 999
+  },
+  {
+    "name": "agreement pair 2 sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), None, Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "agreement pair 2 sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), None, Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "agreement pair 2 zero first signature",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@INVALID), None, Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 2 mutated transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), None, Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "mutate_output": true
+  },
+  {
+    "name": "agreement pair 3 sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 3 sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 999
+  },
+  {
+    "name": "agreement pair 3 sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "agreement pair 3 sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "agreement pair 3 zero first signature",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@INVALID), Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 3 mutated transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "mutate_output": true
+  },
+  {
+    "name": "refund sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "refund sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 999
+  },
+  {
+    "name": "refund sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "refund sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "refund sequence 2147484648",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 2147484648
+  },
+  {
+    "name": "refund sequence 4195304",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 4195304
+  },
+  {
+    "name": "refund sequence 4294967295",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 4294967295
+  },
+  {
+    "name": "version 1 disables relative lock",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 1000,
+    "version": 1
+  },
+  {
+    "name": "unrelated delayed input cannot satisfy this input",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "other_sequence": 1000
+  },
+  {
+    "name": "escrow alone cannot refund",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 1000
+  },
+  {
+    "name": "recipient alone cannot refund",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG2)"
+    },
+    "accept": false,
+    "sequence": 1000
+  },
+  {
+    "name": "invalid sender refund",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@INVALID)"
+    },
+    "accept": false,
+    "sequence": 1000
+  },
+  {
+    "name": "refund changed transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 1000,
+    "mutate_output": true
+  },
+  {
+    "name": "agreement presence mask 000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, None, None))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement presence mask 001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), None, None))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement presence mask 010",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@SIG2), None))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement presence mask 011",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), None))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement presence mask 100",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, None, Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement presence mask 101",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), None, Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement presence mask 110",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((None, Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement presence mask 111",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement two valid plus invalid extra slot 1",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@INVALID), Some(@SIG2), Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement two valid plus invalid extra slot 2",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@INVALID), Some(@SIG3)))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement two valid plus invalid extra slot 3",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Left((Some(@SIG1), Some(@SIG2), Some(@INVALID)))"
+    },
+    "accept": false,
+    "sequence": 0
+  }
+]

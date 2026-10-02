@@ -1,0 +1,37 @@
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+fn main() {
+    let key_1: Pubkey = param::KEY_1;
+    let key_2: Pubkey = param::KEY_2;
+    let key_3: Pubkey = param::KEY_3;
+    let threshold: u8 = param::THRESHOLD;
+
+    let sig_1: Option<Signature> = witness::SIG_1;
+    let sig_2: Option<Signature> = witness::SIG_2;
+    let sig_3: Option<Signature> = witness::SIG_3;
+
+    assert!(jet::eq_8(threshold, 2));
+
+    let count_1: u8 = optional_count(key_1, sig_1);
+    let count_2: u8 = optional_count(key_2, sig_2);
+    let count_3: u8 = optional_count(key_3, sig_3);
+
+    let (carry_12, count_12): (bool, u8) = jet::add_8(count_1, count_2);
+    let (carry_total, count_total): (bool, u8) = jet::add_8(count_12, count_3);
+
+    // At most three optional signatures are counted, so neither sum can overflow.
+    assert!(jet::eq_8(count_total, threshold));
+}

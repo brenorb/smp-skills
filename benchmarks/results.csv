@@ -1,0 +1,11 @@
+run,case,skill_commit,model,reasoning_effort,thread_id,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,total_tokens,seconds,tool_calls,compile_passed,execution_cases,execution_passed,status
+r1-c01,C01,ef65123082fc9532562b6f3108ce2ebcd472b225,gpt-6-luna,high,01a0f9de-88b0-7b20-b727-702c3dc239b8,35280,0,462,115,35742,11.396,0,False,0,False,compile-fail
+r1-c02,C02,ef65123082fc9532562b6f3108ce2ebcd472b225,gpt-6-luna,high,01a0f9e0-4997-7a03-b9b2-d6f9ff081f9a,35355,3840,969,331,36324,23.417,0,True,7,True,pass
+r1-c03,C03,ef65123082fc9532562b6f3108ce2ebcd472b225,gpt-6-luna,high,01a0f9e0-4b86-7c91-a3e8-1aa1dd8b9e29,35305,3840,1215,428,36520,34.131,0,True,13,True,pass
+r1-c04,C04,ef65123082fc9532562b6f3108ce2ebcd472b225,gpt-6-luna,high,01a0f9e0-4d8a-7d03-a552-80209ba6c506,35313,21248,1225,496,36538,25.094,0,False,0,False,compile-fail
+r1-c05,C05,ef65123082fc9532562b6f3108ce2ebcd472b225,gpt-6-luna,high,01a0f9e0-4f93-7ed2-a6a0-588c7d955a08,35331,0,2144,1027,37475,41.386,0,True,33,True,pass
+r2-c01,C01,35484a831d0830bbbbfc07de26e3c7fa72b8dcd3,gpt-6-luna,high,01a0f9e3-8a77-7c62-85f7-d371e507c713,35572,18176,503,175,36075,12.802,0,True,5,True,pass
+r2-c02,C02,35484a831d0830bbbbfc07de26e3c7fa72b8dcd3,gpt-6-luna,high,01a0f9e3-8c65-75b3-9e8a-8a29e5e3b206,35649,21248,973,421,36622,20.578,0,True,7,True,pass
+r2-c03,C03,35484a831d0830bbbbfc07de26e3c7fa72b8dcd3,gpt-6-luna,high,01a0f9e3-8e73-70e1-80c8-0c6a9d2e9500,35597,1792,1293,508,36890,31.086,0,True,13,True,pass
+r2-c04,C04,35484a831d0830bbbbfc07de26e3c7fa72b8dcd3,gpt-6-luna,high,01a0f9e3-9183-7111-a597-1349d08b7124,35602,1792,972,294,36574,21.033,0,True,14,True,qualified-pass
+r2-c05,C05,35484a831d0830bbbbfc07de26e3c7fa72b8dcd3,gpt-6-luna,high,01a0f9e3-93bb-73b1-bee0-380ebc4c58fa,35620,21248,1350,284,36970,28.997,0,True,42,True,pass

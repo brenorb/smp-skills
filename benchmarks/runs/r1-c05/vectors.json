@@ -1,0 +1,435 @@
+[
+  {
+    "name": "agreement pair 1 sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left((@SIG1, @SIG2)))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 1 sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left((@SIG1, @SIG2)))"
+    },
+    "accept": true,
+    "sequence": 999
+  },
+  {
+    "name": "agreement pair 1 sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left((@SIG1, @SIG2)))"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "agreement pair 1 sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left((@SIG1, @SIG2)))"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "agreement pair 1 zero first signature",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left((@INVALID, @SIG2)))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 1 mutated transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left((@SIG1, @SIG2)))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "mutate_output": true
+  },
+  {
+    "name": "agreement pair 2 sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Left((@SIG1, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 2 sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Left((@SIG1, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 999
+  },
+  {
+    "name": "agreement pair 2 sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Left((@SIG1, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "agreement pair 2 sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Left((@SIG1, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "agreement pair 2 zero first signature",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Left((@INVALID, @SIG3))))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 2 mutated transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Left((@SIG1, @SIG3))))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "mutate_output": true
+  },
+  {
+    "name": "agreement pair 3 sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Right((@SIG2, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 3 sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Right((@SIG2, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 999
+  },
+  {
+    "name": "agreement pair 3 sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Right((@SIG2, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "agreement pair 3 sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Right((@SIG2, @SIG3))))"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "agreement pair 3 zero first signature",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Right((@INVALID, @SIG3))))"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "agreement pair 3 mutated transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Right(Right((@SIG2, @SIG3))))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "mutate_output": true
+  },
+  {
+    "name": "refund sequence 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 0
+  },
+  {
+    "name": "refund sequence 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 999
+  },
+  {
+    "name": "refund sequence 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 1000
+  },
+  {
+    "name": "refund sequence 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 1001
+  },
+  {
+    "name": "refund sequence 2147484648",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 2147484648
+  },
+  {
+    "name": "refund sequence 4195304",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 4195304
+  },
+  {
+    "name": "refund sequence 4294967295",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 4294967295
+  },
+  {
+    "name": "version 1 disables relative lock",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 1000,
+    "version": 1
+  },
+  {
+    "name": "unrelated delayed input cannot satisfy this input",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "other_sequence": 1000
+  },
+  {
+    "name": "escrow alone cannot refund",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 1000
+  },
+  {
+    "name": "recipient alone cannot refund",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG2)"
+    },
+    "accept": false,
+    "sequence": 1000
+  },
+  {
+    "name": "invalid sender refund",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@INVALID)"
+    },
+    "accept": false,
+    "sequence": 1000
+  },
+  {
+    "name": "refund changed transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 1000,
+    "mutate_output": true
+  },
+  {
+    "name": "agreement shape does not permit one or three signatures: Left(Left((@SIG1, @SIG2, @SIG3)))",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left((@SIG1, @SIG2, @SIG3)))"
+    },
+    "accept": false
+  },
+  {
+    "name": "agreement shape does not permit one or three signatures: Left(Left(@SIG3))",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2",
+      "ESCROW": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(Left(@SIG3))"
+    },
+    "accept": false
+  }
+]

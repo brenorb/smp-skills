@@ -1,0 +1,17 @@
+{
+  "arguments": {
+    "SENDER": "@PK1",
+    "RECIPIENT": "@PK2",
+    "ESCROW": "@PK3"
+  },
+  "spend": "SPEND",
+  "agreement_pairs": [
+    "Left(Left((@SIG1, @SIG2)))",
+    "Left(Right(Left((@SIG1, @SIG3))))",
+    "Left(Right(Right((@SIG2, @SIG3))))"
+  ],
+  "malformed_agreements": [
+    "Left(Left((@SIG1, @SIG2, @SIG3)))",
+    "Left(Left(@SIG3))"
+  ]
+}

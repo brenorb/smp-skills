@@ -1,0 +1,18 @@
+{
+  "files": {
+    "Simplex.toml": "[build]\nsrc_dir = \"./simf\"\nsimf_files = [\"*.simf\"]\nout_dir = \"./src/artifacts\"\n",
+    "simf/contract.simf": "type Pubkey = u256;\ntype Signature = [u8; 64];\n\nfn verify_transaction(pk: Pubkey, sig: Signature) {\n    let digest: u256 = jet::sig_all_hash();\n    jet::bip_0340_verify((pk, digest), sig);\n}\n\nfn main() {\n    let sender: Pubkey = param::SENDER;\n    let recipient: Pubkey = param::RECIPIENT;\n    let spend: Either<(Signature, Signature), Signature> = witness::SPEND;\n\n    match spend {\n        Left(sigs: (Signature, Signature)) => {\n            let (sender_sig, recipient_sig): (Signature, Signature) = sigs;\n            verify_transaction(sender, sender_sig);\n            verify_transaction(recipient, recipient_sig);\n        },\n        Right(sender_sig: Signature) => {\n            jet::check_lock_height(1000);\n            verify_transaction(sender, sender_sig);\n        },\n    }\n}\n",
+    "README.md": "# C04 payment\n\nThe deployment parameters are `SENDER` and `RECIPIENT`, each an x-only 32-byte public key. The spend witness `SPEND` selects one of two paths:\n\n- `Left((sender_signature, recipient_signature))`: both signatures must be valid for the spending transaction.\n- `Right(sender_signature)`: the sender's signature must be valid, and the transaction must satisfy an absolute height lock of at least 1000.\n\nThe second path is intended for sender recovery at or after height 1000. The lock must be active under transaction and consensus rules (including a non-final input sequence).\n\n## Limitation\n\nSimplicityHL cannot read the current chain height or impose an upper bound on when a branch is usable. Consequently, this contract cannot require both signatures only before height 1000, nor prevent the two-signature path from being used after that height. The implementation approximates the request with a two-signature path usable at any height and a sender-only path requiring a transaction lock height of at least 1000. `check_lock_height` checks the transaction's declared effective lock, not the current chain height; consensus separately determines when that transaction can be included.\n"
+  },
+  "limitations": [
+    "Strict deadline-dependent branch selection is not expressible here: the contract cannot inspect current chain height or expire the two-signature branch. The implemented approximation permits the two-signature path at any height and gates sender-only recovery on a transaction lock height of at least 1000."
+  ],
+  "validation_plan": [
+    "Accept the two-signature path when both signatures verify over the same transaction digest, regardless of transaction lock height.",
+    "Reject the two-signature path if either signature is absent or invalid.",
+    "Accept the sender-only path when the sender signature verifies and the effective transaction lock height is at least 1000; separately confirm consensus eligibility at the intended inclusion height.",
+    "Reject the sender-only path with an invalid sender signature or a transaction lock height below 1000.",
+    "Confirm a final input sequence or otherwise ineffective locktime does not satisfy the lock requirement.",
+    "Confirm that the two-signature path remains usable after height 1000, documenting the stated expressibility limitation."
+  ]
+}

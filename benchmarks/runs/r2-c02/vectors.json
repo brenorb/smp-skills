@@ -1,0 +1,79 @@
+[
+  {
+    "name": "matching hash and valid signature",
+    "arguments": {
+      "EXPECTED_PUBKEY_HASH": "0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def"
+    },
+    "witnesses": {
+      "pubkey": "@PK1",
+      "signature": "@SIG1"
+    },
+    "accept": true
+  },
+  {
+    "name": "wrong revealed key with its valid signature",
+    "arguments": {
+      "EXPECTED_PUBKEY_HASH": "0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def"
+    },
+    "witnesses": {
+      "pubkey": "@PK2",
+      "signature": "@SIG2"
+    },
+    "accept": false
+  },
+  {
+    "name": "matching key but wrong signer",
+    "arguments": {
+      "EXPECTED_PUBKEY_HASH": "0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def"
+    },
+    "witnesses": {
+      "pubkey": "@PK1",
+      "signature": "@SIG2"
+    },
+    "accept": false
+  },
+  {
+    "name": "matching key and invalid signature",
+    "arguments": {
+      "EXPECTED_PUBKEY_HASH": "0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def"
+    },
+    "witnesses": {
+      "pubkey": "@PK1",
+      "signature": "@INVALID"
+    },
+    "accept": false
+  },
+  {
+    "name": "matching key but missing signature",
+    "arguments": {
+      "EXPECTED_PUBKEY_HASH": "0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def"
+    },
+    "witnesses": {
+      "pubkey": "@PK1"
+    },
+    "accept": false
+  },
+  {
+    "name": "changed transaction",
+    "arguments": {
+      "EXPECTED_PUBKEY_HASH": "0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def"
+    },
+    "witnesses": {
+      "pubkey": "@PK1",
+      "signature": "@SIG1"
+    },
+    "accept": false,
+    "mutate_output": true
+  },
+  {
+    "name": "wrong deployment hash",
+    "arguments": {
+      "EXPECTED_PUBKEY_HASH": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "witnesses": {
+      "pubkey": "@PK1",
+      "signature": "@SIG1"
+    },
+    "accept": false
+  }
+]
