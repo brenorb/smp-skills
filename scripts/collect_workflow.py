@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 import shutil
 import sqlite3
@@ -57,7 +58,8 @@ log=workspace/'toolbox/commands.jsonl'
 if log.exists():shutil.copy2(log,record/'commands.jsonl')
 skill_hashes={str(f.relative_to(workspace/'skill')):hashlib.sha256(f.read_bytes()).hexdigest() for f in (workspace/'skill').rglob('*') if f.is_file()}
 tool_hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (workspace/'toolbox/bin').iterdir()}
-audit={'skill_unchanged':skill_hashes==meta['skill_hashes'],'tool_binaries_unchanged':tool_hashes==meta['tool_hashes'],
+nested_methods=sorted({method for c in calls for method in re.findall(r'tools\.([A-Za-z0-9_]+)\s*\(', c.get('arguments') or c.get('input') or '')})
+audit={'nested_tool_methods':nested_methods, 'unexpected_nested_tools':[name for name in nested_methods if name not in ['exec_command','write_stdin','apply_patch']], 'skill_unchanged':skill_hashes==meta['skill_hashes'],'tool_binaries_unchanged':tool_hashes==meta['tool_hashes'],
     'external_tool_calls':[c for c in calls if 'web' in str(c.get('name','')).lower() or c.get('type')=='web_search_call'],
     'review_status':'pending manual trace review'}
 (record/'access-audit.json').write_text(json.dumps(audit,indent=2)+'\n')

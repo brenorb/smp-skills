@@ -1,0 +1,170 @@
+[
+  {
+    "name": "cooperative at transaction lock 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Left((@SIG1, @SIG2))"
+    },
+    "accept": true,
+    "locktime": 0
+  },
+  {
+    "name": "refund at transaction lock 0",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "locktime": 0
+  },
+  {
+    "name": "cooperative at transaction lock 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Left((@SIG1, @SIG2))"
+    },
+    "accept": true,
+    "locktime": 999
+  },
+  {
+    "name": "refund at transaction lock 999",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "locktime": 999
+  },
+  {
+    "name": "cooperative at transaction lock 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Left((@SIG1, @SIG2))"
+    },
+    "accept": true,
+    "locktime": 1000
+  },
+  {
+    "name": "refund at transaction lock 1000",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": true,
+    "locktime": 1000
+  },
+  {
+    "name": "cooperative at transaction lock 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Left((@SIG1, @SIG2))"
+    },
+    "accept": true,
+    "locktime": 1001
+  },
+  {
+    "name": "refund at transaction lock 1001",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": true,
+    "locktime": 1001
+  },
+  {
+    "name": "cooperative invalid recipient",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Left((@SIG1, @INVALID))"
+    },
+    "accept": false
+  },
+  {
+    "name": "recipient cannot refund",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG2)"
+    },
+    "accept": false,
+    "locktime": 1000
+  },
+  {
+    "name": "refund invalid sender",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@INVALID)"
+    },
+    "accept": false,
+    "locktime": 1000
+  },
+  {
+    "name": "refund lock disabled by final sequence",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "sequence": 4294967295
+  },
+  {
+    "name": "time-based lock is not a height lock",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Right(@SIG1)"
+    },
+    "accept": false,
+    "locktime": 500000000
+  },
+  {
+    "name": "cooperative changed transaction",
+    "arguments": {
+      "SENDER": "@PK1",
+      "RECIPIENT": "@PK2"
+    },
+    "witnesses": {
+      "PATH": "Left((@SIG1, @SIG2))"
+    },
+    "accept": false,
+    "mutate_output": true
+  }
+]

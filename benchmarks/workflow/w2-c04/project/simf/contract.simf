@@ -1,0 +1,18 @@
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn main() {
+    match witness::PATH {
+        Left(signatures: (Signature, Signature)) => {
+            let (sender_signature, recipient_signature): (Signature, Signature) = signatures;
+            verify_transaction(param::SENDER, sender_signature);
+            verify_transaction(param::RECIPIENT, recipient_signature);
+        },
+        Right(sender_signature: Signature) => {
+            jet::check_lock_height(1000);
+            verify_transaction(param::SENDER, sender_signature);
+        },
+    }
+}

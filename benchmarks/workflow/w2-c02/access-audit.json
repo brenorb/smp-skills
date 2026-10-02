@@ -1,0 +1,19 @@
+{
+  "skill_unchanged": true,
+  "tool_binaries_unchanged": true,
+  "external_tool_calls": [],
+  "review_status": "Manually reviewed all tool calls: own skill/project only; no outside information access observed.",
+  "launcher_deviations": [],
+  "limitations": "Launcher confinement is not agent-wide; ordinary file-edit tools remain available. Actual access reviewed from transcript.",
+  "copied_execution_fixture_unchanged": true,
+  "nested_tool_methods": [
+    "apply_patch",
+    "exec_command",
+    "write_stdin"
+  ],
+  "unexpected_nested_tools": [],
+  "metadata_covers_sources": true,
+  "intended_sources": [
+    "contract.simf"
+  ]
+}

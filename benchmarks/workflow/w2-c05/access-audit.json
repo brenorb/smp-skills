@@ -1,0 +1,19 @@
+{
+  "nested_tool_methods": [
+    "apply_patch",
+    "exec_command",
+    "write_stdin"
+  ],
+  "unexpected_nested_tools": [],
+  "skill_unchanged": true,
+  "tool_binaries_unchanged": true,
+  "external_tool_calls": [],
+  "review_status": "Manually reviewed every tool call: own skill/project only; no outside information access observed.",
+  "launcher_deviations": [],
+  "limitations": "Shell launcher is not an agent-wide security boundary; actual trace review also constrains information access.",
+  "copied_execution_fixture_unchanged": true,
+  "metadata_covers_sources": true,
+  "intended_sources": [
+    "contract.simf"
+  ]
+}

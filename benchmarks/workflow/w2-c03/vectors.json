@@ -1,0 +1,185 @@
+[
+  {
+    "name": "presence mask 000",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "None",
+      "SIGNATURE_2": "None",
+      "SIGNATURE_3": "None"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 001",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG1)",
+      "SIGNATURE_2": "None",
+      "SIGNATURE_3": "None"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 010",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "None",
+      "SIGNATURE_2": "Some(@SIG2)",
+      "SIGNATURE_3": "None"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 011",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG1)",
+      "SIGNATURE_2": "Some(@SIG2)",
+      "SIGNATURE_3": "None"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 100",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "None",
+      "SIGNATURE_2": "None",
+      "SIGNATURE_3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 101",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG1)",
+      "SIGNATURE_2": "None",
+      "SIGNATURE_3": "Some(@SIG3)"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 110",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "None",
+      "SIGNATURE_2": "Some(@SIG2)",
+      "SIGNATURE_3": "Some(@SIG3)"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 111",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG1)",
+      "SIGNATURE_2": "Some(@SIG2)",
+      "SIGNATURE_3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 1",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@INVALID)",
+      "SIGNATURE_2": "Some(@SIG2)",
+      "SIGNATURE_3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 2",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG1)",
+      "SIGNATURE_2": "Some(@INVALID)",
+      "SIGNATURE_3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 3",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG1)",
+      "SIGNATURE_2": "Some(@SIG2)",
+      "SIGNATURE_3": "Some(@INVALID)"
+    },
+    "accept": false
+  },
+  {
+    "name": "valid pair signed before output mutation",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG1)",
+      "SIGNATURE_2": "Some(@SIG2)",
+      "SIGNATURE_3": "None"
+    },
+    "accept": false,
+    "mutate_output": true
+  },
+  {
+    "name": "signature in wrong key slot",
+    "arguments": {
+      "KEY_1": "@PK1",
+      "KEY_2": "@PK2",
+      "KEY_3": "@PK3"
+    },
+    "witnesses": {
+      "SIGNATURE_1": "Some(@SIG2)",
+      "SIGNATURE_2": "Some(@SIG1)",
+      "SIGNATURE_3": "None"
+    },
+    "accept": false
+  }
+]

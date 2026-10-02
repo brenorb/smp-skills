@@ -1,0 +1,107 @@
+[
+  {
+    "name": "presence mask 000",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[None, None, None]"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 001",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG1), None, None]"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 010",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[None, Some(@SIG2), None]"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 011",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG1), Some(@SIG2), None]"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 100",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[None, None, Some(@SIG3)]"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 101",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG1), None, Some(@SIG3)]"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 110",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[None, Some(@SIG2), Some(@SIG3)]"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 111",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG1), Some(@SIG2), Some(@SIG3)]"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 1",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@INVALID), Some(@SIG2), Some(@SIG3)]"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 2",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG1), Some(@INVALID), Some(@SIG3)]"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 3",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG1), Some(@SIG2), Some(@INVALID)]"
+    },
+    "accept": false
+  },
+  {
+    "name": "valid pair signed before output mutation",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG1), Some(@SIG2), None]"
+    },
+    "accept": false,
+    "mutate_output": true
+  },
+  {
+    "name": "signature in wrong key slot",
+    "arguments": {},
+    "witnesses": {
+      "MAYBE_SIGS": "[Some(@SIG2), Some(@SIG1), None]"
+    },
+    "accept": false
+  }
+]

@@ -1,0 +1,5 @@
+Implemented the contract in [p2pk.simf](/Users/brenorb/code/codex/2026-10-01/luna-simplex-w3-c02/contract/simf/p2pk.simf). Its interface takes `EXPECTED_PUBLIC_KEY_HASH` as a deployment parameter and `PUBLIC_KEY` and `SIGNATURE` as spend witnesses. It hashes the revealed 32-byte x-only key, checks it against the expected hash, then verifies a BIP340 signature over the complete transaction digest.
+
+The exact requested hash matches test fixture key 1. The acceptance and rejection cases are in [contract.rs](/Users/brenorb/code/codex/2026-10-01/luna-simplex-w3-c02/contract/tests/contract.rs): the matching key and signature pass; a mismatched hash, a signature from another key, and a transaction changed after signing fail.
+
+`simplex build` generated metadata containing `p2pk.simf`; `cargo check --offline` succeeded; and `simplex test --no-simplex --show-output` ran all 5 tests successfully. These tests verify offline Simplicity execution, not transaction inclusion or validation by a live blockchain node. C02 has no height requirement, so no height approximation was needed.

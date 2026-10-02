@@ -1,78 +1,61 @@
 # SimplicityHL with Simplex: local skill and Luna High benchmark
 
-> **Superseded pilot, not a completed workflow benchmark.** The `r1-*` and `r2-*` runs below only generated file contents. Luna did not initialize, compile, test, or debug those projects itself. The user rejected that protocol on 2026-10-01. These records are retained as pilot evidence; the active goal requires fresh tool-enabled Luna chats completing the engineering workflow themselves. Their results will be reported separately under `benchmarks/workflow/`.
+The repository-local skill is [skills/simplicityhl-simplex/SKILL.md](skills/simplicityhl-simplex/SKILL.md). It is **not installed**. This private repository is [brenorb/smp-skills](https://github.com/brenorb/smp-skills).
 
-The reusable skill is [`skills/simplicityhl-simplex/SKILL.md`](skills/simplicityhl-simplex/SKILL.md). It is local to this repository and was **not installed** in any agent skill directory. The repository is private: https://github.com/brenorb/smp-skills.
+This evaluation requires Luna to perform the engineering work: initialize a Simplex project, write a contract and executable tests, compile, check generated Rust bindings, run tests, and repair its own mistakes. The earlier output-only trials are preserved as a **superseded pilot**, excluded from workflow success claims and measurements. See [pilot-report.md](benchmarks/pilot-report.md).
 
-The skill was written from https://docs.simplicity-lang.org/ and https://github.com/BlockstreamResearch/smplx, then tested on the first five requests in the user's anonymized contract recreation set. Only C01–C05 are included. Source revisions and binary/document hashes are recorded in [`benchmarks/toolchain.json`](benchmarks/toolchain.json).
+## Actual workflow results
 
-## Results, 2026-10-01
+Every workflow attempt uses a fresh Codex desktop chat with **gpt-6-luna / high**, verified against its saved turn context. The final result for each case is independently graded without modifying Luna's contract. Full timings and token categories are in [results.csv](benchmarks/workflow/results.csv), [results.md](benchmarks/workflow/results.md), and [summary.json](benchmarks/workflow/summary.json). The final measured results and qualifications are in [the workflow report](benchmarks/workflow/report.md).
 
-Every attempt used a new Codex desktop chat configured as **`gpt-6-luna`, reasoning effort `high`**, independently verified in its persisted turn context. The model received only its contract request, a small artifact-output instruction, and the frozen skill, including its references. No answer, reference implementation, grader, earlier attempt, or compiler feedback was included.
+A passing project must have actual successful `simplex init`, `simplex build`, `cargo check --offline`, and `simplex test --no-simplex --show-output` invocations. It must generate metadata for the intended source and pass its own nonempty execution tests. The parent then runs independent policy vectors against the unchanged source. These are real Simplicity `BitMachine` executions with an Elements transaction environment, actual Schnorr signatures, instantiated commitments, and witness satisfaction. Missing/malformed witnesses can reject before execution; the count is therefore described as policy checks rather than asserting every vector reaches execution.
 
-| Case | Initial skill: outcome | Initial time / tokens | Revised skill: outcome | Revised time / tokens |
-| --- | --- | --- | --- | --- |
-| C01 | Compile failure: built-in aliases redeclared | 11.396 s / 35,742 | Pass: 5 execution cases | 12.802 s / 36,075 |
-| C02 | Pass: 7 execution cases | 23.417 s / 36,324 | Pass: 7 execution cases | 20.578 s / 36,622 |
-| C03 | Pass: 13 execution cases | 34.131 s / 36,520 | Pass: 13 execution cases | 31.086 s / 36,890 |
-| C04 | Compile failure: built-in aliases redeclared | 25.094 s / 36,538 | Qualified pass: 14 execution cases | 21.033 s / 36,574 |
-| C05 | Pass: 33 execution cases | 41.386 s / 37,475 | Pass: 42 execution cases | 28.997 s / 36,970 |
+## Inputs and restrictions
 
-Initial skill: **3/5 compile**, 53 executed cases pass. Revised skill: **5/5 compile**, **81/81 execution cases pass**. Total across all ten attempts: **365,730 tokens**, **249.920 seconds of summed agent turn time**. Revised round alone: **183,131 tokens**, **114.496 seconds summed agent time**; its concurrently launched chats span approximately 32 seconds from first turn start to last completion. Initial round elapsed span was 158 seconds because C01 was inspected before C02–C05 were launched.
+Luna receives one frozen C01–C05 request, the local skill, a fresh workspace, and pre-provisioned Simplex/Rust tools. No hidden grader, reference contract, earlier attempt, sibling chat, parent hints, or internet documentation is supplied. The generic fixture bundles transaction construction, signing, and evaluation, but no contract policy or expected test results. Luna writes its own `.simf` code and behavior tests. Its ordinary desktop system instructions/tool descriptions and skill catalog remain inherited; the supplied prompt prohibits loading other skills, browsing, delegation, dependency-source inspection, and outside files.
 
-These are one sample per case per skill version, not a statistical estimate of reliability. None exceeded the predefined 300-second reasonable-time limit. Maximum attempts were bounded at three per case; only two were needed. The revised round repeats successful cases as regression checks of the same final skill.
+Shell commands use `toolbox/run`, which applies a macOS sandbox denying content reads of other user workspaces and external network use. Compiler access to a pre-provisioned Cargo source cache is allowed, but agent inspection of dependency source is forbidden. Loopback access supports local development. The trusted `simplex init NAME` binary alone receives a network exception for its automatic crates.io package-version request. This is disclosed package initialization, not a research allowance.
 
-### What changed
+The launcher is **not an agent-wide security boundary**: normal file-edit tools and an unsandboxed shell tool still exist. Actual transcripts are reviewed for information-access compliance. C03 and C05 in the initial workflow cohort made some unsandboxed reads of their own skill/project; the third C02 attempt also issued a local fixture-directory/copy setup without the wrapper; those launcher deviations are recorded, and no outside information access was observed. Do not equate the launcher with technically removing every prohibited tool. Skill snapshots and executable hashes are checked after each run.
 
-The first round demonstrated that Luna sometimes interpreted type descriptions such as `Pubkey = u256` as declarations to copy. SimplicityHL already provides those aliases and rejects their redeclaration. Worse, Simplex 0.0.12's discovery can silently skip an unparseable source: a fresh project may produce an output-path IO error; an existing output directory can produce a zero exit code with an empty `sources` map. Therefore a zero exit code alone did not establish compilation.
+The desktop app creates a suffixed initial directory because the provisioned workspace already exists. The prompt routes work to the provisioned workspace; both paths are recorded. The decoded delivered prompt is checked against its saved snapshot.
 
-Revision `35484a8` explicitly prohibits built-in alias redeclarations, explains that the aliases in the reference are descriptions, and requires metadata coverage for every entrypoint. C01 and C04 were retried in completely fresh chats, and all five cases were repeated with the revised skill. No Luna-generated contract was manually repaired. Baseline failed outputs are retained verbatim.
+## Refinement and timing
 
-### C04 qualification and timelock scope
+[Initial workflow findings](benchmarks/workflow/w1-analysis.json) record the mistakes that informed revisions: a duplicate generated Rust module, a missing fixture directory, borrowed Rust helper lifetimes, a false assumption about a supplied public-key hash, and duplicate/concurrent Cargo commands that waited on build locks. The skill now teaches scaffold inspection, fixture setup, preserving running command IDs, serializing compilation, and explicit fixture-hash consistency before classifying negative tests. The C02 hash mistake repeated after its first wording change, triggering a stronger instruction and another fresh chat.
 
-C04's request describes behavior in terms of current chain height. Luna correctly documents that a standalone SimplicityHL predicate cannot read current chain height or automatically expire a cooperative path. It implements an always-available two-signature path plus a sender-only path with `check_lock_height(1000)`. The independent tests validate this disclosed implementation, not a strict chain-height branch switch. The request does not explicitly prohibit cooperation after the timeout; the cooperative path remaining available is documented rather than scored as an undisclosed violation.
+The first workflow cohort ran five chats concurrently with cold project targets. Later attempts run sequentially, still with fresh source/targets and the same offline dependency cache. This removes cross-project Rust build contention. `rg` was also added to the provisioned tool PATH. Timing changes combine skill changes, scheduling, ordinary model variance, and compiler/cache effects; this is not a controlled estimate of the skill's causal speedup. Operational bounds are 600 seconds per attempt and at most three workflow attempts per case. These same five development benchmarks drove skill refinement; they are not an unseen holdout. This is a small empirical check, not proof of general reliability. Every attempt records its own skill commit; the hash-consistency change happened during the sequential retries, so the `w2` label does not imply a single immutable skill version.
 
-Transaction lock height is not current chain height. Exact inclusion boundaries depend on consensus finality (including strict `nLockTime` inclusion rules), and those boundaries were **not** tested on a live chain. For C05, agreement remains immediate, and the refund uses current-input BIP68 sequence parsing with transaction version at least 2; deprecated transaction-wide relative-lock jets are avoided.
+## Reference comparison and consensus limits
 
-## Closed-book isolation and audit
+The supervisor reads the user-provided implementation index and freezes the first five upstream examples with exact revision, URLs, hashes, licenses, ABI adaptations, and results under [reference-comparison](benchmarks/reference-comparison/). These files are never copied into Luna's workspace.
 
-The agent was explicitly prohibited from all tool calls, file reads, web access, delegation, and other-chat access. Each prompt contains the complete frozen skill so no reads are necessary. **All ten transcripts contain zero agent tool calls**, including shell, browser, search, and app tools. Therefore no external lookups occurred. Chats inherit the desktop app's ordinary system instructions/tool descriptions and skill catalog, which cannot be removed by `create_thread`; the agent did not invoke or load anything from those catalogs. This is instruction-based confinement audited from actual transcripts, not an OS network sandbox.
+C01–C04 match the upstream policy checks under equivalent deployment keys and witness encodings. The upstream C02 hash is a literal; Luna can supply the same value as a deployment parameter. Upstream C03–C05 use example keys while Luna parameterizes those roles. Byte-for-byte source/CMR equality is not required.
 
-The app delivers the creation prompt inside a `create_thread` tool-output envelope and HTML-escapes some characters. The collector decodes that envelope and verifies it matches the saved prompt. This delivery mechanism is not an agent-initiated tool call. The skill remains uninstalled.
+C04 remains a **qualified pass**: neither the reference nor Luna can read current chain height or automatically switch off cooperation at a deadline. The disclosed implementation keeps the cooperative path available and adds a sender refund with the transaction lower-bound lock at height 1000. A passing predicate is not proof of exact node inclusion at current height 1000; consensus finality boundaries were not exercised on a node.
 
-This benchmark measures **single-pass project synthesis**. To prevent external reads completely, Luna was not allowed to run its own compiler. The supervising agent materialized the exact response and ran Simplex and the independent grader afterward. Thus the results do not measure Luna's autonomous compiler/debugging loop or a full deployment workflow.
+The frozen upstream C05 uses `broken_do_not_use_check_lock_distance` and **accepts** the independently tested case where another input has sequence 1000 while the current input has sequence 0. Luna's current-input sequence parsing rejects it, matching the requested UTXO-relative restriction. The comparison reports this upstream discrepancy rather than penalizing the corrected behavior. C05's execution checks cover version, disable/time flags, below/at/above threshold, and other-input delay. They do not observe real UTXO age on a blockchain.
 
-## Validation and preserved evidence
+No deployment, broadcast, regtest inclusion, or production-key claim is made. Offline transaction execution and binding compilation are the scope of this benchmark. The fixture's synthetic outputs do not cover arbitrary covenants or funded transaction construction.
 
-For each attempt, `benchmarks/runs/<run>/` contains:
+## Measurement and evidence
 
-- The exact prompt, skill snapshot, skill commit/hash manifest, and unchanged final response.
-- Exact emitted project files and Simplex build results/artifacts.
-- Model/effort confirmation, actual token usage, actual turn duration, prompt-delivery match, and tool-use audit.
-- An explicit parent-authored ABI adapter, concrete execution vectors, and machine-readable results.
+Token accounting comes from each chat's actual `token_count.info.total_token_usage`, cross-checked with the desktop thread database. It includes ordinary app/system context, repeated input across tool turns, cached input, and output. **Cached input is a subset of input; reasoning output is a subset of output.** Neither is added again. Reports show raw totals and uncached input plus output separately; the latter is not a currency/billing estimate. These measurements are for Luna, not the parent evaluator, and are not skill-only prompt lengths.
 
-The independent Rust grader uses SimplicityHL 0.7.2 and rust-simplicity's `BitMachine`. It instantiates the emitted source with real public-key parameters, builds an Elements transaction environment including the instantiated CMR/control block/genesis hash, signs its actual `sig_all_hash` with deterministic test-only keys, and evaluates the satisfied program. It checks all signature-presence subsets, invalid signatures including extra invalid signatures, key/hash mismatches, modified outputs after signing, delay boundaries, disabled/time-based sequence flags, old transaction versions, and an unrelated delayed input. It also checks malformed payloads for the first-round pair-based escrow. ABI adapters change only parameter/witness names and encoding; they never alter contract source. Every successful case includes positive executions, not only expected parse/verification failures.
+Time is actual `task_complete.duration_ms`, including Luna's tool waits and compiler work. Summed turn time counts overlapping chats independently. Preparation, source research, supervisor inspection, and hidden grading are outside the Luna measurements.
 
-There are no live-chain broadcasts, deployment claims, or tests requiring private production keys. Generated Rust bindings are preserved but were not separately compiled as an SDK application. The skill's frontmatter was validated with the skill-creator validator; behavioral evaluation is the evidence above.
+Each `benchmarks/workflow/<run>/` preserves the prompt, frozen skill, revision/hash manifest, decoded prompt confirmation, model/effort confirmation, token/time records, filtered visible transcript, original final response, launcher command log, unchanged final project, generated bindings/metadata, access audit, and independent grader adapter/vectors/results. Intermediate failures and Luna's repairs remain in the transcript. Encrypted reasoning, account-limit records, and unrelated chats are not exported.
 
-## Measurement definitions
+## Reproduce
 
-Token counts come from each chat's `token_count.info.total_token_usage` and agree with the desktop thread record. They include the entire app/system context, supplied prompt, cached input, and generated output. They are not skill-only token counts or uncached billing estimates. Cached input is a subset of input tokens; reasoning output is a subset of output tokens and must not be added again. Detailed categories are in [`benchmarks/results.csv`](benchmarks/results.csv) and [`benchmarks/summary.json`](benchmarks/summary.json).
-
-Time is the recorded `task_complete.duration_ms`, from turn start to completion. Summed time counts overlapping chats independently. Reading docs, preparing the skill, supervising, compiling, and running the grader are outside these Luna measurements. No token counts or time values were estimated by Luna.
-
-## Reproduce validation
-
-Download the pinned Simplex 0.0.12 release into `.tools/` and verify the hashes in `toolchain.json`. This repository does not commit tool binaries, upstream source clones, or document downloads.
+Tool versions and release hashes are pinned in [toolchain.json](benchmarks/toolchain.json). Binaries, upstream checkouts, dependency caches, and Rust targets are not committed. Provision the pinned Simplex 0.0.12 tools and Cargo dependencies before offline use.
 
 ```sh
 cargo build --locked --offline --manifest-path benchmarks/grader/Cargo.toml
-python3 scripts/grade_run.py r2-c01
-python3 scripts/grade_run.py r2-c02
-python3 scripts/grade_run.py r2-c03
-python3 scripts/grade_run.py r2-c04
-python3 scripts/grade_run.py r2-c05
-python3 scripts/report_benchmarks.py
+python3 scripts/grade_run.py w1-c01 --workflow
+python3 scripts/grade_run.py w1-c04 --workflow --source simf/payment.simf
+python3 scripts/compare_references.py
+python3 scripts/report_workflow.py
 ```
 
-Offline Cargo requires pre-provisioned dependencies. `scripts/prepare_run.py CASE RUN` freezes a fresh prompt/skill snapshot. Create a new desktop chat with the saved prompt and model/effort above. After it completes, `scripts/collect_run.py RUN THREAD_ID` collects only that authorized chat from the user's local Codex history, checks the no-tools policy, materializes its response without repairs, and runs Simplex. A new ABI adapter is needed if the emitted interface changes. The hidden vectors and grader must never be supplied to Luna.
+`prepare_workflow.py CASE RUN` freezes a fresh skill/prompt and prepares an isolated toolbox. Create a fresh chat with the saved prompt, `gpt-6-luna`, and high reasoning effort; record its thread ID in metadata. `collect_workflow.py RUN` harvests that authorized chat and preserves its project without repairs. Adapt only ABI names/encodings for independent grading; `--source` supports different entrypoint filenames. Never supply the grader or reference directory to Luna. The skill was structurally validated with the skill-creator validator; workflow and policy checks provide behavioral evidence.

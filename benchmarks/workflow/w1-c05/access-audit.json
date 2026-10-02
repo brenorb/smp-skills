@@ -6,5 +6,16 @@
   "limitations": "Shell launcher not an agent-wide security boundary; file-edit and unsandboxed read tools remain available. Instructions prohibit outside reads and web. Compiler may read pre-provisioned dependency cache.",
   "launcher_deviations": [
     "cat/rg own skill and project without launcher; no outside paths"
+  ],
+  "copied_execution_fixture_unchanged": true,
+  "nested_tool_methods": [
+    "apply_patch",
+    "exec_command",
+    "write_stdin"
+  ],
+  "unexpected_nested_tools": [],
+  "metadata_covers_sources": true,
+  "intended_sources": [
+    "contract.simf"
   ]
 }

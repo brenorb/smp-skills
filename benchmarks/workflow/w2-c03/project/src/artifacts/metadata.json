@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "contract.simf": {
+      "cmr": "d5c0d7a37f2d82ec64c5db704c8eb1f0a4034e9b815e3a1e6f1bc37c94c46244",
+      "content": "mod unit_0 {\n    fn verify_transaction(pk: Pubkey, sig: Signature) {\n    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);\n    }\n    fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {\n    match maybe_sig{\n    None => 0,\n    Some(sig: Signature) => {\n    verify_transaction(pk, sig);\n        1}\n    ,\n    }}\n    fn main() {\n    let count_1: u8 = optional_count(param::KEY_1, witness::SIGNATURE_1);\n        let count_2: u8 = optional_count(param::KEY_2, witness::SIGNATURE_2);\n        let count_3: u8 = optional_count(param::KEY_3, witness::SIGNATURE_3);\n        let (carry_12, count_12): (bool, u8) = jet::add_8(count_1, count_2);\n        match carry_12{\n    false => (),\n    true => panic!(),\n    };\n        let (carry_total, total): (bool, u8) = jet::add_8(count_12, count_3);\n        match carry_total{\n    false => (),\n    true => panic!(),\n    };\n        assert!(jet::eq_8(total, 2));\n    }\n}\n"
+    }
+  }
+}

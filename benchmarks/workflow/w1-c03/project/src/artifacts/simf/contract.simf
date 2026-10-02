@@ -1,0 +1,28 @@
+mod unit_0 {
+    fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+        jet::bip_0340_verify((pk, digest), sig);
+    }
+    fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig{
+    None => 0,
+    Some(sig: Signature) => {
+    verify_transaction(pk, sig);
+        1}
+    ,
+    }}
+    fn main() {
+    let pk1: Pubkey = param::KEY_1;
+        let pk2: Pubkey = param::KEY_2;
+        let pk3: Pubkey = param::KEY_3;
+        let sig1: Option<Signature> = witness::SIGNATURE_1;
+        let sig2: Option<Signature> = witness::SIGNATURE_2;
+        let sig3: Option<Signature> = witness::SIGNATURE_3;
+        let count1: u8 = optional_count(pk1, sig1);
+        let count2: u8 = optional_count(pk2, sig2);
+        let count3: u8 = optional_count(pk3, sig3);
+        let (_carry12, count12): (bool, u8) = jet::add_8(count1, count2);
+        let (_carry123, count): (bool, u8) = jet::add_8(count12, count3);
+        assert!(jet::eq_8(count, 2));
+    }
+}

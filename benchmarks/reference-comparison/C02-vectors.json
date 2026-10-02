@@ -1,0 +1,56 @@
+[
+  {
+    "name": "matching hash and valid signature",
+    "arguments": {},
+    "witnesses": {
+      "PK": "@PK1",
+      "SIG": "@SIG1"
+    },
+    "accept": true
+  },
+  {
+    "name": "wrong revealed key with its valid signature",
+    "arguments": {},
+    "witnesses": {
+      "PK": "@PK2",
+      "SIG": "@SIG2"
+    },
+    "accept": false
+  },
+  {
+    "name": "matching key but wrong signer",
+    "arguments": {},
+    "witnesses": {
+      "PK": "@PK1",
+      "SIG": "@SIG2"
+    },
+    "accept": false
+  },
+  {
+    "name": "matching key and invalid signature",
+    "arguments": {},
+    "witnesses": {
+      "PK": "@PK1",
+      "SIG": "@INVALID"
+    },
+    "accept": false
+  },
+  {
+    "name": "matching key but missing signature",
+    "arguments": {},
+    "witnesses": {
+      "PK": "@PK1"
+    },
+    "accept": false
+  },
+  {
+    "name": "changed transaction",
+    "arguments": {},
+    "witnesses": {
+      "PK": "@PK1",
+      "SIG": "@SIG1"
+    },
+    "accept": false,
+    "mutate_output": true
+  }
+]

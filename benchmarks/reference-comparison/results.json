@@ -1,0 +1,45 @@
+[
+  {
+    "case": "C01",
+    "compiled": true,
+    "policy_vectors": 5,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "case": "C02",
+    "compiled": true,
+    "policy_vectors": 6,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "case": "C03",
+    "compiled": true,
+    "policy_vectors": 13,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "case": "C04",
+    "compiled": true,
+    "policy_vectors": 14,
+    "passed": true,
+    "differences": []
+  },
+  {
+    "case": "C05",
+    "compiled": true,
+    "policy_vectors": 42,
+    "passed": false,
+    "differences": [
+      {
+        "accepted": true,
+        "error": null,
+        "expected": false,
+        "name": "unrelated delayed input cannot satisfy this input",
+        "passed": false
+      }
+    ]
+  }
+]

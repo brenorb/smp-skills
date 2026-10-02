@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "contract.simf": {
+      "cmr": "97bbc7611238741e00b72a9ef29fd1cd862f4a8bbc763fe9d6d8b47757005380",
+      "content": "mod unit_0 {\n    fn sha256_pubkey(pubkey: Pubkey) -> u256 {\n    let ctx: Ctx8 = jet::sha_256_ctx_8_init();\n        let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, pubkey);\n        jet::sha_256_ctx_8_finalize(ctx)}\n    fn main() {\n    let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;\n        let pubkey: Pubkey = witness::PUBLIC_KEY;\n        let signature: Signature = witness::SIGNATURE;\n        let actual_hash: u256 = sha256_pubkey(pubkey);\n        assert!(jet::eq_256(actual_hash, expected_hash));\n        let digest: u256 = jet::sig_all_hash();\n        jet::bip_0340_verify((pubkey, digest), signature)}\n}\n"
+    }
+  }
+}

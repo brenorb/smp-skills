@@ -1,0 +1,51 @@
+[
+  {
+    "name": "authorized transaction",
+    "arguments": {
+      "ALICE_PUBLIC_KEY": "@PK1"
+    },
+    "witnesses": {
+      "ALICE_SIGNATURE": "@SIG1"
+    },
+    "accept": true
+  },
+  {
+    "name": "different key",
+    "arguments": {
+      "ALICE_PUBLIC_KEY": "@PK1"
+    },
+    "witnesses": {
+      "ALICE_SIGNATURE": "@SIG2"
+    },
+    "accept": false
+  },
+  {
+    "name": "zero signature",
+    "arguments": {
+      "ALICE_PUBLIC_KEY": "@PK1"
+    },
+    "witnesses": {
+      "ALICE_SIGNATURE": "@INVALID"
+    },
+    "accept": false
+  },
+  {
+    "name": "missing signature",
+    "arguments": {
+      "ALICE_PUBLIC_KEY": "@PK1"
+    },
+    "witnesses": {},
+    "accept": false
+  },
+  {
+    "name": "changed output after signing",
+    "arguments": {
+      "ALICE_PUBLIC_KEY": "@PK1"
+    },
+    "witnesses": {
+      "ALICE_SIGNATURE": "@SIG1"
+    },
+    "accept": false,
+    "mutate_output": true
+  }
+]

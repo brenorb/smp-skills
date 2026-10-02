@@ -1,0 +1,32 @@
+{
+  "repository": "BlockstreamResearch/SimplicityHL",
+  "revision": "351eb068e30affc69189993739cd1b30b02b269d",
+  "files": [
+    {
+      "case": "C01",
+      "source_url": "https://raw.githubusercontent.com/BlockstreamResearch/SimplicityHL/351eb068e30affc69189993739cd1b30b02b269d/examples/p2pk.simf",
+      "sha256": "aeb941aa7476b33e150a90038d5847c82c770e8cc10c996b8b340a4bc35ffc4e"
+    },
+    {
+      "case": "C02",
+      "source_url": "https://raw.githubusercontent.com/BlockstreamResearch/SimplicityHL/351eb068e30affc69189993739cd1b30b02b269d/examples/p2pkh.simf",
+      "sha256": "c16b92663ab208934ae412fca17ad3cb830d2d01fab3584cb01adcf6ec207589"
+    },
+    {
+      "case": "C03",
+      "source_url": "https://raw.githubusercontent.com/BlockstreamResearch/SimplicityHL/351eb068e30affc69189993739cd1b30b02b269d/examples/p2ms.simf",
+      "sha256": "afb6ccedbb2e015e37e5a9e65364fdfa4a31f0150e0e8dbea41cf6f6191ba97b"
+    },
+    {
+      "case": "C04",
+      "source_url": "https://raw.githubusercontent.com/BlockstreamResearch/SimplicityHL/351eb068e30affc69189993739cd1b30b02b269d/examples/transfer_with_timeout.simf",
+      "sha256": "0d4d8b3401d2a06aef4fa43b2bd44a84c783b748d07c5021597b30ad7c609730"
+    },
+    {
+      "case": "C05",
+      "source_url": "https://raw.githubusercontent.com/BlockstreamResearch/SimplicityHL/351eb068e30affc69189993739cd1b30b02b269d/examples/escrow_with_delay.simf",
+      "sha256": "d244a6032b347183700f6e855d735e83910d68c97f7fcc9cb6b96747daa7d482"
+    }
+  ],
+  "access": "Supervisor-only comparison. Never supplied to Luna or placed in its workspace."
+}

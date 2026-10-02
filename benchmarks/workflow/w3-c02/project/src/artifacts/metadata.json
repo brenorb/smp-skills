@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "p2pk.simf": {
+      "cmr": "039edb77ebb38988315c1c9a9e03f259be597906e21dae1ffb8eba894c3df926",
+      "content": "mod unit_0 {\n    fn sha256_32(bytes: u256) -> u256 {\n    let ctx: Ctx8 = jet::sha_256_ctx_8_init();\n        let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);\n        jet::sha_256_ctx_8_finalize(ctx)}\n    fn main() {\n    let public_key: Pubkey = witness::PUBLIC_KEY;\n        let signature: Signature = witness::SIGNATURE;\n        let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;\n        let actual_hash: u256 = sha256_32(public_key);\n        assert!(jet::eq_256(actual_hash, expected_hash));\n        jet::bip_0340_verify((public_key, jet::sig_all_hash()), signature)}\n}\n"
+    }
+  }
+}
