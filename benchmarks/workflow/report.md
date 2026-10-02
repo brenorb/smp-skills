@@ -20,6 +20,8 @@ The initial cohort ran concurrently; retries were sequential to remove cold-buil
 
 ## Observed mistakes and revisions
 
+**Attribution correction:** These observations motivated changes, but do not establish that the skill caused each mistake. The hash assumption and lost command handles are primarily agent execution/verification failures; module setup is mixed, and fixture-directory setup is a plausible missing recipe prerequisite. Some added instructions are compensating guardrails rather than domain corrections. See the [failure attribution audit](failure-attribution.md) for trace evidence and the gate for future edits.
+
 - Initial C01 duplicated the initializer’s module declaration, encountered E0428, and repaired it itself. The skill now requires scaffold inspection and one declaration.
 - Initial C03/C04 attempted to copy a fixture before creating its directory. The skill now specifies mkdir before copy.
 - All initial chats duplicated running commands or overlapped Cargo check/test, waiting on build locks. Revised instructions preserve session IDs and serialize compilation. No repeated concurrently running Cargo invocation appears in the retries.
