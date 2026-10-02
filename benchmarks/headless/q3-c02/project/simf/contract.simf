@@ -1,0 +1,23 @@
+// C02: single-key spend where the contract stores only the SHA256 hash of the
+// expected public key. The spender reveals the public key and must prove that
+// (1) its 32-byte x-only encoding hashes to the stored value, and
+// (2) it produced a valid BIP340 signature over the complete transaction digest.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+fn main() {
+    let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;
+    let revealed: Pubkey = witness::PUBLIC_KEY;
+    let signature: Signature = witness::SIGNATURE;
+    let revealed_hash: u256 = sha256_32(revealed);
+    assert!(jet::eq_256(revealed_hash, expected_hash));
+    verify_transaction(revealed, signature);
+}

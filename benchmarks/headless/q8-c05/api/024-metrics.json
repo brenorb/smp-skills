@@ -1,0 +1,19 @@
+{
+  "request": 24,
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "tools": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "grep",
+    "glob"
+  ],
+  "message_count": 57,
+  "restored_tool_history": 11,
+  "usage": null,
+  "complete": false,
+  "error": "[Errno 32] Broken pipe",
+  "seconds": 52.564756916021
+}

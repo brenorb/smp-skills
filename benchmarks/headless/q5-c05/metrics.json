@@ -1,0 +1,191 @@
+{
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "runner": "OhMyPi 18.2.9",
+  "started_at": "2026-10-02T02:40:06.814903+00:00",
+  "seconds": 332.29491333302576,
+  "exit_code": 0,
+  "timed_out": false,
+  "api_requests": [
+    {
+      "request": 1,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 2,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 7771,
+        "completion_tokens": 151,
+        "total_tokens": 7922,
+        "prompt_tokens_details": {
+          "cached_tokens": 7200
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 15
+        }
+      },
+      "complete": true,
+      "seconds": 5.954011166992132
+    },
+    {
+      "request": 2,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 5,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 9374,
+        "completion_tokens": 257,
+        "total_tokens": 9631,
+        "prompt_tokens_details": {
+          "cached_tokens": 7744
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 30
+        }
+      },
+      "complete": true,
+      "seconds": 13.014279541966971
+    },
+    {
+      "request": 3,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 9,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 13548,
+        "completion_tokens": 232,
+        "total_tokens": 13780,
+        "prompt_tokens_details": {
+          "cached_tokens": 9344
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "complete": true,
+      "seconds": 25.81497029197635
+    },
+    {
+      "request": 4,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 13,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 15427,
+        "completion_tokens": 171,
+        "total_tokens": 15598,
+        "prompt_tokens_details": {
+          "cached_tokens": 13536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        }
+      },
+      "complete": true,
+      "seconds": 12.050196083029732
+    },
+    {
+      "request": 5,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 16,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 17102,
+        "completion_tokens": 226,
+        "total_tokens": 17328,
+        "prompt_tokens_details": {
+          "cached_tokens": 15424
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 37
+        }
+      },
+      "complete": true,
+      "seconds": 14.15674524998758
+    },
+    {
+      "request": 6,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 18,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 19781,
+        "completion_tokens": 8192,
+        "total_tokens": 27973,
+        "prompt_tokens_details": {
+          "cached_tokens": 17088
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8192
+        }
+      },
+      "complete": true,
+      "seconds": 260.1418385829893
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 83003,
+    "completion_tokens": 9229,
+    "total_tokens": 92232,
+    "cached_input_tokens": 70336,
+    "reasoning_tokens": 8306,
+    "uncached_input_plus_output": 21896
+  },
+  "missing_usage_requests": 0,
+  "verified_low": true,
+  "external_timeout": false,
+  "time_limit_reached": false
+}

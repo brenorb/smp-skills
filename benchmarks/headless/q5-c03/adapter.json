@@ -1,0 +1,13 @@
+{
+  "arguments": {
+    "PK1": "@PK1",
+    "PK2": "@PK2",
+    "PK3": "@PK3",
+    "THRESHOLD": "2"
+  },
+  "signature_slots": [
+    "SIG1",
+    "SIG2",
+    "SIG3"
+  ]
+}

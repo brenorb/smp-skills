@@ -1,0 +1,81 @@
+// C05 — three-party escrow.
+//
+// Spend witness `SPEND` is an Either:
+//   Left((sender_sig, recipient_sig, escrow_sig))
+//       Cooperative release: exactly two of the three keys must sign.
+//       Every signature that is present must verify; a present-but-invalid
+//       signature rejects, and a count other than exactly two rejects.
+//   Right(sender_sig)
+//       Sender refund: available only after a relative delay of `DELAY`
+//       blocks (BIP68 block-based lock on the current input), signed by the
+//       sender alone.
+//
+// The escrow key never spends alone: in the cooperative branch it needs a
+// second signature, and the refund branch only accepts the sender key.
+
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+// Count a present signature, verifying it first. A present-but-invalid
+// signature rejects; a missing signature counts as zero.
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+// Relative minimum-blocks timelock on the current input (BIP68 block-based).
+// Rejects a disabled sequence, a time-based sequence, and a sequence below
+// the required distance. Requires transaction version at least 2.
+fn require_block_delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    let parsed: Option<Either<Distance, Duration>> =
+        jet::parse_sequence(jet::current_sequence());
+    match parsed {
+        None => panic!(),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+            Right(_seconds: Duration) => panic!(),
+        },
+    }
+}
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let escrow: Pubkey = param::ESCROW;
+    let delay: Distance = param::DELAY;
+
+    let spend: Either<
+        (Option<Signature>, Option<Signature>, Option<Signature>),
+        Signature,
+    > = witness::SPEND;
+
+    match spend {
+        // Cooperative release: any two of the three may agree immediately.
+        Left((s: Option<Signature>, r: Option<Signature>, e: Option<Signature>)) => {
+            let cs: u8 = optional_count(sender, s);
+            let cr: u8 = optional_count(recipient, r);
+            let ce: u8 = optional_count(escrow, e);
+            // Each count is 0 or 1, so the running total is at most 3 and a
+            // u8 add cannot carry. Assert the carries stay false.
+            let (c1: bool, sum: u8) = jet::add_8(cs, cr);
+            let (c2: bool, total: u8) = jet::add_8(sum, ce);
+            match c1 { false => (), true => panic!() }
+            match c2 { false => (), true => panic!() }
+            // Exactly two valid signatures among the three keys.
+            assert!(jet::eq_8(2, total));
+        }
+        // Sender refund: only after the relative delay, and only the sender.
+        Right(refund_sig: Signature) => {
+            require_block_delay(delay);
+            verify_transaction(sender, refund_sig);
+        }
+    }
+}

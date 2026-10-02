@@ -1,0 +1,198 @@
+[
+  {
+    "name": "presence mask 000",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "None",
+      "SIG2": "None",
+      "SIG3": "None"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 001",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG1)",
+      "SIG2": "None",
+      "SIG3": "None"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 010",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "None",
+      "SIG2": "Some(@SIG2)",
+      "SIG3": "None"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 011",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG1)",
+      "SIG2": "Some(@SIG2)",
+      "SIG3": "None"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 100",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "None",
+      "SIG2": "None",
+      "SIG3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "presence mask 101",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG1)",
+      "SIG2": "None",
+      "SIG3": "Some(@SIG3)"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 110",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "None",
+      "SIG2": "Some(@SIG2)",
+      "SIG3": "Some(@SIG3)"
+    },
+    "accept": true
+  },
+  {
+    "name": "presence mask 111",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG1)",
+      "SIG2": "Some(@SIG2)",
+      "SIG3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 1",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@INVALID)",
+      "SIG2": "Some(@SIG2)",
+      "SIG3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 2",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG1)",
+      "SIG2": "Some(@INVALID)",
+      "SIG3": "Some(@SIG3)"
+    },
+    "accept": false
+  },
+  {
+    "name": "two valid plus invalid slot 3",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG1)",
+      "SIG2": "Some(@SIG2)",
+      "SIG3": "Some(@INVALID)"
+    },
+    "accept": false
+  },
+  {
+    "name": "valid pair signed before output mutation",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG1)",
+      "SIG2": "Some(@SIG2)",
+      "SIG3": "None"
+    },
+    "accept": false,
+    "mutate_output": true
+  },
+  {
+    "name": "signature in wrong key slot",
+    "arguments": {
+      "PK1": "@PK1",
+      "PK2": "@PK2",
+      "PK3": "@PK3",
+      "THRESHOLD": "2"
+    },
+    "witnesses": {
+      "SIG1": "Some(@SIG2)",
+      "SIG2": "Some(@SIG1)",
+      "SIG3": "None"
+    },
+    "accept": false
+  }
+]

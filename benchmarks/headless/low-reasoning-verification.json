@@ -1,0 +1,8 @@
+{
+  "requested": "low",
+  "verification": "Actual API requests carry low. Installed frontend forwards this to the actual model tokenizer template; the low branch prepends a brief-thinking instruction. It imposes no hard reasoning-token budget.",
+  "sources": {
+    "/opt/homebrew/Cellar/splash/1.0/libexec/server/frontend.py": "6b35c8014055ce675afc0f518c4f1d7f81b7b8ead9bc21d16ca181aeb8e29a9b",
+    "/Users/brenorb/Library/Application Support/Splash/models/incoai/Qwen3.8-27B-Splash/tokenizer/chat_template.jinja": "3b3b38b6ea9eb7df57eb47892dfd15be9f84361722b229b9220654a8cf467f74"
+  }
+}

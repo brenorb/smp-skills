@@ -1,6 +1,8 @@
-# SimplicityHL with Simplex: local skill and Luna High benchmark
+# SimplicityHL with Simplex: local skill and agent benchmarks
 
 The repository-local skill is [skills/simplicityhl-simplex/SKILL.md](skills/simplicityhl-simplex/SKILL.md). It is **not installed**. This private repository is [brenorb/smp-skills](https://github.com/brenorb/smp-skills).
+
+The additional [headless Splash Qwen low report](benchmarks/headless/report.md) evaluates the same first five requests through OhMyPi using `incoai/Qwen3.8-27B-Splash`, fresh sessions, actual CLI/test execution, a frozen skill, and independent grading. It distinguishes full session completion from a correct contract, records failed runs and setup overhead, and keeps skill and resource-budget diagnostics outside the baseline score. The [headless protocol](benchmarks/headless/README.md) explains reproduction and access restrictions.
 
 This evaluation requires Luna to perform the engineering work: initialize a Simplex project, write a contract and executable tests, compile, check generated Rust bindings, run tests, and repair its own mistakes. The earlier output-only trials are preserved as a **superseded pilot**, excluded from workflow success claims and measurements. See [pilot-report.md](benchmarks/pilot-report.md).
 

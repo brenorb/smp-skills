@@ -1,0 +1,30 @@
+{
+  "case": "C04",
+  "run": "q3-c04",
+  "workspace": "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q3-c04",
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "skill_commit": "b5f7ff4b819c8e75dce9d423758be7e3fff95cee",
+  "skill_hashes": {
+    "SKILL.md": "ffc8a08e25aa6f707c2bca2d2e6e654e987429161283a273e8aec62e6a9007a2",
+    "references/language.md": "a514a0ece84310db3162f42079fd3fe537650f3b6f9adf5de3a1eb67977554d5",
+    "references/simplex.md": "d241ec67d5dcd33853644e3fab0e6db20b6721fd8c2f0e46d43bf12e8ac87817",
+    "references/provenance.md": "0456d93d20d85f6d62eb7cd7db8f539c72fcbc7171ae355f7e3910299acf2dd6",
+    "references/testing.md": "744de2da49e9872063c01432da68b7237b5287bff5d633896aedd0d712a86d09",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e",
+    "assets/contract_test_fixture.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8"
+  },
+  "prompt_sha256": "64e99f0f8c6153e65deb549f6b6915f85340ba0c26e5dee0e13d55b01f0288d7",
+  "time_limit_seconds": 600,
+  "max_attempts_per_case": 3,
+  "network_policy": "sandbox denies external network except trusted simplex init package-version request; loopback allowed",
+  "tool_hashes": {
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "electrs": "04b9e4566eac41fbccde9a4cbe9f3574a8eab61716f895bf263b94e564194cd4",
+    "rg": "c755a455049f3b1408f6525a54a139135cf145f5a2b68ab3ebdc64e821b87ea0",
+    "simplex": "fe0ea9a2d43014cfde71356998a62be7caeb96abbb6743e927b49c5bd9bd3edc",
+    "elementsd": "cd603974f12b037fcb21d707db05bef89315d1aa66609a4e41d987a6d1501994"
+  },
+  "excluded": true,
+  "exclusion_reason": "Prepared reservation never started; replaced by the uniform corrected headless cohort."
+}

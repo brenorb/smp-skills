@@ -75,9 +75,12 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('run')
     parser.add_argument('--limit',type=int,default=600)
+    parser.add_argument('--max-output-tokens',type=int,default=8192)
     a=parser.parse_args()
     record=ROOT/'benchmarks/headless'/a.run
     meta=json.loads((record/'metadata.json').read_text())
+    meta.update(time_limit_seconds=a.limit,max_output_tokens=a.max_output_tokens)
+    (record/'metadata.json').write_text(json.dumps(meta,indent=2)+'\n')
     workspace=Path(meta['workspace'])
     control=ROOT/'.cache/headless'/a.run
     control.mkdir(parents=True,exist_ok=False)
@@ -172,7 +175,7 @@ def main():
       - id: {MODEL}
         name: Qwen3.8 27B (Splash)
         contextWindow: 262144
-        maxTokens: 8192
+        maxTokens: {a.max_output_tokens}
         reasoning: true
         input: [text]
         compat:

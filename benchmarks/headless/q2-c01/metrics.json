@@ -1,0 +1,257 @@
+{
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "runner": "OhMyPi 18.2.9",
+  "started_at": "2026-10-02T01:18:01.017184+00:00",
+  "seconds": 208.80093712499365,
+  "exit_code": 143,
+  "timed_out": false,
+  "api_requests": [
+    {
+      "request": 1,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 2,
+      "usage": {
+        "prompt_tokens": 7857,
+        "completion_tokens": 322,
+        "total_tokens": 8179,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 185
+        }
+      },
+      "complete": true,
+      "seconds": 11.91391466697678
+    },
+    {
+      "request": 2,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 5,
+      "usage": {
+        "prompt_tokens": 9623,
+        "completion_tokens": 305,
+        "total_tokens": 9928,
+        "prompt_tokens_details": {
+          "cached_tokens": 7840
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 92
+        }
+      },
+      "complete": true,
+      "seconds": 6.031943332985975
+    },
+    {
+      "request": 3,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 9,
+      "usage": {
+        "prompt_tokens": 11733,
+        "completion_tokens": 444,
+        "total_tokens": 12177,
+        "prompt_tokens_details": {
+          "cached_tokens": 9600
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 85
+        }
+      },
+      "complete": true,
+      "seconds": 7.693072459020186
+    },
+    {
+      "request": 4,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 15,
+      "usage": {
+        "prompt_tokens": 17778,
+        "completion_tokens": 2110,
+        "total_tokens": 19888,
+        "prompt_tokens_details": {
+          "cached_tokens": 11712
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1885
+        }
+      },
+      "complete": true,
+      "seconds": 45.54804654198233
+    },
+    {
+      "request": 5,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 19,
+      "usage": {
+        "prompt_tokens": 20526,
+        "completion_tokens": 1835,
+        "total_tokens": 22361,
+        "prompt_tokens_details": {
+          "cached_tokens": 17760
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1718
+        }
+      },
+      "complete": true,
+      "seconds": 57.57269029098097
+    },
+    {
+      "request": 6,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 21,
+      "usage": {
+        "prompt_tokens": 22470,
+        "completion_tokens": 206,
+        "total_tokens": 22676,
+        "prompt_tokens_details": {
+          "cached_tokens": 20512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 66
+        }
+      },
+      "complete": true,
+      "seconds": 18.056165874993894
+    },
+    {
+      "request": 7,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 23,
+      "usage": {
+        "prompt_tokens": 22749,
+        "completion_tokens": 705,
+        "total_tokens": 23454,
+        "prompt_tokens_details": {
+          "cached_tokens": 22464
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 546
+        }
+      },
+      "complete": true,
+      "seconds": 45.435427790973336
+    },
+    {
+      "request": 8,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 25,
+      "usage": {
+        "prompt_tokens": 23524,
+        "completion_tokens": 238,
+        "total_tokens": 23762,
+        "prompt_tokens_details": {
+          "cached_tokens": 22720
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 86
+        }
+      },
+      "complete": true,
+      "seconds": 11.638156500004698
+    },
+    {
+      "request": 9,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 27,
+      "usage": null,
+      "complete": false,
+      "error": "[Errno 32] Broken pipe",
+      "seconds": 3.150194832996931
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 136260,
+    "completion_tokens": 6165,
+    "total_tokens": 142425,
+    "cached_input_tokens": 112608,
+    "reasoning_tokens": 4663,
+    "uncached_input_plus_output": 29817
+  },
+  "missing_usage_requests": 1,
+  "verified_low": true,
+  "external_timeout": false,
+  "time_limit_reached": false
+}

@@ -1,0 +1,219 @@
+{
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "runner": "OhMyPi 18.2.9",
+  "started_at": "2026-10-02T01:43:47.495952+00:00",
+  "seconds": 65.85989995801356,
+  "exit_code": 0,
+  "timed_out": false,
+  "api_requests": [
+    {
+      "request": 1,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 2,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 7304,
+        "completion_tokens": 196,
+        "total_tokens": 7500,
+        "prompt_tokens_details": {
+          "cached_tokens": 1344
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 131
+        }
+      },
+      "complete": true,
+      "seconds": 27.770816208038013
+    },
+    {
+      "request": 2,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 4,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 7521,
+        "completion_tokens": 140,
+        "total_tokens": 7661,
+        "prompt_tokens_details": {
+          "cached_tokens": 7296
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 75
+        }
+      },
+      "complete": true,
+      "seconds": 5.4621094999602064
+    },
+    {
+      "request": 3,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 6,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 7781,
+        "completion_tokens": 143,
+        "total_tokens": 7924,
+        "prompt_tokens_details": {
+          "cached_tokens": 7520
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 75
+        }
+      },
+      "complete": true,
+      "seconds": 3.8438495420268737
+    },
+    {
+      "request": 4,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 8,
+      "restored_tool_history": 0,
+      "usage": {
+        "prompt_tokens": 8380,
+        "completion_tokens": 299,
+        "total_tokens": 8679,
+        "prompt_tokens_details": {
+          "cached_tokens": 7776
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 181
+        }
+      },
+      "complete": true,
+      "seconds": 10.544071290991269
+    },
+    {
+      "request": 5,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 10,
+      "restored_tool_history": 1,
+      "usage": {
+        "prompt_tokens": 8712,
+        "completion_tokens": 106,
+        "total_tokens": 8818,
+        "prompt_tokens_details": {
+          "cached_tokens": 8352
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 20
+        }
+      },
+      "complete": true,
+      "seconds": 3.720851332996972
+    },
+    {
+      "request": 6,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 12,
+      "restored_tool_history": 2,
+      "usage": {
+        "prompt_tokens": 8854,
+        "completion_tokens": 230,
+        "total_tokens": 9084,
+        "prompt_tokens_details": {
+          "cached_tokens": 8704
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 159
+        }
+      },
+      "complete": true,
+      "seconds": 7.41450904100202
+    },
+    {
+      "request": 7,
+      "model": "incoai/Qwen3.8-27B-Splash",
+      "reasoning_effort": "low",
+      "tools": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "grep",
+        "glob"
+      ],
+      "message_count": 14,
+      "restored_tool_history": 2,
+      "usage": {
+        "prompt_tokens": 9341,
+        "completion_tokens": 148,
+        "total_tokens": 9489,
+        "prompt_tokens_details": {
+          "cached_tokens": 8832
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        }
+      },
+      "complete": true,
+      "seconds": 5.637562624993734
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 57893,
+    "completion_tokens": 1262,
+    "total_tokens": 59155,
+    "cached_input_tokens": 49824,
+    "reasoning_tokens": 653,
+    "uncached_input_plus_output": 9331
+  },
+  "missing_usage_requests": 0,
+  "verified_low": true,
+  "external_timeout": false,
+  "time_limit_reached": false
+}

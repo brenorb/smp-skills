@@ -1,0 +1,18 @@
+{
+  "projects": [
+    "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q3-c02/c02"
+  ],
+  "init": true,
+  "build": true,
+  "test": true,
+  "cargo_check": false,
+  "command_count": 4,
+  "final_response_present": false,
+  "blocked_tools": [],
+  "sources": [
+    "contract.simf"
+  ],
+  "source_coverage": true,
+  "fixture_unchanged": true,
+  "tools_unchanged": true
+}

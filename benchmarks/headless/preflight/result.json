@@ -1,0 +1,15 @@
+{
+  "init": true,
+  "build": true,
+  "cargo_check_offline": true,
+  "outside_read_blocked": true,
+  "external_network_blocked": true,
+  "idempotent_wrapper": true,
+  "shell_quote_preserved": true,
+  "actual_omp_foreground_smoke": true,
+  "wire_low_verified": true,
+  "rewritten_history_restored": true,
+  "compound_initializer_omp_smoke": true,
+  "initializer_broker_blocks_outside_cwd": true,
+  "initializer_broker_blocks_path_traversal": true
+}

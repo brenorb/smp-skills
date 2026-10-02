@@ -1,0 +1,56 @@
+{
+  "ready": true,
+  "maximum_context_tokens": 262144,
+  "device": {
+    "device_name": "Apple M5 Max",
+    "macos_version": "27.0.0",
+    "apple_gpu_family": 10,
+    "gpu_core_count": 40,
+    "physical_memory_bytes": 137438953472,
+    "recommended_max_working_set_bytes": 115448725504,
+    "max_buffer_length_bytes": 86586540032,
+    "max_threadgroup_memory_bytes": 32768,
+    "max_threadgroup_width": 1024,
+    "has_unified_memory": true,
+    "supports_placement_sparse": true
+  },
+  "model": {
+    "model_name": "Qwen3.8-27B",
+    "maximum_context_tokens": 262144,
+    "attention_layers": 16,
+    "kv_heads": 4,
+    "head_dimension": 256,
+    "kv_page_tokens": 32,
+    "kv_quantization_bits": 8,
+    "kv_elements_per_scale": 256,
+    "kv_scale_value_bytes": 4,
+    "q8_page_bytes": 1064960,
+    "memory": {
+      "target_weights_bytes": 15159640064,
+      "draft_weights_bytes": 1266040832,
+      "vision_weights_bytes": 930250752,
+      "active_state_cell_bytes": 350224384,
+      "shared_prefill_bytes": 785580032,
+      "shared_decode_bytes": 229146624,
+      "pipeline_reserve_bytes": 268435456,
+      "runtime_overhead_reserve_bytes": 536870912
+    }
+  },
+  "identity": {
+    "cache": {
+      "loaded_model_layout_sha256": "21e559f8a93ebc2a8129ea8bed6bd6202ebc61b788985f9611d6f167ab16000a",
+      "runtime_cache_namespace": "aeae2cfa449bf65c462c25e92f8f32e2e4e3b659a58ca31cde2ff7e55aa69ed7",
+      "build_id": "src-3164a2a2308749b4f05a5839af9abc5b76e46b5c0ed1edc7feb2072c001209d7",
+      "dtype": "q8s8_f32_scale_per_token_head_k_token_major_v_dimension_major",
+      "block_tokens": 32
+    },
+    "q8": {
+      "target_model_sha256": "67e1c4bf9527a4b1bee0662436258b7a3fb527a912756ab4fbf91a31d502d8d0",
+      "quantization": "symmetric_int8",
+      "scale_type": "float32",
+      "key_layout": "token_major",
+      "value_layout": "dimension_major"
+    }
+  },
+  "note": "Reused the already-running local server; shared prefix/KV cache was not reset. Per-request usage comes from the wire, not server-global counters."
+}

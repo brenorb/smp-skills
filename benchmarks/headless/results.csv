@@ -1,0 +1,6 @@
+case,run,seconds,prompt_tokens,completion_tokens,total_tokens,cached_input_tokens,reasoning_tokens,uncached_input_plus_output,api_requests,missing_usage_requests,api_roundtrip_seconds,verified_low,time_limit_reached,core_workflow_completed,workflow_completed,compiled,own_test_groups,policy_passed,policy_cases,skill_unchanged,passed,cohort,started,excluded_from_baseline,exclusion_reason
+C01,q5-c01,532.765,592327,12944,605271,561120,7189,44151,23,0,478.649,True,False,True,True,True,4,5,5,True,True,baseline,True,False,
+C02,q6-c02,600.357,477142,15402,492544,445024,10936,47520,19,1,538.743,True,True,True,False,True,4,7,7,True,False,baseline,True,False,
+C03,q5-c03,600.379,353529,12823,366352,327936,8580,38416,16,1,597.022,True,True,False,False,False,0,0,0,True,False,baseline,True,False,
+C04,q5-c04,630.038,94636,12061,106697,77248,10815,29449,7,1,629.405,True,True,False,False,False,0,0,0,True,False,baseline,True,False,
+C05,q5-c05,332.295,83003,9229,92232,70336,8306,21896,6,0,331.132,True,False,False,False,False,0,0,0,True,False,baseline,True,False,

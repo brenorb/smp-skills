@@ -1,0 +1,31 @@
+{
+  "case": "C03",
+  "run": "q7-c03",
+  "workspace": "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q7-c03",
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "skill_commit": "3c8affc2348cc59922d9c1e49e69965d22bb3111",
+  "skill_hashes": {
+    "SKILL.md": "c69a6715e345fcbddf83e01f6bc8094f9d11e12fb84b72e28e34a8418347a657",
+    "references/language.md": "3ff717677c68a769ec8a1905785c5a2facc32dc25f19b10ee274d4261f8c9e36",
+    "references/simplex.md": "a3f11f4f20169e1c84285639a8f8f14255be283bcf84f242149b59b0630e9f03",
+    "references/provenance.md": "0456d93d20d85f6d62eb7cd7db8f539c72fcbc7171ae355f7e3910299acf2dd6",
+    "references/testing.md": "744de2da49e9872063c01432da68b7237b5287bff5d633896aedd0d712a86d09",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e",
+    "assets/contract_test_fixture.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "assets/check_source.py": "b5557aba718b8e37a847074728c3178fea89634ed3459761c8858e9e15f0bd15"
+  },
+  "prompt_sha256": "81b48f62a7712a5b20f57bc5a979e7db400f79daafde49f72cecaa60a9c11c7b",
+  "time_limit_seconds": 600,
+  "max_attempts_per_case": 3,
+  "network_policy": "sandbox denies external network except trusted simplex init package-version request; loopback allowed",
+  "tool_hashes": {
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "electrs": "04b9e4566eac41fbccde9a4cbe9f3574a8eab61716f895bf263b94e564194cd4",
+    "rg": "c755a455049f3b1408f6525a54a139135cf145f5a2b68ab3ebdc64e821b87ea0",
+    "simplex": "fe0ea9a2d43014cfde71356998a62be7caeb96abbb6743e927b49c5bd9bd3edc",
+    "elementsd": "cd603974f12b037fcb21d707db05bef89315d1aa66609a4e41d987a6d1501994"
+  },
+  "cohort": "skill-clarification-diagnostic",
+  "exclusion_reason": "Separate diagnostic with skill v4; the frozen v3 baseline failure is retained."
+}

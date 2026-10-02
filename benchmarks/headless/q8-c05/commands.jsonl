@@ -1,0 +1,4 @@
+{"utc": "2026-10-02T03:13:28.981948Z", "cwd": "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q8-c05", "argv": ["simplex", "init", "escrow"], "init_metadata_network_exception": true, "seconds": 1.4569706669999998, "exit_code": 0}
+{"utc": "2026-10-02T03:19:00.574496Z", "cwd": "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q8-c05/escrow", "argv": ["simplex", "build"], "init_metadata_network_exception": false, "seconds": 0.006961459000000003, "exit_code": 1}
+{"utc": "2026-10-02T03:19:51.713144Z", "cwd": "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q8-c05/escrow", "argv": ["simplex", "build"], "init_metadata_network_exception": false, "seconds": 0.007545834000000001, "exit_code": 0}
+{"utc": "2026-10-02T03:20:18.816838Z", "cwd": "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q8-c05/escrow", "argv": ["simplex", "--help"], "init_metadata_network_exception": false, "seconds": 0.00598191599999999, "exit_code": 0}

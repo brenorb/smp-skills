@@ -1,0 +1,19 @@
+{
+  "projects": [
+    "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q5-c01/c01"
+  ],
+  "init": true,
+  "build": true,
+  "test": true,
+  "own_test_groups": 4,
+  "cargo_check": true,
+  "command_count": 9,
+  "final_response_present": true,
+  "blocked_tools": [],
+  "sources": [
+    "p2pk.simf"
+  ],
+  "source_coverage": true,
+  "fixture_unchanged": true,
+  "tools_unchanged": true
+}

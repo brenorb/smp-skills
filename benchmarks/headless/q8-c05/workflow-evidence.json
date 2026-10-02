@@ -1,0 +1,17 @@
+{
+  "projects": [
+    "/Users/brenorb/code/codex/2026-10-01/qwen-simplex-q8-c05/escrow"
+  ],
+  "init": true,
+  "build": true,
+  "test": false,
+  "own_test_groups": 0,
+  "cargo_check": false,
+  "command_count": 4,
+  "final_response_present": false,
+  "blocked_tools": [],
+  "sources": [],
+  "source_coverage": false,
+  "fixture_unchanged": true,
+  "tools_unchanged": true
+}

@@ -1,0 +1,50 @@
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+fn main() {
+    let pk1: Pubkey = param::PK1;
+    let pk2: Pubkey = param::PK2;
+    let pk3: Pubkey = param::PK3;
+    let threshold: u8 = param::THRESHOLD;
+    // Deployment sets THRESHOLD to 2. A zero threshold would authorize a
+    // zero-signature spend, so reject it. Thresholds above 3 can never match
+    // a count of at most three and only make the output unspendable.
+    match jet::eq_8(threshold, 0) {
+        true => panic!(),
+        false => (),
+    };
+    let sig1: Option<Signature> = witness::SIG1;
+    let sig2: Option<Signature> = witness::SIG2;
+    let sig3: Option<Signature> = witness::SIG3;
+    // Every supplied signature must verify; optional_count checks each
+    // present signature before counting it.
+    let c1: u8 = optional_count(pk1, sig1);
+    let c2: u8 = optional_count(pk2, sig2);
+    let c3: u8 = optional_count(pk3, sig3);
+    // Each count is 0 or 1, so the running sums stay at most 3: a carry
+    // is impossible, but the panic arms keep the branches total.
+    let (carry1, s12): (bool, u8) = jet::add_8(c1, c2);
+    match carry1 {
+        true => panic!(),
+        false => (),
+    };
+    let (carry2, total): (bool, u8) = jet::add_8(s12, c3);
+    match carry2 {
+        true => panic!(),
+        false => (),
+    };
+    // Accept exactly threshold valid signatures.
+    assert!(jet::eq_8(total, threshold));
+}

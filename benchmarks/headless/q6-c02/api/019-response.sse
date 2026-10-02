@@ -1,0 +1,4 @@
+data: {"id":"chatcmpl-b609ce6e2c73bef12f3d58372a964201","object":"chat.completion.chunk","created":1790907571,"model":"incoai/Qwen3.8-27B-Splash","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+: splash-keepalive
+

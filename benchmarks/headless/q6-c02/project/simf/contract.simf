@@ -1,0 +1,31 @@
+// C02: single-key spend where the contract stores only the SHA256 hash of the
+// expected public key. At spend time the spender reveals the public key and a
+// signature; the contract requires the revealed key to hash to the stored
+// parameter and the signature to be valid from the revealed key over the
+// complete transaction digest.
+
+// SHA256 over exactly the 32 bytes carried in a u256 (the x-only public key).
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// BIP340 Schnorr verification over the complete Simplicity transaction digest.
+fn verify_signature(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn main() {
+    let public_key: Pubkey = witness::PUBLIC_KEY;
+    let signature: Signature = witness::SIGNATURE;
+    let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;
+
+    // Hash gate: the revealed key must hash to the stored public-key hash.
+    let computed_hash: u256 = sha256_32(public_key);
+    assert!(jet::eq_256(computed_hash, expected_hash));
+
+    // Signature gate: a valid signature from the revealed key over the digest.
+    verify_signature(public_key, signature);
+}
