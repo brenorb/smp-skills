@@ -3,8 +3,9 @@
 ## Language boundary
 
 - Entry point: `fn main() { ... }` with no arguments and a unit result.
-- All `let` bindings require explicit types, including destructuring: `let (carry, total): (bool, u8) = jet::add_8(a, b);`.
+- All `let` bindings require an explicit type after the entire pattern. For destructuring, use `let (carry, total): (bool, u8) = jet::add_8(a, b);`. Do not put types inside a tuple `let` pattern (`let (carry: bool, total: u8) = ...` is invalid). This differs from the inline types required in `match` payload bindings below.
 - Fixed integers: `u1`, `u2`, `u4`, `u8`, `u16`, `u32`, `u64`, `u128`, `u256`; `bool` is distinct from `u1`.
+- Number literals use bare decimal or hex values such as `0`, `2`, and `0xff`, with types supplied by the surrounding expression or binding. Rust suffixes such as `0u8` are invalid. Use `let zero: u8 = 0;` if a separately typed value is needed.
 - Built-in aliases include `Pubkey = u256`, `Signature = [u8; 64]`, `Message = u256`, `Height = u32`, `Time = u32`, `Distance = u16`, `Duration = u16`, and `Ctx8` (SHA256 context). These names are already available: use them directly. **Do not declare `type Pubkey = ...`, `type Signature = ...`, or redefine another built-in alias.** The equals signs here explain the types; they are not declarations to copy into a `.simf` file. Redeclaration is a compiler error.
 - Tuples `(A, B)`, arrays `[T; N]`, `Option<T>` (`None`, `Some(value)`), `Either<A, B>` (`Left(value)`, `Right(value)`). Destructure fixed arrays with `let [a, b, c]: [T; 3] = values;`.
 - `match` payload bindings need types: `Some(sig: Signature) => ...`, `Left(sig: Signature) => ...`. For ordinary sum types, use two exhaustive arms. Nested sums need nested matches.
