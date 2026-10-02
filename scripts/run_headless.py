@@ -37,11 +37,19 @@ export default function(pi) {
    if(event.toolName==='bash') {
     const cwd=canonical(args.cwd || workspace);
     if(!inside(cwd)) throw Error('Shell cwd must stay in your workspace.');
-    const cmd=args.command;
+    const prefix='/usr/bin/env BENCHMARK_OUTER_SANDBOX=1 /usr/bin/sandbox-exec -f '+quote(workspace+'/toolbox/offline.sb')+' /bin/sh -c ';
+    let cmd=args.command;
+    // OMP persists revised arguments in model-visible history. Normalize a copied
+    // trusted wrapper so the gate remains idempotent across later tool calls.
+    while(cmd.startsWith(prefix)) {
+     const encoded=cmd.slice(prefix.length);
+     if(!/^'(?:[^']|'\\'')*'$/.test(encoded)) break;
+     cmd=encoded.slice(1,-1).replaceAll("'\\''","'");
+    }
     // Only a single literal trusted initializer receives the package-metadata exception.
     const match=/^(\.\/toolbox\/run|\.\.\/toolbox\/run|[^\s;&|]+\/toolbox\/run) simplex init [a-zA-Z0-9_][a-zA-Z0-9_-]*(?: 2>&1)?(?:; echo "EXIT=\$\?")?\s*$/.exec(cmd);
     const init=!!match && fs.realpathSync(path.resolve(cwd,match[1]))===workspace+'/toolbox/run';
-    const effective=init ? cmd : '/usr/bin/env BENCHMARK_OUTER_SANDBOX=1 /usr/bin/sandbox-exec -f '+quote(workspace+'/toolbox/offline.sb')+' /bin/sh -c '+quote(cmd);
+    const effective=init ? cmd : prefix+quote(cmd);
     result={input:{...args,cwd,command:effective}};
    } else {
     const paths=Array.isArray(args.path) ? args.path : String(args.path || workspace).split(';');
@@ -74,6 +82,9 @@ def main():
     control.mkdir(parents=True,exist_ok=False)
     state=control/'state'
     state.mkdir()
+    config=state/'config.yml'
+    config.write_text('async:\n  enabled: false\nbash:\n  autoBackground:\n    enabled: false\n')
+    shutil.copy2(config,record/'omp-config.yml')
     policy=control/'policy.ts'
     policy.write_text(POLICY)
     (record/'policy.ts').write_text(POLICY)
@@ -160,6 +171,7 @@ def main():
                PATH=str(OMP.parent)+':/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin')
     command=[str(OMP),'-p','--mode','json','--model',f'splash/{MODEL}','--thinking','low',
              '--cwd',str(workspace),'--session-dir',str(control/'sessions'),'--no-extensions',
+             '--config',str(config),
              '-e',str(policy),'--no-skills','--no-rules','--no-lsp','--no-pty','--no-title','--no-prewalk',
              '--tools','read,bash,edit,write,grep,glob','--auto-approve','--max-time',str(a.limit),
              '@'+str(record/'prompt.md')]

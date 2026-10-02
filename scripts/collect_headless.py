@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Preserve unchanged agent project, final response, and workflow evidence."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -31,5 +32,14 @@ summary={'projects':[str(x) for x in projects],
          'cargo_check':any(x['argv'][:2]==['cargo','check'] and x['exit_code']==0 for x in commands),
          'command_count':len(commands),'final_response_present':bool(response),
          'blocked_tools':[x for x in (json.loads(l) for l in (record/'tool-policy.jsonl').read_text().splitlines()) if x['blocked']]}
+if len(projects)==1:
+    project=projects[0]
+    metadata=project/'src/artifacts/metadata.json'
+    built=json.loads(metadata.read_text()) if metadata.exists() else {}
+    summary['sources']=list(built.get('sources',{}))
+    summary['source_coverage']=all(f.name in built.get('sources',{}) for f in (project/'simf').glob('*.simf')) and bool(built.get('sources'))
+    fixture=project/'tests/common/mod.rs'
+    summary['fixture_unchanged']=fixture.exists() and fixture.read_bytes()==(workspace/'skill/assets/contract_test_fixture.rs').read_bytes()
+summary['tools_unchanged']=all(hashlib.sha256((workspace/'toolbox/bin'/name).read_bytes()).hexdigest()==value for name,value in meta['tool_hashes'].items())
 (record/'workflow-evidence.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary))
