@@ -25,7 +25,7 @@ fn authorized_and_altered_transaction() {
 }
 ```
 
-`common::pubkey_hash(index)` returns a `0x`-prefixed SHA256 hash of the 32-byte x-only key for fixture indices 1 through 8. Compute this when testing a requested hash: never assume a deterministic fixture key differs from a supplied literal. A negative hash test must use a verified different value. Keep small parameter arrays inline to avoid unnecessary Rust lifetime helpers.
+`common::pubkey_hash(index)` returns a `0x`-prefixed SHA256 hash of the 32-byte x-only key for fixture indices 1 through 8. Before evaluating a hash-based contract, establish which fixture key matches the requested literal (compare computed hashes); use that key for the requested-hash positive test. For a negative hash case, first assert `assert_ne!(negative_hash, pubkey_hash(revealed_key_index))`, then evaluate the spend and require an execution failure. If no known fixture key matches a supplied hash, report that limitation instead of inventing its preimage. Compute this when testing a requested hash: never assume a deterministic fixture key differs from a supplied literal. A negative hash test must use a verified different value. Keep small parameter arrays inline to avoid unnecessary Rust lifetime helpers.
 
 `@PK1` through `@PK8` are x-only public keys derived from deterministic secrets 1 through 8, for tests only. `@SIG1` through `@SIG8` sign the fixture transaction digest with those keys; `@INVALID` is a zeroed 64-byte signature. These strings can appear inside `Some(...)`, tuples, arrays, `Left(...)`, or `Right(...)`. The source's declared types parse the complete values; no witness/parameter ABI is guessed by the fixture.
 
