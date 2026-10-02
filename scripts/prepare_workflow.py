@@ -26,6 +26,7 @@ cargo_home=root/'.cache/runtime/cargo-home'
 profile=f'''(version 1)
 (allow default)
 (deny file-read* file-write* (subpath "/Users") (subpath "/Volumes"))
+(allow file-read-metadata)
 (allow file-read* file-write* (subpath {json.dumps(str(workspace))}))
 (allow file-read* file-write* (subpath {json.dumps(str(cargo_home))}))
 (deny file-write* (subpath {json.dumps(str(workspace/'skill'))}) (subpath {json.dumps(str(toolbox))}))
