@@ -37,7 +37,9 @@ pub mod artifacts;
 
 The Rust crate name exposed by `smplx-std` is `simplex`. Inspect the generated binding to get the actual program/argument/witness struct names and fields; the generator derives them from the source filename and witness names. Do not guess them. The binding embeds a flattened `.simf` program, supports instantiation with arguments, and supplies typed witness conversion.
 
-`simplex init NAME` is convenient in an online environment but fetches crates.io data. In an offline task, manually create the files above. Do not invoke `simplex install`, cargo downloads, or initializer commands when network access is prohibited. Self-contained jet-based predicates need no `std` dependency.
+`simplex init NAME` creates a Rust SDK project and fetches crates.io package-version metadata. If the provided launcher specifically permits this automatic initializer request, use it to create the project; this does not authorize external research. For an environment prohibiting even package metadata requests, manually create the files above and report that limitation. Self-contained jet-based predicates need no SimplicityHL `std` module dependency.
+
+The initializer supplies a sample `simf/p2pk.simf` and a dummy `tests/p2pk_test.rs` with `todo!()`. Remove or replace unused scaffolding. Run the build before cargo checks/tests so `src/artifacts` exists. Pin `smplx-std = "=0.0.12"`; the Rust crate exposed by that package is `simplex`.
 
 ## Imports when needed
 
@@ -46,8 +48,9 @@ Only exported symbols can be imported. Use `pub fn helper(...) { ... }` in a mod
 ## Testing levels
 
 - Build: `simplex build`. Confirm exit status, fresh artifacts, and an entry in metadata for every intended contract. Never accept an empty `sources` map for a project containing an entrypoint.
-- Rust bindings: `cargo check --offline` only with pre-provisioned dependencies. Missing caches are an environment issue, not evidence that contract syntax is wrong.
+- Rust bindings: `cargo check --offline` with pre-provisioned dependencies. Missing caches are an environment issue, not evidence that contract syntax is wrong.
 - Execution: instantiate a `simplicityhl::TemplateProgram` with `Arguments`, resolve its `WitnessValues`, build an `ElementsEnv` with the spending transaction/UTXOs/CMR/control block/genesis hash, then execute the satisfied redeem node with `BitMachine`. Real Schnorr signatures must be calculated over that environment's `sig_all_hash`.
 - Integration: Rust functions marked `#[simplex::test]` receive a `simplex::TestContext`; `simplex test` orchestrates local Elements/Electrs and requires the corresponding binaries/cargo dependencies. It may start services and is distinct from the offline build.
+- Offline behavior tests: ordinary Rust `#[test]` functions can use the supplied fixture and run under `simplex test --no-simplex --show-output`. This still uses Simplex's real test runner and compiles the generated SDK bindings. Read [testing.md](testing.md) for a complete fixture API.
 
 Test valid and invalid signatures against actual transaction hashes. For multisig, enumerate all presence subsets; verify all present signatures, including a deliberately invalid extra signature. For a refund branch, test delay below/at/above the value, disabled/time sequences, old transaction versions, and unrelated delayed inputs. Document the absence of chain-height upper bounds rather than fabricating a test that claims to enforce one.
