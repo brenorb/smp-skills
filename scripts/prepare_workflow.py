@@ -10,11 +10,15 @@ import subprocess
 p=argparse.ArgumentParser()
 p.add_argument('case')
 p.add_argument('run')
+p.add_argument('--record-dir',default='benchmarks/workflow')
+p.add_argument('--workspace-prefix',default='luna-simplex')
+p.add_argument('--model',default='gpt-6-luna')
+p.add_argument('--reasoning',default='high')
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
-record=root/'benchmarks/workflow'/a.run
+record=root/a.record_dir/a.run
 record.mkdir(parents=True,exist_ok=False)
-workspace=Path('/Users/brenorb/code/codex/2026-10-01')/('luna-simplex-'+a.run)
+workspace=Path('/Users/brenorb/code/codex/2026-10-01')/(a.workspace_prefix+'-'+a.run)
 workspace.mkdir(parents=True,exist_ok=True)
 shutil.copytree(root/'skills/simplicityhl-simplex',workspace/'skill')
 shutil.copytree(workspace/'skill',record/'skill')
@@ -70,7 +74,7 @@ Contract request:
 {request}'''
 (record/'prompt.md').write_text(prompt)
 hashes={str(f.relative_to(workspace/'skill')):hashlib.sha256(f.read_bytes()).hexdigest() for f in (workspace/'skill').rglob('*') if f.is_file()}
-meta={'case':a.case,'run':a.run,'workspace':str(workspace),'model':'gpt-6-luna','reasoning_effort':'high',
+meta={'case':a.case,'run':a.run,'workspace':str(workspace),'model':a.model,'reasoning_effort':a.reasoning,
       'skill_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),
       'skill_hashes':hashes,'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),
       'time_limit_seconds':600,'max_attempts_per_case':3,'network_policy':'sandbox denies external network except trusted simplex init package-version request; loopback allowed',

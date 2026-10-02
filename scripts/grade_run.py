@@ -9,10 +9,11 @@ import subprocess
 p=argparse.ArgumentParser()
 p.add_argument('run')
 p.add_argument('--workflow',action='store_true')
+p.add_argument('--record-dir')
 p.add_argument('--source',default='simf/contract.simf')
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
-out=root/('benchmarks/workflow' if a.workflow else 'benchmarks/runs')/a.run
+out=root/(a.record_dir or ('benchmarks/workflow' if a.workflow else 'benchmarks/runs'))/a.run
 metadata=json.loads((out/'metadata.json').read_text())
 adapter=json.loads((out/'adapter.json').read_text())
 args=adapter['arguments']
