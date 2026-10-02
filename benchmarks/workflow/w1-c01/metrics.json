@@ -1,0 +1,25 @@
+{
+  "thread_id": "01a0f9f8-c994-75b3-b18c-42f60a9d19e2",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "contexts": [
+    {
+      "model": "gpt-6-luna",
+      "effort": "high"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1093608,
+    "cached_input_tokens": 1033728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4330,
+    "reasoning_output_tokens": 1259,
+    "total_tokens": 1097938
+  },
+  "tool_call_count": 25,
+  "database_tokens_used": 1097938,
+  "delivered_prompt_matches_snapshot": true,
+  "duration_ms": 330469,
+  "started_at": 1790900226,
+  "completed_at": 1790900557
+}

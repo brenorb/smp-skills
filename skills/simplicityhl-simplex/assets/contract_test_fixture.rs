@@ -3,7 +3,7 @@
 use simplex::simplicityhl::ast::ElementsJetHinter;
 use simplex::simplicityhl::elements::{self, confidential, hashes::Hash};
 use simplex::simplicityhl::simplicity::jet::elements::{ElementsEnv, ElementsUtxo};
-use simplex::simplicityhl::simplicity::{BitMachine, Cmr, bitcoin::secp256k1};
+use simplex::simplicityhl::simplicity::{bitcoin::secp256k1, BitMachine, Cmr};
 use simplex::simplicityhl::{Arguments, TemplateProgram, UnstableFeatures, Value, WitnessValues};
 use std::{collections::HashMap, sync::Arc};
 
@@ -62,6 +62,16 @@ fn keys() -> Vec<secp256k1::Keypair> {
             secp256k1::Keypair::from_secret_key(&secp, &secret)
         })
         .collect()
+}
+
+/// SHA256 of a deterministic test key's 32-byte x-only encoding, not a compressed key.
+pub fn pubkey_hash(index: usize) -> String {
+    assert!(
+        (1..=8).contains(&index),
+        "fixture key index must be 1 through 8"
+    );
+    let key = keys()[index - 1].x_only_public_key().0.serialize();
+    format!("0x{}", elements::hashes::sha256::Hash::hash(&key))
 }
 
 fn replace(text: &str, keys: &[secp256k1::Keypair], signatures: &[String]) -> String {

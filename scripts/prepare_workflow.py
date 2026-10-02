@@ -22,6 +22,8 @@ toolbox=workspace/'toolbox'
 (toolbox/'bin').mkdir(parents=True)
 for name in ['simplex','smplx-nextest','elementsd','electrs']:
     shutil.copy2(root/'.tools'/name,toolbox/'bin'/name)
+rg=Path('/Applications/ChatGPT.app/Contents/Resources/codex-cli/codex-path/rg')
+if rg.exists(): shutil.copy2(rg, toolbox/'bin/rg')
 cargo_home=root/'.cache/runtime/cargo-home'
 profile=f'''(version 1)
 (allow default)
@@ -40,7 +42,7 @@ import datetime,json,os,pathlib,re,subprocess,sys,time
 box=pathlib.Path(__file__).resolve().parent
 args=sys.argv[1:]
 if not args: raise SystemExit("Usage: toolbox/run COMMAND [ARGUMENT...]")
-init=args[:2]==["simplex","init"] and len(args)<=3 and (len(args)==2 or re.fullmatch(r"[a-zA-Z0-9_-]+",args[2]))
+init=args[:2]==["simplex","init"] and len(args)<=3 and (len(args)==2 or re.fullmatch(r"[a-zA-Z0-9_][a-zA-Z0-9_-]*",args[2]))
 profile=box/("init.sb" if init else "offline.sb")
 if args[0] in ["simplex","smplx-nextest","elementsd","electrs"]:
  args[0]=str(box/"bin"/args[0])

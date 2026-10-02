@@ -39,7 +39,7 @@ The Rust crate name exposed by `smplx-std` is `simplex`. Inspect the generated b
 
 `simplex init NAME` creates a Rust SDK project and fetches crates.io package-version metadata. If the provided launcher specifically permits this automatic initializer request, use it to create the project; this does not authorize external research. For an environment prohibiting even package metadata requests, manually create the files above and report that limitation. Self-contained jet-based predicates need no SimplicityHL `std` module dependency.
 
-The initializer supplies a sample `simf/p2pk.simf` and a dummy `tests/p2pk_test.rs` with `todo!()`. Remove or replace unused scaffolding. Run the build before cargo checks/tests so `src/artifacts` exists. Pin `smplx-std = "=0.0.12"`; the Rust crate exposed by that package is `simplex`.
+The initializer already writes `pub mod artifacts;` in `src/lib.rs`; keep that single declaration instead of appending another. The initializer supplies a sample `simf/p2pk.simf` and a dummy `tests/p2pk_test.rs` with `todo!()`. Remove or replace unused scaffolding. Run the build before cargo checks/tests so `src/artifacts` exists. Pin `smplx-std = "=0.0.12"`; the Rust crate exposed by that package is `simplex`.
 
 ## Imports when needed
 

@@ -1,0 +1,19 @@
+{
+  "protocol": "Each fresh Luna High chat implemented its own project; no supervisor code repairs or hints.",
+  "validation": "All five independently passed 81 hidden execution vectors; C04 qualified for current-height semantics and no node inclusion testing.",
+  "mistakes": {
+    "C01": "Appended duplicate pub mod artifacts, then repaired E0428 itself.",
+    "C02": "Borrowed Rust helper missing lifetimes, then negative test guessed fixture PK1 differed from requested hash; repaired both from diagnostics.",
+    "C03,C04": "Copied fixture before creating tests/common directory; recovered.",
+    "all": "Lost running command handles or launched concurrent/repeated Cargo commands, causing build-lock waits."
+  },
+  "skill_changes": [
+    "Inspect existing scaffolding before editing; do not duplicate module.",
+    "mkdir tests/common before copy.",
+    "Preserve shell session IDs and poll original command; serialize compilation in same project.",
+    "Provide generic x-only test key SHA256 helper; compute before assuming hash mismatch.",
+    "Read relevant docs in batches; avoid redundant fixture inspection."
+  ],
+  "environment_change": "w1 launched five chats concurrently; w2 will launch sequentially to remove cross-project cold Rust build contention. Each still has a fresh project/target and the same pre-provisioned offline dependency sources. rg added to launcher PATH. Performance differences cannot be attributed solely to skill.",
+  "launcher_deviations": "C03 and C05 issued some unsandboxed reads of own project/skill only; no outside info or web access observed. Audit distinguishes instruction restriction from actual OS boundary."
+}

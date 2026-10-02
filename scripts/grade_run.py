@@ -8,9 +8,11 @@ import subprocess
 
 p=argparse.ArgumentParser()
 p.add_argument('run')
+p.add_argument('--workflow',action='store_true')
+p.add_argument('--source',default='simf/contract.simf')
 a=p.parse_args()
 root=Path(__file__).resolve().parents[1]
-out=root/'benchmarks/runs'/a.run
+out=root/('benchmarks/workflow' if a.workflow else 'benchmarks/runs')/a.run
 metadata=json.loads((out/'metadata.json').read_text())
 adapter=json.loads((out/'adapter.json').read_text())
 args=adapter['arguments']
@@ -97,7 +99,7 @@ elif case=='C05':
 
 (out/'vectors.json').write_text(json.dumps(vectors,indent=2)+'\n')
 binary=root/'benchmarks/grader/target/debug/simplicityhl-benchmark-grader'
-command=[str(binary),str(out/'project/simf/contract.simf'),str(out/'vectors.json')]
+command=[str(binary),str(out/'project'/a.source),str(out/'vectors.json')]
 result=subprocess.run(command,text=True,capture_output=True)
 (out/'execution.json').write_text(result.stdout)
 (out/'execution.stderr').write_text(result.stderr)

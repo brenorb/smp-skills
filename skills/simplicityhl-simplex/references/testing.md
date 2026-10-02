@@ -2,7 +2,7 @@
 
 Simplex can run ordinary Rust tests with `simplex test --no-simplex --show-output`. This launches its bundled nextest runner and compiles the real generated bindings. It does not start a regtest node for ordinary `#[test]` functions. `#[simplex::test]` functions instead receive a network `TestContext` and normally start Elements/Electrs; use those when testing actual blockchain inclusion or SDK broadcasting.
 
-The reusable fixture in `assets/contract_test_fixture.rs` creates a real Elements transaction environment, instantiates a supplied `.simf` source with public parameters, signs its actual Simplicity transaction digest with deterministic test-only keys, resolves witnesses, and executes it. It contains no contract-specific policy or expected results. It supports signature, hash, multisig, and lock predicates; its empty scripts/synthetic outputs are not a full funded-chain transaction or a general covenant fixture. For covenant/output constraints, adapt the environment explicitly to the requested outputs and commitments. Copy it to `tests/common/mod.rs`; do not edit the fixture to make a failing policy test pass. Write policy cases yourself in `tests/contract.rs`.
+The reusable fixture in `assets/contract_test_fixture.rs` creates a real Elements transaction environment, instantiates a supplied `.simf` source with public parameters, signs its actual Simplicity transaction digest with deterministic test-only keys, resolves witnesses, and executes it. It contains no contract-specific policy or expected results. It supports signature, hash, multisig, and lock predicates; its empty scripts/synthetic outputs are not a full funded-chain transaction or a general covenant fixture. For covenant/output constraints, adapt the environment explicitly to the requested outputs and commitments. Create `tests/common/` with `mkdir -p tests/common`, then copy it to `tests/common/mod.rs`; do not edit the fixture to make a failing policy test pass. Write policy cases yourself in `tests/contract.rs`.
 
 The initialized Cargo project already depends on `smplx-std`, whose Rust crate name is `simplex`. Add `hex = "0.4"` to `[dev-dependencies]` for the fixture. Pin `smplx-std = "=0.0.12"` for the verified toolchain. Dependencies must be pre-provisioned for offline Cargo. Use the supplied launcher/environment when the task provides one.
 
@@ -24,6 +24,8 @@ fn authorized_and_altered_transaction() {
     assert_eq!(error.stage, "execution", "unexpected fixture/type failure: {error:?}");
 }
 ```
+
+`common::pubkey_hash(index)` returns a `0x`-prefixed SHA256 hash of the 32-byte x-only key for fixture indices 1 through 8. Compute this when testing a requested hash: never assume a deterministic fixture key differs from a supplied literal. A negative hash test must use a verified different value. Keep small parameter arrays inline to avoid unnecessary Rust lifetime helpers.
 
 `@PK1` through `@PK8` are x-only public keys derived from deterministic secrets 1 through 8, for tests only. `@SIG1` through `@SIG8` sign the fixture transaction digest with those keys; `@INVALID` is a zeroed 64-byte signature. These strings can appear inside `Some(...)`, tuples, arrays, `Left(...)`, or `Right(...)`. The source's declared types parse the complete values; no witness/parameter ABI is guessed by the fixture.
 

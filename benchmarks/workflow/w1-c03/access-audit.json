@@ -1,0 +1,10 @@
+{
+  "skill_unchanged": true,
+  "tool_binaries_unchanged": true,
+  "external_tool_calls": [],
+  "review_status": "manually reviewed tool calls: no outside information access observed",
+  "limitations": "Shell launcher not an agent-wide security boundary; file-edit and unsandboxed read tools remain available. Instructions prohibit outside reads and web. Compiler may read pre-provisioned dependency cache.",
+  "launcher_deviations": [
+    "find . and cat Simplex.toml without launcher; own project only"
+  ]
+}
