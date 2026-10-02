@@ -6,7 +6,7 @@ from pathlib import Path
 
 root=Path(__file__).resolve().parents[1]
 out=root/'benchmarks/headless'
-retained=[f'q5-c{i:02}' for i in range(1,6)]
+retained=['q5-c01','q6-c02','q5-c03','q5-c04','q5-c05']
 rows=[]
 attempts=[]
 for record in sorted(out.iterdir()):

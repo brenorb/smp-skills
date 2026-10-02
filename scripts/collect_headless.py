@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 
@@ -25,11 +26,19 @@ projects=[x.parent for x in workspace.rglob('Simplex.toml') if 'target' not in x
 if len(projects)==1 and not (record/'project').exists():
     shutil.copytree(projects[0],record/'project',ignore=shutil.ignore_patterns('target','.git'))
 commands=[json.loads(x) for x in (record/'commands.jsonl').read_text().splitlines()] if (record/'commands.jsonl').exists() else []
+real_commands=[x for x in commands if not any(flag in x['argv'] for flag in ['--help','-h'])]
+test_summaries=[]
+for event in events:
+    if event.get('type')=='tool_execution_end':
+        text='\n'.join(x.get('text','') for x in event.get('result',{}).get('content',[]))
+        test_summaries.extend(re.findall(r'(\d+) tests run: (\d+) passed',text))
+test_groups=int(test_summaries[-1][0]) if test_summaries else 0
 summary={'projects':[str(x) for x in projects],
-         'init':any(x['argv'][:2]==['simplex','init'] and x['exit_code']==0 for x in commands),
-         'build':any(x['argv'][:2]==['simplex','build'] and x['exit_code']==0 for x in commands),
-         'test':any(x['argv'][:2]==['simplex','test'] and x['exit_code']==0 for x in commands),
-         'cargo_check':any(x['argv'][:2]==['cargo','check'] and x['exit_code']==0 for x in commands),
+         'init':any(x['argv'][:2]==['simplex','init'] and x['exit_code']==0 for x in real_commands),
+         'build':any(x['argv'][:2]==['simplex','build'] and x['exit_code']==0 for x in real_commands),
+         'test':test_groups>0 and any(x['argv'][:2]==['simplex','test'] and x['exit_code']==0 for x in real_commands),
+         'own_test_groups':test_groups,
+         'cargo_check':any(x['argv'][:2]==['cargo','check'] and x['exit_code']==0 for x in real_commands),
          'command_count':len(commands),'final_response_present':bool(response),
          'blocked_tools':[x for x in (json.loads(l) for l in (record/'tool-policy.jsonl').read_text().splitlines()) if x['blocked']]}
 if len(projects)==1:

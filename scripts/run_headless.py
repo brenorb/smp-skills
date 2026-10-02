@@ -49,13 +49,11 @@ export default function(pi) {
     for(const match of cmd.matchAll(/\/(?:Users|Volumes)\/[^\s'";|&<>)]*/g)) {
      if(!inside(canonical(match[0]))) throw Error('Outside files and dependency-cache inspection are prohibited. Use the provisioned CLI tools.');
     }
-    // Only a single literal trusted initializer receives the package-metadata exception.
-    const match=/^(\.\/toolbox\/run|\.\.\/toolbox\/run|[^\s;&|]+\/toolbox\/run) simplex init [a-zA-Z0-9_][a-zA-Z0-9_-]*(?: 2>&1)?(?:; echo "EXIT=\$\?")?\s*$/.exec(cmd);
-    const init=!!match && fs.realpathSync(path.resolve(cwd,match[1]))===workspace+'/toolbox/run';
-    const effective=init ? cmd : prefix+quote(cmd);
+    const effective=prefix+quote(cmd);
     result={input:{...args,cwd,command:effective}};
    } else {
-    const paths=Array.isArray(args.path) ? args.path : String(args.path || workspace).split(';');
+    const declared=args.paths || args.path;
+    const paths=Array.isArray(declared) ? declared : String(declared || workspace).split(';');
     for(const raw of paths) {
      if(raw.includes('://')) throw Error('External resources are prohibited.');
      const target=canonical(raw.trim().replace(/:\d[^/]*$/,''));
@@ -102,7 +100,17 @@ def main():
         protocol_version='HTTP/1.1'
         def log_message(self,*args): pass
         def do_GET(self): self.forward(False)
-        def do_POST(self): self.forward(True)
+        def do_POST(self):
+            if self.path=='/initialize':
+                data=json.loads(self.rfile.read(int(self.headers.get('Content-Length','0'))))
+                result=broker_init(workspace,data)
+                with (record/'init-broker.jsonl').open('a') as log: log.write(json.dumps(result)+'\n')
+                body=json.dumps(result).encode()
+                self.send_response(200)
+                self.send_header('Content-Type','application/json')
+                self.send_header('Content-Length',str(len(body)))
+                self.end_headers();self.wfile.write(body);return
+            self.forward(True)
         def forward(self,post):
             if self.path not in ['/v1/models','/v1/chat/completions']:
                 self.send_error(403); return
@@ -173,6 +181,7 @@ def main():
 ''')
     env={k:v for k,v in os.environ.items() if not any(x in k.upper() for x in ['API_KEY','AUTH_TOKEN','ACCESS_TOKEN'])}
     env.update(PI_CODING_AGENT_DIR=str(state),BENCHMARK_WORKSPACE=str(workspace),BENCHMARK_POLICY_LOG=str(audit),
+               BENCHMARK_INIT_URL=f'http://127.0.0.1:{server.server_port}/initialize',
                PATH=str(OMP.parent)+':/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin')
     command=[str(OMP),'-p','--mode','json','--model',f'splash/{MODEL}','--thinking','low',
              '--cwd',str(workspace),'--session-dir',str(control/'sessions'),'--no-extensions',
@@ -224,7 +233,17 @@ def prepare_shell(workspace,record):
     launcher=workspace/'toolbox/run'
     launcher.write_text(launcher.read_text().replace(
         'result=subprocess.run(["/usr/bin/sandbox-exec","-f",str(profile),*args],env=env)',
-        'command=args if env.get("BENCHMARK_OUTER_SANDBOX")=="1" else ["/usr/bin/sandbox-exec","-f",str(profile),*args]\nresult=subprocess.run(command,env=env)'))
+        '''if init and env.get("BENCHMARK_OUTER_SANDBOX")=="1" and env.get("BENCHMARK_INIT_URL"):
+ import urllib.request,types
+ body=json.dumps({"cwd":os.getcwd(),"name":sys.argv[3] if len(sys.argv)>3 else None}).encode()
+ request=urllib.request.Request(env["BENCHMARK_INIT_URL"],body,{"Content-Type":"application/json"})
+ with urllib.request.urlopen(request,timeout=90) as response: payload=json.load(response)
+ print(payload["stdout"],end="")
+ print(payload["stderr"],end="",file=sys.stderr)
+ result=types.SimpleNamespace(returncode=payload["exit_code"])
+else:
+ command=args if env.get("BENCHMARK_OUTER_SANDBOX")=="1" else ["/usr/bin/sandbox-exec","-f",str(profile),*args]
+ result=subprocess.run(command,env=env)'''))
     shutil.copy2(launcher,record/'launcher.py')
 
 def restore_tool_history(data,audit):
@@ -250,5 +269,24 @@ def restore_tool_history(data,audit):
                     restored+=1
                     break
     return restored
+
+def broker_init(workspace,data):
+    """Execute only the trusted initializer outside the shell's outer sandbox."""
+    import re
+    started=time.monotonic()
+    try:
+        cwd=Path(data['cwd']).resolve()
+        if not cwd.is_relative_to(workspace): raise ValueError('Initializer cwd must stay in the workspace.')
+        name=data.get('name')
+        if name is not None and not re.fullmatch(r'[a-zA-Z0-9_][a-zA-Z0-9_-]*',name): raise ValueError('Invalid initializer name.')
+        argv=[str(workspace/'toolbox/bin/simplex'),'init']+([name] if name is not None else [])
+        env=dict(os.environ,PATH=str(workspace/'toolbox/bin')+':/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin',
+                 CARGO_HOME=str(ROOT/'.cache/runtime/cargo-home'),CARGO_NET_OFFLINE='true')
+        result=subprocess.run(['/usr/bin/sandbox-exec','-f',str(workspace/'toolbox/init.sb'),*argv],
+                              cwd=cwd,env=env,capture_output=True,text=True,timeout=60)
+        return {'cwd':str(cwd),'name':name,'stdout':result.stdout,'stderr':result.stderr,
+                'exit_code':result.returncode,'seconds':time.monotonic()-started}
+    except Exception as error:
+        return {'stdout':'','stderr':str(error)+'\n','exit_code':126,'seconds':time.monotonic()-started}
 
 if __name__=='__main__': main()
