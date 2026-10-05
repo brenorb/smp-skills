@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "jets": [
+    {
+      "jet": "sig_all_hash",
+      "source_ty": "1",
+      "target_ty": "2^256",
+      "success": true,
+      "input_value": "ε",
+      "output_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+    },
+    {
+      "jet": "bip_0340_verify",
+      "source_ty": "2^1024",
+      "target_ty": "1",
+      "success": true,
+      "input_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798d95dd0a19fd858963e673b361ab63152330cce9f1446343ccf2553fcc2f7ddc215e68acc32a6321970679b00d888df2f2ceb2df4368d52acfe496629f966f9e41315e678940c079050bd49673c42750304347e6c6fbd2869d10fc53f7672accf",
+      "output_value": "ε"
+    }
+  ]
+}

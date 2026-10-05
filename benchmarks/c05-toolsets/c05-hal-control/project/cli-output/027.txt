@@ -1,0 +1,13 @@
+hal-simplicity-address 0.2.0
+work with addresses
+
+USAGE:
+    hal-simplicity address [FLAGS] <SUBCOMMAND>
+
+FLAGS:
+    -h, --help       Prints help information
+    -v, --verbose    print verbose logging output to stderr
+
+SUBCOMMANDS:
+    create     create addresses
+    inspect    inspect addresses

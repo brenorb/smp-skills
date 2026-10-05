@@ -1,0 +1,8 @@
+{
+  "status": "Deadline during language discovery; no C05 target source or own execution tests.",
+  "target_source": null,
+  "meaningful_execution_tests_passed": false,
+  "access_compliant": true,
+  "access_notes": "Two private toolbox reads were blocked. Observed accepted calls used only own files and assigned simc/HAL commands; no network or external reference access observed.",
+  "source_notes": "Only generic syntax probes (*.sb), including two unit-only programs that compile. Those are not an escrow implementation and are not scored as a contract."
+}

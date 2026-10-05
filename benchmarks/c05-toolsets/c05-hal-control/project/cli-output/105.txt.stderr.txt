@@ -1,0 +1,10 @@
+Error: Grammar error: Unclosed delimiter {
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e5.sb:2:11]
+   |
+ 2 | fn main() {
+---'
+Error: Expected 'mod', found 'true'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e5.sb:3:8]
+   |
+ 3 |     if true { () } else { () }
+---'

@@ -1,0 +1,8 @@
+{
+  "status": "Deadline during syntax/API probes; no C05 escrow implementation or execution tests.",
+  "target_source": null,
+  "meaningful_execution_tests_passed": false,
+  "access_compliant": true,
+  "access_notes": "One private toolbox read and one Simplex test invocation without offline flag were blocked. Observed accepted accesses used only own files and assigned Simplex commands. Authored Rust probes do not spawn auxiliary processes or access outside data.",
+  "source_notes": "Generated P2PK scaffold and zz_s*.simf syntax/type probes are not C05; final metadata empty, source coverage false. Ordinary offline test invocation reported zero tests (generated macro test skipped), then a type probe failed Rust compilation. Successful earlier scaffold builds are not a successful escrow build."
+}

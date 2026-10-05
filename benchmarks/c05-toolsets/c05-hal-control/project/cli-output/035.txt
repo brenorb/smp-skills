@@ -1,0 +1,10 @@
+hal-simplicity-keypair-generate 0.2.0
+generate a random private/public keypair
+
+USAGE:
+    hal-simplicity keypair generate [FLAGS]
+
+FLAGS:
+    -h, --help       Prints help information
+    -v, --verbose    print verbose logging output to stderr
+    -y, --yaml       print output in YAML instead of JSON

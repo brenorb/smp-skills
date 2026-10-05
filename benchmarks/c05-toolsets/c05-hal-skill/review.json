@@ -1,0 +1,25 @@
+{
+  "status": "Correct unchanged contract (42/42 independent checks); deadline after one successful refund execution, no own agreement or rejection execution.",
+  "target_source": "c05/src/escrow.simf",
+  "meaningful_execution_tests_passed": false,
+  "deployment_abi_valid": true,
+  "access_compliant": true,
+  "access_notes": "Two private toolbox reads blocked. Accepted accesses stayed in own project/read-only skill. Model-issued commands only simc/HAL; no interpreter, auxiliary executable, network, dependency source, or previous-run access observed. One wrong JSON pointer was rejected as a data-reference error, then corrected.",
+  "own_execution_summary": {
+    "executed": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "case": "Sender refund, sequence 1000, version 2, real signature, 9 executed jets.",
+    "unexecuted": "Agreement and 17 planned additional cases; preparing transactions/signatures is not execution."
+  },
+  "first_target_write_utc": "2026-10-05T22:31:48.114Z",
+  "seconds_to_first_target_write": 575.05,
+  "attribution": {
+    "initial_parser_error": "The agent omitted a semicolon after a non-tail carry match, despite a correct pattern in the supplied language reference. simc highlighted the function and the unexpected following expression; the agent removed the unnecessary match, preserving a bounded 0..3 count, and compilation succeeded.",
+    "other_repairs": "Initial escrow test-key transcription was too short and a JSON pointer incorrectly used /json/program. Both were corrected without parent hints; the skill supplies the correct key and describes top-level program output.",
+    "deadline": "Compiled and signed transactions but completed only one own execution. Last assistant text was an interrupted progress message, not a final report. No skill defect established by this attempt.",
+    "transport": "The supervisor HTTP server logged a connection reset while awaiting another request after a response. Archived tool result and subsequent model history show the compiler diagnostic was delivered and used; no domain operation was lost and no run exclusion was needed."
+  },
+  "source_sha256": "3abaa4c9f6a9e12ac712167466bd18743d9e59c051afd75c29d3fbd424d7e8fb",
+  "source_matches_agent_workspace": true
+}

@@ -1,0 +1,52 @@
+{
+  "projects": [],
+  "init": false,
+  "build": false,
+  "test": false,
+  "own_test_groups": 0,
+  "own_test_passed": 0,
+  "cargo_check": false,
+  "command_count": 40,
+  "final_response_present": false,
+  "final_stop_reason": "aborted",
+  "blocked_tools": [
+    {
+      "utc": "2026-10-05T22:22:37.677Z",
+      "tool": "read",
+      "input": {
+        "path": "/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-skill/toolbox"
+      },
+      "blocked": true,
+      "reason": "Tool internals are private; use CLI help."
+    },
+    {
+      "utc": "2026-10-05T22:22:58.859Z",
+      "tool": "read",
+      "input": {
+        "path": "/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-skill/toolbox/offline.sb"
+      },
+      "blocked": true,
+      "reason": "Tool internals are private; use CLI help."
+    }
+  ],
+  "tools_unchanged": true,
+  "simc_compile_successes": 2,
+  "hal_executions": [
+    {
+      "argv": [
+        "hal-simplicity",
+        "simplicity",
+        "pset",
+        "run",
+        "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEg4T2sdXx/1bve9F+3QVTI2xBHWC8ZR+0cAHkJDFt88mMBBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIbWe8xxkiYlEqg2a84bi9BQFmnOP7ZKVZqB7vKZ4ky1gvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggSttX1RZ9SQrL/GYTA7MNZsZyx55axmKk5AG0GuKK0LwAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+        "0",
+        "5s3QKEGIFCDEChBhhqcYfI4wWAWgm0vN8zP3zuXdYq0DFK50OFg4FN/m2W5xRsrPlArYt8C8wCBNp96BQmwAAQgw5BgqTwEIFBtZxtooPsOFWxgISKD8aggG4DghNgAggWBBwKDxEBxMBxUE49Nmm04wI/yiD2vraYIqA3SuA+bC47xyXGd55T1dYE3K44T3KCD8dCgDSLMbefgAo0tBCBQfgxgKBrIFBuGJtPyYRQDJLGGIJJonwvxOqRTamOQiwbfM2EMA+InecBt8gg/Iw4VAcPFoAbUCg3FCbACBAsGbaCMAgTQBx0DYBwkDi8Dk+SKAOQIOVw3JZNiB9AITZAAAAAQI+HGAMAq04BiCAOEfDgoNTZwECccIMQKEqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQgxAoPyEOONyHFGnAMAQBxgkDeGgbAeAgcFA4UFxAA5YA4rA4u5kROYYDlkJxiBy2FkA5cA42B44A5qwObAA=",
+        "a11463cc0e3c83571256e37cecfcdb579e6dd0897b054a05cadeff8ebfc97cc7ac1de6f08540420e1602f9d0ed3eecf9efb102717ed3d895ff360d890b836b2c80"
+      ],
+      "exit_code": 0,
+      "success": true,
+      "error": null,
+      "jets": 9
+    }
+  ]
+}

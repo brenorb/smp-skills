@@ -1,0 +1,9 @@
+{
+  "network": "liquidtestnet",
+  "type": "unknown-witness-program-version",
+  "script_pub_key": {
+    "hex": "5120e13dac757c7fd5bbdef45fb74154c8db1047582f1947ed1c0079090c5b7cf263",
+    "asm": "OP_PUSHNUM_1 OP_PUSHBYTES_32 e13dac757c7fd5bbdef45fb74154c8db1047582f1947ed1c0079090c5b7cf263"
+  },
+  "witness_program_version": 1
+}

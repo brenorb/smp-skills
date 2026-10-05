@@ -1,0 +1,5 @@
+simc "0.7.2";
+use tx;
+fn main() {
+    tx
+}

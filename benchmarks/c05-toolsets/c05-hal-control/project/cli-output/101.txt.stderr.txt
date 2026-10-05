@@ -1,0 +1,5 @@
+Error: Expected expression of type `()`, found type `u8`
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e3.sb:4:5]
+   |
+ 4 |     x
+---'

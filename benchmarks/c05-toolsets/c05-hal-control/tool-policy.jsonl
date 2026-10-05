@@ -1,0 +1,98 @@
+{"utc":"2026-10-05T21:22:20.396Z","tool":"read","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control"},"blocked":false}
+{"utc":"2026-10-05T21:22:20.398Z","tool":"cli","input":{"program":"simc","argv":["--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:20.398Z","tool":"cli","input":{"program":"hal-simplicity","argv":["--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:25.169Z","tool":"read","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/toolbox"},"blocked":true,"reason":"Tool internals are private; use CLI help."}
+{"utc":"2026-10-05T21:22:25.169Z","tool":"read","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/toolbox/offline.sb"},"blocked":true,"reason":"Tool internals are private; use CLI help."}
+{"utc":"2026-10-05T21:22:25.171Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:29.288Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:29.288Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","sighash","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:29.289Z","tool":"cli","input":{"program":"hal-simplicity","argv":["tx","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:29.289Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:34.132Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","create","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:34.133Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","finalize","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:34.133Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","run","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:34.133Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","update-input","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:38.716Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","info","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:38.716Z","tool":"cli","input":{"program":"hal-simplicity","argv":["tx","create","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:38.717Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:38.717Z","tool":"cli","input":{"program":"hal-simplicity","argv":["block","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:42.891Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","create","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:42.891Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","inspect","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:42.892Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:22:42.892Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","extract","--help"]},"blocked":false}
+{"utc":"2026-10-05T21:23:12.565Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","--liquid","-y"]},"blocked":false}
+{"utc":"2026-10-05T21:23:12.565Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","--liquid","-y"]},"blocked":false}
+{"utc":"2026-10-05T21:23:12.566Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","--liquid","-y"]},"blocked":false}
+{"utc":"2026-10-05T21:23:17.665Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","-y"]},"blocked":false}
+{"utc":"2026-10-05T21:23:17.666Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","-y"]},"blocked":false}
+{"utc":"2026-10-05T21:23:17.666Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","-y"]},"blocked":false}
+{"utc":"2026-10-05T21:23:26.869Z","tool":"files","input":{"action":"mkdir","path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/src"},"blocked":false}
+{"utc":"2026-10-05T21:23:26.870Z","tool":"files","input":{"action":"mkdir","path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/tests"},"blocked":false}
+{"utc":"2026-10-05T21:23:26.870Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe1.sb","content":"@main {\n    ()\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:23:29.323Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe1.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:24:10.443Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe2.sb","content":"simc \"0.7.2\";\nmod main {\n    fn x() { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:24:10.444Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe3.sb","content":"simc \"0.7.2\";\nmod main {\n    ()\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:24:10.444Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe4.sb","content":"simc \"0.7.2\";\n"},"blocked":false}
+{"utc":"2026-10-05T21:24:19.461Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe2.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:24:19.461Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe3.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:24:19.461Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe4.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:26:21.780Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe5.sb","content":"simc \"0.7.2\";\nfn main() {\n    ()\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:26:21.780Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe6.sb","content":"simc \"0.7.2\";\nmod crypto {\n    fn x() { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:26:36.079Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe5.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:26:36.079Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe6.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:28:23.420Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","info","JA==","--liquid","-y"]},"blocked":false}
+{"utc":"2026-10-05T21:28:23.420Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe7.sb","content":"simc \"0.7.2\";\nfn main(a: u8) {\n    ()\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:28:23.420Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe8.sb","content":"simc \"0.7.2\";\nfn main() {\n    let _ = tx;\n    ()\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:28:40.379Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe7.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:28:40.379Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe8.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:30:26.839Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe9.sb","content":"simc \"0.7.2\";\nfn main() {\n    tx\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:30:26.839Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe10.sb","content":"simc \"0.7.2\";\nfn main() {\n    in\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:30:26.839Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe11.sb","content":"simc \"0.7.2\";\nfn main() {\n    out\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:30:26.840Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe12.sb","content":"simc \"0.7.2\";\nfn main() {\n    height\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:30:46.060Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe9.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:30:46.060Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe10.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:30:46.061Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe11.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:30:46.061Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe12.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:32:59.056Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pP.sb","content":"simc \"0.7.2\";\np\n"},"blocked":false}
+{"utc":"2026-10-05T21:32:59.057Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pA.sb","content":"simc \"0.7.2\";\na\n"},"blocked":false}
+{"utc":"2026-10-05T21:32:59.057Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pD.sb","content":"simc \"0.7.2\";\nd\n"},"blocked":false}
+{"utc":"2026-10-05T21:32:59.057Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pL.sb","content":"simc \"0.7.2\";\nl\n"},"blocked":false}
+{"utc":"2026-10-05T21:32:59.057Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pW.sb","content":"simc \"0.7.2\";\nw\n"},"blocked":false}
+{"utc":"2026-10-05T21:32:59.057Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pJ.sb","content":"simc \"0.7.2\";\nj\n"},"blocked":false}
+{"utc":"2026-10-05T21:32:59.057Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/p0.sb","content":"simc \"0.7.2\";\n0\n"},"blocked":false}
+{"utc":"2026-10-05T21:33:21.423Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pP.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:33:21.423Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pA.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:33:21.424Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pD.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:33:21.424Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pL.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:33:21.424Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pW.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:33:21.424Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/pJ.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:33:21.424Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/p0.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:35:23.188Z","tool":"cli","input":{"program":"simc","argv":[]},"blocked":false}
+{"utc":"2026-10-05T21:35:23.188Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/u1.sb","content":"simc \"0.7.2\";\nuse tx;\nfn main() {\n    tx\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:35:23.188Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/u2.sb","content":"simc \"0.7.2\";\nuse spend;\nfn main() {\n    spend\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:35:38.246Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/u1.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:35:38.246Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/u2.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:36:54.312Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e1.sb","content":"simc \"0.7.2\";\nfn main() {\n    5\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:36:54.312Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e2.sb","content":"simc \"0.7.2\";\nfn main() {\n    true\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:36:54.312Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e3.sb","content":"simc \"0.7.2\";\nfn main() {\n    let x: u8 = 5;\n    x\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:36:54.312Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e4.sb","content":"simc \"0.7.2\";\nfn main() {\n    let x: u32 = 1000;\n    x\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:37:09.042Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e1.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:37:09.043Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e2.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:37:09.043Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e3.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:37:09.044Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e4.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:38:43.933Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e5.sb","content":"simc \"0.7.2\";\nfn main() {\n    if true { () } else { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:38:43.933Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e6.sb","content":"simc \"0.7.2\";\nfn main() {\n    let a: bool = true;\n    let b: bool = false;\n    if a || b { () } else { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:38:43.934Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e7.sb","content":"simc \"0.7.2\";\nfn main() {\n    let a: bool = true;\n    let b: bool = false;\n    if a && b { () } else { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:38:43.934Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e8.sb","content":"simc \"0.7.2\";\nfn main() {\n    let x: u32 = 1;\n    let y: u32 = 2;\n    if x < y { () } else { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:38:58.998Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e5.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:38:58.998Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e6.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:38:58.999Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e7.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:38:58.999Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/e8.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:40:27.924Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f1.sb","content":"simc \"0.7.2\";\nfn main() {\n    if true { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:40:27.925Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f2.sb","content":"simc \"0.7.2\";\nfn main() {\n    if (true) { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:40:27.925Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f3.sb","content":"simc \"0.7.2\";\nfn main() {\n    let b: bool = true;\n    ()\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:40:27.925Z","tool":"write","input":{"path":"/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f4.sb","content":"simc \"0.7.2\";\nfn main() {\n    if (true) { () } else { () }\n}\n"},"blocked":false}
+{"utc":"2026-10-05T21:40:45.929Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f1.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:40:45.929Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f2.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:40:45.930Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f3.sb"]},"blocked":false}
+{"utc":"2026-10-05T21:40:45.930Z","tool":"cli","input":{"program":"simc","argv":["/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/f4.sb"]},"blocked":false}

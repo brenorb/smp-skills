@@ -1,0 +1,11 @@
+Warning: no compiler version directive at the top of the file; consider adding `simc "0.7.2";`
+Error: Cannot parse: found '@' expected '/', something else, 'j', 'w', 'p', 'a', 'd', 'l', '0', identifier, '-', '=', ':', ';', ',', '(', ')', '[', ']', '{', '}', '<', or '>'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe1.sb:1:1]
+   |
+ 1 | @main {
+---'
+Error: Expected 'mod', found 'main'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe1.sb:1:2]
+   |
+ 1 | @main {
+---'

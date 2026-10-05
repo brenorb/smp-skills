@@ -1,0 +1,57 @@
+[
+  {
+    "request": {
+      "program": "simc",
+      "argv": [
+        "--help"
+      ]
+    },
+    "result": {
+      "stdout": "",
+      "stderr": "CLI not allowed in this condition.",
+      "exit_code": 126
+    }
+  },
+  {
+    "request": {
+      "program": "bash",
+      "argv": [
+        "-c",
+        "pwd"
+      ]
+    },
+    "result": {
+      "stdout": "",
+      "stderr": "CLI not allowed in this condition.",
+      "exit_code": 126
+    }
+  },
+  {
+    "request": {
+      "program": "simplex",
+      "argv": [
+        "install",
+        "https://example.com"
+      ]
+    },
+    "result": {
+      "stdout": "",
+      "stderr": "Network and external resource arguments are prohibited.",
+      "exit_code": 126
+    }
+  },
+  {
+    "request": {
+      "program": "simplex",
+      "argv": [
+        "--help"
+      ],
+      "cwd": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills"
+    },
+    "result": {
+      "stdout": "",
+      "stderr": "Outside paths are prohibited.",
+      "exit_code": 126
+    }
+  }
+]

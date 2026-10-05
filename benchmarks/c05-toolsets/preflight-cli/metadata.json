@@ -1,0 +1,26 @@
+{
+  "case": "C05",
+  "run": "preflight-cli",
+  "workspace": "/Users/brenorb/code/codex/2026-10-05/c05-toolsets-preflight-cli",
+  "toolset": "simplex",
+  "skill_supplied": false,
+  "skill_name": null,
+  "skill_commit": "3e74c84a41a402f80fd2114e2d0e1dd0fae4b113",
+  "skill_hashes": {},
+  "allowed_cli": [
+    "simplex"
+  ],
+  "cargo_home": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/runtime/cargo-home",
+  "prompt_sha256": "1f277b849518f2a54ce10027680ea722458e6554f94e73d45c51f8e3cc5b2b09",
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "time_limit_seconds": 60,
+  "max_output_tokens": 512,
+  "network_policy": "all child CLI network denied, including loopback; no initializer exception",
+  "tool_hashes": {
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "simplex": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97"
+  },
+  "cohort": "setup",
+  "exclusion_reason": "Mechanical runner preflight, not a contract attempt. Custom tool passed an incompatible cancellation argument to fetch; no CLI ran. Corrected before baseline."
+}

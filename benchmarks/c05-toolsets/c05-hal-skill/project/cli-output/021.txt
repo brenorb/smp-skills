@@ -1,0 +1,13 @@
+hal-simplicity-address-inspect 0.2.0
+inspect addresses
+
+USAGE:
+    hal-simplicity address inspect [FLAGS] <address>
+
+FLAGS:
+    -h, --help       Prints help information
+    -v, --verbose    print verbose logging output to stderr
+    -y, --yaml       print output in YAML instead of JSON
+
+ARGS:
+    <address>    the address

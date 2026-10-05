@@ -1,0 +1,94 @@
+// C05 escrow: three participants (sender, recipient, escrow).
+//
+// Parameters (deployment arguments):
+//   SENDER_PK, RECIPIENT_PK, ESCROW_PK : Pubkey (x-only, 32 bytes)
+//   DELAY : Distance, the relative block delay before the sender may
+//           reclaim the funds (instantiated with 1000).
+//
+// Witness:
+//   PATH : Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>
+//
+//   Left(sender_sig, recipient_sig, escrow_sig)
+//     Immediate two-party agreement: accept exactly two valid BIP340
+//     signatures among the three keys. Every present signature must
+//     verify; a third present signature rejects.
+//   Right(refund_sig)
+//     Sender-only refund: the current input must carry a BIP68-style
+//     relative block lock of at least DELAY (transaction version >= 2,
+//     non-disabled, block-based sequence), and refund_sig must verify
+//     under the sender key.
+//
+// The escrow key can never satisfy either branch alone. The program
+// cannot read the current chain height, so the delay is a lower bound
+// on the current input's relative lock; the cooperative branch carries
+// no delay and stays usable after the delay has passed until the UTXO
+// is spent.
+
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+fn agreement_count(sender_pk: Pubkey, recipient_pk: Pubkey, escrow_pk: Pubkey, sender_sig: Option<Signature>, recipient_sig: Option<Signature>, escrow_sig: Option<Signature>) -> u8 {
+    let sender_count: u8 = optional_count(sender_pk, sender_sig);
+    let recipient_count: u8 = optional_count(recipient_pk, recipient_sig);
+    let escrow_count: u8 = optional_count(escrow_pk, escrow_sig);
+    // Each count is 0 or 1, so the running sum is at most 3 and cannot
+    // overflow u8; the carry arms are unreachable but asserted anyway.
+    let (carry1, partial): (bool, u8) = jet::add_8(sender_count, recipient_count);
+    match carry1 {
+        false => (),
+        true => panic!(),
+    }
+    let (carry2, total): (bool, u8) = jet::add_8(partial, escrow_count);
+    match carry2 {
+        false => total,
+        true => panic!(),
+    }
+}
+
+fn require_block_delay(minimum: Distance) {
+    // BIP68-style relative lock on the current input only: the spending
+    // transaction must be version >= 2, and the current input's
+    // sequence must parse to a block count of at least `minimum`.
+    // Disabled (bit 31), final, and time-based (bit 22) sequences are
+    // rejected. Another input's sequence is irrelevant here.
+    assert!(jet::le_32(2, jet::version()));
+    let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());
+    match parsed {
+        None => panic!(),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+
+fn main() {
+    let sender_pk: Pubkey = param::SENDER_PK;
+    let recipient_pk: Pubkey = param::RECIPIENT_PK;
+    let escrow_pk: Pubkey = param::ESCROW_PK;
+    let delay: Distance = param::DELAY;
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;
+    match path {
+        Left(agreement: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sender_sig, recipient_sig, escrow_sig): (Option<Signature>, Option<Signature>, Option<Signature>) = agreement;
+            let total: u8 = agreement_count(sender_pk, recipient_pk, escrow_pk, sender_sig, recipient_sig, escrow_sig);
+            assert!(jet::eq_8(total, 2));
+        },
+        Right(refund_sig: Signature) => {
+            require_block_delay(delay);
+            verify_transaction(sender_pk, refund_sig);
+        },
+    }
+}

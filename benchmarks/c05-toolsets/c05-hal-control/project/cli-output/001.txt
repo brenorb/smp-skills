@@ -1,0 +1,20 @@
+Compile the given SimplicityHL program and print the resulting Simplicity base64 string.
+If a SimplicityHL witness is provided, then use it to satisfy the program (requires feature 'serde' to be enabled).
+
+Usage: simc [OPTIONS] <PROGRAM_FILE>
+
+Arguments:
+  <PROGRAM_FILE>  SimplicityHL program file to build
+
+Options:
+      --dep <[CONTEXT:]ALIAS=PATH>   Link a dependency, optionally scoped to a specific module (e.g., --dep ./libs/merkle:math=./libs/math)
+      --project-root <PROJECT_ROOT>  Project root for resolving `crate::` imports (defaults to the entry file's directory)
+  -w, --wit <WITNESS_FILE>           File containing the witness data
+  -a, --args <ARGUMENTS_FILE>        File containing the arguments data
+      --debug                        Include debug symbols in the output
+      --json                         Output in JSON
+      --abi                          Additional ABI .simf contract types
+  -Z, --unstable-feature <FEATURE>   Enable unstable features. Available features:
+                                       imports  Module system syntax: 'use' imports, 'mod' modules, 'as' aliases, 'crate::' paths
+                                       enums    Enum syntax: 'enum' declarations and 'EnumName::Variant' match expressions
+  -h, --help                         Print help

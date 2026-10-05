@@ -1,6 +1,8 @@
-# SimplicityHL with Simplex: local skill and agent benchmarks
+# SimplicityHL: local skills and agent benchmarks
 
 The repository-local skill is [skills/simplicityhl-simplex/SKILL.md](skills/simplicityhl-simplex/SKILL.md). It is **not installed**. This private repository is [brenorb/smp-skills](https://github.com/brenorb/smp-skills).
+
+The local [simc/HAL skill](skills/simplicityhl-simc-hal/SKILL.md) is also uninstalled. The [C05 comparison report](benchmarks/c05-toolsets/report.md) tests both skill packages and a matched no-skill control for each, using OhMyPi Splash Qwen low with restricted native CLIs and no child network access. Only the simc/HAL-skilled source passes all 42 independent checks; all four sessions reach the deadline without completing their own validation workflow. The [protocol](benchmarks/c05-toolsets/README.md) records actual execution and unchanged-source grading separately from compilation exits. [Simplex diagnostics](benchmarks/c05-toolsets/simplex-diagnostics.md) explains the source-discovery bug and the permitted compiler-probe workaround.
 
 The additional [headless Splash Qwen low report](benchmarks/headless/report.md) evaluates the same first five requests through OhMyPi using `incoai/Qwen3.8-27B-Splash`, fresh sessions, actual CLI/test execution, a frozen skill, and independent grading. It distinguishes full session completion from a correct contract, records failed runs and setup overhead, and keeps skill and resource-budget diagnostics outside the baseline score. The [headless protocol](benchmarks/headless/README.md) explains reproduction and access restrictions.
 

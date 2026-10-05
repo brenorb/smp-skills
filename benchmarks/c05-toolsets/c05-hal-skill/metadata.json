@@ -1,0 +1,31 @@
+{
+  "case": "C05",
+  "run": "c05-hal-skill",
+  "workspace": "/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-skill",
+  "toolset": "simc-hal",
+  "skill_supplied": true,
+  "skill_name": "simplicityhl-simc-hal",
+  "skill_commit": "7112e1822cc46b2d1f17dc65324fdb05526468b5",
+  "skill_hashes": {
+    "SKILL.md": "cfc1dfc61cec78a515b910d23201a435d8ef668e644cfd707a5e9801df220514",
+    "references/language.md": "3ff717677c68a769ec8a1905785c5a2facc32dc25f19b10ee274d4261f8c9e36",
+    "references/cli.md": "0f376bd353e34ab38adc95fe34e23bc9fa54d7faaf6e88d13c988e512b471c29",
+    "references/provenance.md": "72e2279d39f65677dde30351498a1665dc854f146b5e5b04011535b2e2127406",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e"
+  },
+  "allowed_cli": [
+    "simc",
+    "hal-simplicity"
+  ],
+  "cargo_home": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/runtime/cargo-home",
+  "prompt_sha256": "e387d99c6e4d56d0dfb6896dfac53cc6606792f4c4ae82a9156462f376872768",
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "time_limit_seconds": 1200,
+  "max_output_tokens": 16384,
+  "network_policy": "all child CLI network denied, including loopback; no initializer exception",
+  "tool_hashes": {
+    "simc": "220c312f1ed660ad447a009485dc8e2b838090cb3109b497427dfa8bb19e1fb2",
+    "hal-simplicity": "e6a64ab0975bc38aedb568057c799980c5371cabafe8a0ddf9683b017ffe5793"
+  }
+}

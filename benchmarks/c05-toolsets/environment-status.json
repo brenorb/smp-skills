@@ -1,0 +1,21 @@
+{
+  "ready": true,
+  "maximum_context_tokens": 262144,
+  "identity": {
+    "cache": {
+      "loaded_model_layout_sha256": "21e559f8a93ebc2a8129ea8bed6bd6202ebc61b788985f9611d6f167ab16000a",
+      "runtime_cache_namespace": "aeae2cfa449bf65c462c25e92f8f32e2e4e3b659a58ca31cde2ff7e55aa69ed7",
+      "build_id": "src-3164a2a2308749b4f05a5839af9abc5b76e46b5c0ed1edc7feb2072c001209d7",
+      "dtype": "q8s8_f32_scale_per_token_head_k_token_major_v_dimension_major",
+      "block_tokens": 32
+    },
+    "q8": {
+      "target_model_sha256": "67e1c4bf9527a4b1bee0662436258b7a3fb527a912756ab4fbf91a31d502d8d0",
+      "quantization": "symmetric_int8",
+      "scale_type": "float32",
+      "key_layout": "token_major",
+      "value_layout": "dimension_major"
+    }
+  },
+  "note": "Existing server/prefix cache reused; per-request wire usage, not global counters, is measured."
+}

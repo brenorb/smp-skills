@@ -1,0 +1,10 @@
+{
+  "jets": "core",
+  "commit_base64": "3JtLzfMz987l3WKtAxSudDhYOBTf5tlucUbKz5QK2LfAvMAjgMAqcUbGAgTUg4FA",
+  "commit_decode": "(((((unit; const 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798 ) & (unit; jet_sig_all_hash )) & witness ); jet_bip_0340_verify ) & unit); IH",
+  "type_arrow": "1 → 1",
+  "cmr": "d7d7834a9b6813a40d3dd5704b6c9485b3cea9743f5b2d2029afd1de4dfe163d",
+  "liquid_address_unconf": "ex1plpny9pmkrq5jltjrkg7qu30r72ynn36yckdqje5j43htmsnnupus44m6mj",
+  "liquid_testnet_address_unconf": "tex1plpny9pmkrq5jltjrkg7qu30r72ynn36yckdqje5j43htmsnnupus5vfa2a",
+  "is_redeem": false
+}

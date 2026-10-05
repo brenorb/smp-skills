@@ -1,0 +1,79 @@
+simc "0.7.2";
+
+// C05: three-party escrow.
+//
+// Deployment parameters (fixed at funding):
+//   SENDER, RECIPIENT, ESCROW : Pubkey (BIP340 x-only keys)
+//   DELAY                     : Distance, relative block delay (1000)
+//
+// Spend witness:
+//   BRANCH : Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>
+//   Left((s, r, e)) : agreement. Exactly two of the three keys (in the order
+//                     sender, recipient, escrow) must present valid signatures;
+//                     a present-but-invalid signature rejects, and three valid
+//                     signatures reject (exactly two required).
+//   Right(sig)      : refund. The sender must sign, and the current input must
+//                     carry a relative block lock of at least DELAY blocks
+//                     (transaction version >= 2, current sequence >= DELAY,
+//                     time-based or disabled sequences reject).
+//
+// The escrow key can never spend alone: the only branches are the 2-of-3
+// agreement (needs a second key) and the sender refund.
+
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+fn add8(a: u8, b: u8) -> u8 {
+    // Each input is a 0/1 signature count, so the sum is at most 2 and a
+    // carry cannot be set; the carry is discarded by that bound.
+    let (carry, sum): (bool, u8) = jet::add_8(a, b);
+    sum
+}
+
+fn require_block_delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());
+    match parsed {
+        None => panic!(),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+
+fn agreement(sig_sender: Option<Signature>, sig_recipient: Option<Signature>, sig_escrow: Option<Signature>) {
+    let n_sender: u8 = optional_count(param::SENDER, sig_sender);
+    let n_middle: u8 = add8(n_sender, optional_count(param::RECIPIENT, sig_recipient));
+    let total: u8 = add8(n_middle, optional_count(param::ESCROW, sig_escrow));
+    // Exactly two of three: one, zero, or three valid signatures reject.
+    assert!(jet::eq_8(total, 2));
+}
+
+fn refund(sig: Signature) {
+    require_block_delay(param::DELAY);
+    verify_transaction(param::SENDER, sig);
+}
+
+fn main() {
+    let branch: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::BRANCH;
+    match branch {
+        Left(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sig_sender, sig_recipient, sig_escrow): (Option<Signature>, Option<Signature>, Option<Signature>) = sigs;
+            agreement(sig_sender, sig_recipient, sig_escrow);
+        },
+        Right(sig: Signature) => refund(sig),
+    }
+}

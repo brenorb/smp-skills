@@ -1,0 +1,29 @@
+{
+  "request": 6,
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "tools": [
+    "read",
+    "edit",
+    "write",
+    "grep",
+    "glob",
+    "cli",
+    "files"
+  ],
+  "message_count": 19,
+  "restored_tool_history": 0,
+  "usage": {
+    "prompt_tokens": 18692,
+    "completion_tokens": 247,
+    "total_tokens": 18939,
+    "prompt_tokens_details": {
+      "cached_tokens": 18112
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 26
+    }
+  },
+  "complete": true,
+  "seconds": 5.496346040978096
+}

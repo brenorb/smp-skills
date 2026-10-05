@@ -1,0 +1,5 @@
+async:
+  enabled: false
+bash:
+  autoBackground:
+    enabled: false

@@ -1,0 +1,10 @@
+Error: Grammar error: Unclosed delimiter {
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe8.sb:2:11]
+   |
+ 2 | fn main() {
+---'
+Error: Expected type, found =
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-hal-control/probe8.sb:3:11]
+   |
+ 3 |     let _ = tx;
+---'

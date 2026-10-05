@@ -1,0 +1,6 @@
+simc "0.7.2";
+fn main() {
+    let a: bool = true;
+    let b: bool = false;
+    if a || b { () } else { () }
+}

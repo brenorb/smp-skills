@@ -1,0 +1,6 @@
+simc "0.7.2";
+fn main() {
+    let x: u32 = 1;
+    let y: u32 = 2;
+    if x < y { () } else { () }
+}
