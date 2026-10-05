@@ -1,0 +1,4 @@
+fn main() {
+    match false { false => (), true => panic!(), };
+    let x: u8 = 1;
+}

@@ -1,0 +1,14 @@
+{
+  "variant": "mixed",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "metadata": {
+    "sources": {
+      "good.simf": {
+        "cmr": "c40a10263f7436b4160acbef1c36fba4be4d95df181a968afeab5eac247adff7",
+        "content": "mod unit_0 {\n    fn main() {\n    }\n}\n"
+      }
+    }
+  }
+}

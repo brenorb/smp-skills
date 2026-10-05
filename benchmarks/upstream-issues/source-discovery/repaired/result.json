@@ -1,0 +1,14 @@
+{
+  "variant": "repaired",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "metadata": {
+    "sources": {
+      "contract.simf": {
+        "cmr": "2a525fd4ba4ef1600c0917926402934b3f604063037ca8bf1458d86859171f09",
+        "content": "mod unit_0 {\n    fn main() {\n    match false{\n    false => (),\n    true => panic!(),\n    };\n        let x: u8 = 1;\n    }\n}\n"
+      }
+    }
+  }
+}

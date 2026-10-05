@@ -1,0 +1,13 @@
+# C05 six-hour repetitions
+
+The user requested fresh repetitions of all four [previous C05 conditions](../c05-toolsets/report.md), increasing the per-session deadline from 1,200 to **21,600 seconds (six hours)**. The original failures remain unchanged. This cohort is **running**; no final result is claimed here.
+
+The conditions run sequentially in the same fixed order: simc/HAL without a skill, Simplex with its skill, Simplex without a skill, simc/HAL with its skill. Maximum total agent runtime is 24 hours; an agent can finish earlier. Each uses a fresh workspace/session, OhMyPi 18.6.0, `incoai/Qwen3.8-27B-Splash`, low reasoning, and 16,384 tokens per completion. All skill and executable hashes were checked against their previous condition and are byte-identical. [protocol.json](protocol.json) records the duration change and frozen versions.
+
+The assigned CLI gates and all-network denial remain unchanged. Native owned-workspace file operations are allowed; there is no shell, interpreter, web, dependency-source inspection, outside workspaces, parent hints, or cross-toolset access. Simplex can execute only Simplex; simc/HAL can execute only those two native programs. No six-hour attempt receives the previous outputs, grader, upstream issue, or other condition.
+
+[queue-status.json](queue-status.json) records supervisor progress. Each condition archives requests/streams, actual native commands, tool-policy accesses, metrics, skill hashes, and unchanged output files when it ends. The durable queue continues independently of a chat turn and prevents idle system sleep only while the cohort process is alive. Parent reviews and independent grading are still required after collection; a queue status of `awaiting_review` is not success.
+
+The earlier 20-minute cutoff alone cannot establish that these agents are incapable of eventual completion. A fresh longer trial is also a different generation trajectory, so its result is not a causal counterfactual for the original run. Milestone timestamps and executed operations will show whether a longer attempt progresses beyond the old cutoff, independently of its final correctness.
+
+Preparation uses `scripts/prepare_c05_toolsets.py RUN --toolset simplex|simc-hal [--skill] --record-dir benchmarks/c05-toolsets-6h --limit 21600`. The serial supervisor command is `python3 scripts/run_c05_cohort.py --record-dir benchmarks/c05-toolsets-6h`. Do not launch it again against existing sessions. `scripts/report_c05_toolsets.py --record-dir benchmarks/c05-toolsets-6h` aggregates completed metrics after supervisor reviews. Grading uses the same independent policy checks and unchanged-source rules as the first cohort.

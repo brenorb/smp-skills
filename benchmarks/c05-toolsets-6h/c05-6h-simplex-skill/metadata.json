@@ -1,0 +1,34 @@
+{
+  "case": "C05",
+  "run": "c05-6h-simplex-skill",
+  "workspace": "/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-simplex-skill",
+  "toolset": "simplex",
+  "skill_supplied": true,
+  "skill_name": "simplicityhl-simplex",
+  "skill_commit": "c417aa76a1902783a5a502fae4df1c9d2efd4c77",
+  "skill_hashes": {
+    "SKILL.md": "f9f323d6a5a74fe8f5079a2ab61a5e6dc46bbf3f96297685b38c08661982f3ab",
+    "references/language.md": "3ff717677c68a769ec8a1905785c5a2facc32dc25f19b10ee274d4261f8c9e36",
+    "references/simplex.md": "60bed4e6791747df5c387c7d1fb81f0200acdc00b9ca49d551af6a72e796f5cf",
+    "references/provenance.md": "0456d93d20d85f6d62eb7cd7db8f539c72fcbc7171ae355f7e3910299acf2dd6",
+    "references/testing.md": "744de2da49e9872063c01432da68b7237b5287bff5d633896aedd0d712a86d09",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e",
+    "assets/contract_test_fixture.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "assets/check_source.py": "b5557aba718b8e37a847074728c3178fea89634ed3459761c8858e9e15f0bd15",
+    "assets/__pycache__/check_source.cpython-314.pyc": "d38107d2789e7611d7f35844b23e30b26cf1a2221a227450bfd1ba54a0528ffb"
+  },
+  "allowed_cli": [
+    "simplex"
+  ],
+  "cargo_home": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/runtime/cargo-home",
+  "prompt_sha256": "1470d8757812d125048a1947f66ff71c254b2c13e901b52f1611649ced5356ba",
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "time_limit_seconds": 21600,
+  "max_output_tokens": 16384,
+  "network_policy": "all child CLI network denied, including loopback; no initializer exception",
+  "tool_hashes": {
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "simplex": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97"
+  }
+}
