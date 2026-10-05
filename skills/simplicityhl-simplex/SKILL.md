@@ -19,6 +19,8 @@ Use the user's supplied resources and access restrictions. These references and 
 
 Run build/check/test commands sequentially within a project. When wrapping a shell tool, display its `session_id`/`exit_code` as well as output; displaying only `result.output` hides the handle needed to wait. If a command returns a running session or cell ID, wait or poll that same ID until completion; do not launch the same command again. A second Cargo invocation waits on the first build lock and obscures the result. Batch independent file reads and inspect only references relevant to the request; copy the bundled fixture without rereading it in small chunks.
 
+When the environment permits only the Simplex CLI, use `simplex test --no-simplex --show-output` to compile and check the Rust tests/bindings. Omit direct Cargo, Python, `simc`, and HAL commands. For skipped source diagnostics, use the compiler-probe Rust test in [simplex.md](references/simplex.md), run through `simplex test`; the standalone Python checker is for environments that permit it. Use workspace file operations to copy the fixture and create directories when shell utilities are unavailable.
+
 Keep the implementation small. Prefer fixed tuple/array destructuring and small functions over speculative abstractions. Define callees before callers. Parameterize keys when the user has not supplied values. Do not invent live keys or private keys.
 
 ## Authorization

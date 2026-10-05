@@ -19,6 +19,22 @@ Place the spending program in `simf/contract.simf`. Run `simplex build` in the p
 
 If `simplex build` skips your self-contained target and hides its diagnostic, keep that target in place and run the bundled [source checker](../assets/check_source.py). From your project, run `python3 ABSOLUTE_SKILL_ROOT/assets/check_source.py simf/contract.simf` through the supplied launcher, substituting the actual skill path. It creates a standalone `.simplex-diagnostics` Cargo package, uses the pinned `simplex::simplicityhl` compiler offline, and prints its real grammar/type error. It does not depend on missing generated artifacts from your main project. Cached `smplx-std = 0.0.12` and Rust tools are required. The checker supports a single self-contained source; projects with imports need their configured module resolver or flattened source. Fix the reported source error, rerun the checker, then rerun `simplex build` and confirm the intended source is covered. A checker success is not a build or an execution test. Replacing the target with a trivial smoke program does not validate the requested contract.
 
+When only the Simplex CLI is permitted, create a normal Rust diagnostic test and run it with `simplex test --no-simplex --show-output`:
+
+```rust
+#[test]
+fn source_compiles() {
+    use simplex::simplicityhl::{TemplateProgram, UnstableFeatures};
+    use simplex::simplicityhl::ast::ElementsJetHinter;
+    TemplateProgram::new_with_unstable(
+        include_str!("../simf/contract.simf"),
+        &UnstableFeatures::all(), Box::new(ElementsJetHinter),
+    ).unwrap_or_else(|error| panic!("{error}"));
+}
+```
+
+This invokes the same compiler through the SDK and exposes its source error in the test output; it is not an execution test. If the library's `pub mod artifacts;` prevents the diagnostic test from compiling because artifacts are missing, temporarily remove that declaration for this diagnostic, then restore it after a successful `simplex build`. Keep the actual target source and verify metadata coverage before reporting a completed project. CLI restrictions still apply: no direct Cargo or other compiler command is needed for this diagnostic.
+
 `simplex build` does not require a Cargo project when only generating artifacts. For a Rust SDK project, add these files:
 
 ```toml

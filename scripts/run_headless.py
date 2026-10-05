@@ -76,8 +76,10 @@ def main():
     parser.add_argument('run')
     parser.add_argument('--limit',type=int,default=600)
     parser.add_argument('--max-output-tokens',type=int,default=8192)
+    parser.add_argument('--record-dir',default='benchmarks/headless')
+    parser.add_argument('--restricted-cli',action='store_true')
     a=parser.parse_args()
-    record=ROOT/'benchmarks/headless'/a.run
+    record=ROOT/a.record_dir/a.run
     meta=json.loads((record/'metadata.json').read_text())
     meta.update(time_limit_seconds=a.limit,max_output_tokens=a.max_output_tokens)
     (record/'metadata.json').write_text(json.dumps(meta,indent=2)+'\n')
@@ -90,11 +92,12 @@ def main():
     config.write_text('async:\n  enabled: false\nbash:\n  autoBackground:\n    enabled: false\n')
     shutil.copy2(config,record/'omp-config.yml')
     policy=control/'policy.ts'
-    policy.write_text(POLICY)
-    (record/'policy.ts').write_text(POLICY)
+    policy_source=(ROOT/'scripts/restricted_cli.ts').read_text() if a.restricted_cli else POLICY
+    policy.write_text(policy_source)
+    (record/'policy.ts').write_text(policy_source)
     audit=record/'tool-policy.jsonl'
     audit.touch()
-    prepare_shell(workspace,record)
+    if not a.restricted_cli: prepare_shell(workspace,record)
     api=record/'api'
     api.mkdir()
     requests=[]
@@ -104,7 +107,18 @@ def main():
         def log_message(self,*args): pass
         def do_GET(self): self.forward(False)
         def do_POST(self):
+            if self.path=='/execute' and a.restricted_cli:
+                from restricted_cli_broker import execute_cli
+                data=json.loads(self.rfile.read(int(self.headers.get('Content-Length','0'))))
+                result=execute_cli(workspace,meta,data,record)
+                body=json.dumps(result).encode()
+                self.send_response(200)
+                self.send_header('Content-Type','application/json')
+                self.send_header('Content-Length',str(len(body)))
+                self.end_headers();self.wfile.write(body);return
             if self.path=='/initialize':
+                if a.restricted_cli:
+                    self.send_error(403);return
                 data=json.loads(self.rfile.read(int(self.headers.get('Content-Length','0'))))
                 result=broker_init(workspace,data)
                 with (record/'init-broker.jsonl').open('a') as log: log.write(json.dumps(result)+'\n')
@@ -186,11 +200,13 @@ def main():
     env.update(PI_CODING_AGENT_DIR=str(state),BENCHMARK_WORKSPACE=str(workspace),BENCHMARK_POLICY_LOG=str(audit),
                BENCHMARK_INIT_URL=f'http://127.0.0.1:{server.server_port}/initialize',
                PATH=str(OMP.parent)+':/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin')
+    env.update(BENCHMARK_EXEC_URL=f'http://127.0.0.1:{server.server_port}/execute',
+               BENCHMARK_ALLOWED_CLI=json.dumps(meta.get('allowed_cli',[])))
     command=[str(OMP),'-p','--mode','json','--model',f'splash/{MODEL}','--thinking','low',
              '--cwd',str(workspace),'--session-dir',str(control/'sessions'),'--no-extensions',
              '--config',str(config),
              '-e',str(policy),'--no-skills','--no-rules','--no-lsp','--no-pty','--no-title','--no-prewalk',
-             '--tools','read,bash,edit,write,grep,glob','--auto-approve','--max-time',str(a.limit),
+             '--tools','read,edit,write,grep,glob,cli,files' if a.restricted_cli else 'read,bash,edit,write,grep,glob','--auto-approve','--max-time',str(a.limit),
              (record/'prompt.md').read_text()]
     (record/'invocation.json').write_text(json.dumps(command,indent=2)+'\n')
     start=time.monotonic()
@@ -206,9 +222,13 @@ def main():
             try: proc.wait(timeout=5)
             except subprocess.TimeoutExpired: os.killpg(proc.pid,signal.SIGKILL); proc.wait()
     duration=time.monotonic()-start
+    if a.restricted_cli:
+        from restricted_cli_broker import stop_active_commands
+        stop_active_commands()
     server.shutdown()
     usage=[x['usage'] for x in requests if x['usage']]
-    metrics={'model':MODEL,'reasoning_effort':'low','runner':'OhMyPi 18.2.9',
+    runner_version=subprocess.check_output([str(OMP),'--version'],text=True).strip()
+    metrics={'model':MODEL,'reasoning_effort':'low','runner':runner_version,
              'started_at':utc,'seconds':duration,'exit_code':proc.returncode,'timed_out':timed_out,
              'api_requests':requests,'usage':{'prompt_tokens':sum(x.get('prompt_tokens',0) for x in usage),
              'completion_tokens':sum(x.get('completion_tokens',0) for x in usage),
