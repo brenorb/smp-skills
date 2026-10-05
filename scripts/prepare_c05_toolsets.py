@@ -8,8 +8,9 @@ import shutil
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('run');p.add_argument('--toolset',choices=['simplex','simc-hal'],required=True);p.add_argument('--skill',action='store_true');a=p.parse_args()
-record=ROOT/'benchmarks/c05-toolsets'/a.run;record.mkdir(parents=True,exist_ok=False)
+p=argparse.ArgumentParser();p.add_argument('run');p.add_argument('--toolset',choices=['simplex','simc-hal'],required=True);p.add_argument('--skill',action='store_true');p.add_argument('--record-dir',default='benchmarks/c05-toolsets');p.add_argument('--limit',type=int,default=1200);a=p.parse_args()
+if a.limit <= 0:p.error('--limit must be positive')
+record=ROOT/a.record_dir/a.run;record.mkdir(parents=True,exist_ok=False)
 workspace=Path('/Users/brenorb/code/codex/2026-10-05')/('c05-toolsets-'+a.run);workspace.mkdir(parents=True,exist_ok=False)
 name='simplicityhl-simplex' if a.toolset=='simplex' else 'simplicityhl-simc-hal'
 hashes={}
@@ -39,7 +40,7 @@ Your fresh workspace is {workspace}. Read/write/edit/search/copy operations are 
 
 Execute commands only through the cli tool, which exposes exactly the assigned programs. There is no shell, interpreter, Cargo command, network exception, or access to the other toolset. Trusted CLI subprocesses are provisioned internally. Workspace filesystem operations are available through file tools. The cli tool accepts argv strings or references to saved JSON/text fields, and can save stdout; this is mechanical file encoding, not a test implementation. Use CLI help to discover command options. Skill/tool internals must remain unchanged.
 
-The runtime is offline. Where Simplex is assigned, its initializer is locally built with the crates.io version lookup replaced by a fixed =0.0.12 dependency; all compile/build/test paths remain unchanged. Simplex test subprocesses have cached dependencies and its test runner. Where simc/HAL are assigned, simc is 0.7.2 and HAL is 0.2.0. Budget: 1200 seconds per session, 16384 tokens per completion, low reasoning. Produce files and actual execution evidence, not serialized proposed files or a validation plan.
+The runtime is offline. Where Simplex is assigned, its initializer is locally built with the crates.io version lookup replaced by a fixed =0.0.12 dependency; all compile/build/test paths remain unchanged. Simplex test subprocesses have cached dependencies and its test runner. Where simc/HAL are assigned, simc is 0.7.2 and HAL is 0.2.0. Budget: {a.limit} seconds per session, 16384 tokens per completion, low reasoning. Produce files and actual execution evidence, not serialized proposed files or a validation plan.
 
 Contract request:
 {request}'''
@@ -48,6 +49,6 @@ meta={'case':'C05','run':a.run,'workspace':str(workspace),'toolset':a.toolset,'s
  'skill_name':name if a.skill else None,'skill_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
  'skill_hashes':hashes,'allowed_cli':allowed,'cargo_home':str(cargo_home),
  'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),'model':'incoai/Qwen3.8-27B-Splash','reasoning_effort':'low',
- 'time_limit_seconds':1200,'max_output_tokens':16384,'network_policy':'all child CLI network denied, including loopback; no initializer exception',
+ 'time_limit_seconds':a.limit,'max_output_tokens':16384,'network_policy':'all child CLI network denied, including loopback; no initializer exception',
  'tool_hashes':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (box/'bin').iterdir()}}
 (record/'metadata.json').write_text(json.dumps(meta,indent=2)+'\n');print(workspace)

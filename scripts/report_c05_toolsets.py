@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Measured C05 outcomes: wire usage, actual CLI evidence, and unchanged-source grading."""
 import csv
+import argparse
 import json
 from pathlib import Path
 
-root=Path(__file__).resolve().parents[1];out=root/'benchmarks/c05-toolsets'
+p=argparse.ArgumentParser();p.add_argument('--record-dir',default='benchmarks/c05-toolsets');a=p.parse_args()
+root=Path(__file__).resolve().parents[1];out=root/a.record_dir
 protocol=json.loads((out/'protocol.json').read_text());rows=[]
 for condition in protocol['conditions']:
     record=out/condition['run']
@@ -40,6 +42,7 @@ totals={'seconds':round(sum(x['seconds'] for x in rows),3),
         'completed':sum(x['complete'] for x in rows),'validated_contracts':sum(x['correctness_passed'] for x in rows)}
 setup=[]
 for name in ['preflight-cli','preflight-cli2']:
+    if not (out/name/'metrics.json').exists():continue
     metrics=json.loads((out/name/'metrics.json').read_text());setup.append({'run':name,'seconds':round(metrics['seconds'],3),**metrics['usage'],'missing_usage_requests':metrics['missing_usage_requests']})
 (out/'summary.json').write_text(json.dumps({'protocol':protocol,'results':rows,'totals':totals,'setup':setup},indent=2)+'\n')
 if rows:
