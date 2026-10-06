@@ -2,6 +2,8 @@
 
 The user requested fresh repetitions of all four [previous C05 conditions](../c05-toolsets/report.md), increasing the per-session deadline from 1,200 to **21,600 seconds (six hours)**. The original failures remain unchanged. This cohort is **running**; no final result is claimed here.
 
+The [interim report](report.md) records the first valid completed arm: Simplex with its unchanged skill finished in 34m 53.3s, passed 24/24 own execution tests and 42/42 independent unchanged-source vectors. Other valid arms remain running or queued.
+
 The conditions run sequentially in the same fixed order: simc/HAL without a skill, Simplex with its skill, Simplex without a skill, simc/HAL with its skill. Maximum total agent runtime is 24 hours; an agent can finish earlier. Each uses a fresh workspace/session, OhMyPi 18.6.0, `incoai/Qwen3.8-27B-Splash`, low reasoning, and 16,384 tokens per completion. All skill and executable hashes were checked against their previous condition and are byte-identical. [protocol.json](protocol.json) records the duration change and frozen versions.
 
 The assigned CLI gates and all-network denial remain unchanged. Native owned-workspace file operations are allowed; there is no shell, interpreter, web, dependency-source inspection, outside workspaces, parent hints, or cross-toolset access. Simplex can execute only Simplex; simc/HAL can execute only those two native programs. No six-hour attempt receives the previous outputs, grader, upstream issue, or other condition.

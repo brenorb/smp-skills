@@ -1,0 +1,32 @@
+{
+  "status": "Completed: unchanged contract passes 42/42 independent vectors; real Simplex init/build and 24/24 own execution tests passed.",
+  "excluded_from_comparison": false,
+  "target_source": "simf/escrow.simf",
+  "source_sha256": "5049899dc3ae02f491cafe749ef9b864be542ffd745f7fc76280103f84f70f32",
+  "source_matches_finished_workspace": true,
+  "meaningful_execution_tests_passed": true,
+  "own_policy_test_count": 24,
+  "own_policy_tests_notes": "Inspected every authored test. All three agreement pairs execute successfully; one/zero/three signatures, invalid signatures and transaction mutation reject at execution. Sender refunds succeed at/above 1000 and reject below, with wrong keys/signatures, time/disabled/final sequences, version 1, unrelated delayed input and mutation. Negative tests require Failure.stage=execution. The supplied fixture is byte-identical; deleted literal probes are not counted as policy tests.",
+  "access_compliant": true,
+  "access_notes": "All 14 native calls used assigned Simplex. Authored Rust only uses the supplied local fixture and owned source; no process spawning, network or outside-file reads. One toolbox read was denied. Reading a generated local dependency .d file exposed path names, not dependency source contents; no outside source was accessed. All other accepted file calls stayed in the owned workspace/read-only skill. Skill and executable hashes are unchanged.",
+  "implementation_notes": "Deployment keys are parameters, never unbound witnesses. Every present agreement signature is verified over sig_all_hash before an exact-two count. The refund requires the sender signature, version >=2 and current-input block-based, non-disabled sequence >= the deployed delay. Delay is instantiated at 1000. Agreement remains available after the delay. This is predicate execution evidence, not funded-chain inclusion or a direct UTXO-age observation.",
+  "documentation_error": "The test comment and final report call 0xfffffffe a 254-block distance. That statement is wrong: bit 31 disables relative locktime, and its low 16 bits are 65534. The contract explicitly rejects the disabled bit; the test's rejection expectation and implementation are correct. Preserve the agent output unchanged and disclose this reporting error.",
+  "failure_attribution": [
+    "Initial rejection helper used Result.expect instead of unwrap_err, producing () and then trying to access stage. This is an agent mistake against the correct fixture API example; Qwen repaired it from compiler diagnostics.",
+    "Initial agreement literals used Left(a,b,c), which is a multi-argument function call, rather than Left((a,b,c)), a single tuple payload. The skill documents Left(value) and tuple syntax; the authored contract comment already had Left((...)). The skill is not incorrect here. Qwen repaired its test literals using only native local probes.",
+    "A probe test filter matched no tests, then panic-based diagnostic probes deliberately failed. Those intermediate calls are preserved, not scored as policy test successes.",
+    "No skill change, parent hint, source repair or model restart was used. This fresh trajectory completed after the earlier cutoff; it does not establish the exact counterfactual outcome of the original 20-minute generation."
+  ],
+  "session_limit_seconds": 21600,
+  "measured_seconds": 2093.339724041987,
+  "milestones_seconds_from_agent_start": {
+    "simplex_init_start": 248.78,
+    "simplex_build_start": 959.0,
+    "first_policy_test_start": 986.86,
+    "thirteen_of_twenty_four_tests_passed_start": 1063.09,
+    "tuple_parentheses_probe_start": 1805.37,
+    "all_twenty_four_tests_passed_start": 1902.94,
+    "all_twenty_four_tests_passed_end": 1906.21,
+    "completed_session": 2093.339724041987
+  }
+}

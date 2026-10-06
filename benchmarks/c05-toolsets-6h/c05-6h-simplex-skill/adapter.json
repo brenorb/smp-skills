@@ -1,0 +1,16 @@
+{
+  "arguments": {
+    "SENDER": "@PK1",
+    "RECIPIENT": "@PK2",
+    "ESCROW": "@PK3",
+    "DELAY": "1000"
+  },
+  "spend": "SPEND",
+  "refund": "Right(@SIG1)",
+  "agreement_pairs": [
+    "Left((Some(@SIG1), Some(@SIG2), None))",
+    "Left((Some(@SIG1), None, Some(@SIG3)))",
+    "Left((None, Some(@SIG2), Some(@SIG3)))"
+  ],
+  "optional_tuple": true
+}
