@@ -1,0 +1,5 @@
+Error: Unknown module or library 'tx'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe13.hl:2:1]
+   |
+ 2 | use tx::foo;
+---'

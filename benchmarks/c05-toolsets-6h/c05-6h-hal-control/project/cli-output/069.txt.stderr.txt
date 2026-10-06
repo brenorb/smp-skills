@@ -1,0 +1,5 @@
+Error: Unknown module or library 'math'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe11.hl:2:1]
+   |
+ 2 | use math::add;
+---'

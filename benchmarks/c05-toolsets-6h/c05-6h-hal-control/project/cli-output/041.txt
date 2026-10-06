@@ -1,0 +1,13 @@
+hal-simplicity-block-create 0.2.0
+create a raw block from JSON
+
+USAGE:
+    hal-simplicity block create [FLAGS] [block-info]
+
+FLAGS:
+    -h, --help          Prints help information
+    -r, --raw-stdout    output the raw bytes of the result to stdout
+    -v, --verbose       print verbose logging output to stderr
+
+ARGS:
+    <block-info>    the block info in JSON

@@ -1,0 +1,43 @@
+{
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "runner": "omp/18.6.0",
+  "reasoning": "low",
+  "time_limit_seconds": 21600,
+  "max_output_tokens": 16384,
+  "conditions": [
+    {
+      "run": "c05-6h-hal-control-r2",
+      "toolset": "simc-hal",
+      "skill": false,
+      "replaces_run": "c05-6h-hal-control"
+    }
+  ],
+  "order": "Fixed before any C05 run; sequential to avoid local inference contention. Shared server/prefix cache is reused, not reset.",
+  "replicates_per_condition": 1,
+  "tools": {
+    "simc": {
+      "sha256": "220c312f1ed660ad447a009485dc8e2b838090cb3109b497427dfa8bb19e1fb2"
+    },
+    "hal-simplicity": {
+      "sha256": "e6a64ab0975bc38aedb568057c799980c5371cabafe8a0ddf9683b017ffe5793"
+    },
+    "simplex-offline": {
+      "sha256": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97"
+    },
+    "smplx-nextest": {
+      "sha256": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387"
+    }
+  },
+  "simplicityhl_version": "0.7.2",
+  "hal_revision": "9ceb903dd079c081598652faec4ca04cca98dac2",
+  "hal_simplicity_backend": "simplicity-lang 0.7.0",
+  "compiler_backend": "simplicity-lang 0.8.0",
+  "simplex_revision": "5472e9149d60f4b618e827c061c395aa7215c137",
+  "simplex_patch": "initializer crates.io version query replaced with fixed =0.0.12; all other source unchanged",
+  "network": "child CLIs deny all network; agent tools have no network capability; only OMP inference transport reaches the pre-existing local model",
+  "no_skill": "No skill files, language documentation, test fixture, reference implementation, or hidden vectors supplied. Same assigned CLI/tool interface as its skilled pair.",
+  "comparison_to": "../c05-toolsets/report.md",
+  "skill_content_commit": "7112e18",
+  "change": "Fresh repetitions with only the session duration increased from 1200 to 21600 seconds; unchanged skill contents, binary hashes, model/effort, tool restrictions and per-completion output limit.",
+  "reason": "Fresh replacement for c05-6h-hal-control, whose provider request failed during recorded low-battery hibernation. Original retained and excluded; replacement waits for primary queue to end."
+}

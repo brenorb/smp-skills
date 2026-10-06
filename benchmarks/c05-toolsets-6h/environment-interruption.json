@@ -1,0 +1,5 @@
+{
+  "provider": "API request 029 emitted error.code=request_timeout, message=request deadline exceeded, then DONE, no generated content or usage. OMP final stopReason=error, exit=1, timed_out=false.",
+  "host": "pmset records Low Power Sleep at 2026-10-05 20:12:57 -0300 on battery charge 1%; wake from hibernate on AC attachment at 21:09:18 -0300. Sleep duration 3381 seconds.",
+  "attribution": "Environment interruption, not an agent decision, skill problem or six-hour session cutoff. Preserve costs and retry this arm fresh after the other queued conditions, without hints or changed resources."
+}

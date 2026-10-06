@@ -64,7 +64,9 @@ if meta.get('toolset')=='simc-hal':
     summary['simc_compile_successes']=sum(x['argv'][0]=='simc' and x['exit_code']==0 and '--help' not in x['argv'] for x in commands)
     executions=[]
     for x in commands:
-        if x['argv'][:4]==['hal-simplicity','simplicity','pset','run'] and '--help' not in x['argv'] and '-h' not in x['argv']:
+        # HAL permits global verbosity flags before its subcommands.
+        is_hal_run=x['argv'][0]=='hal-simplicity' and any(x['argv'][i:i+3]==['simplicity','pset','run'] for i in range(1,len(x['argv'])))
+        if is_hal_run and '--help' not in x['argv'] and '-h' not in x['argv']:
             try: outcome=json.loads(x['full_stdout'])
             except (ValueError,KeyError): outcome={}
             executions.append({'argv':x['argv'],'exit_code':x['exit_code'],'success':outcome.get('success'),'error':outcome.get('error'),'jets':len(outcome.get('jets',[]))})

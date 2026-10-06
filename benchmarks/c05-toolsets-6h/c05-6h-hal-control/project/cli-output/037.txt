@@ -1,0 +1,13 @@
+hal-simplicity-tx-create 0.2.0
+create a raw transaction from JSON
+
+USAGE:
+    hal-simplicity tx create [FLAGS] [tx-info]
+
+FLAGS:
+    -h, --help          Prints help information
+    -r, --raw-stdout    output the raw bytes of the result to stdout
+    -v, --verbose       print verbose logging output to stderr
+
+ARGS:
+    <tx-info>    the transaction info in JSON

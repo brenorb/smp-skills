@@ -1,0 +1,15 @@
+hal-simplicity-tx-decode 0.2.0
+decode a raw transaction to JSON
+
+USAGE:
+    hal-simplicity tx decode [FLAGS] [raw-tx]
+
+FLAGS:
+    -r, --elementsregtest    run in elementsregtest mode
+    -h, --help               Prints help information
+        --liquid             run in liquid mode
+    -v, --verbose            print verbose logging output to stderr
+    -y, --yaml               print output in YAML instead of JSON
+
+ARGS:
+    <raw-tx>    the raw transaction in hex

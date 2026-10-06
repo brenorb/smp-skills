@@ -1,0 +1,21 @@
+Warning: no compiler version directive at the top of the file; consider adding `simc "0.7.2";`
+Error: Cannot parse: found '.' expected identifier, '/', something else, 'j', 'w', 'p', 'a', 'd', 'l', '0', '-', '=', ':', ';', ',', '(', ')', '[', ']', '{', '}', '<', or '>'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe4.hl:4:20]
+   |
+ 4 |     let h = Context.blockHeight();
+---'
+Error: Expected '::', found ';'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe4.hl:1:12]
+   |
+ 1 | use Context;
+---'
+Error: Grammar error: Unclosed delimiter {
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe4.hl:3:11]
+   |
+ 3 | fn main() {
+---'
+Error: Expected type, found =
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe4.hl:4:11]
+   |
+ 4 |     let h = Context.blockHeight();
+---'

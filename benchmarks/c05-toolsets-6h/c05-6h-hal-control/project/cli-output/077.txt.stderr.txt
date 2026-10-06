@@ -1,0 +1,5 @@
+Error: Function `blockHeight` was called but not defined
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe16.hl:3:18]
+   |
+ 3 |     let h: u32 = blockHeight();
+---'

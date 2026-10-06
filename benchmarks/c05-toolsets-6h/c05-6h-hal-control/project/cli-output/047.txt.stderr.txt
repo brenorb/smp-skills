@@ -1,0 +1,6 @@
+Warning: no compiler version directive at the top of the file; consider adding `simc "0.7.2";`
+Error: Expected ';', found 'end of input'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe2.hl:1:17]
+   |
+ 1 | type Foo = Unit
+---'

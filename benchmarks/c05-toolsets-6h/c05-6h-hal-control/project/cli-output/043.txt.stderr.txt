@@ -1,0 +1,2 @@
+Warning: no compiler version directive at the top of the file; consider adding `simc "0.7.2";`
+error: Cannot parse: The 'main' function must be defined in the entry point file

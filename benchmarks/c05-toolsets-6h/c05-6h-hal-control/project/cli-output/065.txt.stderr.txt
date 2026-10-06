@@ -1,0 +1,15 @@
+Error: Cannot parse: found '.' expected identifier, '/', something else, 'j', 'w', 'p', 'a', 'd', 'l', '0', '-', '=', ':', ';', ',', '(', ')', '[', ']', '{', '}', '<', or '>'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe9.hl:3:23]
+   |
+ 3 |     let h: u32 = block.height;
+---'
+Error: Grammar error: Unclosed delimiter {
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe9.hl:2:11]
+   |
+ 2 | fn main() {
+---'
+Error: Expected ';', found 'height'
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe9.hl:3:24]
+   |
+ 3 |     let h: u32 = block.height;
+---'

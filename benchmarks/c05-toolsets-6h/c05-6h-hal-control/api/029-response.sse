@@ -1,0 +1,14 @@
+data: {"id":"chatcmpl-640d1e292fc0c8cf6faa13752a77297d","object":"chat.completion.chunk","created":1791241972,"model":"incoai/Qwen3.8-27B-Splash","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+: splash-keepalive
+
+: splash-keepalive
+
+: splash-keepalive
+
+: splash-keepalive
+
+data: {"error":{"message":"request deadline exceeded","type":"server_error","code":"request_timeout"}}
+
+data: [DONE]
+

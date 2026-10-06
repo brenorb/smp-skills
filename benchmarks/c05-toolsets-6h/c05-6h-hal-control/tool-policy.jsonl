@@ -1,0 +1,77 @@
+{"utc":"2026-10-05T22:57:34.468Z","tool":"cli","input":{"program":"simc","argv":["--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:34.468Z","tool":"cli","input":{"program":"hal-simplicity","argv":["--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:39.370Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:39.371Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:39.371Z","tool":"cli","input":{"program":"hal-simplicity","argv":["tx","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:39.371Z","tool":"cli","input":{"program":"hal-simplicity","argv":["block","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:39.371Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:43.523Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:43.523Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","sighash","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:43.523Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","info","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:48.504Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","create","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:48.504Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","run","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:48.504Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","update-input","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:48.504Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","finalize","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:48.504Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","extract","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:54.859Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:54.859Z","tool":"cli","input":{"program":"hal-simplicity","argv":["tx","create","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:54.859Z","tool":"cli","input":{"program":"hal-simplicity","argv":["tx","decode","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:54.859Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","create","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:54.859Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","inspect","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:57:54.859Z","tool":"cli","input":{"program":"hal-simplicity","argv":["block","create","--help"]},"blocked":false}
+{"utc":"2026-10-05T22:59:01.384Z","tool":"files","input":{"action":"mkdir","path":"src"},"blocked":false}
+{"utc":"2026-10-05T22:59:01.384Z","tool":"files","input":{"action":"mkdir","path":"tests"},"blocked":false}
+{"utc":"2026-10-05T22:59:12.489Z","tool":"write","input":{"path":"tests/probe1.hl","content":""},"blocked":false}
+{"utc":"2026-10-05T22:59:12.489Z","tool":"write","input":{"path":"tests/probe2.hl","content":"type Foo = Unit\n"},"blocked":false}
+{"utc":"2026-10-05T22:59:12.489Z","tool":"write","input":{"path":"tests/probe3.hl","content":"fn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T22:59:12.489Z","tool":"write","input":{"path":"tests/probe4.hl","content":"use Context;\n\nfn main() {\n    let h = Context.blockHeight();\n}\n"},"blocked":false}
+{"utc":"2026-10-05T22:59:17.075Z","tool":"cli","input":{"program":"simc","argv":["tests/probe1.hl"]},"blocked":false}
+{"utc":"2026-10-05T22:59:17.076Z","tool":"cli","input":{"program":"simc","argv":["tests/probe2.hl"]},"blocked":false}
+{"utc":"2026-10-05T22:59:17.076Z","tool":"cli","input":{"program":"simc","argv":["tests/probe3.hl"]},"blocked":false}
+{"utc":"2026-10-05T22:59:17.076Z","tool":"cli","input":{"program":"simc","argv":["tests/probe4.hl"]},"blocked":false}
+{"utc":"2026-10-05T22:59:56.262Z","tool":"write","input":{"path":"tests/probe5.hl","content":"simc \"0.7.2\";\nuse crate::zzz_unknown_mod::foo;\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T22:59:56.262Z","tool":"write","input":{"path":"tests/probe6.hl","content":"simc \"0.7.2\";\nmod foo {\n    fn bar() {}\n}\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T22:59:56.263Z","tool":"write","input":{"path":"tests/probe7.hl","content":"simc \"0.7.2\";\nfn main() {\n    let h: u32 = 1;\n}\n"},"blocked":false}
+{"utc":"2026-10-05T22:59:56.263Z","tool":"write","input":{"path":"tests/probe8.hl","content":"simc \"0.7.2\";\nuse Context::foo;\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T23:00:11.233Z","tool":"cli","input":{"program":"simc","argv":["tests/probe5.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:00:11.234Z","tool":"cli","input":{"program":"simc","argv":["tests/probe6.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:00:11.234Z","tool":"cli","input":{"program":"simc","argv":["tests/probe7.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:00:11.234Z","tool":"cli","input":{"program":"simc","argv":["tests/probe8.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:00:36.222Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe5.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:00:36.223Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe6.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:00:36.223Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe8.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:02:08.001Z","tool":"write","input":{"path":"tests/p","content":"x"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.715Z","tool":"files","input":{"action":"remove","path":"tests/p"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.715Z","tool":"write","input":{"path":"tests/probe9.hl","content":"simc \"0.7.2\";\nfn main() {\n    let h: u32 = block.height;\n}\n"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.715Z","tool":"write","input":{"path":"tests/probe10.hl","content":"simc \"0.7.2\";\nfn main() {\n    let h: u32 = block::height;\n}\n"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.715Z","tool":"write","input":{"path":"tests/probe11.hl","content":"simc \"0.7.2\";\nuse math::add;\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.715Z","tool":"write","input":{"path":"tests/probe12.hl","content":"simc \"0.7.2\";\nuse crypto::foo;\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.715Z","tool":"write","input":{"path":"tests/probe13.hl","content":"simc \"0.7.2\";\nuse tx::foo;\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.715Z","tool":"write","input":{"path":"tests/probe14.hl","content":"simc \"0.7.2\";\nuse block::foo;\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T23:02:28.716Z","tool":"write","input":{"path":"tests/probe15.hl","content":"simc \"0.7.2\";\nuse hashlib::foo;\nfn main() {}\n"},"blocked":false}
+{"utc":"2026-10-05T23:02:43.510Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe9.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:02:43.510Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe10.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:02:43.510Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe11.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:02:43.511Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe12.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:02:43.511Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe13.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:02:43.511Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe14.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:02:43.511Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe15.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:03:41.026Z","tool":"write","input":{"path":"tests/probe16.hl","content":"simc \"0.7.2\";\nfn main() {\n    let h: u32 = blockHeight();\n}\n"},"blocked":false}
+{"utc":"2026-10-05T23:03:41.026Z","tool":"write","input":{"path":"tests/probe17.hl","content":"simc \"0.7.2\";\nfn main() {\n    let h: u32 = block_height();\n}\n"},"blocked":false}
+{"utc":"2026-10-05T23:03:56.593Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe16.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:03:56.593Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","tests/probe17.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:04:36.229Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate"],"stdout_file":"cli-output/keypair1.json"},"blocked":false}
+{"utc":"2026-10-05T23:04:36.229Z","tool":"cli","input":{"program":"hal-simplicity","argv":["-r","address","create"]},"blocked":false}
+{"utc":"2026-10-05T23:04:54.264Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","create","--pubkey","90e86f6e870739fbf43e70b4b537ab155c82077995f7d07ab4d210558b619dcf"]},"blocked":false}
+{"utc":"2026-10-05T23:05:32.818Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","info","JA=="]},"blocked":false}
+{"utc":"2026-10-05T23:06:09.535Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","create","[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":4294967295}]","[{\"address\":\"tex1p9jcvyzkdwdqtf49kta4xpc5g35xkfcexwfsl8v70w2gwttelncyshxjk56\",\"asset\":\"1\",\"amount\":\"100000000\"}]"]},"blocked":false}
+{"utc":"2026-10-05T23:06:36.453Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","create","[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":4294967295}]","[{\"address\":\"tex1p9jcvyzkdwdqtf49kta4xpc5g35xkfcexwfsl8v70w2gwttelncyshxjk56\",\"asset\":\"1\",\"amount\":100000000}]"]},"blocked":false}
+{"utc":"2026-10-05T23:06:36.453Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","create","[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":4294967295}]","[{\"address\":\"tex1p9jcvyzkdwdqtf49kta4xpc5g35xkfcexwfsl8v70w2gwttelncyshxjk56\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000001\",\"amount\":100000000}]"]},"blocked":false}
+{"utc":"2026-10-05T23:07:04.316Z","tool":"cli","input":{"program":"hal-simplicity","argv":["-v","simplicity","pset","run","cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE/////wABAwgAAMFv8oYjAAf8BHBzZXQCIAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQiUSAssMIKzXNAtNS2X2pg4oiNDWTjJnJh87PPcpDlrz+eCQA=","0","JA==",""]},"blocked":false}
+{"utc":"2026-10-05T23:07:47.822Z","tool":"cli","input":{"program":"hal-simplicity","argv":["address","inspect","tex1p9jcvyzkdwdqtf49kta4xpc5g35xkfcexwfsl8v70w2gwttelncyshxjk56"]},"blocked":false}
+{"utc":"2026-10-05T23:08:25.731Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","update-input","cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE/////wABAwgAAMFv8oYjAAf8BHBzZXQCIAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQiUSAssMIKzXNAtNS2X2pg4oiNDWTjJnJh87PPcpDlrz+eCQA=","0","--cmr","c40a10263f7436b4160acbef1c36fba4be4d95df181a968afeab5eac247adff7","--input-utxo","51202cb0c20acd7340b4d4b65f6a60e2888d0d64e3267261f3b3cf7290e5af3f9e09:0000000000000000000000000000000000000000000000000000000000000001:100000000"]},"blocked":false}
+{"utc":"2026-10-05T23:09:09.726Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","update-input","cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE/////wABAwgAAMFv8oYjAAf8BHBzZXQCIAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQiUSAssMIKzXNAtNS2X2pg4oiNDWTjJnJh87PPcpDlrz+eCQA=","0","--cmr","c40a10263f7436b4160acbef1c36fba4be4d95df181a968afeab5eac247adff7","--internal-key","50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0","--input-utxo","51202cb0c20acd7340b4d4b65f6a60e2888d0d64e3267261f3b3cf7290e5af3f9e09:0000000000000000000000000000000000000000000000000000000000000001:100000000"]},"blocked":false}
+{"utc":"2026-10-05T23:09:42.856Z","tool":"cli","input":{"program":"hal-simplicity","argv":["-v","simplicity","pset","run","cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABACOG8m/BAAAAIlEgLLDCCs1zQLTUtl9qYOKIjQ1k4yZyYfOzz3KQ5a8/ngkBBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE/////yIVvlCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIcQKECY/dDa0FgrL7xw2+6S+TZXfGBqWiv6rXqwket/3vgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggRMw4MR7H5d+3tXO684RJSW7NM061UJz+0bT9MNqN1BwAAQMIAADBb/KGIwAH/ARwc2V0AiABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEIlEgLLDCCs1zQLTUtl9qYOKIjQ1k4yZyYfOzz3KQ5a8/ngkA","0","JA==",""]},"blocked":false}
+{"utc":"2026-10-05T23:11:37.632Z","tool":"cli","input":{"program":"simc","argv":["-Z","imports","-Z","enums","tests/probe10.hl"]},"blocked":false}
+{"utc":"2026-10-05T23:12:52.668Z","tool":"write","input":{"path":"tests/probe18.hl","content":"simc \"0.7.2\";\nfn main() {\n    let h: u32 = block::zzz_what_is_this;\n}\n"},"blocked":false}
+{"utc":"2026-10-05T23:12:52.669Z","tool":"write","input":{"path":"tests/probe19.hl","content":"simc \"0.7.2\";\nfn main() {\n    let h: () = block::height;\n}\n"},"blocked":false}

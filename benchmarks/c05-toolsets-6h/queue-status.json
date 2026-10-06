@@ -4,8 +4,16 @@
   "conditions": [
     {
       "run": "c05-6h-hal-control",
+      "state": "awaiting_review",
+      "started_at": "2026-10-05T22:57:30.836590+00:00",
+      "runner_exit": 0,
+      "collector_exit": 0,
+      "ended_at": "2026-10-06T00:09:23.164002+00:00"
+    },
+    {
+      "run": "c05-6h-simplex-skill",
       "state": "running",
-      "started_at": "2026-10-05T22:57:30.836590+00:00"
+      "started_at": "2026-10-06T00:09:23.165260+00:00"
     }
   ]
 }

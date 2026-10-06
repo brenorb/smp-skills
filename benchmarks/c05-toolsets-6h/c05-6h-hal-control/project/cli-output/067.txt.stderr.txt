@@ -1,0 +1,6 @@
+Error: The 'enums' feature is not enabled.
+Enable it with: -Z enums
+   ,-[/Users/brenorb/code/codex/2026-10-05/c05-toolsets-c05-6h-hal-control/tests/probe10.hl:3:18]
+   |
+ 3 |     let h: u32 = block::height;
+---'

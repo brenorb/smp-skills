@@ -1,0 +1,5 @@
+use Context;
+
+fn main() {
+    let h = Context.blockHeight();
+}

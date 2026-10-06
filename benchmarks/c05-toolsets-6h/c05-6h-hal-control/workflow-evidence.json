@@ -1,0 +1,51 @@
+{
+  "projects": [],
+  "init": false,
+  "build": false,
+  "test": false,
+  "own_test_groups": 0,
+  "own_test_passed": 0,
+  "cargo_check": false,
+  "command_count": 53,
+  "final_response_present": false,
+  "final_stop_reason": "error",
+  "blocked_tools": [],
+  "tools_unchanged": true,
+  "simc_compile_successes": 3,
+  "hal_executions": [
+    {
+      "argv": [
+        "hal-simplicity",
+        "-v",
+        "simplicity",
+        "pset",
+        "run",
+        "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE/////wABAwgAAMFv8oYjAAf8BHBzZXQCIAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQiUSAssMIKzXNAtNS2X2pg4oiNDWTjJnJh87PPcpDlrz+eCQA=",
+        "0",
+        "JA==",
+        ""
+      ],
+      "exit_code": 0,
+      "success": null,
+      "error": "could not find Simplicity leaf in PSET taptree with CMR c40a10263f7436b4160acbef1c36fba4be4d95df181a968afeab5eac247adff7)",
+      "jets": 0
+    },
+    {
+      "argv": [
+        "hal-simplicity",
+        "-v",
+        "simplicity",
+        "pset",
+        "run",
+        "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABACOG8m/BAAAAIlEgLLDCCs1zQLTUtl9qYOKIjQ1k4yZyYfOzz3KQ5a8/ngkBBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE/////yIVvlCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIcQKECY/dDa0FgrL7xw2+6S+TZXfGBqWiv6rXqwket/3vgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggRMw4MR7H5d+3tXO684RJSW7NM061UJz+0bT9MNqN1BwAAQMIAADBb/KGIwAH/ARwc2V0AiABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEIlEgLLDCCs1zQLTUtl9qYOKIjQ1k4yZyYfOzz3KQ5a8/ngkA",
+        "0",
+        "JA==",
+        ""
+      ],
+      "exit_code": 0,
+      "success": true,
+      "error": null,
+      "jets": 0
+    }
+  ]
+}

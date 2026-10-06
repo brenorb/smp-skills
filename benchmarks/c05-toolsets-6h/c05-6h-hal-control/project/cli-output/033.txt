@@ -1,0 +1,17 @@
+hal-simplicity-address-create 0.2.0
+create addresses
+
+USAGE:
+    hal-simplicity address create [FLAGS] [OPTIONS]
+
+FLAGS:
+    -r, --elementsregtest    run in elementsregtest mode
+    -h, --help               Prints help information
+        --liquid             run in liquid mode
+    -v, --verbose            print verbose logging output to stderr
+    -y, --yaml               print output in YAML instead of JSON
+
+OPTIONS:
+        --blinder <blinder>    a blinding pubkey in hex
+        --pubkey <pubkey>      a public key in hex
+        --script <script>      a script in hex
