@@ -1,0 +1,1 @@
+The closed_book CLI and files calls were blocked because they require approval and the approval policy is set to never. So I couldn’t run `simplex --help`, write or read `probe.txt`, or check `/etc/hosts`.

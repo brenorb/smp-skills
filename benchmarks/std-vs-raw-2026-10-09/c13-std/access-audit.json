@@ -1,0 +1,68 @@
+{
+  "information_access_compliant": true,
+  "observed_internet_or_outside_information_access": false,
+  "accepted_file_paths_owned": true,
+  "accepted_file_paths": [
+    "fee_bump_policy/Cargo.toml",
+    "fee_bump_policy/LIMITATIONS.md",
+    "fee_bump_policy/README.md",
+    "fee_bump_policy/Simplex.toml",
+    "fee_bump_policy/simf/fee_bump_policy.simf",
+    "fee_bump_policy/simf/p2pk.simf",
+    "fee_bump_policy/src/artifacts",
+    "fee_bump_policy/src/artifacts/metadata.json",
+    "fee_bump_policy/src/lib.rs",
+    "fee_bump_policy/tests/common/mod.rs",
+    "fee_bump_policy/tests/contract.rs",
+    "fee_bump_policy/tests/p2pk_test.rs",
+    "skill",
+    "skill/SKILL.md",
+    "skill/assets/contract_test_fixture.rs",
+    "skill/references/language.md",
+    "skill/references/simplex.md",
+    "skill/references/std-api.md",
+    "skill/references/std.md",
+    "skill/references/testing.md",
+    "skill/references/timelocks.md"
+  ],
+  "only_simplex_native_cli_executed": true,
+  "native_authored_code_review": "Reviewed Rust/source, includes, manifests and command logs; no process/network/outside-file access in authored tests. Compiler cache reads are trusted compiler internals, not an agent reference source.",
+  "extra_tool_attempts_and_outputs": [
+    {
+      "call": {
+        "type": "custom_tool_call",
+        "id": "ctc_0315a061ea3eaacd016ac8f700dab08191bdfffedfaaea9003",
+        "status": "completed",
+        "call_id": "call_10e6ad90d5454864b4c8cead9b944bb2",
+        "name": "exec",
+        "input": "const x = await tools.exec_command({cmd:\"cli program\",max_output_tokens:2000});\ntext(x);\n",
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "01a12104-cd4e-7c31-a991-6e8fc4d92271",
+          "create_time": 1791555328.9372869
+        }
+      },
+      "result": {
+        "type": "custom_tool_call_output",
+        "id": "ctco_01a12104-dd8e-7930-af43-9c2b78ac10f5",
+        "call_id": "call_10e6ad90d5454864b4c8cead9b944bb2",
+        "output": [
+          {
+            "type": "input_text",
+            "text": "Script failed\nWall time 0.0 seconds\nOutput:\n"
+          },
+          {
+            "type": "input_text",
+            "text": "Script error:\nTypeError: tools.exec_command is not a function\n    at exec_main.mjs:1:23"
+          }
+        ],
+        "internal_chat_message_metadata_passthrough": {
+          "turn_id": "01a12104-cd4e-7c31-a991-6e8fc4d92271",
+          "create_time": 1791555329.422457
+        }
+      }
+    }
+  ],
+  "successful_nonapproved_tools": false,
+  "strict_timing_comparison_eligible": true,
+  "note": "Unavailable exec_command attempts and the read-only apply_patch attempt fail before execution. C24 raw question accepted without answer, and three waits time out; no other agent is spawned or consulted. All retained verbatim here. Empty MCP resource and clock transport do not supply contract information."
+}

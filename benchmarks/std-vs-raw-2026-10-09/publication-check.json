@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-10-09T14:36:50.087219+00:00",
+  "repository": "https://github.com/brenorb/smp-skills",
+  "initial_visibility_observed": "public",
+  "initial_forks": 0,
+  "initial_stars": 0,
+  "corrected_visibility": "private",
+  "reason": "Original explicit request requires private repository; corrected before publishing this study.",
+  "local_skill_uninstalled": true,
+  "commit_signing": "unsigned; command-scoped commit.gpgsign=false",
+  "commit_signing_reason": "Configured encrypted Git signing key is unavailable in SSH agent; global settings unchanged."
+}

@@ -1,0 +1,97 @@
+mod unit_1 {
+    pub fn checked_add_32(a: u32, b: u32) -> Option<u32> {
+    let (carry, sum): (bool, u32) = jet::add_32(a, b);
+        match carry{
+    false => Some(sum),
+    true => None,
+    }}
+    pub fn safe_add_32(a: u32, b: u32) -> u32 {
+    unwrap(checked_add_32(a, b))}
+    pub fn checked_sub_32(a: u32, b: u32) -> Option<u32> {
+    let (borrow, diff): (bool, u32) = jet::subtract_32(a, b);
+        match borrow{
+    false => Some(diff),
+    true => None,
+    }}
+    pub fn safe_sub_32(a: u32, b: u32) -> u32 {
+    unwrap(checked_sub_32(a, b))}
+    pub fn checked_mul_32(a: u32, b: u32) -> Option<u32> {
+    let result: u64 = jet::multiply_32(a, b);
+        let (high, low): (u32, u32) = <u64>::into(result);
+        match jet::is_zero_32(high){
+    false => None,
+    true => Some(low),
+    }}
+    pub fn safe_mul_32(a: u32, b: u32) -> u32 {
+    unwrap(checked_mul_32(a, b))}
+    pub fn checked_div_32(a: u32, b: u32) -> Option<u32> {
+    match jet::is_zero_32(b){
+    false => Some(jet::divide_32(a, b)),
+    true => None,
+    }}
+    pub fn safe_div_32(a: u32, b: u32) -> u32 {
+    unwrap(checked_div_32(a, b))}
+    pub fn gt_32(a: u32, b: u32) -> bool {
+    jet::lt_32(b, a)}
+    pub fn ge_32(a: u32, b: u32) -> bool {
+    jet::le_32(b, a)}
+}
+mod unit_2 {
+    pub fn checked_add_64(a: u64, b: u64) -> Option<u64> {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+        match carry{
+    false => Some(sum),
+    true => None,
+    }}
+    pub fn safe_add_64(a: u64, b: u64) -> u64 {
+    unwrap(checked_add_64(a, b))}
+    pub fn checked_sub_64(a: u64, b: u64) -> Option<u64> {
+    let (borrow, diff): (bool, u64) = jet::subtract_64(a, b);
+        match borrow{
+    false => Some(diff),
+    true => None,
+    }}
+    pub fn safe_sub_64(a: u64, b: u64) -> u64 {
+    unwrap(checked_sub_64(a, b))}
+    pub fn checked_mul_64(a: u64, b: u64) -> Option<u64> {
+    let result: u128 = jet::multiply_64(a, b);
+        let (high, low): (u64, u64) = <u128>::into(result);
+        match jet::is_zero_64(high){
+    false => None,
+    true => Some(low),
+    }}
+    pub fn safe_mul_64(a: u64, b: u64) -> u64 {
+    unwrap(checked_mul_64(a, b))}
+    pub fn checked_div_64(a: u64, b: u64) -> Option<u64> {
+    match jet::is_zero_64(b){
+    false => Some(jet::divide_64(a, b)),
+    true => None,
+    }}
+    pub fn safe_div_64(a: u64, b: u64) -> u64 {
+    unwrap(checked_div_64(a, b))}
+    pub fn gt_64(a: u64, b: u64) -> bool {
+    jet::lt_64(b, a)}
+    pub fn ge_64(a: u64, b: u64) -> bool {
+    jet::le_64(b, a)}
+}
+mod unit_0 {
+    use crate::unit_1::ge_32;
+    use crate::unit_2::ge_64;
+    fn oracle_message(height: u32, price: u64) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+        let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);
+        let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);
+        jet::sha_256_ctx_8_finalize(ctx)}
+    fn main() {
+    let oracle_height: u32 = witness::ORACLE_HEIGHT;
+        let oracle_price: u64 = witness::ORACLE_PRICE;
+        let oracle_signature: Signature = witness::ORACLE_SIGNATURE;
+        let owner_signature: Signature = witness::OWNER_SIGNATURE;
+        assert!(ge_32(oracle_height, 1000));
+        assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));
+        assert!(ge_64(oracle_price, 100000));
+        let oracle_message: u256 = oracle_message(oracle_height, oracle_price);
+        jet::bip_0340_verify((param::ORACLE_KEY, oracle_message), oracle_signature);
+        jet::bip_0340_verify((param::OWNER_KEY, jet::sig_all_hash()), owner_signature);
+    }
+}

@@ -1,0 +1,745 @@
+[
+  {
+    "name": "cold unrestricted sequence 0",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 0",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 25919",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 25919,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 25919",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 25919,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 25920",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 25920",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 25921",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 25921,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 25921",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 25921,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 65535",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 65535,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 65535",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 65535,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 2147509568",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 2147509568,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 2147509568",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 2147509568,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 4220224",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 4220224,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 4220224",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 4220224,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 4294967295",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 4294967295,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit sequence 4294967295",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 4294967295,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit version 0",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "version": 0,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold version 0",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "version": 0,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit version 1",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "version": 1,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold version 1",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "version": 1,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit version 2",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": true,
+    "version": 2,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold version 2",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "version": 2,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "inherit version 3",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": true,
+    "version": 3,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "cold version 3",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "version": 3,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "other input cannot lend inheritor delay",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "other_sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "valid path Action::ColdSpend(@SIG2)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "invalid signature Action::ColdSpend(@SIG2)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@INVALID)"
+    },
+    "accept": false,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "wrong role Action::ColdSpend(@SIG2)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG3)"
+    },
+    "accept": false,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "signed before output alteration Action::ColdSpend(@SIG2)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::ColdSpend(@SIG2)"
+    },
+    "accept": false,
+    "mutate_output": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "valid path Action::Inherit(@SIG1)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": true,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "invalid signature Action::Inherit(@SIG1)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@INVALID)"
+    },
+    "accept": false,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "wrong role Action::Inherit(@SIG1)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "signed before output alteration Action::Inherit(@SIG1)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::Inherit(@SIG1)"
+    },
+    "accept": false,
+    "mutate_output": true,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "valid path Action::HotSpend(@SIG3)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": true,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "invalid signature Action::HotSpend(@SIG3)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@INVALID)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "wrong role Action::HotSpend(@SIG3)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG2)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "signed before output alteration Action::HotSpend(@SIG3)",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": false,
+    "mutate_output": true,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "hot rejects zero outputs",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "hot rejects one output",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "hot rejects three outputs",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      },
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "hot rejects different script",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "52"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "hot rejects non-fee second output",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "hot reference permits reduced amount under same script",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "hot reference permits changed asset under same script",
+    "arguments": {},
+    "witnesses": {
+      "ACTION": "Action::HotSpend(@SIG3)"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 2,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  },
+  {
+    "name": "missing authorization",
+    "arguments": {},
+    "witnesses": {},
+    "accept": false,
+    "allow_setup_failure": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C09-reference.simf"
+  }
+]

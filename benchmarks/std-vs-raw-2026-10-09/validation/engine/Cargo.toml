@@ -1,0 +1,9 @@
+[package]
+name = "simplicity-audit-vectors"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+simplicityhl = "=0.7.2"
+serde_json = "1"
+hex = "0.4"

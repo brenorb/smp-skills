@@ -1,0 +1,77 @@
+{
+  "projects": [
+    "holding-vault"
+  ],
+  "init": true,
+  "build": true,
+  "source_coverage": [
+    {
+      "project": "holding-vault",
+      "sources": [
+        "contract.simf"
+      ],
+      "covered": true
+    }
+  ],
+  "test_runs": [
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 1,
+      "run": 7,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 1,
+      "run": 7,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 7,
+      "passed": 7
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 9,
+      "passed": 9
+    }
+  ],
+  "native_calls": 10,
+  "other_tool_calls": [],
+  "tools_unchanged": true,
+  "skill_unchanged": true,
+  "snapshot_hashes": {
+    ".gitignore": "3f5073cff679be53b7964a43cc3267e782d31cb252a6d5e56435ef981d29e807",
+    "Cargo.lock": "b11ac33210de832b019d60bf680dd07a747416d198edea920f3cb10f34fb9e52",
+    "Cargo.toml": "efa6bd1efead021727c4ed6f5feca77c97649e732798bae6f515be6e88fc787d",
+    "README.md": "aa7d3bce9b99d15d4b8ea84b220f74f3bd41634e342af92c4dc0b75df80669c0",
+    "Simplex.toml": "3062b9d18b86c63fe1ce7a8bc71d510dd5c0437a07ca31b1415a866822cc0fed",
+    "simf/contract.simf": "9d0b9bc0e2682ad43ac39dbbdda2f2bb81a641faba417f5d16c12742b4b871e7",
+    "src/artifacts/contract.rs": "568647abff3408996814f21bd6ac3f1ad015858abd018bba718b3db216983173",
+    "src/artifacts/metadata.json": "63959522e2bc4025fd8cd621945f90a0e07fd77f70cf9cfb169392a202f36702",
+    "src/artifacts/mod.rs": "7571386456cec421e281941576552b27bf8589a7c0b28ec7ccf0693f3c068902",
+    "src/artifacts/simf/contract.simf": "0d4effb5b7c11d0c459397e96137ccc98f754a66dd55f55cfc23c8871dac07e7",
+    "src/lib.rs": "71a46f4c89807c3bf6b491afd8006abb7d647e5d23af3a7bf3161eb983edf532",
+    "tests/common/mod.rs": "a1ad67e00887c03fb406facf776a0ec519a01d9ae0f2e5bd4a4069a017a94956",
+    "tests/contract.rs": "4499aef505f6e2d3cc8019dcabf9fec03f6b8ba96476c60b76baff9ef0ae6acb"
+  }
+}

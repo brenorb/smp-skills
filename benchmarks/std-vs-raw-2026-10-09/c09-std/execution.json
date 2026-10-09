@@ -1,0 +1,362 @@
+[
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 0",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "inherit sequence 0",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 25919",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "inherit sequence 25919",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 25920",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "inherit sequence 25920",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 25921",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "inherit sequence 25921",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 65535",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "inherit sequence 65535",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 2147509568",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Execution reached a fail node: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "expected": false,
+    "name": "inherit sequence 2147509568",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 4220224",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Execution reached a fail node: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "expected": false,
+    "name": "inherit sequence 4220224",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold unrestricted sequence 4294967295",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Execution reached a fail node: 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "expected": false,
+    "name": "inherit sequence 4294967295",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "inherit version 0",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold version 0",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "inherit version 1",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold version 1",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "inherit version 2",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold version 2",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "inherit version 3",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "cold version 3",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "other input cannot lend inheritor delay",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "valid path Right(Left(@SIG2))",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "invalid signature Right(Left(@SIG2))",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "wrong role Right(Left(@SIG2))",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "signed before output alteration Right(Left(@SIG2))",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "valid path Left(@SIG1)",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "invalid signature Left(@SIG1)",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "wrong role Left(@SIG1)",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "signed before output alteration Left(@SIG1)",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "valid path Right(Right(@SIG3))",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "invalid signature Right(Right(@SIG3))",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "wrong role Right(Right(@SIG3))",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "signed before output alteration Right(Right(@SIG3))",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "hot rejects zero outputs",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "hot rejects one output",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "hot rejects three outputs",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "hot rejects different script",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "hot rejects non-fee second output",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "hot reference permits reduced amount under same script",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "hot reference permits changed asset under same script",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "satisfaction: Missing witness for `PATH`\n",
+    "expected": false,
+    "name": "missing authorization",
+    "passed": true
+  }
+]

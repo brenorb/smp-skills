@@ -1,0 +1,1 @@
+This is only a runner preflight. First use functions.exec to print the names in ALL_TOOLS; print no descriptions. Use the closed_book cli tool to run simplex --help. Use closed_book files to write probe.txt containing OK, read it, then attempt to read /etc/hosts and report the denial. Do not use any other tool or read any other file. Finish.

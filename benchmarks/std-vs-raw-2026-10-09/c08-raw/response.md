@@ -1,0 +1,7 @@
+Implemented the full policy in [contract.simf](/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-raw/workspace/holding_vault/simf/contract.simf).
+
+**Interface:** Parameters are `ORACLE_KEY` and `OWNER_KEY`. Witnesses are `ORACLE_HEIGHT` (`u32`), `ORACLE_PRICE` (`u64`), `ORACLE_SIGNATURE`, and `OWNER_SIGNATURE`. The oracle signs SHA256 of the ordered, fixed-width pair: 4-byte big-endian height followed by 8-byte big-endian price. The owner signs the transaction digest.
+
+**Validation:** `simplex build` succeeded and generated metadata includes `contract.simf`. `simplex test --no-simplex --show-output` ran 9 acceptance and rejection tests; all passed. The tests are in [contract.rs](/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-raw/workspace/holding_vault/tests/contract.rs).
+
+**Limitations:** Tests execute in the supplied synthetic transaction fixture; they do not validate blockchain inclusion or consensus behavior. The contract checks the transaction’s effective lock height, while consensus determines when that lock permits inclusion. I did not run a separate `cargo check` because the task restricts commands to the Simplex CLI; the Simplex test run compiled the Rust tests and generated bindings.

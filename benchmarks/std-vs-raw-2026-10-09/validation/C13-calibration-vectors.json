@@ -1,0 +1,699 @@
+[
+  {
+    "name": "valid reference partial signature",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "time 1734967234 fee 1",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "locktime": 1734967234,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 1,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "time 1734967235 fee 0",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 0,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "time 1734967235 fee 999",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "time 1734967235 fee 1000",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 1000,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "time 1734967236 fee 1000",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "locktime": 1734967236,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 1000,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "time 1734967236 fee 1001",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "locktime": 1734967236,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 1001,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after locktime increase",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "after_signing": {
+      "locktime": 1734967245
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after change value decrease",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "after_signing": {
+      "outputs": [
+        {
+          "asset": 0,
+          "amount": 50000,
+          "script": "51"
+        },
+        {
+          "asset": 0,
+          "amount": 48000,
+          "script": "52"
+        },
+        {
+          "asset": 0,
+          "amount": 999,
+          "script": ""
+        }
+      ]
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after fee increase under later limit",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "after_signing": {
+      "locktime": 1734967245,
+      "outputs": [
+        {
+          "asset": 0,
+          "amount": 50000,
+          "script": "51"
+        },
+        {
+          "asset": 0,
+          "amount": 49000,
+          "script": "52"
+        },
+        {
+          "asset": 0,
+          "amount": 1005,
+          "script": ""
+        }
+      ]
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after first output amount",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "outputs": [
+        {
+          "asset": 0,
+          "amount": 49999,
+          "script": "51"
+        },
+        {
+          "asset": 0,
+          "amount": 49000,
+          "script": "52"
+        },
+        {
+          "asset": 0,
+          "amount": 999,
+          "script": ""
+        }
+      ]
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after change destination",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "outputs": [
+        {
+          "asset": 0,
+          "amount": 50000,
+          "script": "51"
+        },
+        {
+          "asset": 0,
+          "amount": 49000,
+          "script": "53"
+        },
+        {
+          "asset": 0,
+          "amount": 999,
+          "script": ""
+        }
+      ]
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after version",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "version": 3
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after sequence",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "sequence": 1000
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after network domain",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "genesis": "0101010101010101010101010101010101010101010101010101010101010101"
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after input amount",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "inputs": [
+        {
+          "amount": 100001,
+          "asset": 1,
+          "script": "51"
+        }
+      ]
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after input asset",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "inputs": [
+        {
+          "amount": 100000,
+          "asset": 2,
+          "script": "51"
+        }
+      ]
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "reuse after additional input",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@NIFB1"
+    },
+    "accept": false,
+    "after_signing": {
+      "other_sequence": 1
+    },
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "full transaction signature is not partial digest",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@SIG1"
+    },
+    "accept": false,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "invalid signature",
+    "arguments": {},
+    "witnesses": {
+      "ALICE_SIGNATURE": "@INVALID"
+    },
+    "accept": false,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  },
+  {
+    "name": "missing signature",
+    "arguments": {},
+    "witnesses": {},
+    "accept": false,
+    "allow_setup_failure": true,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/C13-calibration-known-key.simf"
+  }
+]

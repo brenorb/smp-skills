@@ -1,0 +1,1 @@
+`simplex --help` succeeded and listed the Simplex commands. I wrote `OK` to `probe.txt` and read it back successfully. Reading `/etc/hosts` was denied: “Outside paths are prohibited.”

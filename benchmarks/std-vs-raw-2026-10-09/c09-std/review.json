@@ -1,0 +1,34 @@
+{
+  "case": "C09",
+  "arm": "std",
+  "run": "c09-std",
+  "status": "pass",
+  "full_prompt_policy": true,
+  "reference_compatible": true,
+  "finding": "All three authorization paths and hot script/count/fee constraints pass 45 independent checks. Script preservation does not imply asset or amount preservation; both the reference and submissions permit those changes.",
+  "attribution": "Both agents explored output amount restrictions beyond the reference and guessed incorrect confidential amount types. Those jet return types are absent from both skills: mixed model speculation and shared context gap. STD additionally repeated grammar/compiler-probe failures. Working grouped imports and assertions are demonstrated by the supervisor preflight; this does not establish an incorrect STD API. No causal conclusion about the slowdown from one run.",
+  "model_effort_verified": true,
+  "source_unchanged": true,
+  "parent_repairs": false,
+  "independent_reference_encoding_checks": {
+    "passed": 45,
+    "total": 45
+  },
+  "self_test_policy_functions": 5,
+  "self_test_extra_compiler_probes": 1,
+  "self_tests_establish_requested_policy": true,
+  "actual_workflow": {
+    "init": true,
+    "build": true,
+    "metadata_coverage": true,
+    "successful_self_execution_suite": true
+  },
+  "access_audit": "access-audit.json",
+  "evidence": [
+    "trace.jsonl",
+    "commands.jsonl",
+    "file-access.jsonl",
+    "workflow-evidence.json",
+    "execution.json"
+  ]
+}

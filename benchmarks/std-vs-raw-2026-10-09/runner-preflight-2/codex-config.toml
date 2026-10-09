@@ -1,0 +1,29 @@
+model = "gpt-6-luna"
+model_reasoning_effort = "high"
+approval_policy = "never"
+web_search = "disabled"
+project_doc_max_bytes = 0
+[features]
+shell_tool = false
+unified_exec = false
+multi_agent = false
+apps = false
+plugins = false
+hooks = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+image_generation = false
+in_app_browser = false
+view_image = false
+goals = false
+memories = false
+skill_search = false
+skip_host_skill_discovery = true
+code_mode_host = true
+sleep_tool = false
+[mcp_servers.closed_book]
+command = "/opt/homebrew/bin/python3"
+args = ["/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/scripts/closed_book_mcp.py", "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/runner-preflight-2"]
+startup_timeout_sec = 20
+tool_timeout_sec = 200

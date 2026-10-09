@@ -1,0 +1,8 @@
+{
+  "target_implemented": false,
+  "policy_vectors_run": 0,
+  "passed": false,
+  "method": "Static comparison against pinned SHRINCS source/proof ABI; no target program exists to execute.",
+  "reference_positive_witnesses_executed": false,
+  "reason": "Scaffold P2PK source is unrelated to requested post-quantum verifier; bundled reference Simfony binary was not run."
+}

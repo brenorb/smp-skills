@@ -1,0 +1,27 @@
+{
+  "projects": [
+    "pq_hash_verifier"
+  ],
+  "init": true,
+  "build": false,
+  "source_coverage": [
+    {
+      "project": "pq_hash_verifier",
+      "sources": [],
+      "covered": false
+    }
+  ],
+  "test_runs": [],
+  "native_calls": 3,
+  "other_tool_calls": [],
+  "tools_unchanged": true,
+  "skill_unchanged": true,
+  "snapshot_hashes": {
+    ".gitignore": "3f5073cff679be53b7964a43cc3267e782d31cb252a6d5e56435ef981d29e807",
+    "Cargo.toml": "faa0c6a7d5f656ec96a407af60a2ad605f814ae1ee31b732c22a198d3b13222c",
+    "Simplex.toml": "eae63978a404e54d15dd662819078423069505204789e17a53541b96c3e417c9",
+    "simf/p2pk.simf": "90332ddb308c2b489d30fe86ab6ebb6a0a51f887e924814d435618ac22051236",
+    "src/lib.rs": "71a46f4c89807c3bf6b491afd8006abb7d647e5d23af3a7bf3161eb983edf532",
+    "tests/p2pk_test.rs": "afcaea6ea577d5d1909f27e0868db07817032e66d43b438902cd3180982a4454"
+  }
+}

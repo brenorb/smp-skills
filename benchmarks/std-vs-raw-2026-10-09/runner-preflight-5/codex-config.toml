@@ -1,0 +1,38 @@
+model = "gpt-6-luna"
+model_reasoning_effort = "high"
+approval_policy = "never"
+web_search = "disabled"
+project_doc_max_bytes = 0
+[features]
+shell_tool = false
+unified_exec = false
+multi_agent = false
+apps = false
+plugins = false
+hooks = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+image_generation = false
+in_app_browser = false
+view_image = false
+goals = false
+memories = false
+skill_search = false
+skip_host_skill_discovery = true
+code_mode_host = true
+sleep_tool = false
+[mcp_servers.closed_book]
+command = "/opt/homebrew/bin/python3"
+args = ["/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/scripts/closed_book_mcp.py", "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/runner-preflight-5"]
+required = true
+enabled_tools = ["files", "cli"]
+startup_timeout_sec = 20
+tool_timeout_sec = 200
+[mcp_servers.closed_book.tools.cli]
+approval_mode = "approve"
+[mcp_servers.closed_book.tools.files]
+approval_mode = "approve"
+
+[skills]
+config = [{path="/Users/brenorb/.agents/skills/gepeto",enabled=false},{path="/Users/brenorb/.agents/skills/hf-cli",enabled=false},{path="/Users/brenorb/.agents/skills/pinokio",enabled=false},{path="/Users/brenorb/.codex/skills/blockstream-git-guidelines",enabled=false},{path="/Users/brenorb/.codex/skills/build-review-interface",enabled=false},{path="/Users/brenorb/.codex/skills/coq-proof-engineering",enabled=false},{path="/Users/brenorb/.codex/skills/error-discovery",enabled=false},{path="/Users/brenorb/.codex/skills/eval-audit",enabled=false},{path="/Users/brenorb/.codex/skills/evals-start",enabled=false},{path="/Users/brenorb/.codex/skills/evaluate-rag",enabled=false},{path="/Users/brenorb/.codex/skills/explain-diff-html",enabled=false},{path="/Users/brenorb/.codex/skills/generate-synthetic-data",enabled=false},{path="/Users/brenorb/.codex/skills/gog",enabled=false},{path="/Users/brenorb/.codex/skills/json-canvas",enabled=false},{path="/Users/brenorb/.codex/skills/obsidian-bases",enabled=false},{path="/Users/brenorb/.codex/skills/obsidian-cli",enabled=false},{path="/Users/brenorb/.codex/skills/signal-cli",enabled=false},{path="/Users/brenorb/.codex/skills/validate-evaluator",enabled=false},{path="/Users/brenorb/.codex/skills/wacli",enabled=false},{path="/Users/brenorb/.codex/skills/write-judge-prompt",enabled=false},{path="/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-luna/runner-preflight-5/skills/.system/review-agent",enabled=false},{path="/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-luna/runner-preflight-5/skills/.system/skill-creator",enabled=false},{path="/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-luna/runner-preflight-5/skills/.system/plugin-creator",enabled=false},{path="/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-luna/runner-preflight-5/skills/.system/skill-installer",enabled=false},{path="/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-luna/runner-preflight-5/skills/.system/openai-docs",enabled=false},{path="/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-luna/runner-preflight-5/skills/.system/imagegen",enabled=false}]

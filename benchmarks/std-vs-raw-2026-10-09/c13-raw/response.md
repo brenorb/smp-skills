@@ -1,0 +1,9 @@
+## Status: incomplete
+
+I created a real Simplex project at [fee_bump_policy](/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/workspace/fee_bump_policy). Its current interface takes a `SIGNER: Pubkey` deployment argument and an `AUTHORIZATION: Signature` witness. The contract checks a BIP340 signature and the lock-time lower bound in [contract.simf](/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/workspace/fee_bump_policy/simf/contract.simf). The requested signer key is documented in the [project status](/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/workspace/fee_bump_policy/README.md).
+
+`simplex build` succeeded and generated metadata containing `contract.simf`. The offline execution suite passed all six tests: valid signatures at and above the threshold, rejection below it, rejection of an invalid signature, rejection after changing an output amount, and rejection with a final sequence.
+
+This is **not** the requested fee-bump policy. `sig_all_hash()` commits to the complete transaction digest; the changed-output test confirms an output amount change invalidates the signature. That conflicts with allowing lock time and change/fee amounts to change without another signature. The available references also provide no way to construct the requested selective signature digest or calculate the aggregate fee inequality across all inputs and outputs. The tests use a deterministic fixture key, not the requested signer’s private key.
+
+The project’s limitations are recorded in its README. It should not be deployed as the requested policy.

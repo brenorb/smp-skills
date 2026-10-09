@@ -1,0 +1,88 @@
+{
+  "projects": [
+    "fee_bump_policy"
+  ],
+  "init": true,
+  "build": true,
+  "source_coverage": [
+    {
+      "project": "fee_bump_policy",
+      "sources": [
+        "fee_bump_policy.simf"
+      ],
+      "covered": true
+    }
+  ],
+  "test_runs": [
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 1,
+      "run": 5,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 1,
+      "run": 5,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 1,
+      "run": 5,
+      "passed": 4
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 5,
+      "passed": 5
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 6,
+      "passed": 6
+    }
+  ],
+  "native_calls": 12,
+  "other_tool_calls": [],
+  "tools_unchanged": true,
+  "skill_unchanged": true,
+  "snapshot_hashes": {
+    ".gitignore": "3f5073cff679be53b7964a43cc3267e782d31cb252a6d5e56435ef981d29e807",
+    "Cargo.lock": "f206a0050031c22c4ea1559a881d9c4b3ba85cd268e600c3608358b832eb999f",
+    "Cargo.toml": "79cc4b3a08ca6afb40aba4a4eff0e60aaef668e245c4d41154b03135d9779ea2",
+    "LIMITATIONS.md": "a837636605c67eb1238e74ff62231bd30c4fd67f38b82de9b4789a865e31c8b7",
+    "README.md": "f6982e82535e975d09849140650423362c243f3a90ae5d16275f906764d64c42",
+    "Simplex.toml": "a05d13aae20e30aabfeadc1ddac3fa9679ae6916cb760c3299a42638320d8b40",
+    "simf/fee_bump_policy.simf": "c6191fa661e375c18509f3e507653c704873359fce56eb6feed8b134bf9be2c6",
+    "src/artifacts/fee_bump_policy.rs": "c9c0e23a680f7f09c7ca0b5a17d3159cb20380adfffdcd16280aa69199641c91",
+    "src/artifacts/metadata.json": "fe58639f3ece0d4bb68c0be7ef0f47f5bce742db8fd2323effaa63bd7b4d246c",
+    "src/artifacts/mod.rs": "a6981173fffcbcb0faba5846e8dfa15891dd05e9735dd962ec30be4db107be76",
+    "src/artifacts/simf/fee_bump_policy.simf": "b13697058637446140be7b9228c0e4c7a592826c8c452047aaa3caae41c3e751",
+    "src/lib.rs": "71a46f4c89807c3bf6b491afd8006abb7d647e5d23af3a7bf3161eb983edf532",
+    "tests/common/mod.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "tests/contract.rs": "1a031c93fad99052e074966887aed05f18a26cc64b198ebeefb3de3ac9c7869a"
+  }
+}

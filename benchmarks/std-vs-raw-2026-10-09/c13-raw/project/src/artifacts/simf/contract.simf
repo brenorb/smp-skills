@@ -1,0 +1,15 @@
+mod unit_0 {
+    fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+        jet::bip_0340_verify((pk, digest), sig);
+    }
+    fn main() {
+    let signer: Pubkey = param::SIGNER;
+        let authorization: Signature = witness::AUTHORIZATION;
+        verify_transaction(signer, authorization);
+        assert!(jet::le_32(1734967235, jet::tx_lock_time()));
+        match jet::eq_32(jet::current_sequence(), 0xffffffff){
+    false => (),
+    true => panic!(),
+    }}
+}

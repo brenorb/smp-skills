@@ -1,0 +1,7 @@
+Implemented the holding vault as a Simplex project in [holding-vault](</Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/workspace/holding-vault>).
+
+**Interface:** Deployment parameters are `ORACLE_KEY` and `OWNER_KEY` (x-only BIP340 public keys). Spend witnesses are `ORACLE_HEIGHT` (`u32`), `ORACLE_PRICE` (`u64`), `ORACLE_SIGNATURE`, and `OWNER_SIGNATURE`. The policy enforces height ≥ 1000, transaction lock height equal to the reported height, price ≥ 100000, a valid oracle signature, and a valid owner signature over the transaction. The oracle signs SHA-256 of `u32_be(height) || u64_be(price)`; this encoding is documented in the [README](</Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/workspace/holding-vault/README.md>).
+
+**Validation:** `simplex build` succeeded and generated metadata includes `contract.simf`. `simplex test --no-simplex --show-output` compiled the generated bindings and ran 9 execution tests: all passed. Cases cover threshold boundaries, mismatched lock height or signed pair, low reported height or price, invalid signatures, and a changed transaction.
+
+**Limitations:** The predicate checks the signed height claim and transaction locktime; it cannot observe current chain height. Consensus determines when the absolute lock permits inclusion. The keys remain deployment parameters because no key values were supplied, and tests use deterministic test-only keys.

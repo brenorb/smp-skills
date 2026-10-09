@@ -1,0 +1,7 @@
+{
+  "protocol_sha256": "6a8ccc22cc3ee75a381760a4c339077d44c4a0f74c4a1596047d3e6347886d7f",
+  "actual_manifest_limitation": "The service supplies question/wait tools despite multi_agent=false. c24-raw uses them without receiving outside information; strict timing comparison excludes it. See per-run access audits.",
+  "runner_preflight_overhead_excluded": true,
+  "frozen_skill_inputs_modified_during_runs": false,
+  "worker_sources_repaired_by_supervisor": false
+}

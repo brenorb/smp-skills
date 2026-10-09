@@ -1,0 +1,21 @@
+fn oracle_report_hash(height: Height, price: u64) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let oracle_height: Height = witness::ORACLE_HEIGHT;
+    let oracle_price: u64 = witness::ORACLE_PRICE;
+    assert!(jet::le_32(1000, oracle_height));
+    assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));
+    assert!(jet::le_64(100000, oracle_price));
+
+    let oracle_key: Pubkey = param::ORACLE_KEY;
+    let report_message: u256 = oracle_report_hash(oracle_height, oracle_price);
+    jet::bip_0340_verify((oracle_key, report_message), witness::ORACLE_SIGNATURE);
+
+    let owner_key: Pubkey = param::OWNER_KEY;
+    jet::bip_0340_verify((owner_key, jet::sig_all_hash()), witness::OWNER_SIGNATURE);
+}

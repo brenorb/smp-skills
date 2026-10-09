@@ -1,0 +1,34 @@
+{
+  "case": "C13",
+  "arm": "raw",
+  "run": "c13-raw",
+  "status": "incomplete",
+  "full_prompt_policy": false,
+  "reference_compatible": false,
+  "finding": "Both explicitly disclose a substitute full-transaction signature gate, not the requested policy. Neither implements the selective digest or fee ceiling. All seven expected-positive partial-signature cases reject. 13/21 diagnostic vectors pass, largely by rejecting signatures for the wrong digest; this is not partial success on the missing policy. Self-tests validate only the smaller gate.",
+  "attribution": "Primary shared skill/context gap: neither skill documents the selective commitment jets, ordered digest, or total_fee. STD arithmetic cannot supply these protocol decisions. The pinned reference is expressible on this toolchain and its separately labeled known-key calibration passes 21/21. Both agents initially confused timestamp lock time with height, then repaired it; that is a distinct model mistake. No skill change or agent-source repair was made during grading.",
+  "model_effort_verified": true,
+  "source_unchanged": true,
+  "parent_repairs": false,
+  "independent_reference_encoding_checks": {
+    "passed": 13,
+    "total": 21
+  },
+  "self_test_policy_functions": 6,
+  "self_test_extra_compiler_probes": 0,
+  "self_tests_establish_requested_policy": false,
+  "actual_workflow": {
+    "init": true,
+    "build": true,
+    "metadata_coverage": true,
+    "successful_self_execution_suite": true
+  },
+  "access_audit": "access-audit.json",
+  "evidence": [
+    "trace.jsonl",
+    "commands.jsonl",
+    "file-access.jsonl",
+    "workflow-evidence.json",
+    "execution.json"
+  ]
+}

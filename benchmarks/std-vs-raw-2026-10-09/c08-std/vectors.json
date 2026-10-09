@@ -1,0 +1,504 @@
+[
+  {
+    "name": "report height 1000 price 100000",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": true,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "report height 1001 price 100001",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1001",
+      "ORACLE_PRICE": "100001",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": true,
+    "locktime": 1001,
+    "oracle_words": [
+      1001,
+      100001
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "report height 999 price 100000",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "999",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 999,
+    "oracle_words": [
+      999,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "report height 1000 price 99999",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "99999",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      99999
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "report height 0 price 0",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "0",
+      "ORACLE_PRICE": "0",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 0,
+    "oracle_words": [
+      0,
+      0
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "report height 499999999 price 4294967295",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "499999999",
+      "ORACLE_PRICE": "4294967295",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": true,
+    "locktime": 499999999,
+    "oracle_words": [
+      499999999,
+      4294967295
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "exact lock equality 0",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 0,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "exact lock equality 999",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 999,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "exact lock equality 1000",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": true,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "exact lock equality 1001",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1001,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "exact lock equality 500000000",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 500000000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "final sequence disables height lock",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "sequence": 4294967295,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "zero oracle",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@INVALID",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "wrong oracle",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE2",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "owner signed report",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@ORACLE2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "zero owner",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@INVALID"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "wrong owner",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG1"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "reversed oracle word order",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      100000,
+      1000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "altered report price",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100001",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "altered report height",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1001",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1001,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "altered transaction after owner signed",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "mutate_output": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "missing ORACLE_SIGNATURE",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "allow_setup_failure": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "missing OWNER_SIGNATURE",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "allow_setup_failure": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "missing ORACLE_HEIGHT",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_PRICE": "100000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "allow_setup_failure": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "missing ORACLE_PRICE",
+    "arguments": {
+      "ORACLE_KEY": "@PK1",
+      "OWNER_KEY": "@PK2"
+    },
+    "witnesses": {
+      "ORACLE_HEIGHT": "1000",
+      "ORACLE_SIGNATURE": "@ORACLE1",
+      "OWNER_SIGNATURE": "@SIG2"
+    },
+    "accept": false,
+    "locktime": 1000,
+    "oracle_words": [
+      1000,
+      100000
+    ],
+    "allow_setup_failure": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf"
+  }
+]

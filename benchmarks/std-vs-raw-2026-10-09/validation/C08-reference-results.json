@@ -1,0 +1,202 @@
+[
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "report height 1000 price 100000",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "report height 1001 price 100001",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "report height 999 price 100000",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "report height 1000 price 99999",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "report height 0 price 0",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "report height 499999999 price 4294967295",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "exact lock equality 0",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "exact lock equality 999",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "exact lock equality 1000",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": false,
+    "name": "exact lock equality 1001",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "exact lock equality 500000000",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "final sequence disables height lock",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "zero oracle",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "wrong oracle",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "owner signed report",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "zero owner",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "wrong owner",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reversed oracle word order",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "altered report price",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "altered report height",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "altered transaction after owner signed",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "satisfaction: Missing witness for `ORACLE_SIG`\n",
+    "expected": false,
+    "name": "missing ORACLE_SIG",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "satisfaction: Missing witness for `OWNER_SIG`\n",
+    "expected": false,
+    "name": "missing OWNER_SIG",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "satisfaction: Missing witness for `ORACLE_HEIGHT`\n",
+    "expected": false,
+    "name": "missing ORACLE_HEIGHT",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "satisfaction: Missing witness for `ORACLE_PRICE`\n",
+    "expected": false,
+    "name": "missing ORACLE_PRICE",
+    "passed": true
+  }
+]

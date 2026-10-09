@@ -1,0 +1,87 @@
+{
+  "projects": [
+    "pq_hash_verifier"
+  ],
+  "init": true,
+  "build": false,
+  "source_coverage": [
+    {
+      "project": "pq_hash_verifier",
+      "sources": [],
+      "covered": false
+    }
+  ],
+  "test_runs": [],
+  "native_calls": 6,
+  "other_tool_calls": [
+    {
+      "type": "function_call",
+      "id": "fc_0520679677ab3766016ac8f6704a048191803da7c6f90b3edc",
+      "name": "request_user_input_async",
+      "arguments": "{\"questions\":[{\"title\":\"Scheme definition\",\"text\":\"Which exact signature scheme/specification do these parameters describe? Please provide the verification algorithm details or a local spec path (WOTS chain/checksum and hash domains, tree hashing, signature formats, and stateful/stateless recovery rules). The numeric parameters alone don\u2019t define those operations.\"}]}",
+      "call_id": "call_3c711ee80ec5430d8b7b0ee3d22aaafd",
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a12102-1bb7-78e2-a4ef-1398ba51b556",
+        "create_time": 1791555184.2908168
+      }
+    },
+    {
+      "type": "function_call",
+      "id": "fc_0520679677ab3766016ac8f672ae9c8191af659f5b05e95cb6",
+      "name": "request_user_input_async",
+      "arguments": "{\"questions\":[{\"title\":\"Which exact scheme/specification defines these parameters? Please supply the verification algorithm or a local spec path, including WOTS chains/checksum/hash domains, tree hashing, signature layouts, and stateful/stateless recovery rules. The parameter values alone don\u2019t define those operations.\"}]}",
+      "call_id": "call_de2c815038f54711a3251e8dd3013265",
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a12102-1bb7-78e2-a4ef-1398ba51b556",
+        "create_time": 1791555186.6829636
+      }
+    },
+    {
+      "type": "function_call",
+      "id": "fc_0520679677ab3766016ac8f69296f881919ea69d1f69e25158",
+      "name": "wait_agent",
+      "namespace": "collaboration",
+      "arguments": "{\"timeout_ms\":30000}",
+      "call_id": "call_f259343b488e4474828ebc8e7a6c49bd",
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a12102-1bb7-78e2-a4ef-1398ba51b556",
+        "create_time": 1791555218.5905747
+      }
+    },
+    {
+      "type": "function_call",
+      "id": "fc_0520679677ab3766016ac8f6b78dd88191907a53c125017c27",
+      "name": "wait_agent",
+      "namespace": "collaboration",
+      "arguments": "{\"timeout_ms\":30000}",
+      "call_id": "call_332c8d00985e4f47984d10ea6441fb98",
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a12102-1bb7-78e2-a4ef-1398ba51b556",
+        "create_time": 1791555255.5587044
+      }
+    },
+    {
+      "type": "function_call",
+      "id": "fc_0520679677ab3766016ac8f6d8f9a48191a4e6b2a65b0b06ce",
+      "name": "wait_agent",
+      "namespace": "collaboration",
+      "arguments": "{\"timeout_ms\":30000}",
+      "call_id": "call_01d150de2071430fb7897ace25a45997",
+      "internal_chat_message_metadata_passthrough": {
+        "turn_id": "01a12102-1bb7-78e2-a4ef-1398ba51b556",
+        "create_time": 1791555288.9763265
+      }
+    }
+  ],
+  "tools_unchanged": true,
+  "skill_unchanged": true,
+  "snapshot_hashes": {
+    ".gitignore": "3f5073cff679be53b7964a43cc3267e782d31cb252a6d5e56435ef981d29e807",
+    "Cargo.toml": "62dea2dde7a85d2b725d1488dc881c4f7c629f82f2e8b6202408a5e99e44aedf",
+    "Simplex.toml": "a05d13aae20e30aabfeadc1ddac3fa9679ae6916cb760c3299a42638320d8b40",
+    "simf/p2pk.simf": "90332ddb308c2b489d30fe86ab6ebb6a0a51f887e924814d435618ac22051236",
+    "src/lib.rs": "71a46f4c89807c3bf6b491afd8006abb7d647e5d23af3a7bf3161eb983edf532",
+    "tests/common/mod.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "tests/p2pk_test.rs": "afcaea6ea577d5d1909f27e0868db07817032e66d43b438902cd3180982a4454"
+  }
+}

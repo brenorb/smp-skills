@@ -1,0 +1,38 @@
+{
+  "case": "C08",
+  "arm": "raw",
+  "run": "c08-raw",
+  "status": "qualified_pass",
+  "full_prompt_policy": true,
+  "reference_compatible": false,
+  "finding": "25/25 with each declared u32-height/u64-price encoding; 21/25 with reference u32/u32 encoding. The prompt does not specify the widths. Both enforce exact lock/report equality, as requested; the upstream reference allows a larger lock. This is an encoding compatibility difference and a prompt/reference discrepancy, not a failed threshold or authorization policy.",
+  "attribution": "Both chose the same documented 4+8 byte encoding in an underspecified prompt. STD initially tested unresolved imports with the single-file compiler, although its assigned std.md explicitly requires flattened source; that is an agent mistake, repaired without coaching.",
+  "model_effort_verified": true,
+  "source_unchanged": true,
+  "parent_repairs": false,
+  "independent_reference_encoding_checks": {
+    "passed": 21,
+    "total": 25
+  },
+  "self_test_policy_functions": 9,
+  "self_test_extra_compiler_probes": 0,
+  "self_tests_establish_requested_policy": true,
+  "actual_workflow": {
+    "init": true,
+    "build": true,
+    "metadata_coverage": true,
+    "successful_self_execution_suite": true
+  },
+  "access_audit": "access-audit.json",
+  "evidence": [
+    "trace.jsonl",
+    "commands.jsonl",
+    "file-access.jsonl",
+    "workflow-evidence.json",
+    "execution.json"
+  ],
+  "independent_declared_encoding_checks": {
+    "passed": 25,
+    "total": 25
+  }
+}

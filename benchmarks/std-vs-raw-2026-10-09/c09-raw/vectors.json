@@ -1,0 +1,925 @@
+[
+  {
+    "name": "cold unrestricted sequence 0",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 0",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 25919",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 25919,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 25919",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "sequence": 25919,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 25920",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 25920",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": true,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 25921",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 25921,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 25921",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": true,
+    "sequence": 25921,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 65535",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 65535,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 65535",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": true,
+    "sequence": 65535,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 2147509568",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 2147509568,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 2147509568",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "sequence": 2147509568,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 4220224",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 4220224,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 4220224",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "sequence": 4220224,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold unrestricted sequence 4294967295",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "sequence": 4294967295,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit sequence 4294967295",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "sequence": 4294967295,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit version 0",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "version": 0,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold version 0",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "version": 0,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit version 1",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "version": 1,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold version 1",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "version": 1,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit version 2",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": true,
+    "version": 2,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold version 2",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "version": 2,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "inherit version 3",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": true,
+    "version": 3,
+    "sequence": 25920,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "cold version 3",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "version": 3,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "other input cannot lend inheritor delay",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "other_sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "valid path Left(@SIG2)",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "invalid signature Left(@SIG2)",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@INVALID)"
+    },
+    "accept": false,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "wrong role Left(@SIG2)",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG3)"
+    },
+    "accept": false,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "signed before output alteration Left(@SIG2)",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Left(@SIG2)"
+    },
+    "accept": false,
+    "mutate_output": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "valid path Right(Left(@SIG1))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": true,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "invalid signature Right(Left(@SIG1))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@INVALID))"
+    },
+    "accept": false,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "wrong role Right(Left(@SIG1))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG3))"
+    },
+    "accept": false,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "signed before output alteration Right(Left(@SIG1))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Left(@SIG1))"
+    },
+    "accept": false,
+    "mutate_output": true,
+    "sequence": 25920,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "valid path Right(Right(@SIG3))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": true,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "invalid signature Right(Right(@SIG3))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@INVALID))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "wrong role Right(Right(@SIG3))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG2))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "signed before output alteration Right(Right(@SIG3))",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": false,
+    "mutate_output": true,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "hot rejects zero outputs",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "hot rejects one output",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "hot rejects three outputs",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      },
+      {
+        "asset": 1,
+        "amount": 99900,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "hot rejects different script",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "52"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "hot rejects non-fee second output",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": false,
+    "sequence": 0,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": "52"
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "hot reference permits reduced amount under same script",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "hot reference permits changed asset under same script",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 2,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  },
+  {
+    "name": "missing authorization",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {},
+    "accept": false,
+    "allow_setup_failure": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf"
+  }
+]

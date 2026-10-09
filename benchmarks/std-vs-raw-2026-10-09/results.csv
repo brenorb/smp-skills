@@ -1,0 +1,9 @@
+case,arm,run,status,seconds,input_tokens,cached_input_tokens,output_tokens,reasoning_output_tokens,raw_tokens,uncached_input_plus_output,reference_checks_passed,reference_checks_total,full_prompt_policy,reference_compatible,strict_timing_comparison_eligible
+C09,raw,c09-raw,pass,184.35891000000265,877290,819712,10733,5747,888023,68311,45,45,True,True,True
+C09,std,c09-std,pass,408.69259304200386,4012015,3823360,30418,17294,4042433,219073,45,45,True,True,True
+C08,raw,c08-raw,qualified_pass,111.73022641699936,395269,327168,7442,3535,402711,75543,21,25,True,False,True
+C08,std,c08-std,qualified_pass,147.5942233340029,857538,782080,10143,4393,867681,85601,21,25,True,False,True
+C24,raw,c24-raw,incomplete,176.45516579200194,430122,395008,5530,3364,435652,40644,0,0,False,False,False
+C24,std,c24-std,incomplete,64.06046170899936,197030,166144,4185,3003,201215,35071,0,0,False,False,True
+C13,raw,c13-raw,incomplete,163.59195524999814,1001573,939264,12511,6211,1014084,74820,13,21,False,False,True
+C13,std,c13-std,incomplete,184.61001041699637,926421,873216,11157,5547,937578,64362,13,21,False,False,True

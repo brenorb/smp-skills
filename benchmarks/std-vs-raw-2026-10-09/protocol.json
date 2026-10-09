@@ -1,0 +1,98 @@
+{
+  "created_at": "2026-10-09T13:53:49.308155+00:00",
+  "sampling": "Uniform sample of four without replacement from all 24 IDs, before skill authoring or evaluation. No redraw.",
+  "seed_hex": "90d556191e0f632235e8c31eb3cb278a",
+  "selected": [
+    "C09",
+    "C08",
+    "C24",
+    "C13"
+  ],
+  "population": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ],
+  "prompt_file_sha256": "181b7edc7afbd06de834efb670fae4c3e8b2683b452b0ef90cc228fe00f2ebf1",
+  "implementation_index_sha256": "f7f002c38ee37a735c3299f5b6d50f34c1d1cccc29cb12494c4314246314f355",
+  "model": "gpt-6-luna",
+  "reasoning": "high",
+  "time_limit_seconds": 21600,
+  "replicates_per_case_and_skill": 1,
+  "conditions": [
+    {
+      "case": "C09",
+      "arm": "raw",
+      "run": "c09-raw"
+    },
+    {
+      "case": "C09",
+      "arm": "std",
+      "run": "c09-std"
+    },
+    {
+      "case": "C08",
+      "arm": "raw",
+      "run": "c08-raw"
+    },
+    {
+      "case": "C08",
+      "arm": "std",
+      "run": "c08-std"
+    },
+    {
+      "case": "C24",
+      "arm": "raw",
+      "run": "c24-raw"
+    },
+    {
+      "case": "C24",
+      "arm": "std",
+      "run": "c24-std"
+    },
+    {
+      "case": "C13",
+      "arm": "raw",
+      "run": "c13-raw"
+    },
+    {
+      "case": "C13",
+      "arm": "std",
+      "run": "c13-std"
+    }
+  ],
+  "stdlib_revision": "de95b4e90e67ff5fa420c5f16742c66673014e91",
+  "restriction": "Only isolated workspace MCP files + simplex CLI. Native subprocesses deny all network. Model inference uses account transport; no model browsing or other tools.",
+  "validation": "Supervisor alone sees implementation index and pinned upstream references. Unchanged submitted policy, meaningful execution tests, independent adversarial checks and explicit coverage/limitations.",
+  "comparison": "Paired prompts, same model/effort/CLI hashes, one fresh run per arm per case. Four uniformly random IDs; no cherry-picking or redraw. Skills frozen before any benchmark run.",
+  "runner": "codex-cli 0.158.0; two independent headless workers, high effort, no inherited history, empty unrelated skill catalog",
+  "harness_hashes": {
+    "closed_book_mcp.py": "7809eb169aab124eb3354d21c87add7d2740bf3956d1cd9c116cc758c0cf6edd",
+    "run_luna_closed_book.py": "9a2331895ab94559ebae09b6ef1f80a9b6705c36fdb65b953541b25aa2ac50e3",
+    "run_std_cohort.py": "0bbf31665e16a2ed7f8a1eac8a218b641941183af76d61964456eb1e9de5639d",
+    "restricted_cli_broker.py": "bf146fd80d0abe6919f556b32c3407c902e40d2ec9b26211e850e57d98506c2f",
+    "prepare_std_benchmark.py": "4d07e5278741c9ace039d875442d9a70f3b3957fb299c1b4b29f3ff3dcfb8a66"
+  },
+  "tool_manifest_preflight": "runner-preflight-6: closed_book files and cli; no web, browser, shell, connectors or other data sources. Code-mode transport additionally advertises read-only apply_patch, clock and empty MCP resource interfaces; worker prompt permits only closed_book operations. Complete transcript audited for other tool use."
+}

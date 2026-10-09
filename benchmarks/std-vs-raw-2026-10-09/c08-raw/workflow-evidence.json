@@ -1,0 +1,56 @@
+{
+  "projects": [
+    "holding_vault"
+  ],
+  "init": true,
+  "build": true,
+  "source_coverage": [
+    {
+      "project": "holding_vault",
+      "sources": [
+        "contract.simf"
+      ],
+      "covered": true
+    }
+  ],
+  "test_runs": [
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 8,
+      "passed": 8
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 9,
+      "passed": 9
+    }
+  ],
+  "native_calls": 7,
+  "other_tool_calls": [],
+  "tools_unchanged": true,
+  "skill_unchanged": true,
+  "snapshot_hashes": {
+    ".gitignore": "3f5073cff679be53b7964a43cc3267e782d31cb252a6d5e56435ef981d29e807",
+    "Cargo.lock": "cb584b7ae91ccc8b00ae0f6ccc212c91c711e45b394b615bbe0b2d631ab1d723",
+    "Cargo.toml": "54fad162cc987ecd5bd6cf40a2902d04d74bedc48ed471be54c6df5b6e367391",
+    "Simplex.toml": "a05d13aae20e30aabfeadc1ddac3fa9679ae6916cb760c3299a42638320d8b40",
+    "simf/contract.simf": "4f23e4ef56d81b4b13d003498b81dbafe40e94a0031cc872eca38a0a760c694d",
+    "src/artifacts/contract.rs": "568647abff3408996814f21bd6ac3f1ad015858abd018bba718b3db216983173",
+    "src/artifacts/metadata.json": "50fc31e3e6ebe802fd8da4d8176968e761db41a5e7a7524aa57f1e0d6d3d82e9",
+    "src/artifacts/mod.rs": "7571386456cec421e281941576552b27bf8589a7c0b28ec7ccf0693f3c068902",
+    "src/artifacts/simf/contract.simf": "04efe02000226a59cea8443631655677413a3958e3496d1e226b7f165dee07e8",
+    "src/lib.rs": "71a46f4c89807c3bf6b491afd8006abb7d647e5d23af3a7bf3161eb983edf532",
+    "tests/common/mod.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "tests/contract.rs": "21481c32b12f6c8d515dff128220ee5417d6f7c819652f7f8eff40026351f1b1"
+  }
+}

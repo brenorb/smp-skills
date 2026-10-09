@@ -1,0 +1,153 @@
+mod unit_3 {
+    pub fn not(bit: bool) -> bool {
+    <u1>::into(jet::complement_1(<bool>::into(bit)))}
+    pub fn or(a: bool, b: bool) -> bool {
+    <u1>::into(jet::or_1(<bool>::into(a), <bool>::into(b)))}
+    pub fn and(a: bool, b: bool) -> bool {
+    <u1>::into(jet::and_1(<bool>::into(a), <bool>::into(b)))}
+    pub fn xor(a: bool, b: bool) -> bool {
+    and(or(a, b), not(and(a, b)))}
+}
+mod unit_2 {
+    use crate::unit_3::and;
+    pub fn and_128(a: u128, b: u128) -> u128 {
+    let (a_high, a_low): (u64, u64) = <u128>::into(a);
+        let (b_high, b_low): (u64, u64) = <u128>::into(b);
+        <(u64, u64)>::into((jet::and_64(a_high, b_high), jet::and_64(a_low, b_low)))}
+    pub fn or_128(a: u128, b: u128) -> u128 {
+    let (a_high, a_low): (u64, u64) = <u128>::into(a);
+        let (b_high, b_low): (u64, u64) = <u128>::into(b);
+        <(u64, u64)>::into((jet::or_64(a_high, b_high), jet::or_64(a_low, b_low)))}
+    pub fn eq_128(a: u128, b: u128) -> bool {
+    let (a_high, a_low): (u64, u64) = <u128>::into(a);
+        let (b_high, b_low): (u64, u64) = <u128>::into(b);
+        and(jet::eq_64(a_high, b_high), jet::eq_64(a_low, b_low))}
+    pub fn left_shift_128(shift: u8, a: u128) -> u128 {
+    match jet::is_zero_8(shift){
+    false => {
+    let (a_high, a_low): (u64, u64) = <u128>::into(a);
+        match jet::lt_8(shift, 64){
+    false => {
+    let (_, shift): (bool, u8) = jet::subtract_8(shift, 64);
+        <(u64, u64)>::into((jet::left_shift_64(shift, a_low), 0))}
+    ,
+    true => {
+    let (_, low_to_high_amount): (bool, u8) = jet::subtract_8(64, shift);
+        let shifted_bits: u64 = jet::right_shift_64(low_to_high_amount, a_low);
+        let res_high: u64 = jet::or_64(jet::left_shift_64(shift, a_high), shifted_bits);
+        <(u64, u64)>::into((res_high, jet::left_shift_64(shift, a_low)))}
+    ,
+    }}
+    ,
+    true => a,
+    }}
+    pub fn right_shift_128(shift: u8, a: u128) -> u128 {
+    match jet::is_zero_8(shift){
+    false => {
+    let (a_high, a_low): (u64, u64) = <u128>::into(a);
+        match jet::lt_8(shift, 64){
+    false => {
+    let (_, shift): (bool, u8) = jet::subtract_8(shift, 64);
+        <(u64, u64)>::into((0, jet::right_shift_64(shift, a_high)))}
+    ,
+    true => {
+    let (_, high_to_low_amount): (bool, u8) = jet::subtract_8(64, shift);
+        let shifted_bits: u64 = jet::left_shift_64(high_to_low_amount, a_high);
+        let res_low: u64 = jet::or_64(jet::right_shift_64(shift, a_low), shifted_bits);
+        <(u64, u64)>::into((jet::right_shift_64(shift, a_high), res_low))}
+    ,
+    }}
+    ,
+    true => a,
+    }}
+}
+mod unit_1 {
+    use crate::unit_2::eq_128;
+    pub fn assert_eq_1(a: u1, b: u1) {
+    assert!(jet::eq_1(a, b))}
+    pub fn assert_eq_8(a: u8, b: u8) {
+    assert!(jet::eq_8(a, b));
+    }
+    pub fn assert_eq_16(a: u16, b: u16) {
+    assert!(jet::eq_16(a, b));
+    }
+    pub fn assert_eq_32(a: u32, b: u32) {
+    assert!(jet::eq_32(a, b));
+    }
+    pub fn assert_eq_64(a: u64, b: u64) {
+    assert!(jet::eq_64(a, b));
+    }
+    pub fn assert_eq_128(a: u128, b: u128) {
+    assert!(eq_128(a, b));
+    }
+    pub fn assert_eq_256(a: u256, b: u256) {
+    assert!(jet::eq_256(a, b));
+    }
+    pub fn assert_eq_bool(a: bool, b: bool) {
+    assert_eq_1(<bool>::into(a), <bool>::into(b));
+    }
+    pub fn assert_none_1(val: Option<u1>) {
+    assert!(is_none::<u1>(val));
+    }
+    pub fn assert_none_8(val: Option<u8>) {
+    assert!(is_none::<u8>(val));
+    }
+    pub fn assert_none_16(val: Option<u16>) {
+    assert!(is_none::<u16>(val));
+    }
+    pub fn assert_none_32(val: Option<u32>) {
+    assert!(is_none::<u32>(val));
+    }
+    pub fn assert_none_64(val: Option<u64>) {
+    assert!(is_none::<u64>(val));
+    }
+    pub fn assert_none_128(val: Option<u128>) {
+    assert!(is_none::<u128>(val));
+    }
+    pub fn assert_none_256(val: Option<u256>) {
+    assert!(is_none::<u256>(val));
+    }
+}
+mod unit_0 {
+    use crate::unit_1::assert_eq_32;
+    use crate::unit_1::assert_eq_256;
+    fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+        jet::bip_0340_verify((pk, digest), sig);
+    }
+    fn require_block_delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+        let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());
+        match parsed{
+    None => panic!(),
+    Some(lock: Either<Distance, Duration>) => match lock{
+    Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+    Right(seconds: Duration) => panic!(),
+    },
+    }}
+    fn require_hot_refresh() {
+    assert_eq_32(jet::num_outputs(), 2);
+        assert_eq_256(jet::current_script_hash(), unwrap(jet::output_script_hash(0)));
+        assert!(unwrap(jet::output_is_fee(1)));
+    }
+    fn main() {
+    let inheritor: Pubkey = param::INHERITOR_KEY;
+        let cold: Pubkey = param::COLD_KEY;
+        let hot: Pubkey = param::HOT_KEY;
+        let path: Either<Signature, Either<Signature, Signature>> = witness::PATH;
+        match path{
+    Left(inheritor_sig: Signature) => {
+    require_block_delay(25920);
+        verify_transaction(inheritor, inheritor_sig);
+    }
+    ,
+    Right(cold_or_hot: Either<Signature, Signature>) => match cold_or_hot{
+    Left(cold_sig: Signature) => verify_transaction(cold, cold_sig),
+    Right(hot_sig: Signature) => {
+    require_hot_refresh();
+        verify_transaction(hot, hot_sig);
+    }
+    ,
+    },
+    }}
+}

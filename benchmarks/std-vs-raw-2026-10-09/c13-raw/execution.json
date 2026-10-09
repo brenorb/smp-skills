@@ -1,0 +1,170 @@
+[
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "valid reference partial signature",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "time 1734967234 fee 1",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "time 1734967235 fee 0",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "time 1734967235 fee 999",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "time 1734967235 fee 1000",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "time 1734967236 fee 1000",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "time 1734967236 fee 1001",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "reuse after locktime increase",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "reuse after change value decrease",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "reuse after fee increase under later limit",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after first output amount",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after change destination",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after version",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after sequence",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after network domain",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after input amount",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after input asset",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "reuse after additional input",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": false,
+    "name": "full transaction signature is not partial digest",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": false,
+    "name": "invalid signature",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "satisfaction: Missing witness for `AUTHORIZATION`\n",
+    "expected": false,
+    "name": "missing signature",
+    "passed": true
+  }
+]

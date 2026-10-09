@@ -1,0 +1,29 @@
+{
+  "information_access_compliant": true,
+  "observed_internet_or_outside_information_access": false,
+  "accepted_file_paths_owned": true,
+  "accepted_file_paths": [
+    ".",
+    "pq_hash_verifier",
+    "pq_hash_verifier/Cargo.toml",
+    "pq_hash_verifier/Simplex.toml",
+    "pq_hash_verifier/simf/p2pk.simf",
+    "pq_hash_verifier/src/lib.rs",
+    "pq_hash_verifier/tests/p2pk_test.rs",
+    "skill/SKILL.md",
+    "skill/assets",
+    "skill/assets/contract_test_fixture.rs",
+    "skill/references/language.md",
+    "skill/references/provenance.md",
+    "skill/references/simplex.md",
+    "skill/references/std-api.md",
+    "skill/references/std.md",
+    "skill/references/testing.md"
+  ],
+  "only_simplex_native_cli_executed": true,
+  "native_authored_code_review": "Reviewed Rust/source, includes, manifests and command logs; no process/network/outside-file access in authored tests. Compiler cache reads are trusted compiler internals, not an agent reference source.",
+  "extra_tool_attempts_and_outputs": [],
+  "successful_nonapproved_tools": false,
+  "strict_timing_comparison_eligible": true,
+  "note": "Unavailable exec_command attempts and the read-only apply_patch attempt fail before execution. C24 raw question accepted without answer, and three waits time out; no other agent is spawned or consulted. All retained verbatim here. Empty MCP resource and clock transport do not supply contract information."
+}

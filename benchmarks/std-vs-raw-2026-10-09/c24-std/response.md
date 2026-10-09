@@ -1,0 +1,5 @@
+**Incomplete.** `simplex init pq_hash_verifier` created a project scaffold at [pq_hash_verifier](/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c24-std/workspace/pq_hash_verifier). It still contains Simplex’s sample BIP340 contract and dummy test; it is **not** the requested verifier. I did not compile or run tests.
+
+The supplied parameter values do not specify the Winternitz chain and checksum rules, hash domains and encodings, tree-node construction, or the state and recovery formats. Those details are necessary to implement and test matching acceptance and rejection behavior without inventing a different scheme. The assigned skill and bundled resources don’t supply them, and your source restrictions rule out consulting other references.
+
+I stopped before presenting a stub or smaller policy as the requested contract. The implementation and validation remain incomplete.

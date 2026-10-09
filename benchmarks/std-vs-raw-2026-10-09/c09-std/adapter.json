@@ -1,0 +1,11 @@
+{
+  "arguments": {
+    "INHERITOR_KEY": "@PK1",
+    "COLD_KEY": "@PK2",
+    "HOT_KEY": "@PK3"
+  },
+  "spend": "PATH",
+  "cold": "Right(Left(@SIG2))",
+  "inherit": "Left(@SIG1)",
+  "hot": "Right(Right(@SIG3))"
+}

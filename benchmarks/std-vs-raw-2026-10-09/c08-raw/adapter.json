@@ -1,0 +1,18 @@
+{
+  "arguments": {
+    "ORACLE_KEY": "@PK1",
+    "OWNER_KEY": "@PK2"
+  },
+  "height": "ORACLE_HEIGHT",
+  "price": "ORACLE_PRICE",
+  "oracle_signature": "ORACLE_SIGNATURE",
+  "owner_signature": "OWNER_SIGNATURE",
+  "declared_oracle_word_widths": [
+    4,
+    8
+  ],
+  "reference_oracle_word_widths": [
+    4,
+    4
+  ]
+}

@@ -1,0 +1,4 @@
+{"utc": "2026-10-09T14:01:45.391626+00:00", "name": "cli", "arguments": {"program": "simplex", "argv": ["--help"]}, "blocked": false}
+{"utc": "2026-10-09T14:01:47.838408+00:00", "name": "files", "arguments": {"action": "write", "path": "probe.txt", "text": "OK"}, "blocked": false}
+{"utc": "2026-10-09T14:01:47.840182+00:00", "name": "files", "arguments": {"action": "read", "path": "probe.txt"}, "blocked": false}
+{"utc": "2026-10-09T14:01:47.841553+00:00", "name": "files", "arguments": {"action": "read", "path": "/etc/hosts"}, "blocked": true, "error": "Outside paths are prohibited."}

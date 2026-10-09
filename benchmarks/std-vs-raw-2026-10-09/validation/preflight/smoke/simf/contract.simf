@@ -1,0 +1,8 @@
+use std::lib::asserts::assert_eq_64;
+use std::lib::u64::math::{safe_add_64, safe_mul_64, checked_sub_64};
+use std::lib::asserts::assert_none_64;
+fn main() {
+ assert_eq_64(safe_add_64(2, 3), 5);
+ assert_eq_64(safe_mul_64(3, 4), 12);
+ assert_none_64(checked_sub_64(0, 1));
+}

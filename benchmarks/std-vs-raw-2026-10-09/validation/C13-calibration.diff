@@ -1,0 +1,10 @@
+--- C13-reference.simf
++++ C13-calibration-known-key.simf
+@@ -68,6 +68,6 @@
+ fn main() {
+     let sighash : u256 = sighash_nifb();
+     total_fee_check();
+-    let alice_pk : Pubkey = 0x9bef8d556d80e43ae7e0becb3a7e6838b95defe45896ed6075bb9035d06c9964;
++    let alice_pk : Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+     jet::bip_0340_verify((alice_pk, sighash), witness::ALICE_SIGNATURE);
+ }

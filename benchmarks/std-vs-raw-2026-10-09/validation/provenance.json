@@ -1,0 +1,25 @@
+{
+  "C08": {
+    "repository": "BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/hodl_vault.simf",
+    "sha256": "a410a1bb71acd398c1dc69098780b614e18070a07816f9a4a6e3984f15626281"
+  },
+  "C09": {
+    "repository": "BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/last_will.simf",
+    "sha256": "ac6550a58b3780e389d95a003f6953410d3bae70d0d31ea9c62af8904f5f1e25"
+  },
+  "C13": {
+    "repository": "BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/non_interactive_fee_bump.simf",
+    "sha256": "23038255c33ba527d1361e387a1f6540954cbf1384338a7e1c3a667080ed8c64"
+  },
+  "C24": {
+    "repository": "BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "note": "Reference requires its bundled simfony and C preprocessor; neither is exposed to benchmark agents. Source, published witness examples and algorithm compared by supervisor."
+  }
+}

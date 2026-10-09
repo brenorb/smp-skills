@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-10-09T14:15:24.771343+00:00",
+  "ended_at": "2026-10-09T14:18:29.426938+00:00",
+  "seconds": 184.61001041699637,
+  "exit_code": 0,
+  "timed_out": false,
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "completed_turn_usage": [
+    {
+      "input_tokens": 926421,
+      "cached_input_tokens": 873216,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11157,
+      "reasoning_output_tokens": 5547
+    }
+  ],
+  "errors": [],
+  "audit": {
+    "skill_unchanged": true,
+    "tools_unchanged": true
+  },
+  "verified_model_effort": true,
+  "raw_tokens": 937578,
+  "uncached_input_plus_output": 64362,
+  "usage_is_lower_bound": false
+}

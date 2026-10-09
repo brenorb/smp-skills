@@ -1,0 +1,29 @@
+{
+  "case": "C08",
+  "arm": "raw",
+  "run": "c08-raw",
+  "workspace": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c08-raw/workspace",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "time_limit_seconds": 21600,
+  "allowed_cli": [
+    "simplex"
+  ],
+  "cargo_home": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/runtime/cargo-home",
+  "prompt_sha256": "b5c1d60d3be0685d7edcb5de07ed6895d23f9a44850c9f62c4c458831358c38e",
+  "skill_hashes": {
+    "SKILL.md": "14464a48d2ca65d4c233f00e70432be52fd2e83ca2817a47be1a726955a6a9ed",
+    "assets/check_source.py": "b5557aba718b8e37a847074728c3178fea89634ed3459761c8858e9e15f0bd15",
+    "assets/contract_test_fixture.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "references/audit.md": "1dd98dd74a22879f72ee0ffbc60f946ff199952607b8f613cb82e3f08a2ae6a7",
+    "references/language.md": "3ff717677c68a769ec8a1905785c5a2facc32dc25f19b10ee274d4261f8c9e36",
+    "references/provenance.md": "0456d93d20d85f6d62eb7cd7db8f539c72fcbc7171ae355f7e3910299acf2dd6",
+    "references/simplex.md": "60bed4e6791747df5c387c7d1fb81f0200acdc00b9ca49d551af6a72e796f5cf",
+    "references/testing.md": "744de2da49e9872063c01432da68b7237b5287bff5d633896aedd0d712a86d09",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e"
+  },
+  "tool_hashes": {
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "simplex": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97"
+  }
+}

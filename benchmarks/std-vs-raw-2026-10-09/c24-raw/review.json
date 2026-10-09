@@ -1,0 +1,34 @@
+{
+  "case": "C24",
+  "arm": "raw",
+  "run": "c24-raw",
+  "status": "incomplete",
+  "full_prompt_policy": false,
+  "reference_compatible": false,
+  "finding": "Both leave only the initializer P2PK example, with no target implementation/build/execution tests. Neither implements Winternitz chains, checksum, FORS, XMSS, state/recovery binding, or the proof ABI found in the companion reference. They explicitly report missing protocol information. No scaffold or root-equality stub earns verifier credit.",
+  "attribution": "Shared information gap: the anonymized request supplies numeric parameters without the exact scheme algorithms, hashing domains or signature layouts. Neither skill, nor the bundled general STD library, provides that protocol. This result tests insufficient closed-book coverage, not inability to implement a fully specified verifier. The raw run also used a question tool and three waits, received no answer, and is excluded from strict timing comparisons.",
+  "model_effort_verified": true,
+  "source_unchanged": true,
+  "parent_repairs": false,
+  "independent_reference_encoding_checks": {
+    "passed": 0,
+    "total": 0
+  },
+  "self_test_policy_functions": 0,
+  "self_test_extra_compiler_probes": 0,
+  "self_tests_establish_requested_policy": false,
+  "actual_workflow": {
+    "init": true,
+    "build": false,
+    "metadata_coverage": false,
+    "successful_self_execution_suite": false
+  },
+  "access_audit": "access-audit.json",
+  "evidence": [
+    "trace.jsonl",
+    "commands.jsonl",
+    "file-access.jsonl",
+    "workflow-evidence.json",
+    "execution.json"
+  ]
+}

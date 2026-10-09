@@ -1,0 +1,7 @@
+{
+  "checked_at": "2026-10-09T14:29:16.741270+00:00",
+  "test_exit_code": 0,
+  "validator_exit_code": 0,
+  "note": "Supervisor smoke test, excluded from model performance. Snapshot manifest preserves original tested relative dependency path; rebuild at original .cache/std-preflight/smoke location or adjust the local dependency path only. Native execution uses generated flattened source.",
+  "source_hash": "02ed19035ec6a365d73062b32fc6e36662e21e8d2781532d8b018f1d4455caa6"
+}

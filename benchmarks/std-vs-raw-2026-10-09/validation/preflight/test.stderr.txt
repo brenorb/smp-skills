@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+────────────
+ Nextest run ID 2190a280-fbd1-4fa7-a270-5a3b43ff8d37 with nextest profile: default
+    Starting 1 test across 2 binaries
+       START [         ] (1/1) simplex_smoke::std_smoke resolved_std_executes
+             command: /Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-preflight/smoke/target/debug/deps/std_smoke-5ddba3ab2ec6c7c1 --exact resolved_std_executes --nocapture
+        PASS [   0.040s] (1/1) simplex_smoke::std_smoke resolved_std_executes
+────────────
+     Summary [   0.040s] 1 test run: 1 passed, 0 skipped

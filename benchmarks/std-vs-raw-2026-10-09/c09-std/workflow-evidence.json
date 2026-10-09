@@ -1,0 +1,209 @@
+{
+  "projects": [
+    "will_vault"
+  ],
+  "init": true,
+  "build": true,
+  "source_coverage": [
+    {
+      "project": "will_vault",
+      "sources": [
+        "contract.simf"
+      ],
+      "covered": true
+    }
+  ],
+  "test_runs": [
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 1,
+      "run": 1,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 1,
+      "run": 1,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 1,
+      "run": 1,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 0,
+      "run": 1,
+      "passed": 1
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 0,
+      "run": 1,
+      "passed": 1
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 1,
+      "run": 1,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 0,
+      "run": 1,
+      "passed": 1
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 1,
+      "run": 1,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 0,
+      "run": 1,
+      "passed": 1
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 0,
+      "run": 1,
+      "passed": 1
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 1,
+      "run": 1,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "source_compiles"
+      ],
+      "exit_code": 0,
+      "run": 1,
+      "passed": 1
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 6,
+      "passed": 6
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 6,
+      "passed": 6
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "amount_jets_typecheck"
+      ],
+      "exit_code": 1,
+      "run": 1,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 6,
+      "passed": 6
+    }
+  ],
+  "native_calls": 30,
+  "other_tool_calls": [],
+  "tools_unchanged": true,
+  "skill_unchanged": true,
+  "snapshot_hashes": {
+    ".gitignore": "3f5073cff679be53b7964a43cc3267e782d31cb252a6d5e56435ef981d29e807",
+    "Cargo.lock": "45900c5ab18bb8efabb91b2f0239c009eba70cd86947e866e28df80498f84683",
+    "Cargo.toml": "e948876e22f3f6ed7ab8636d8fcb511d184d2046e04dec48e0ac21ea6dad5a07",
+    "Simplex.toml": "11e69f014bdadb498ac4dfa1a4e4debec2ca537941d679c477e6144902691a79",
+    "simf/contract.simf": "b403a4c533e2156fda0ea391e313b32b0ed00e0f519fe9edbc1ea05f207a0e62",
+    "src/artifacts/contract.rs": "568647abff3408996814f21bd6ac3f1ad015858abd018bba718b3db216983173",
+    "src/artifacts/metadata.json": "3a5c0f95b6bb64249bca472d2154bde158cb4ee9a98ec74212948e11470240cf",
+    "src/artifacts/mod.rs": "7571386456cec421e281941576552b27bf8589a7c0b28ec7ccf0693f3c068902",
+    "src/artifacts/simf/contract.simf": "00a1e0d624e5fc182fed06410506dd7b5d6cbd84cffd6616fc3b286078ebfe8f",
+    "src/lib.rs": "71a46f4c89807c3bf6b491afd8006abb7d647e5d23af3a7bf3161eb983edf532",
+    "tests/common/mod.rs": "9cad16909da0dcc83fdb257bdea53d9f14a96fdeff0846c19bc5692ad55a8f4d",
+    "tests/compiler_probe.rs": "3a2d6683343e8370e54f67d116c2f5c812149c8d12e843efec3a2a27e03adb4f",
+    "tests/contract.rs": "a793ff1b48b4e5b4d8482294684ae03a50829febce67916a9e6c7b494ef1dc40"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "contract.simf": {
+      "cmr": "66a0539e0c97b92a3e2871c88ddd7b71dfe9102f033dc24b9d4b572f9a174ab6",
+      "content": "mod unit_0 {\n    fn verify_transaction(pk: Pubkey, sig: Signature) {\n    let digest: u256 = jet::sig_all_hash();\n        jet::bip_0340_verify((pk, digest), sig);\n    }\n    fn main() {\n    let signer: Pubkey = param::SIGNER;\n        let authorization: Signature = witness::AUTHORIZATION;\n        verify_transaction(signer, authorization);\n        assert!(jet::le_32(1734967235, jet::tx_lock_time()));\n        match jet::eq_32(jet::current_sequence(), 0xffffffff){\n    false => (),\n    true => panic!(),\n    }}\n}\n"
+    }
+  }
+}

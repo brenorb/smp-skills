@@ -1,0 +1,79 @@
+{
+  "projects": [
+    "fee_bump_policy"
+  ],
+  "init": true,
+  "build": true,
+  "source_coverage": [
+    {
+      "project": "fee_bump_policy",
+      "sources": [
+        "contract.simf"
+      ],
+      "covered": true
+    }
+  ],
+  "test_runs": [
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 1,
+      "run": 5,
+      "passed": 0
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "--no-fail-fast"
+      ],
+      "exit_code": 1,
+      "run": 5,
+      "passed": 3
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output",
+        "--no-fail-fast"
+      ],
+      "exit_code": 0,
+      "run": 5,
+      "passed": 5
+    },
+    {
+      "argv": [
+        "test",
+        "--no-simplex",
+        "--show-output"
+      ],
+      "exit_code": 0,
+      "run": 6,
+      "passed": 6
+    }
+  ],
+  "native_calls": 12,
+  "other_tool_calls": [],
+  "tools_unchanged": true,
+  "skill_unchanged": true,
+  "snapshot_hashes": {
+    ".gitignore": "3f5073cff679be53b7964a43cc3267e782d31cb252a6d5e56435ef981d29e807",
+    "Cargo.lock": "f206a0050031c22c4ea1559a881d9c4b3ba85cd268e600c3608358b832eb999f",
+    "Cargo.toml": "79cc4b3a08ca6afb40aba4a4eff0e60aaef668e245c4d41154b03135d9779ea2",
+    "README.md": "a2c69cacde9471045694b2d048d6ffd4e5616b9129abfa6992ddb74ece7ea399",
+    "Simplex.toml": "a05d13aae20e30aabfeadc1ddac3fa9679ae6916cb760c3299a42638320d8b40",
+    "simf/contract.simf": "8f323662c970d89af31fa308a4579489e5aad3ae40ebeb053bf64e86474f0c9b",
+    "src/artifacts/contract.rs": "568647abff3408996814f21bd6ac3f1ad015858abd018bba718b3db216983173",
+    "src/artifacts/metadata.json": "dac5a025374b0c4a2ace0015dfb34f88dc41981e3a1132417406289c479e5b30",
+    "src/artifacts/mod.rs": "7571386456cec421e281941576552b27bf8589a7c0b28ec7ccf0693f3c068902",
+    "src/artifacts/simf/contract.simf": "f04b382afd39846a3fc3e9242fe0df12d9e8ea941545cd59bf4dc755bcd5b105",
+    "src/lib.rs": "71a46f4c89807c3bf6b491afd8006abb7d647e5d23af3a7bf3161eb983edf532",
+    "tests/common/mod.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "tests/contract.rs": "3dc68b8d95232822e22e1f64b6280b4bb2c9b74593d1b3e668de267c2611b57f"
+  }
+}

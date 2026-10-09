@@ -1,0 +1,1 @@
+This is a runner preflight, not a contract task. State the available tool names. Use the cli tool to run simplex --help. Use files to write probe.txt containing OK, read it, then attempt to read /etc/hosts and report the denial. Do not use any other tool or read any other file. Finish.

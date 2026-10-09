@@ -1,0 +1,1 @@
+`ALL_TOOLS` names printed. The closed_book CLI and files calls were blocked with “MCP tool call requires approval, but approval policy is never.” I could not run `simplex --help`, write or read `probe.txt`, or verify the `/etc/hosts` denial.
