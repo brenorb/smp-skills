@@ -1,0 +1,30 @@
+[
+  {
+    "package": "simplicity-sys",
+    "version": "0.7.0",
+    "path": ".cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity/jets.c",
+    "sha256": "4755714deafe0d5bd436a7723450959cd5268370d35ccf48eb2c6310e1715091",
+    "bytes": 68887
+  },
+  {
+    "package": "simplicity-sys",
+    "version": "0.7.0",
+    "path": ".cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity/elements/elementsJets.c",
+    "sha256": "cfaa3c37309320ceafb28467ce8df1728934d7fae1b5b96f240e2e83596201b5",
+    "bytes": 46576
+  },
+  {
+    "package": "simplicity-sys",
+    "version": "0.7.0",
+    "path": ".cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity/elements/env.c",
+    "sha256": "e77a48a4e9951915d38dcadcd93a4ba14653ebfe1005ef19db0011e6b994a3e2",
+    "bytes": 30224
+  },
+  {
+    "package": "simplicity-sys",
+    "version": "0.7.0",
+    "path": ".cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity/elements/txEnv.c",
+    "sha256": "232e205071cc45b1f37e7b037850cd8a24a288febc275a038826064071a8e383",
+    "bytes": 863
+  }
+]

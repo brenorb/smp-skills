@@ -1,0 +1,112 @@
+{
+  "reference_revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+  "method": "Independent Python hashlib byte-string model; bundled executable not run. Fixture compatibility verifies ordinary-SHA interpretation, not equivalence for all proofs.",
+  "execution_command": "python3 benchmarks/spec-corrections-2026-10-09/evidence/c24-reference-vectors.py",
+  "sha256": {
+    "types.simf": "387899dbc4986f9741b42e0a7e4e284dd3f479ac18b734fce7a4e5fa1736c4e3",
+    "utils.simf": "968e40a17a06858ca3e71d5b9f876f997855e464e7dc0883e01a05923ef18d7d",
+    "templates/array_map.simf": "ce4ac38b623969661049db2315eb89425e7a955031efe5744408068fd921dab7",
+    "shrincs/shrincs.simf": "05bc27c40232a324cd465abbf0afd471334c8b56e763441c2222300b488611e9",
+    "shrincs/unbalanced_xmss.simf": "77943210d66e05b30492d147feeaea8a09c066de688fcc80122f86635146a80c",
+    "sphincs/sphincs.simf": "0bffc95406924f29876b5a988cdda44dcae533cd770790782e159ae63380f344",
+    "sphincs/sphincs_wots_tw.simf": "36b6cc8afd2428b89c3323fa17b18acac00ce85d752f2836f6ec343263807942",
+    "sphincs/sphincs_xmss.simf": "bb939eceab5193aee4b826df9b150b8ef5ae4dbcbbdd10f802d0d27948af4894",
+    "sphincs/fors.simf": "c5fe43ca4d13393984082ce1f1f7716947339aace3cea06ec8f69a78d3e0f1ab",
+    "examples/shrincs/shrincs_main_stateful.wit": "c1e356c50ebd0331a85b8462680f6fb4a2d17995ccadf311230ae8438a217adf",
+    "examples/shrincs/shrincs_main_stateless.wit": "bb2b0379f04006b6cf8dad52fee70dea88118e293d51fb91b27e76fe00e1f55c"
+  },
+  "model_sha256": "e275ba8224fec3aa3d2067ff78f4d27759e2c0c327b541e4674ed9d88f98b517",
+  "vectors": [
+    {
+      "input": "examples/shrincs/shrincs_main_stateful.wit",
+      "mode": "stateful",
+      "accepted": true,
+      "computed_root": "0f8fbe02641f3479bd3131c0d5253926",
+      "expected_root": "0f8fbe02641f3479bd3131c0d5253926",
+      "diagnostics": {
+        "digit_sums": [
+          140
+        ],
+        "key_index": 1,
+        "path_length": 1,
+        "initial_height": 206
+      }
+    },
+    {
+      "input": "examples/shrincs/shrincs_main_stateless.wit",
+      "mode": "stateless",
+      "accepted": true,
+      "computed_root": "0f8fbe02641f3479bd3131c0d5253926",
+      "expected_root": "0f8fbe02641f3479bd3131c0d5253926",
+      "diagnostics": {
+        "digit_sums": [
+          140,
+          140
+        ],
+        "forest_indices": [
+          3404207,
+          3746644,
+          3499494,
+          206636,
+          3170447,
+          0
+        ],
+        "combined_address": 10368895,
+        "first_key_index": 1919,
+        "first_tree_address": 2531
+      }
+    }
+  ],
+  "mutations": [
+    {
+      "input": "examples/shrincs/shrincs_main_stateful.wit",
+      "change": "flip low bit of unselected branch root",
+      "accepted": false,
+      "assertion_failure": null
+    },
+    {
+      "input": "examples/shrincs/shrincs_main_stateless.wit",
+      "change": "flip low bit of unselected branch root",
+      "accepted": false,
+      "assertion_failure": null
+    },
+    {
+      "input": "examples/shrincs/shrincs_main_stateless.wit",
+      "change": "flip low bit of both unused tree-layer randomness fields",
+      "accepted": true,
+      "assertion_failure": null
+    }
+  ],
+  "stateful_boundary_arithmetic": [
+    {
+      "key_index": 0,
+      "initial_height": 207,
+      "initial_right": false
+    },
+    {
+      "key_index": 1,
+      "initial_height": 206,
+      "initial_right": false
+    },
+    {
+      "key_index": 206,
+      "initial_height": 1,
+      "initial_right": false
+    },
+    {
+      "key_index": 207,
+      "initial_height": 1,
+      "initial_right": true
+    },
+    {
+      "key_index": 208,
+      "initial_height": 4294967295,
+      "initial_right": false
+    },
+    {
+      "key_index": 4294967295,
+      "initial_height": 208,
+      "initial_right": false
+    }
+  ]
+}

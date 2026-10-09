@@ -1,0 +1,18 @@
+{
+  "original/anonymized-contract-recreation-set.md": {
+    "sha256": "181b7edc7afbd06de834efb670fae4c3e8b2683b452b0ef90cc228fe00f2ebf1",
+    "bytes": 15370
+  },
+  "original/anonymized-contract-implementations.md": {
+    "sha256": "f7f002c38ee37a735c3299f5b6d50f34c1d1cccc29cb12494c4314246314f355",
+    "bytes": 5356
+  },
+  "corrected/anonymized-contract-recreation-set.md": {
+    "sha256": "d4252b5e1a92519bde26686eadc54ee4c16459c015269d4adb0556f4e17eaaf2",
+    "bytes": 54967
+  },
+  "corrected/anonymized-contract-implementations.md": {
+    "sha256": "4c96c4f5e8a245b7b67f6dc7365405d5406bbb45ddf879ed9d8384fe5fbeabe6",
+    "bytes": 8039
+  }
+}
