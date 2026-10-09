@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-09",
+  "auditors": [
+    {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "partition": "C01-C08"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "partition": "C09-C16"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high",
+      "partition": "C17-C24"
+    }
+  ],
+  "allowed_auditor_context": "Prompts, reference index, pinned primary source, saved benchmark artifacts and logs. Auditors are not closed-book evaluated workers.",
+  "axes": [
+    "prompt vs reference policy",
+    "wire and deployment completeness",
+    "final source vs prompt",
+    "final source vs reference",
+    "execution coverage",
+    "information-access provenance"
+  ],
+  "source_integrity": "Old evaluated prompts, skills, programs, metrics and transcripts remain unchanged. C19-C23 fetched into supervisor cache only.",
+  "historical_c24": {
+    "thread": "01a0c931-01dd-7601-a496-4fd21bcccf4c",
+    "read_thread_result": "Could not determine existence; durable host unavailable",
+    "raw_source_available": false,
+    "raw_trace_available": false,
+    "secondary_source": "evidence/historical-c24-report-excerpt.txt",
+    "model_as_reported": "Luna High; exact run model cannot be independently verified from local metadata",
+    "permitted_instruction_as_reported": "Website-only newcomer prompt; external SHRINCS repository withheld"
+  },
+  "limit": "Functional source audit and finite synthetic VM checks; not formal equivalence or comprehensive cryptographic/protocol security audit."
+}

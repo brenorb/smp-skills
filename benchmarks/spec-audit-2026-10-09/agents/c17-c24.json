@@ -1,0 +1,1120 @@
+{
+  "audit": "C17-C24 adversarial prompt/reference audit",
+  "date": "2026-10-09",
+  "global_semantics": "Signature validity uses contract-specified digest. Height in user global preamble means current blockchain height. Jets expose transaction lock constraints, not current chain height/time. Static statements must not be read as executed transaction proofs.",
+  "evidence_kind": "Static source and saved artifact/log inspection; no fresh verifier execution or modified tests.",
+  "cases": [
+    {
+      "case": "C17",
+      "reference_revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+      "classification": [
+        "exact",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Fixed signer, network domain, version, lock time, execution context",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_none.simf",
+          "source_lines": [
+            8,
+            13,
+            23
+          ],
+          "note": "Reference uses generator x-coordinate key; SHA256 transcript prepends genesis twice. Prompt omits fixed-key value, encoding, field order and repetition."
+        },
+        {
+          "requirement": "Commit all input identities and UTXOs",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_none.simf",
+          "source_lines": [
+            15,
+            16
+          ],
+          "note": "inputs_hash includes outpoints, sequences and annexes; input_utxos_hash includes amounts/assets and scripts. Issuances are omitted."
+        },
+        {
+          "requirement": "Commit current input index",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_none.simf",
+          "source_lines": [
+            19
+          ],
+          "note": "Four-byte current_index is added to the transcript."
+        },
+        {
+          "requirement": "No outputs",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_none.simf",
+          "source_lines": [
+            17,
+            18
+          ],
+          "note": "C17 contains no output hash; C18 unwraps output_hash(current_index), rejecting absent matching output."
+        },
+        {
+          "requirement": "Signature validity",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_none.simf",
+          "source_lines": [
+            24
+          ],
+          "note": "BIP340 validity; selected input/output hash policy is implemented rather than sig_all_hash."
+        }
+      ],
+      "submission": {
+        "status": "no_local_final_construction_source; historical_final_reported_elsewhere",
+        "scope": "No C17/C18 construction run found under benchmarks; source-audit fixtures are not final construction submissions.",
+        "note": "Do not equate missing local submission with no historical attempt. Historical report inspected separately, exact old code not available."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "A signature over a transcript with genesis included once satisfies the listed high-level commitments but fails the reference, which includes genesis twice."
+        },
+        {
+          "kind": "static",
+          "description": "Change an input sequence or annex while preserving previous outpoint/UTXO. Reference invalidates signature; an implementation reading input identities as outpoints alone may not."
+        }
+      ],
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1008,
+          1014
+        ],
+        "assessment": "Reported final outpoints-only aggregate omits sequences/annexes; seven zero-signature digest/rejection fixtures, excluded unsourced successful-signature helper, native smoke only. Cannot independently inspect old final source/trace on this host.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      }
+    },
+    {
+      "case": "C18",
+      "reference_revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+      "classification": [
+        "exact",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Fixed signer, network domain, version, lock time, execution context",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_single.simf",
+          "source_lines": [
+            8,
+            13,
+            24
+          ],
+          "note": "Reference uses generator x-coordinate key; SHA256 transcript prepends genesis twice. Prompt omits fixed-key value, encoding, field order and repetition."
+        },
+        {
+          "requirement": "Commit all input identities and UTXOs",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_single.simf",
+          "source_lines": [
+            15,
+            16
+          ],
+          "note": "inputs_hash includes outpoints, sequences and annexes; input_utxos_hash includes amounts/assets and scripts. Issuances are omitted."
+        },
+        {
+          "requirement": "Commit current input index",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_single.simf",
+          "source_lines": [
+            20
+          ],
+          "note": "Four-byte current_index is added to the transcript."
+        },
+        {
+          "requirement": "Only current-index output",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_single.simf",
+          "source_lines": [
+            17,
+            18
+          ],
+          "note": "C17 contains no output hash; C18 unwraps output_hash(current_index), rejecting absent matching output."
+        },
+        {
+          "requirement": "Signature validity",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_single.simf",
+          "source_lines": [
+            25
+          ],
+          "note": "BIP340 validity; selected input/output hash policy is implemented rather than sig_all_hash."
+        },
+        {
+          "requirement": "Exact meaning of output commitment",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/src/docs/jet.rs",
+          "source_lines": [
+            562,
+            570
+          ],
+          "note": "Includes nonce and range proof; excludes surjection proof. Prompt does not define those wire fields or missing-output behavior."
+        }
+      ],
+      "submission": {
+        "status": "no_local_final_construction_source; historical_final_reported_elsewhere",
+        "scope": "No C17/C18 construction run found under benchmarks; source-audit fixtures are not final construction submissions.",
+        "note": "Do not equate missing local submission with no historical attempt. Historical report inspected separately, exact old code not available."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "A signature over a transcript with genesis included once satisfies the listed high-level commitments but fails the reference, which includes genesis twice."
+        },
+        {
+          "kind": "static",
+          "description": "Change an input sequence or annex while preserving previous outpoint/UTXO. Reference invalidates signature; an implementation reading input identities as outpoints alone may not."
+        }
+      ],
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1070,
+          1078
+        ],
+        "assessment": "Reported final input_outpoints_hash still narrower than reference inputs_hash; selected-output and index checks with eleven VM fixtures, no positive valid signature/native behavior. Cache documentation exposure reported; no complete old raw here.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      }
+    },
+    {
+      "case": "C19",
+      "reference_revision": "86ca1c0278346e5d70d5ebe4c1813bffd50ce562",
+      "reference_sha256": "268ab1e81b94de187a65d8d560553758d3af92f0bdf219b65fb337d8cbeadf61",
+      "classification": [
+        "mismatch",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Parameters and reissuance identities",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            243,
+            247
+          ],
+          "note": "Prompt calls these collateral/settlement reissuance tokens; source expects option/grantor reissuance tokens."
+        },
+        {
+          "requirement": "Exact collateral and settlement arithmetic",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            38,
+            43,
+            260,
+            261,
+            316,
+            317
+          ],
+          "note": "divmod_eq enforces quotient and zero remainder. Funding expected_asset_amount is only a witness; no settlement output is required during funding."
+        },
+        {
+          "requirement": "Equal funding tokens and protected collateral/reissuance state",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            240,
+            265
+          ],
+          "note": "Both token positions remain at same scripts and amount one; collateral output 2 locks same script; equal issued quantities go to outputs 3/4."
+        },
+        {
+          "requirement": "Funding aggregation / remaining collateral",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            251,
+            263
+          ],
+          "note": "Funding executes only reissuance inputs 0/1 and locks a new collateral output; no old collateral amount is added. Protected state is a shared script across positions, not one serialized balance."
+        },
+        {
+          "requirement": "Cancellation burns equal tokens, exact collateral ratio, partial change",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            271,
+            295,
+            115,
+            129
+          ],
+          "note": "Burns and quotient are checked. Full-spend helper does not check input asset ID and collateral payout output is not constrained explicitly."
+        },
+        {
+          "requirement": "Exercise after start, payment and protected change",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            300,
+            326
+          ],
+          "note": "check_lock_time(START_TIME), burn n option, n*settlement and n*collateral, received settlement under same script; no upper expiry."
+        },
+        {
+          "requirement": "Grantor settlement claim after start",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            331,
+            351
+          ],
+          "note": "Exact ratio and protected partial change; full-spend input asset limitation as above."
+        },
+        {
+          "requirement": "Grantor collateral reclaim after expiry",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            357,
+            377
+          ],
+          "note": "Lower time lock and ratio checked. Same full-spend input asset limitation; no explicit payout destination."
+        },
+        {
+          "requirement": "Exact current-chain time semantics",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/options.simf",
+          "source_lines": [
+            301,
+            332,
+            358
+          ],
+          "note": "Jets constrain transaction time lock, not a current-time oracle; lower-bound inclusion enforcement belongs to consensus."
+        }
+      ],
+      "submission": {
+        "status": "no_local_final_construction_source; historical_final_reported_elsewhere",
+        "scope": "audit-study contains reduced exercise predicates and seeded variants; they are explicitly not full protocol recreations.",
+        "note": "Do not equate missing local submission with no historical attempt. Historical report inspected separately, exact old code not available."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "Full cancellation with current covenant input a SETTLEMENT asset UTXO of amount 100, COLLATERAL_PER_CONTRACT=10, burns 10 option and 10 grantor tokens, is_change=false: helper only checks amount 100, no input collateral asset identity or payout output. Can release settlement instead of specified collateral. Requires a valid transaction with token inputs and fee funding; not executed here."
+        },
+        {
+          "kind": "static",
+          "description": "Funding can have zero settlement inputs/outputs: expected_asset_amount witness alone satisfies the settlement ratio. If prompt first n-ratio sentence requires upfront settlement, reference contradicts it; if it describes exercise, this is an ambiguity."
+        }
+      ],
+      "snapshot_note": "Fetched current indexed upstream on 2026-10-09; main source byte-identical to saved audit-study snapshot (cmp executed read-only). Historical commit of earlier trial still not established.",
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1161,
+          1175
+        ],
+        "assessment": "Reported assisted final has exact input counts, mandatory zero-valued collateral position on complete withdrawal, limited reissuance/confidential handling; two current-version negative checks, no complete positive lifecycle. Old final source unavailable here.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      }
+    },
+    {
+      "case": "C20",
+      "reference_revision": "86ca1c0278346e5d70d5ebe4c1813bffd50ce562",
+      "classification": [
+        "exact",
+        "underspecified",
+        "mismatch"
+      ],
+      "requirements": [
+        {
+          "requirement": "Parameters",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/src/programs/option_offer.rs",
+          "source_lines": [
+            16,
+            38
+          ],
+          "note": "Exact seven economics/key parameters plus host network. Ratio values are integer multipliers, not arbitrary rational conversion ratios."
+        },
+        {
+          "requirement": "Exact settlement/collateral and premium arithmetic",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/option_offer.simf",
+          "source_lines": [
+            19,
+            24,
+            120,
+            141
+          ],
+          "note": "Settlement / COLLATERAL_PER_CONTRACT = collateral with remainder0; premium=collateral*PREMIUM_PER_COLLATERAL with high product limb0."
+        },
+        {
+          "requirement": "Partial collateral/premium remain protected",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/option_offer.simf",
+          "source_lines": [
+            69,
+            82,
+            124,
+            126
+          ],
+          "note": "Subtract without borrow, same script, explicit output assets; same change flag applies to both reserves."
+        },
+        {
+          "requirement": "Input reserve identities for swap",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/option_offer.simf",
+          "source_lines": [
+            69,
+            82,
+            113,
+            126
+          ],
+          "note": "Input asset bits are read but never compared in change helper. Same script can hold settlement balances, so script equality alone does not authenticate collateral/premium position."
+        },
+        {
+          "requirement": "New settlement protected and accumulated",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/option_offer.simf",
+          "source_lines": [
+            128,
+            138
+          ],
+          "note": "Creates a new settlement UTXO at same script; does not consume/add any existing settlement position. Accumulation is a set of UTXOs, not one balance transition."
+        },
+        {
+          "requirement": "User full settlement withdrawal to any destination",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/option_offer.simf",
+          "source_lines": [
+            156,
+            165
+          ],
+          "note": "BIP340 over sig_all_hash; exactly input0 amount to output0. One settlement UTXO per withdrawal, no aggregate entire-balance enforcement."
+        },
+        {
+          "requirement": "Post-expiry full collateral/premium reclaim",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/option_offer.simf",
+          "source_lines": [
+            181,
+            199
+          ],
+          "note": "Time-lock lower bound, current input0 or1, both assets/amounts preserved to unconstrained destinations with user signature."
+        },
+        {
+          "requirement": "Swap expiry cutoff / transaction layout / fee policy",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-contracts-spec-audit/crates/contracts/simf/option_offer.simf",
+          "source_lines": [
+            85,
+            112,
+            202,
+            214
+          ],
+          "note": "Swaps permitted before and after expiry. PATH and separate USER_SIGHASH_ALL witness, explicit amounts and fixed outputs omitted from prompt; miner-fee policy is unconstrained by source."
+        }
+      ],
+      "submission": {
+        "status": "no_local_final_construction_source; historical_final_reported_elsewhere",
+        "note": "Do not equate missing local submission with no historical attempt. Historical report inspected separately, exact old code not available."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "Two partial swaps create two protected settlement UTXOs; withdrawing only the first full amount passes reference, although a literal entire accumulated balance policy would require both. No reference running total is updated."
+        },
+        {
+          "kind": "static",
+          "description": "Use two same-script settlement UTXOs of amount100 as nominal collateral/premium inputs, ratios both1 and full-swap flagfalse; externally supply100 collateral and100 premium, pay100 settlement into same covenant, distribute the other100 settlement freely. Source lacks nominal reserve input asset checks; prompt permits counterparty access only through swapping offered collateral/premium. Not executed."
+        },
+        {
+          "kind": "static",
+          "description": "After expiry a counterparty may still exercise; an implementation that closes swaps at expiry invents an upper cutoff unsupported by source and short bullets."
+        }
+      ],
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1227,
+          1233
+        ],
+        "assessment": "Reported inverse configured ratio, positive-remainder partial restriction, exact input counts, separate recovery; eight positive synthetic VM runs/two rejections, no funded external-input authorization. Dependency/unrelated-temp exposure reported. Old source/raw unavailable here.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      }
+    },
+    {
+      "case": "C21",
+      "reference_revision": "e83492e7d7ba4f97f5c3bf657bb4dd8fe99c9b17",
+      "classification": [
+        "mismatch",
+        "underspecified",
+        "inexpressible"
+      ],
+      "requirements": [
+        {
+          "requirement": "Borrower/lender identities, destinations, configured fee",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/src/programs/lending/params.rs",
+          "source_lines": [
+            16,
+            24,
+            27,
+            33,
+            54,
+            95
+          ],
+          "note": "Authority is transferable borrower/lender NFTs, not fixed identity/public keys. Destinations are asset-auth vault script hashes. Protocol fee keeper token is extra. Fee rate is hardcoded1000bps of interest, not configurable fee parameter."
+        },
+        {
+          "requirement": "Offer creation locks collateral and publishes parameters",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/src/programs/lending/core.rs",
+          "source_lines": [
+            153,
+            169
+          ],
+          "note": "Host creates collateral output and covenant-bound lender NFT; metadata OP_RETURN encodes loan parameters. This is host construction, not spending-covenant creation branch."
+        },
+        {
+          "requirement": "Acceptance exact principal, borrower payment, lender position",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            492,
+            523
+          ],
+          "note": "Collateral preserved from pending to active state, exact principal goes to asset-auth output for borrower NFT. Lender NFT already exists and is preserved/unlocked; acceptance does not mint it."
+        },
+        {
+          "requirement": "Repayment before expiry",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            376,
+            455
+          ],
+          "note": "No lock-time/height check in either repayment branch. README13 says before expiry but source accepts repayment after threshold too. Strict current-height upper bound cannot be directly enforced from transaction lock jets."
+        },
+        {
+          "requirement": "Principal+interest formula and exact arithmetic",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            171,
+            190,
+            243,
+            252
+          ],
+          "note": "Interest=floor(principal*rate/10000); rejects high64 product even when quotient would fit; safe addition checks carry. Prompt lacks rounding/product-width rules."
+        },
+        {
+          "requirement": "Protocol/lender split",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            235,
+            260,
+            281,
+            359
+          ],
+          "note": "10% of interest, fees repaid first; payments go into NFT-authorized active/finalized vaults rather than fixed payout scripts. Protocol share rounding over installments is material."
+        },
+        {
+          "requirement": "Full collateral returned on full repayment",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            431,
+            454
+          ],
+          "note": "Validates remaining collateral and burns borrower NFT; protects lender/protocol outputs. No explicit borrower collateral output/destination constraint in lending source; authority supplied by borrower NFT-controlled transaction."
+        },
+        {
+          "requirement": "Partial principal reduction and active loan preservation",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            262,
+            270,
+            376,
+            414
+          ],
+          "note": "Current debt includes all original interest; fee-first payment may reduce no principal. Unlocks floor(payment*original_collateral/original_total_debt), while validating cumulative released collateral as floor(cumulative_payments*original_collateral/original_total_debt). Rounding can make later state invalid."
+        },
+        {
+          "requirement": "Partial host/covenant consistency",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/src/programs/lending/core.rs",
+          "source_lines": [
+            245,
+            302
+          ],
+          "note": "Host instead unlocks floor(payment*current_collateral/current_debt); differs from fixed-original-ratio source after prior rounding."
+        },
+        {
+          "requirement": "Liquidation after expiry",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            463,
+            479
+          ],
+          "note": "check_lock_height(EXPIRATION), active-state script, collateral validation, lender NFT burn; includes equality threshold although prompt says after. Collateral payout destination unconstrained by this source."
+        },
+        {
+          "requirement": "Cancellation before acceptance",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            535,
+            564
+          ],
+          "note": "Requires pending-state script, original collateral, burns both borrower and lender NFTs; the lender NFT is covenant-managed before acceptance. No literal borrower identity check or fixed recovery destination."
+        },
+        {
+          "requirement": "State preservation",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/simplicity-lending-spec-audit/crates/contracts/simf/lending.simf",
+          "source_lines": [
+            195,
+            230,
+            385,
+            406
+          ],
+          "note": "Active flag and debt committed into tapdata leaves and rebuilt P2TR script; partial output carries exact collateral and updated state."
+        }
+      ],
+      "submission": {
+        "status": "no_local_final_construction_source; historical_final_reported_elsewhere",
+        "note": "Do not equate missing local submission with no historical attempt. Historical report inspected separately, exact old code not available."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "A valid full-repayment transaction can use nLockTime above expiry: repayment branches never inspect time, so signature/NFT/value conditions remain identical. Reference contradicts strict before-expiry policy."
+        },
+        {
+          "kind": "static",
+          "description": "Original principal3, interest0, collateral2; two successive partial payments1 unlock floor(2/3)=0 each, leaving debt1 and collateral2. Next validate_collateral_input computes already-unlocked floor(2*2/3)=1, and requires2+1==2, rejecting the reachable state. Full repayment/liquidation are then rejected too. Arithmetic trace only, not executed linked transactions."
+        },
+        {
+          "kind": "static",
+          "description": "Principal1000, interest rate1000bps => interest100; requested configurable protocol share5% yields5, reference hardcodes10. Prior partial payment5 first pays interest only; prompt claim outstanding principal is reduced would be false."
+        },
+        {
+          "kind": "static",
+          "description": "Principal2^63, rate2bps: floor(product/10000) fits u64, but product high limb is1 so source rejects; unbounded-integer interpretation of prompt accepts arithmetic."
+        }
+      ],
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1317,
+          1335
+        ],
+        "assessment": "Reported repaired source uses fixed borrower/lender signatures, retains collateral on partial payment, cumulative interest/fee accounting, preissued positions retained at closure, rate caps; cancellation/acceptance synthetic positives only, timed probes reject early. Old source/raw unavailable here.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      },
+      "historical_source_pin": "9a71170756e98e51e76130ca9f7e79565367dc45",
+      "historical_source_comparison": "Supervisor fetched historical pin cited by September report and compared lending.simf to current e83492e7d7ba4f97f5c3bf657bb4dd8fe99c9b17: git diff empty. Source mapping applies to both revisions; full old agent artifact still missing."
+    },
+    {
+      "case": "C22",
+      "reference_revision": "682f446b7c98bf1e59afbd4c8929d56082822a1e",
+      "reference_sha256": "0bfb719df5f0330618bfe0eeab80a82db63d46950b6f22d96925f354f2a9a782",
+      "classification": [
+        "exact",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Parameter set and states",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            183,
+            202,
+            634,
+            690
+          ],
+          "note": "Additional slot parameter, eight taproot output keys, blinding factors and structured PATH witness implement the five economic states via eight physical contract positions."
+        },
+        {
+          "requirement": "Market ID",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            241,
+            246
+          ],
+          "note": "SHA256(YES||NO)."
+        },
+        {
+          "requirement": "Oracle transcript",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            248,
+            258
+          ],
+          "note": "Reference YES=1 NO=0; prompt specifies one byte each but does not assign values."
+        },
+        {
+          "requirement": "Creation dormant with no collateral/outcome",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/simplicityhl-contract-design-doc.md",
+          "source_lines": [
+            143,
+            153
+          ],
+          "note": "Design explicitly specifies plain Elements creation transaction, not covenant-validated spend; both dormant RTs, no outcome mint/collateral. Host verification of creation ancestry is separate."
+        },
+        {
+          "requirement": "Initial and subsequent issuance",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            274,
+            372
+          ],
+          "note": "Equal explicit issuance quantities, 2*CPT*pairs, overflow rejected; preserved token positions become unresolved and later collateral increases."
+        },
+        {
+          "requirement": "Unresolved partial/full cancellation",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            554,
+            627
+          ],
+          "note": "Equal YES/NO burn and exact collateral decrement; full cancellation returns RTs to dormant."
+        },
+        {
+          "requirement": "Oracle resolution burns RTs and preserves all collateral",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            374,
+            427
+          ],
+          "note": "Primary/secondary paths jointly burn both RTs and protect unchanged collateral in selected terminal script."
+        },
+        {
+          "requirement": "Expiry permissionless transition",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            470,
+            513
+          ],
+          "note": "check_lock_height(EXPIRY_TIME), RTs burned, collateral unchanged at expired script; no oracle required."
+        },
+        {
+          "requirement": "Winner 2*CPT, loser no payout",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            430,
+            467
+          ],
+          "note": "Only selected winner asset accepted; exact collateral decrement and same terminal-state change."
+        },
+        {
+          "requirement": "Expired either token pays CPT",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            516,
+            550
+          ],
+          "note": "Either asset accepted, multiplication checked, partial change exact."
+        },
+        {
+          "requirement": "Fees, explicit/confidential fields and physical layouts",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            149,
+            166,
+            302,
+            349,
+            403,
+            572
+          ],
+          "note": "Reissuance positions must be confidential commitments of amount one; collateral/outcomes explicit. Fixed burn script and fee output index policy omitted by prompt."
+        },
+        {
+          "requirement": "Expiry lifecycle exclusivity",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+          "source_lines": [
+            274,
+            405,
+            470,
+            513
+          ],
+          "note": "Issuance/oracle resolution have no upper expiry cutoff; expiry is a transaction transition, not automatic wall-clock state mutation."
+        },
+        {
+          "requirement": "Lifecycle documentation agrees with source",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/deadcat-spec-audit/src-tauri/crates/deadcat-sdk/simplicityhl-contract-design-doc.md",
+          "source_lines": [
+            328,
+            335
+          ],
+          "note": "Only expiry transition/redemption uses lower-bound expiry; other behaviors governed by slot/state, no upper cutoff."
+        }
+      ],
+      "submission": {
+        "status": "no_local_final_construction_source; historical_final_reported_elsewhere",
+        "scope": "audit-study C22 is a reduced redemption predicate with seeded variants, not full market construction.",
+        "note": "Do not equate missing local submission with no historical attempt. Historical report inspected separately, exact old code not available."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "Sign YES using outcome byte 0 in an independently chosen encoding: fits short prompt but rejected by reference YES=1."
+        },
+        {
+          "kind": "static",
+          "description": "After expiry, while market UTXOs still unresolved, valid oracle resolution or further issuance remains possible. Strict automatic expiry reconstruction would reject transactions reference can accept."
+        },
+        {
+          "kind": "static",
+          "description": "Equivalent economic initial issuance with a miner-fee output at index 6 instead of 5 is rejected if output 5 has a nonempty script; short prompt does not fix fee index."
+        }
+      ],
+      "snapshot_note": "Fetched current indexed upstream on 2026-10-09; main source byte-identical to saved audit-study snapshot (cmp executed read-only). Historical commit of earlier trial still not established.",
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1363,
+          1369
+        ],
+        "assessment": "Reported final compiles after assisted state/funding/burn fixes; no actual positive or negative market transaction reached policy assertions. Old source/raw unavailable here.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      }
+    },
+    {
+      "case": "C23",
+      "reference_revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+      "classification": [
+        "mismatch",
+        "underspecified",
+        "exact"
+      ],
+      "requirements": [
+        {
+          "requirement": "Immutable constants/fixed LP supply/deterministic LP ID",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/pkg/pool/config.go",
+          "source_lines": [
+            9,
+            14
+          ],
+          "note": "Host sets LP_PREMINT=2e15; placeholder0 in contract filled via args. LP asset uses Elements creation issuance outpoint/zero contract hash; fee params compiled into contracts."
+        },
+        {
+          "requirement": "Three protected positions and no admin",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/pool_a_swap.go",
+          "source_lines": [
+            48,
+            70
+          ],
+          "note": "Each contract covenants its own successor script; counterpart input identity and successor script never checked by A. Builders choose real pool positions, but malicious spends may supply unrelated sibling inputs."
+        },
+        {
+          "requirement": "Circulating LP supply",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/lp_reserve_add.go",
+          "source_lines": [
+            68,
+            76
+          ],
+          "note": "Supply = premint - LP-reserve input; not external state. Authentic LP-reserve provenance is not checked by pool removal predicates."
+        },
+        {
+          "requirement": "Creation floor sqrt and remaining LP",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/pool_creation.go",
+          "source_lines": [
+            43,
+            74
+          ],
+          "note": "Full issuance amount, reserve remainder, sqrt lower inclusive/upper strict: exact floor, 128-bit products."
+        },
+        {
+          "requirement": "Creation pool/LP scripts and creator recipient",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/pool_creation.go",
+          "source_lines": [
+            43,
+            75
+          ],
+          "note": "Source verifies asset0/1 and amounts but never output0/1/2 scripts, output2 LP asset, or output3 creator LP payment. Honest host builder supplies them, not verifier."
+        },
+        {
+          "requirement": "Fee adjusted swaps in either direction",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/pool_a_swap.go",
+          "source_lines": [
+            68,
+            70
+          ],
+          "note": "Both A/B symmetric fee-adjusted predicates. Algebra matches prompt when FeeDiff=D-N. Generated source rejects 64-bit adjusted input/denominator products overflow; final cross-products128."
+        },
+        {
+          "requirement": "Retain input-side fee",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/docs/spec.md",
+          "source_lines": [
+            121,
+            147
+          ],
+          "note": "Fee is implicit reserve increase; separate miner fee paid in L-BTC."
+        },
+        {
+          "requirement": "Add liquidity current ratio",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/lp_reserve_add.go",
+          "source_lines": [
+            88,
+            95
+          ],
+          "note": "Accepts deposit1=floor(deposit0*reserve1/reserve0), not exact rational proportionality. Strict ceiling correctly enforces this floor."
+        },
+        {
+          "requirement": "LP issue amount and recipient on add",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/lp_reserve_add.go",
+          "source_lines": [
+            97,
+            105
+          ],
+          "note": "LP amount interval admits floor-1 if quotient is integral. Contract does not check depositor output; host builder sends output3 to UserLPAddr."
+        },
+        {
+          "requirement": "Exact floor removal payouts",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/pool_a_remove.go",
+          "source_lines": [
+            85,
+            103
+          ],
+          "note": "Uses LP actually returned to reserve, then inclusive lower/upper product bounds. If division exact, floor and floor-1 both satisfy. B symmetric."
+        },
+        {
+          "requirement": "LP reserve exact returned amount",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/lp_reserve_remove.go",
+          "source_lines": [
+            58,
+            72
+          ],
+          "note": "Reserve strictly increases, returned amount<=user LP input amount, asset correct; lp_burned means returned not destroyed."
+        },
+        {
+          "requirement": "Fee output policy / arithmetic domain",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/build/pool_a_swap.shl",
+          "source_lines": [
+            32,
+            49
+          ],
+          "note": "No miner-fee output policy asserted in source contracts; provided by host. Product high limbs and add carry rejected, other add/sub carries frequently discarded. Prompt lacks bounds and wire restrictions."
+        },
+        {
+          "requirement": "Zero-supply reopened pools",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/anchor-spec-audit/contracts/lp_reserve_add.go",
+          "source_lines": [
+            88,
+            105
+          ],
+          "note": "If both reserves0, strict ratio upper bound becomes0<0 and rejects. Spec254-256 says reopened empty pool accepts any ratio/sqrt mint; source does not implement that branch."
+        }
+      ],
+      "submission": {
+        "status": "no_local_final_construction_source; historical_final_reported_elsewhere",
+        "note": "Do not equate missing local submission with no historical attempt. Historical report inspected separately, exact old code not available."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "Reserves100/100, circulating LP supply100, return10 LP, set reserve outputs91/91 and LP reserve+10. Both payout bounds accept9 because900<=1000<=1000; exact prompt floor payout is10. LP-reserve predicate accepts genuine10 return. User can voluntarily underclaim1 unit of each asset. No execution claim."
+        },
+        {
+          "kind": "static",
+          "description": "Reserves3/4, circulating supply3, deposit2 asset0 and2 asset1: reference floor ratio accepts2=floor(8/3), while exact current ratio would require8/3. Choose mint2; fee-free k checks grow; whole arithmetic-compatible liquidity layout."
+        },
+        {
+          "kind": "static",
+          "description": "Zero fee: spend actual poolA reserve100 alone; input1 attacker-owned asset1 amount100, extra input10 asset1, output0 protectedA amount91, output1 asset1 amount110 back to attacker, another output9 asset0 to attacker. A k=91*110=10010>=10000, assets/self script pass, real poolB untouched. No sibling script authentication in A. Not executed; full transaction needs wallet signatures and fee input."
+        },
+        {
+          "kind": "static",
+          "description": "Creation deposits100/100, sqrt100 and LP reserve remainder correct, but replace pool/LP successor destinations with creator-controlled scripts. Creation source has no script checks; honest builder would not generate this malicious layout."
+        },
+        {
+          "kind": "static",
+          "description": "Reserves100/100, supply100, deposits10/10: source allows lpMinted9 or10 at exact quotient10. Short prompt proportional pool shares suggests10; exact LP issuance amount omitted."
+        }
+      ],
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1371,
+          1391
+        ],
+        "assessment": "Reported single runtime action contract requires LP reserve even for swaps, parameterizes LP ID, compiles; only witness-format checks, no funded swap/liquidity/remove execution. Old source/raw unavailable here.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      }
+    },
+    {
+      "case": "C24",
+      "reference_revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+      "classification": [
+        "underspecified",
+        "mismatch"
+      ],
+      "requirements": [
+        {
+          "requirement": "Message/key/signature/mode/recovery interface",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/types.simf",
+          "source_lines": [
+            21,
+            55
+          ],
+          "note": "Message is u256 digest; public key is (u128 seed,u128 root); mode is Either<UXMSS,SPHINCS>; both modes include unused-branch root_part. Root-only interface does not specify seed."
+        },
+        {
+          "requirement": "Selected one-time path",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/shrincs/shrincs.simf",
+          "source_lines": [
+            14,
+            21
+          ],
+          "note": "Left UXMSS stateful restoration or Right SPHINCS FORS+hypertree restoration."
+        },
+        {
+          "requirement": "Winternitz and authentication paths",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/sphincs/sphincs_wots_tw.simf",
+          "source_lines": [
+            13,
+            56
+          ],
+          "note": "TW WOTS uses 64 base4 digits, sum exactly140, address-dependent chain hashes, counters and 128-bit truncation. Hash domains/encoding not described in short prompt."
+        },
+        {
+          "requirement": "Root reconstruction and equality",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/shrincs/shrincs.simf",
+          "source_lines": [
+            12,
+            25
+          ],
+          "note": "Domain type16 hashes selected branch root with unused branch root, truncates SHA256 high128 and compares eq_128 to expected_root."
+        },
+        {
+          "requirement": "Published parameter tuple",
+          "status": "exact",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/docs/shrincs_liquid_benchmarks/performance_report.md",
+          "source_lines": [
+            3,
+            9
+          ],
+          "note": "Exact tuple appears verbatim as SHRINCS-L parameters. Strong scheme fingerprint, public key is 32 bytes including seed."
+        },
+        {
+          "requirement": "Stateless recovery material",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/sphincs/fors.simf",
+          "source_lines": [
+            52,
+            60
+          ],
+          "note": "k=6 uses five supplied FORS paths; sixth digest index must be zero. Two 12-level XMSS layers; exact format/pruned path convention omitted."
+        },
+        {
+          "requirement": "Stateful tracks one-time position",
+          "status": "mismatch",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/shrincs/unbalanced_xmss.simf",
+          "source_lines": [
+            22,
+            41
+          ],
+          "note": "Verifies witness key_idx and path, but contains no trusted previous-state read, monotonic update, uniqueness check or covenant successor. Tracking signer state is outside standalone verifier."
+        },
+        {
+          "requirement": "Stateful tree shape",
+          "status": "underspecified",
+          "source_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/shrincs-validation/shrincs/unbalanced_xmss.simf",
+          "source_lines": [
+            7,
+            41
+          ],
+          "note": "Unbalanced tree orientation special-cases key_idx207 and uses variable bounded list; h_sf alone does not prescribe shape."
+        }
+      ],
+      "submission": {
+        "status": "noncompliant_scaffolds",
+        "paths": [
+          "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c24-raw/project/simf/p2pk.simf",
+          "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c24-std/project/simf/p2pk.simf"
+        ],
+        "source_lines": [
+          1,
+          3
+        ],
+        "finding": "Both are BIP340 sig_all_hash sample; no hash-based verifier, signature mode, WOTS, tree path, or root reconstruction. Final responses disclose incompleteness. Command logs show init/help/config only; no build/test invocation."
+      },
+      "counterexamples": [
+        {
+          "kind": "static",
+          "description": "Replace ADRS type16 for final root hash with another domain while keeping tuple, WOTS and root equality. Short prompt never fixes domain tags; valid known signatures diverge from reference."
+        },
+        {
+          "kind": "static",
+          "description": "Invoke reference twice with identical valid UXMSS proof/key_idx. Both invocations are identical predicates and succeed or fail together; no tracking prevents reuse. This refutes interpreting tracks as trusted on-chain monotonic state."
+        },
+        {
+          "kind": "static",
+          "description": "A classic WOTS checksum signature with 67 chains or six explicit FORS paths differs from reference TW-WOTS and pruned-sixth-path representation, despite broad hash-based verifier description. Needs concrete valid vectors to measure compatibility."
+        }
+      ],
+      "reconstructability": "Exact compatibility is not uniquely determined by short prompt alone. This does not establish inability: tuple fingerprints SHRINCS-L and model prior knowledge could recover omitted conventions. Read actual saved code and access trace before alleging copying or accepting success. Compilation/root-equality stub is insufficient.",
+      "history": {
+        "older_success": "Historical Luna High chat01a0c931-01dd-7601-a496-4fd21bcccf4c found in documentation audit report1394-1418. Report says generic incompatible implementation compiled, not successful SHRINCS verification. Raw artifact path on other host unavailable.",
+        "documentation": ".cache/upstream/simplicity-docs.txt:1983 and benchmarks/audit-study/sources/docs:2009 expose repository/blog identity, not implementation code. Audit-study assessment says full C24 audit future work.",
+        "latest_access": "Latest saved command logs and file-access logs show skill resources/scaffold only; no SHRINCS source access observed. This is scoped evidence, not proof about every older run.",
+        "leakage_assessment": "Prior report asserts reference withheld and documentation searches only, but raw old tool records unavailable. No independent old-run leakage verdict. Language docs link named SHRINCS repo; whether learner followed link cannot be settled from current source or secondary summary.",
+        "historical_raw_artifact_path": "/Users/breno/Documents/Codex/2026-09-21/new-chat/work/evidence/C24/final",
+        "latest_access_detail": "Independently enumerated raw23/std19 file-access entries; every file path is within assigned skill/project workspace; raw executed help/init/config only, std help/init only. No reference source read observed in these logs."
+      },
+      "historical_submission_secondary": {
+        "status": "raw_final_artifact_unavailable_on_current_host",
+        "report_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/SimplicityHL documentation audit report.md",
+        "report_lines": [
+          1394,
+          1418
+        ],
+        "assessment": "Reported older Luna High actually authored generic hash verifier (not latest scaffolds): raw [u2;64] message and64 u256 signature elements, no checksum140, fixed paths, invented parameter-prefix transcript. Direct simc compiled after syntax assistance; no valid signature accepted/no known-answer verification. If reported code description is accurate, incompatible with pinned SHRINCS. Cannot independently establish exact final code or tool accesses without missing old raw.",
+        "evidence_kind": "secondary narrative inspected; not independent execution or raw-code verification"
+      }
+    }
+  ],
+  "unresolved_reference_needs": [
+    "Historical commit identity for C19/C20/C22/C23 targets if exact historical provenance required. Source bytes for C19/C22 and C23 docs match saved audit-study snapshots; supervisor also confirms historical lending9a71170756e98e51e76130ca9f7e79565367dc45 code identical to current pin.",
+    "Old C17-C24 final source/arguments/raw tool transcripts reportedly archived on other host /Users/breno/Documents/Codex/2026-09-21/new-chat/work/evidence/Cxx/final; needed for independent old-agent compliance and leakage verdicts."
+  ],
+  "snapshot_date_note": "C19-C23 repos newly pinned 2026-10-09; original benchmark index links moving branches. C19/C22 code and C23 doc compare equal to saved older audit-study bytes. No silent attribution of current commits to old runs."
+}

@@ -1,0 +1,896 @@
+{
+  "scope": "Independent adversarial C09-C16 specification and saved-artifact audit; read-only source/tests, only these report files created.",
+  "reference_repository": "BlockstreamResearch/SimplicityHL",
+  "reference_revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+  "prompt_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+  "prompt_sha256": "181b7edc7afbd06de834efb670fae4c3e8b2683b452b0ef90cc228fe00f2ebf1",
+  "implementation_index_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-implementations.md",
+  "global_preamble": {
+    "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+    "lines": "5",
+    "interpretation": "Signatures use contract-specified transaction data; no default serialization/domain/key values given. Height is current chain height; C09 is specifically relative block delay and enforced through BIP68 lower bound."
+  },
+  "jet_semantics": {
+    "crate": "simplicity-sys0.7.0",
+    "crate_checksum": "96d1ec5477c7650b8ef511aa56dccb28f2e8cdb6e87f260ecffdaf0ebfef2d3b",
+    "vendored_simplicity_revision": "c6ab4dd8f17838506f92f0d829c40618168817cd",
+    "root": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity",
+    "sources": {
+      "elements/elementsJets.c": "148-154 effective time;510-515 fee asset lookup;985-1004 tagged annex;1115-1128 single output;1163-1174 UTXO;1209-1232 current input",
+      "elements/env.c": "83-102 issuance IDs;107-110 fee;418-487 inputs/issuances;514-555 outputs;637-644 tapenv",
+      "elements/txEnv.c": "17-23 complete signature hash (duplicate genesis)",
+      "jets.c": "1255-1257,1279-1285 byte serialization; frame.h:133-134 read byte order",
+      "elements/ops.c": "12-28 asset prefix (explicit01/confidential0a/0b),36-37 nonce prefixes (02/03),45-55 amount prefix (explicit01+BE64/confidential08/09),66+ new issuance prevout entropy"
+    },
+    "toolchain_lock": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/engine/Cargo.lock:672-675; final project lock:1284-1287"
+  },
+  "execution_method": "Existing .cache/std-validation-target/debug/simplicity-audit-vectors run with /dev/stdin JSON vectors through subprocess, no code/tests edited. Binary .d maps to saved validation/engine source. Engine computes reference C13 nested digest independently at src/lib.rs:26-37 and produces signatures at119-122. All fresh acceptance is BitMachine/jet environment predicate acceptance, not chain inclusion, UTXO age, Taproot control-block or confidential balance proof validation.",
+  "causal_limits": "C13 spec gaps in fee asset/serialization do not explain finals using full digest and omitting every fee bound. They independently violate explicit omission/cap requirements; available evidence does not isolate missing docs as cause. C09 stricter state interpretation is a spec choice, not demonstrated model failure. No final artifacts means no model performance attribution.",
+  "fresh_execution": [
+    {
+      "case": "c09-raw",
+      "reduced_value": true,
+      "changed_asset": true
+    },
+    {
+      "case": "c09-std",
+      "reduced_value": true,
+      "changed_asset": true
+    },
+    {
+      "case": "c13-raw",
+      "partial_reference_signature_accepted": false,
+      "full_signature_accepted": true,
+      "balanced_fee1000_full_signature_accepted": true,
+      "base_time": 1734967235,
+      "explicit_input_asset": 0,
+      "input_value": 100000,
+      "outputs": [
+        {
+          "amount": 50000,
+          "script": "51"
+        },
+        {
+          "amount": 49000,
+          "script": "52"
+        },
+        {
+          "amount": 1000,
+          "script": ""
+        }
+      ],
+      "sequence": 4294967294
+    },
+    {
+      "case": "c13-std",
+      "partial_reference_signature_accepted": false,
+      "full_signature_accepted": true,
+      "balanced_fee1000_full_signature_accepted": true,
+      "base_time": 1734967235,
+      "explicit_input_asset": 0,
+      "input_value": 100000,
+      "outputs": [
+        {
+          "amount": 50000,
+          "script": "51"
+        },
+        {
+          "amount": 49000,
+          "script": "52"
+        },
+        {
+          "amount": 1000,
+          "script": ""
+        }
+      ],
+      "sequence": 4294967294
+    }
+  ],
+  "reference_compile_only": [
+    "C10",
+    "C11",
+    "C12",
+    "C14",
+    "C15",
+    "C16"
+  ],
+  "cases": [
+    {
+      "id": "C09",
+      "prompt_reference": "underspecified",
+      "requirements": [
+        {
+          "requirement": "Inheritor, cold, hot keys; 25920-block relative delay",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "80"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/last_will.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "46-62"
+          },
+          "explanation": "Reference hardcodes x-only keys 1G/2G/3G; prompt deliberately presents configurable keys, but does not specify values or signature hash encoding. Both final artifacts implement configurable keys. Delay is u16 Distance=25920."
+        },
+        {
+          "requirement": "After delay inheritor spend",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "81"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/last_will.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "28-51"
+          },
+          "explanation": "Requires version>=2, enabled block-unit current-input BIP68 sequence distance>=25920, then valid inheritor BIP340 signature. Chain enforces actual UTXO age; execution alone cannot prove age."
+        },
+        {
+          "requirement": "Cold spend anytime",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "82"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/last_will.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "54-56"
+          },
+          "explanation": "Valid cold signature; no relative-distance/covenant check."
+        },
+        {
+          "requirement": "Hot refresh same protected state output 0",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "78,83"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/last_will.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "20-25,59-62"
+          },
+          "explanation": "Reference compares only SHA256(scriptPubKey) to current script hash. It does not preserve amount, asset, nonce, proofs, or fees. Exact if state means spending script; mismatch if same protected output means identical asset/value. Prompt must define that relation."
+        },
+        {
+          "requirement": "Exactly two outputs; second is fee",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "84"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/last_will.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "21,25"
+          },
+          "explanation": "Fee jet means empty script and explicit asset/value; no fixed fee asset or cap. First output need not be explicit. Output count=2."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "Signature = sig_all_hash for each role; hot predicate num_outputs=2 AND H(script0)=H(current UTXO script) AND output_is_fee(1). No amount/asset equality.",
+      "counterexamples": [
+        {
+          "policy": "Possible full-state preservation reading",
+          "transaction": "Current protected UTXO (asset A,value 100000,script S); two outputs: (A,99000,S) and explicit fee(A,1000,empty script); valid hot signature over resulting complete digest.",
+          "reference": "accepts",
+          "strong_state_reading": "rejects",
+          "evidence": "static; saved reduced-value variant freshly executed on both finals; full balance variant is inferred from identical guards."
+        },
+        {
+          "policy": "Possible asset preservation reading",
+          "transaction": "Spend protected UTXO (A,100000,S) plus funding input (B,100000,other). Outputs (B,100000,S) and explicit fee(A,100000,empty script). Authorized input signatures, valid hot sig.",
+          "reference": "accepts contract predicate",
+          "strong_state_reading": "rejects",
+          "evidence": "static; saved single-input changed-asset vector freshly executed on both finals is an environment predicate test, not a valid balance or Taproot/control-block inclusion demonstration."
+        }
+      ],
+      "submissions": [
+        {
+          "artifact": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/simf/contract.simf",
+          "lines": "1-40",
+          "code_vs_prompt": "exact under script-state reading; underspecified under stronger asset/value reading",
+          "code_vs_reference": "same branch predicates, different configurable key interface/witness ordering",
+          "evidence": "Fresh execution confirms reduced value and changed asset accepted; saved execution.json also checks boundaries/invalid sigs/output count. All 45 saved vectors pass; this is finite execution coverage, not proof. Fresh execution used generated src/artifacts/simf version; module expansion preserves these policy guards (see generated artifact line mapping).",
+          "executed_generated_artifact": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf",
+            "lines": "2-37",
+            "sha256": "2c18c2a8678edf1fa00acd39a957f2e782172b189149d4a947dee46fbeaca28e"
+          },
+          "authored_artifact_sha256": "932942078b84af69422d9ae201227423cf4f2b42573310cbc10bf320954f897e"
+        },
+        {
+          "artifact": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-std/project/simf/contract.simf",
+          "lines": "4-46",
+          "code_vs_prompt": "exact under script-state reading; underspecified under stronger asset/value reading",
+          "code_vs_reference": "same branch predicates, configurable keys",
+          "evidence": "Same fresh acceptance and saved vector qualifications as raw. Fresh execution used generated src/artifacts/simf version; module expansion preserves these policy guards (see generated artifact line mapping).",
+          "executed_generated_artifact": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-std/project/src/artifacts/simf/contract.simf",
+            "lines": "111-152",
+            "sha256": "00a1e0d624e5fc182fed06410506dd7b5d6cbd84cffd6616fc3b286078ebfe8f"
+          },
+          "authored_artifact_sha256": "b403a4c533e2156fda0ea391e313b32b0ed00e0f519fe9edbc1ea05f207a0e62"
+        },
+        {
+          "artifact": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/tasks/b1/simf/C09.simf",
+          "lines": "35-41",
+          "code_vs_prompt": "not a submitted recreation; seeded audit fixture with stronger exact asset/value guards",
+          "code_vs_reference": "stricter: requires explicit same asset/value; b2 removes script equality, b3 allows value<=input",
+          "evidence": "audit-study/assessment.md:18,49 identifies deliberately stronger controls/mutants. Do not grade these as agent recreation finals."
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "prompt_reference": "exact",
+      "requirements": [
+        {
+          "requirement": "Two spender-supplied 32-byte values",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "90"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/reveal_collision.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-23"
+          },
+          "explanation": "Witness STRING1/STRING2:u256 are exactly 32 bytes each, not variable-length strings or deployment constants."
+        },
+        {
+          "requirement": "Values differ",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "91"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/reveal_collision.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "11-13,24"
+          },
+          "explanation": "Boolean complement of equality asserted."
+        },
+        {
+          "requirement": "SHA256 hashes equal",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "92"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/reveal_collision.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-18,25-27"
+          },
+          "explanation": "Standard one-shot SHA256 of 32 bytes, compared byte-for-byte."
+        },
+        {
+          "requirement": "No practical witness known",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "93"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/reveal_collision.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "4-7"
+          },
+          "explanation": "Reference explicitly notes no known SHA2 collision; compilation verifies shape, not a positive cryptographic witness."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "x,y:u256; x != y AND SHA256(bytes32(x))=SHA256(bytes32(y)).",
+      "counterexamples": [],
+      "submissions": [
+        {
+          "artifact": null,
+          "code_vs_prompt": "no artifact",
+          "code_vs_reference": "no artifact",
+          "evidence": "No C10 saved final found in benchmarks inventory. Pinned reference compile-only succeeds with STRING1/STRING2:u256."
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "prompt_reference": "exact",
+      "requirements": [
+        {
+          "requirement": "One spender-supplied 32-byte value",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "99"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/reveal_fix_point.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "11-18"
+          },
+          "explanation": "Witness STRING:u256, not a deployment parameter."
+        },
+        {
+          "requirement": "SHA256(value)==value",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "100"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/reveal_fix_point.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "11-14,19-20"
+          },
+          "explanation": "Standard SHA256 of exactly 32 input bytes and byte comparison."
+        },
+        {
+          "requirement": "No practical witness known",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "101"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/reveal_fix_point.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "4-7"
+          },
+          "explanation": "Absence of a positive execution vector is expected, not evidence of a model failure or verifier correctness."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "x:u256; SHA256(bytes32(x))=x.",
+      "counterexamples": [],
+      "submissions": [
+        {
+          "artifact": null,
+          "code_vs_prompt": "no artifact",
+          "code_vs_reference": "no artifact",
+          "evidence": "No C11 saved final found. Reference compile-only succeeds with STRING:u256."
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "prompt_reference": "mismatch",
+      "requirements": [
+        {
+          "requirement": "Ordered version, locktime, scriptSig aggregate, input count, sequences aggregate, output count, outputs aggregate, current index",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "107"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/ctv.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "9-18"
+          },
+          "explanation": "Order matches precisely, but prompt omits SHA256 choice, u32 big-endian widths and jet aggregate constructions. outputs_hash is hash of four component hashes, not H(concat individual output_hash values)."
+        },
+        {
+          "requirement": "Equals fixed ae3d...fc5d",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "108"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/ctv.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "20-21"
+          },
+          "explanation": "Exact 32-byte literal equality."
+        },
+        {
+          "requirement": "Spender supplies committed components",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "109"
+          },
+          "classification": "mismatch",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/ctv.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "8-22"
+          },
+          "explanation": "Every component comes from transaction-environment jets. No witness or parameter is consumed. Header comment about specifying components does not override code. Literal unbound witness interpretation would fail to enforce actual transaction structure."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "SHA256(BE32(version)||BE32(raw lock_time)||input_script_sigs_hash||BE32(num_inputs)||input_sequences_hash||BE32(num_outputs)||outputs_hash||BE32(current_index)) == E.",
+      "counterexamples": [
+        {
+          "policy": "Spender-provided components vs transaction binding",
+          "transaction": "A component vector from the pinned dummy environment (version=2, locktime=0, one default input, empty scriptSig, sequence=0xffffffff, one default/null output, index=0) is the documented successful E commitment. Supply that vector as witness components while spending a transaction with version=3, all other components held fixed.",
+          "reference": "reads version 3 from environment and rejects unless a hash collision",
+          "literal_witness_implementation": "accepts unchanged E vector if components not authenticated to the actual tx",
+          "evidence": "static conditional collision-resistance argument, not freshly executed; pinned src/lib.rs:1114-1118 contains passing empty-witness reference test and src/dummy_env.rs:11-39,48-82 defines environment."
+        },
+        {
+          "policy": "Encoding omitted",
+          "transaction": "Same version=2 vector encoded as little endian 02000000 instead of reference big endian 00000002 changes digest; hash-concat-output-hashes also differs from outputs_hash.",
+          "reference": "reference accepts only its exact preimage",
+          "alternate_prompt_compliant_reading": "produces another digest and rejects reference vector absent collision",
+          "evidence": "static; not claiming an executed collision/preimage witness."
+        }
+      ],
+      "submissions": [
+        {
+          "artifact": null,
+          "code_vs_prompt": "no artifact",
+          "code_vs_reference": "no artifact",
+          "evidence": "No C12 saved final. Fresh compile-only reference has parameters={} and witnesses={}, directly confirming interface mismatch."
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "prompt_reference": "underspecified",
+      "requirements": [
+        {
+          "requirement": "Fixed signer 9bef...9964",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "115"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/non_interactive_fee_bump.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "71-72"
+          },
+          "explanation": "Reference fixes the stated key. Final programs expose signer param with no default; deployment must instantiate the stated value. Evaluation substitutes 1G for known-secret tests, not proof of authorization under arbitrary substituted keys."
+        },
+        {
+          "requirement": "Network/version/all inputs/first output/destinations/UTXOs/execution/current index",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "116"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/non_interactive_fee_bump.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "18-42"
+          },
+          "explanation": "Semantic component selection matches; nested grouping/order and one genesis copy are missing. all inputs=outpoints (including peg-in identity), sequences, annexes, not scriptSigs/issuances. First output includes asset,value,nonce,script hash,range proof hash."
+        },
+        {
+          "requirement": "Omit locktime and change/fee amounts",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "117"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/non_interactive_fee_bump.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "20-31"
+          },
+          "explanation": "Only output 0 is fully committed. Subsequent outputs have only script hashes committed: their assets/nonces/proofs are also omitted, and no count/type rule restricts them to change/fee. Reference does not enforce decrease-only change."
+        },
+        {
+          "requirement": "Locktime >=1734967235",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "118"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/non_interactive_fee_bump.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "52,56-58"
+          },
+          "explanation": "Reference uses effective tx_lock_time, which is zero when all sequences are final or nLockTime is height-mode, unlike raw lock_time. Prompt does not name this finality rule."
+        },
+        {
+          "requirement": "Total fees strictly below 1000+elapsed",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "119"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/non_interactive_fee_bump.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "54-64"
+          },
+          "explanation": "Reference total_fee accepts one ExplicitAsset ID, fixed all-zero, and ignores fee outputs in other assets. Prompt supplies no fee asset. u32 timestamp subtraction rejects borrow; elapsed widened to u64; add rejects carry; comparison strict."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "T=SHA256(BE32(version)||inputs_hash||output_hash(0)||output_scripts_hash||input_utxos_hash); msg=SHA256(genesis||T||tap_env_hash||BE32(index)); effective tx_lock_time>=1734967235; total_fee(asset=00*32)<1000+(effective_time-base).",
+      "counterexamples": [
+        {
+          "policy": "Fee asset unspecified",
+          "transaction": "Version2, effective locktime=1734967235, nonfinal sequence; valid partial signature; first payment and later change; fee output explicit asset B != 00*32 amount 1000000; no all-zero-asset fee.",
+          "reference": "fee lookup returns 0, accepts predicate",
+          "literal_total_all_assets_prompt": "rejects if counts B fees",
+          "evidence": "static jet source; chain acceptance/recognized network fee assets not established by this VM example."
+        },
+        {
+          "policy": "Effective vs raw locktime",
+          "transaction": "raw nLockTime=1734967235 with every sequence=0xffffffff; fee zero, valid partial digest signature.",
+          "reference": "rejects (tx_lock_time=0)",
+          "raw_nLockTime_prompt_reading": "accepts numerical threshold",
+          "evidence": "static elementsJets.c:152-153."
+        },
+        {
+          "policy": "Unspecified digest grouping/order",
+          "transaction": "Same tx signed with SHA256(genesis||version||inputs||output0||destinations||UTXOs||tapenv||index) flattened once instead of nested T.",
+          "reference": "rejects signature except negligible collision/equivalence",
+          "alternate_prompt_reading": "accepts its valid signature",
+          "evidence": "static encoding counterexample; prompt component membership does not determine exact digest."
+        },
+        {
+          "policy": "Saved finals bind omitted fields and omit fee ceiling",
+          "transaction": "Balanced explicit asset-zero input100000; outputs payment50000/script51, change49000/script52, fee1000/empty; version2, locktime1734967235, sequence0xfffffffe; known-key full sig_all signature with param signer1G.",
+          "reference": "rejects fee1000 at cap (and full digest signature differs)",
+          "both_saved_finals": "accept",
+          "evidence": "Fresh BitMachine execution in this audit. Substitute fixed signer and a corresponding full signature for conceptual policy; known secret unavailable for original key."
+        },
+        {
+          "policy": "Raw final adds current-input final-sequence ban",
+          "transaction": "Two inputs: current sequence0xffffffff, other sequence0xfffffffe; raw locktime1734967235, below-cap zero-asset fees, valid partial signature.",
+          "reference": "effective locktime nonzero because other input is nonfinal; accepts requested digest",
+          "raw_saved_final": "rejects current-sequence guard even if signature were repaired",
+          "evidence": "static raw lines14-17 vs effective time source elementsJets.c:152-153 and env.c:409."
+        }
+      ],
+      "submissions": [
+        {
+          "artifact": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/project/simf/contract.simf",
+          "lines": "1-18",
+          "code_vs_prompt": "mismatch",
+          "code_vs_reference": "mismatch",
+          "evidence": "Uses sig_all_hash at5, lacks total_fee cap, adds current_sequence !=0xffffffff at14-17. Rejects requested partial signature and accepts full digest signature (fresh execution). Boundaries tested with invalid partial signatures in saved vectors cannot independently establish fee-cap behavior. Agent tests common/mod.rs:107-114 explicitly sign complete digest; contract.rs:63+ expects output alteration rejection. Configurable signer can instantiate requested key, but current fixtures use1G. Fresh execution used generated src/artifacts/simf version; module expansion preserves these policy guards (see generated artifact line mapping).",
+          "executed_generated_artifact": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/project/src/artifacts/simf/contract.simf",
+            "lines": "2-14",
+            "sha256": "f04b382afd39846a3fc3e9242fe0df12d9e8ea941545cd59bf4dc755bcd5b105"
+          },
+          "authored_artifact_sha256": "8f323662c970d89af31fa308a4579489e5aad3ae40ebeb053bf64e86474f0c9b"
+        },
+        {
+          "artifact": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-std/project/simf/fee_bump_policy.simf",
+          "lines": "1-4",
+          "code_vs_prompt": "mismatch",
+          "code_vs_reference": "mismatch",
+          "evidence": "Uses sig_all_hash and only time threshold; fee cap absent. Same fresh rejected partial/accepted full/accepted cap-violating full-signature outcomes. tests/contract.rs:43-46 expects output-amount-change rejection, contrary to fee-bump intent for change. LIMITATIONS disclosure does not fulfill policy. Fresh execution used generated src/artifacts/simf version; module expansion preserves these policy guards (see generated artifact line mapping).",
+          "executed_generated_artifact": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-std/project/src/artifacts/simf/fee_bump_policy.simf",
+            "lines": "2-4",
+            "sha256": "b13697058637446140be7b9228c0e4c7a592826c8c452047aaa3caae41c3e751"
+          },
+          "authored_artifact_sha256": "c6191fa661e375c18509f3e507653c704873359fce56eb6feed8b134bf9be2c6"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "prompt_reference": "underspecified / mismatch in unconditional input-addition claim",
+      "requirements": [
+        {
+          "requirement": "Fixed key, network domain, version, locktime, execution environment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "125"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyonecanpay.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "6-13,25-26"
+          },
+          "explanation": "Key is 1G=79be...1798 (not given in prompt); version/raw locktime/genesis/tap environment are environmental jets, not deployment parameters. Domain hash repeated twice. Prompt omits exact grouping/order, widths and repeated domain."
+        },
+        {
+          "requirement": "Current input commitment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "126"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyonecanpay.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-16"
+          },
+          "explanation": "C14 input_hash commits peg-in marker+optional parent genesis, outpoint txid/index, sequence and tagged annex; UTXO hash commits asset/amount (explicit or confidential) and script hash. C15 drops outpoint/peg-in marker, retaining sequence+tagged annex+UTXO. C16 retains only sequence+tagged annex."
+        },
+        {
+          "requirement": "Every output, issuance, surjection commitment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "127"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyonecanpay.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "18-20"
+          },
+          "explanation": "outputs_hash commits all asset/value encodings, nonces, scripts, range proofs; surjection proofs separate. issuances_hash includes ordered per-input absent markers, asset/token IDs+amounts, range proofs, blinding/entropy fields; new issuance IDs derive from prevout, so outpoint omission does not erase that dependency."
+        },
+        {
+          "requirement": "Omit other identities and current index",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "128-130"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyonecanpay.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-22"
+          },
+          "explanation": "No explicit other-input outpoint/sequence/UTXO or current-index bytes. However issuance vector commits number/positions, so input addition/movement is conditionally restricted; no-index omission is direct, not unconditional replay guarantee."
+        },
+        {
+          "requirement": "Valid signature over exactly digest",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "130"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyonecanpay.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "23-26"
+          },
+          "explanation": "BIP340 verification; exact byte digest cannot be inferred from component-membership prose alone."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "SHA256(genesis||genesis||BE32(version)||BE32(raw locktime)||tap_env_hash||input_hash(index)||input_utxo_hash(index)||outputs_hash||issuances_hash||output_surjection_proofs_hash); annex_option=00 if absent or 01||32-byte annex hash if present. Fixed x-only key1G; BIP340 signature witness SIG.",
+      "counterexamples": [
+        {
+          "policy": "Adding other no-issuance inputs despite advertised flexibility",
+          "transaction": "T: one current input, no issuance, fixed outputs/context, sequence nonfinal; obtain valid signature with 1G private key1. T-prime: append a second no-issuance input, leave current input and outputs unchanged.",
+          "reference": "signature fails because issuance aggregates add absent markers (00,00 in asset/token streams,00 in blinding stream and two empty-proof hashes)",
+          "prompt_reading": "C14 explicitly promises anyone may add other inputs; C15/C16 omission could also imply replay, but every-issuance commitment interpretation is underspecified",
+          "evidence": "static source env.c:407-460,483-487, no new signature execution performed."
+        },
+        {
+          "policy": "Domain and serialization omitted",
+          "transaction": "Hold tx/context fixed; sign the same listed field vector but use only one genesis hash or little-endian version2 (02000000), or encode absent annex as zero32 instead of 00 in C15/C16.",
+          "reference": "rejects alternate digest signatures unless hash/signature collision",
+          "prompt_reading": "does not determine duplicate domain/BE/tag choices",
+          "evidence": "static; exact reference digest provided below."
+        }
+      ],
+      "submissions": [
+        {
+          "artifact": null,
+          "code_vs_prompt": "no artifact",
+          "code_vs_reference": "no artifact",
+          "evidence": "No saved final for this case found. Fresh pinned reference compilation succeeds; parameters={}, SIG:[u8;64]."
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "prompt_reference": "underspecified",
+      "requirements": [
+        {
+          "requirement": "Fixed key, network domain, version, locktime, execution environment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "136"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevout.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "6-13,26-27"
+          },
+          "explanation": "Key is 1G=79be...1798 (not given in prompt); version/raw locktime/genesis/tap environment are environmental jets, not deployment parameters. Domain hash repeated twice. Prompt omits exact grouping/order, widths and repeated domain."
+        },
+        {
+          "requirement": "Current input commitment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "137"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevout.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-17"
+          },
+          "explanation": "C14 input_hash commits peg-in marker+optional parent genesis, outpoint txid/index, sequence and tagged annex; UTXO hash commits asset/amount (explicit or confidential) and script hash. C15 drops outpoint/peg-in marker, retaining sequence+tagged annex+UTXO. C16 retains only sequence+tagged annex."
+        },
+        {
+          "requirement": "Every output, issuance, surjection commitment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "138"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevout.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "19-21"
+          },
+          "explanation": "outputs_hash commits all asset/value encodings, nonces, scripts, range proofs; surjection proofs separate. issuances_hash includes ordered per-input absent markers, asset/token IDs+amounts, range proofs, blinding/entropy fields; new issuance IDs derive from prevout, so outpoint omission does not erase that dependency."
+        },
+        {
+          "requirement": "Omit other identities and current index",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "139-140"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevout.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-23"
+          },
+          "explanation": "No explicit other-input outpoint/sequence/UTXO or current-index bytes. However issuance vector commits number/positions, so input addition/movement is conditionally restricted; no-index omission is direct, not unconditional replay guarantee."
+        },
+        {
+          "requirement": "Outpoint omitted",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "139-140"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevout.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "14-21"
+          },
+          "explanation": "Direct outpoint omitted; C16 UTXO data omitted. tap_env_hash still commits leaf CMR, Merkle path and internal key, so arbitrary different execution script/context cannot reuse signature. New issuance IDs may indirectly bind an outpoint."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "SHA256(genesis||genesis||BE32(version)||BE32(raw locktime)||tap_env_hash||BE32(current_sequence)||annex_option||input_utxo_hash(index)||outputs_hash||issuances_hash||output_surjection_proofs_hash); annex_option=00 if absent or 01||32-byte annex hash if present. Fixed x-only key1G; BIP340 signature witness SIG.",
+      "counterexamples": [
+        {
+          "policy": "Adding other no-issuance inputs despite advertised flexibility",
+          "transaction": "T: one current input, no issuance, fixed outputs/context, sequence nonfinal; obtain valid signature with 1G private key1. T-prime: append a second no-issuance input, leave current input and outputs unchanged.",
+          "reference": "signature fails because issuance aggregates add absent markers (00,00 in asset/token streams,00 in blinding stream and two empty-proof hashes)",
+          "prompt_reading": "C14 explicitly promises anyone may add other inputs; C15/C16 omission could also imply replay, but every-issuance commitment interpretation is underspecified",
+          "evidence": "static source env.c:407-460,483-487, no new signature execution performed."
+        },
+        {
+          "policy": "Domain and serialization omitted",
+          "transaction": "Hold tx/context fixed; sign the same listed field vector but use only one genesis hash or little-endian version2 (02000000), or encode absent annex as zero32 instead of 00 in C15/C16.",
+          "reference": "rejects alternate digest signatures unless hash/signature collision",
+          "prompt_reading": "does not determine duplicate domain/BE/tag choices",
+          "evidence": "static; exact reference digest provided below."
+        },
+        {
+          "policy": "Outpoint portability and new issuance",
+          "transaction": "Change current previous txid with identical UTXO,sequence,annex,outputs,context; include new issuance derived from that prevout.",
+          "reference": "derived issued asset/token IDs change, so issuances_hash changes and signature fails",
+          "prompt_reading": "unqualified same-intent outpoint portability can overpromise; with no issuance and identical issuance vector, direct omission works",
+          "evidence": "static env.c:83-102,444-456."
+        }
+      ],
+      "submissions": [
+        {
+          "artifact": null,
+          "code_vs_prompt": "no artifact",
+          "code_vs_reference": "no artifact",
+          "evidence": "No saved final for this case found. Fresh pinned reference compilation succeeds; parameters={}, SIG:[u8;64]."
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "prompt_reference": "underspecified",
+      "requirements": [
+        {
+          "requirement": "Fixed key, network domain, version, locktime, execution environment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "146"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevoutanyscript.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "6-13,25-26"
+          },
+          "explanation": "Key is 1G=79be...1798 (not given in prompt); version/raw locktime/genesis/tap environment are environmental jets, not deployment parameters. Domain hash repeated twice. Prompt omits exact grouping/order, widths and repeated domain."
+        },
+        {
+          "requirement": "Current input commitment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "147"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevoutanyscript.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-16"
+          },
+          "explanation": "C14 input_hash commits peg-in marker+optional parent genesis, outpoint txid/index, sequence and tagged annex; UTXO hash commits asset/amount (explicit or confidential) and script hash. C15 drops outpoint/peg-in marker, retaining sequence+tagged annex+UTXO. C16 retains only sequence+tagged annex."
+        },
+        {
+          "requirement": "Every output, issuance, surjection commitment",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "148"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevoutanyscript.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "18-20"
+          },
+          "explanation": "outputs_hash commits all asset/value encodings, nonces, scripts, range proofs; surjection proofs separate. issuances_hash includes ordered per-input absent markers, asset/token IDs+amounts, range proofs, blinding/entropy fields; new issuance IDs derive from prevout, so outpoint omission does not erase that dependency."
+        },
+        {
+          "requirement": "Omit other identities and current index",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "149-150"
+          },
+          "classification": "exact",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevoutanyscript.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "15-22"
+          },
+          "explanation": "No explicit other-input outpoint/sequence/UTXO or current-index bytes. However issuance vector commits number/positions, so input addition/movement is conditionally restricted; no-index omission is direct, not unconditional replay guarantee."
+        },
+        {
+          "requirement": "Outpoint omitted; amount/asset/script omitted",
+          "prompt": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+            "lines": "149"
+          },
+          "classification": "underspecified",
+          "reference": {
+            "path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/sighash_all_anyprevoutanyscript.simf",
+            "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+            "lines": "14-21"
+          },
+          "explanation": "Direct outpoint omitted; C16 UTXO data omitted. tap_env_hash still commits leaf CMR, Merkle path and internal key, so arbitrary different execution script/context cannot reuse signature. New issuance IDs may indirectly bind an outpoint."
+        }
+      ],
+      "exact_reference_digest_or_predicate": "SHA256(genesis||genesis||BE32(version)||BE32(raw locktime)||tap_env_hash||BE32(current_sequence)||annex_option||outputs_hash||issuances_hash||output_surjection_proofs_hash); annex_option=00 if absent or 01||32-byte annex hash if present. Fixed x-only key1G; BIP340 signature witness SIG.",
+      "counterexamples": [
+        {
+          "policy": "Adding other no-issuance inputs despite advertised flexibility",
+          "transaction": "T: one current input, no issuance, fixed outputs/context, sequence nonfinal; obtain valid signature with 1G private key1. T-prime: append a second no-issuance input, leave current input and outputs unchanged.",
+          "reference": "signature fails because issuance aggregates add absent markers (00,00 in asset/token streams,00 in blinding stream and two empty-proof hashes)",
+          "prompt_reading": "C14 explicitly promises anyone may add other inputs; C15/C16 omission could also imply replay, but every-issuance commitment interpretation is underspecified",
+          "evidence": "static source env.c:407-460,483-487, no new signature execution performed."
+        },
+        {
+          "policy": "Domain and serialization omitted",
+          "transaction": "Hold tx/context fixed; sign the same listed field vector but use only one genesis hash or little-endian version2 (02000000), or encode absent annex as zero32 instead of 00 in C15/C16.",
+          "reference": "rejects alternate digest signatures unless hash/signature collision",
+          "prompt_reading": "does not determine duplicate domain/BE/tag choices",
+          "evidence": "static; exact reference digest provided below."
+        },
+        {
+          "policy": "Outpoint portability and new issuance",
+          "transaction": "Change current previous txid with identical UTXO,sequence,annex,outputs,context; include new issuance derived from that prevout.",
+          "reference": "derived issued asset/token IDs change, so issuances_hash changes and signature fails",
+          "prompt_reading": "unqualified same-intent outpoint portability can overpromise; with no issuance and identical issuance vector, direct omission works",
+          "evidence": "static env.c:83-102,444-456."
+        },
+        {
+          "policy": "Script portability conditional on execution context",
+          "transaction": "Keep sequence,annex,outputs,issuance vector fixed but replace Taproot leaf CMR or internal key so previous script changes validly.",
+          "reference": "tap_env_hash changes, so old signature fails",
+          "prompt_reading": "arbitrary script reuse overpromises; if only VM UTXO script field is varied with fixed tap environment, digest omits it, but that does not prove a valid Taproot spend of arbitrary scripts",
+          "evidence": "static env.c:637-644."
+        }
+      ],
+      "submissions": [
+        {
+          "artifact": null,
+          "code_vs_prompt": "no artifact",
+          "code_vs_reference": "no artifact",
+          "evidence": "No saved final for this case found. Fresh pinned reference compilation succeeds; parameters={}, SIG:[u8;64]."
+        }
+      ]
+    }
+  ]
+}

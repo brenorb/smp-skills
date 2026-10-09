@@ -1,0 +1,38 @@
+{
+  "utc_executed_at": "2026-10-09T15:39:57.479339+00:00",
+  "command": [
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/std-validation-target/debug/simplicity-audit-vectors",
+    "/dev/stdin"
+  ],
+  "stdin_file": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/spec-audit-2026-10-09/evidence/c09-c16-fresh-vectors.json",
+  "replay_command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/spec-audit-2026-10-09/evidence/replay-c09-c16.py"
+  ],
+  "binary_sha256": "ddd6f37c00da0d1ef1ab99aa06ccdca97d8822da9511440ea412428103014230",
+  "vectors_sha256": "6851d8241c13600878cd257a82658e24e694fedea2c8a2a3fa1dd9ca919397a4",
+  "raw_results_sha256": "b6d3a0d076c38399ef0028deb060a4d69a2818c485598980022bd94d29677489",
+  "script_sha256": "d049092a5ddbed54287d23de72a7eb7b6e7fa620a97c78c31c8ef5d17960719c",
+  "returncode": 0,
+  "stderr": "",
+  "source_sha256": {
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf": "2c18c2a8678edf1fa00acd39a957f2e782172b189149d4a947dee46fbeaca28e",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-std/project/src/artifacts/simf/contract.simf": "00a1e0d624e5fc182fed06410506dd7b5d6cbd84cffd6616fc3b286078ebfe8f",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/project/src/artifacts/simf/contract.simf": "f04b382afd39846a3fc3e9242fe0df12d9e8ea941545cd59bf4dc755bcd5b105",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-std/project/src/artifacts/simf/fee_bump_policy.simf": "b13697058637446140be7b9228c0e4c7a592826c8c452047aaa3caae41c3e751",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/ctv.simf": "695a5c880a7409ea35970fdc47fd08609e26d4acbc428d141875ce946bf13bce"
+  },
+  "engine_source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/validation/engine/src/lib.rs",
+  "engine_source_sha256": "5cc675dfc45e7c70068270bff75ec441c7dbeda6089608c3e47c14aabf757725",
+  "engine_lock_sha256": "55c77249d64d45f7e351e59f21c5d540206c0531afa4c5d812bc9bd5f8831688",
+  "key_fixture": "@PK1/@SIG1 are deterministic known private key1; C09 hot key is private key3. C13 parameter1G supports execution tests; no positive signature under original fixed9bef key is claimed.",
+  "acceptance_scope": "BitMachine/jet environment only. C09 saved state-variation vectors are not chain-valid balance/Taproot proof demonstrations. C13 fee1000 vector balances explicit asset0 input100000 against payment50000,change49000,fee1000, but no blockchain acceptance is claimed.",
+  "nifb_signature_method": "engine/src/lib.rs:26-37 independently computes nested C13 reference digest;119-122 signs it and sig_all separately.",
+  "original_vector_files": [
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/vectors.json",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-std/vectors.json",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/vectors.json",
+    "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-std/vectors.json"
+  ],
+  "balanced_fee_vector_edits": "Clone first valid reference vector, set inputs=[asset0,value100000,script51,sequence0xfffffffe],version2,locktime1734967235,fee1000,signature@SIG1. Outputs payment50000/script51 and change49000/script52 remain. Predicate expected false because strict requested fee cap is<1000."
+}

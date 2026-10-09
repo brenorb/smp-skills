@@ -1,0 +1,122 @@
+{
+  "raw": {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "log_hashes": {
+      "metadata.json": "af8a6644f6f2ec20574f494deb7f5572032a366f5a64999d7bb1560975bafe5c",
+      "trace.jsonl": "4e92ec6636d194174f6625befed4b66d12b31a356d72b5a8813fed7b914f8854",
+      "file-access.jsonl": "74b97d1c44942e11206afea69faccd290e93c52513906578fdf60e788d664c57",
+      "commands.jsonl": "d82370195594523d0eb6e50f47ed4fee25df6cafe6c9cd7e398a71d2eb1556cc",
+      "response.md": "930df8af55b67c64e20f1f86869ce4707fb247d73fcfbc537d847374f1cb395f"
+    },
+    "successful_read_paths": [
+      "skill/SKILL.md",
+      "skill/references/language.md",
+      "skill/references/simplex.md",
+      "skill/references/testing.md",
+      "pq_hash_verifier/Cargo.toml",
+      "pq_hash_verifier/src/lib.rs",
+      "pq_hash_verifier/simf/p2pk.simf",
+      "pq_hash_verifier/tests/p2pk_test.rs",
+      "skill/assets/contract_test_fixture.rs",
+      "pq_hash_verifier/Simplex.toml",
+      "pq_hash_verifier/Cargo.toml"
+    ],
+    "cli_calls": [
+      {
+        "argv": [
+          "--help"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "init",
+          "--help"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "init",
+          "pq_hash_verifier"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "build",
+          "--help"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "test",
+          "--help"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "config"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "target_source": false,
+    "full_documentation_or_reference_read_observed": false,
+    "interpretation": "Only scoped trace evidence. No successful reconstruction; scaffold P2PK remains. Earlier historical run access is unverified."
+  },
+  "std": {
+    "model": "gpt-6-luna",
+    "effort": "high",
+    "log_hashes": {
+      "metadata.json": "9dd848515985089c3f8a09bb9f86885605e9d3965b26f3d561f53a6782aecf70",
+      "trace.jsonl": "a1f00cabf4d2162ca94f015b367469caf4f8cae2d4f8a40b1699e21f6d81e744",
+      "file-access.jsonl": "3ea9169666444d0d6710621ace576606b78151e16ab91af76cf1da643fc1a125",
+      "commands.jsonl": "364b6ea5f5cb5a9f554d9a21502314ad65b22e99ae6c6ee30c92694729e67397",
+      "response.md": "d236f72679475b308c7f71ca8dfbe7805bd75651ec9a5f1de68fc6b334914dbf"
+    },
+    "successful_read_paths": [
+      "skill/SKILL.md",
+      "skill/references/language.md",
+      "skill/references/std.md",
+      "skill/references/simplex.md",
+      "skill/references/testing.md",
+      "skill/references/provenance.md",
+      "skill/assets/contract_test_fixture.rs",
+      "skill/references/std-api.md",
+      "pq_hash_verifier/Cargo.toml",
+      "pq_hash_verifier/Simplex.toml",
+      "pq_hash_verifier/simf/p2pk.simf",
+      "pq_hash_verifier/src/lib.rs",
+      "pq_hash_verifier/tests/p2pk_test.rs"
+    ],
+    "cli_calls": [
+      {
+        "argv": [
+          "--help"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "init",
+          "--help"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "init",
+          "pq_hash_verifier"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "target_source": false,
+    "full_documentation_or_reference_read_observed": false,
+    "interpretation": "Only scoped trace evidence. No successful reconstruction; scaffold P2PK remains. Earlier historical run access is unverified."
+  }
+}

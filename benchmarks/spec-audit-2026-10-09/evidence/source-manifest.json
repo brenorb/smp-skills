@@ -1,0 +1,296 @@
+[
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/p2pk.simf",
+    "sha256": "aeb941aa7476b33e150a90038d5847c82c770e8cc10c996b8b340a4bc35ffc4e",
+    "bytes": 313
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/p2pkh.simf",
+    "sha256": "c16b92663ab208934ae412fca17ad3cb830d2d01fab3584cb01adcf6ec207589",
+    "bytes": 768
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/p2ms.simf",
+    "sha256": "afb6ccedbb2e015e37e5a9e65364fdfa4a31f0150e0e8dbea41cf6f6191ba97b",
+    "bytes": 1587
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/transfer_with_timeout.simf",
+    "sha256": "0d4d8b3401d2a06aef4fa43b2bd44a84c783b748d07c5021597b30ad7c609730",
+    "bytes": 1579
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/escrow_with_delay.simf",
+    "sha256": "d244a6032b347183700f6e855d735e83910d68c97f7fcc9cb6b96747daa7d482",
+    "bytes": 2250
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/htlc.simf",
+    "sha256": "ed9e5385f5abda6b9318ea4ccb62200c0cfda8c0b42ee53a9ea297f38df3d69c",
+    "bytes": 1682
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/presigned_vault.simf",
+    "sha256": "a2ea85e69d10324e9ee45ed46a115bf79b8d9181b4d5f5cf72012e752e292142",
+    "bytes": 1575
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/hodl_vault.simf",
+    "sha256": "a410a1bb71acd398c1dc69098780b614e18070a07816f9a4a6e3984f15626281",
+    "bytes": 1708
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/last_will.simf",
+    "sha256": "ac6550a58b3780e389d95a003f6953410d3bae70d0d31ea9c62af8904f5f1e25",
+    "bytes": 2727
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/reveal_collision.simf",
+    "sha256": "950bc2cec490c3604cbbcef3e2a34965e05090311d6d3d2829661ff3329569ba",
+    "bytes": 854
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/reveal_fix_point.simf",
+    "sha256": "c17a1524bf956c40b0ed489c824a62272421813e6f814899649bffa27bd840e7",
+    "bytes": 621
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/ctv.simf",
+    "sha256": "695a5c880a7409ea35970fdc47fd08609e26d4acbc428d141875ce946bf13bce",
+    "bytes": 1078
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/non_interactive_fee_bump.simf",
+    "sha256": "23038255c33ba527d1361e387a1f6540954cbf1384338a7e1c3a667080ed8c64",
+    "bytes": 3877
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/sighash_all_anyonecanpay.simf",
+    "sha256": "378aff9364b99c4cd262eda5a141131bc5af5da4b30703d4a4cee216ab10b844",
+    "bytes": 1285
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/sighash_all_anyprevout.simf",
+    "sha256": "e635efc62fe9d933edad85c97f9db2c1bff13bc9d0375022558a29eabd8c8a39",
+    "bytes": 1346
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/sighash_all_anyprevoutanyscript.simf",
+    "sha256": "f6367303bf64472e0a4b7d607abeff9801b27595640b8b902c4c2758d1da73d6",
+    "bytes": 1281
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/sighash_none.simf",
+    "sha256": "cb1eec0242065b8faedf19ab610f71af2c2d0674b4b09ce2d35460c6b8459489",
+    "bytes": 1038
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "examples/sighash_single.simf",
+    "sha256": "f8eca46aa29d0b8ac3b07dfbd18552ae6e77af8e20536063104ad636809f15b9",
+    "bytes": 1144
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/simplicity-contracts.git",
+    "revision": "86ca1c0278346e5d70d5ebe4c1813bffd50ce562",
+    "path": "crates/contracts/simf/options.simf",
+    "sha256": "268ab1e81b94de187a65d8d560553758d3af92f0bdf219b65fb337d8cbeadf61",
+    "bytes": 18334
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/simplicity-contracts.git",
+    "revision": "86ca1c0278346e5d70d5ebe4c1813bffd50ce562",
+    "path": "crates/contracts/simf/option_offer.simf",
+    "sha256": "91b5064fe528359bd424b7db66429dc2bfa59819d46307ecf5720fbdffc7d398",
+    "bytes": 8189
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/simplicity-lending.git",
+    "revision": "e83492e7d7ba4f97f5c3bf657bb4dd8fe99c9b17",
+    "path": "crates/contracts/simf/lending.simf",
+    "sha256": "a9b4ade7d131f963a0da014b45f08cc49094194cd76490a30495e3dc93749b8a",
+    "bytes": 21410
+  },
+  {
+    "repository": "https://github.com/Resolvr-io/deadcat.git",
+    "revision": "682f446b7c98bf1e59afbd4c8929d56082822a1e",
+    "path": "src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+    "sha256": "0bfb719df5f0330618bfe0eeab80a82db63d46950b6f22d96925f354f2a9a782",
+    "bytes": 31858
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "docs/spec.md",
+    "sha256": "d29c2cb6aeaf67fe62b83beb1e9f90aa05d0c4735ab935bb9488263e19383d90",
+    "bytes": 29277
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "path": "types.simf",
+    "sha256": "387899dbc4986f9741b42e0a7e4e284dd3f479ac18b734fce7a4e5fa1736c4e3",
+    "bytes": 1887
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "path": "shrincs/shrincs.simf",
+    "sha256": "05bc27c40232a324cd465abbf0afd471334c8b56e763441c2222300b488611e9",
+    "bytes": 990
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "path": "sphincs/sphincs_xmss.simf",
+    "sha256": "bb939eceab5193aee4b826df9b150b8ef5ae4dbcbbdd10f802d0d27948af4894",
+    "bytes": 4431
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "path": "sphincs/sphincs_wots_tw.simf",
+    "sha256": "36b6cc8afd2428b89c3323fa17b18acac00ce85d752f2836f6ec343263807942",
+    "bytes": 3746
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "path": "shrincs/unbalanced_xmss.simf",
+    "sha256": "77943210d66e05b30492d147feeaea8a09c066de688fcc80122f86635146a80c",
+    "bytes": 2050
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "path": "sphincs/fors.simf",
+    "sha256": "c5fe43ca4d13393984082ce1f1f7716947339aace3cea06ec8f69a78d3e0f1ab",
+    "bytes": 3505
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/SimplicityHL",
+    "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+    "path": "src/docs/jet.rs",
+    "sha256": "d7f49e4294220040c236753503d78bfb3aca0edbbbb21b238987bbc8f5a83856",
+    "bytes": 81947
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/simplicity-contracts.git",
+    "revision": "86ca1c0278346e5d70d5ebe4c1813bffd50ce562",
+    "path": "crates/contracts/src/programs/option_offer.rs",
+    "sha256": "0e0f3bfaeaf69fe42d14bcc68b7f4a29ec5840fa220788edab7af03eed79dc4e",
+    "bytes": 3957
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/simplicity-lending.git",
+    "revision": "e83492e7d7ba4f97f5c3bf657bb4dd8fe99c9b17",
+    "path": "crates/contracts/src/programs/lending/params.rs",
+    "sha256": "dcc08d16059c66bd0f21c371e1ea69e34465ade5885ebdcd4cae37d9bc80a206",
+    "bytes": 4016
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/simplicity-lending.git",
+    "revision": "e83492e7d7ba4f97f5c3bf657bb4dd8fe99c9b17",
+    "path": "crates/contracts/src/programs/lending/core.rs",
+    "sha256": "083a4ecbe144ff4381e5e4e9c739d0c89d9b361a565567e6ae4acf8600d65e8d",
+    "bytes": 16271
+  },
+  {
+    "repository": "https://github.com/Resolvr-io/deadcat.git",
+    "revision": "682f446b7c98bf1e59afbd4c8929d56082822a1e",
+    "path": "src-tauri/crates/deadcat-sdk/simplicityhl-contract-design-doc.md",
+    "sha256": "871a0d6342d1ac8d0a1d3fb07b68ec0252b75d0c1c1b726031d6e9b025ddad32",
+    "bytes": 13740
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "pkg/pool/config.go",
+    "sha256": "8db3df660c30b302745fbdc081f317c4a2116a9feb9821e8c4e3db0a0492f3c8",
+    "bytes": 2829
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "contracts/pool_a_swap.go",
+    "sha256": "66b85e4082634cea0f034f7bba3cb78601d79c92953d23ff9e332e837f7a0afb",
+    "bytes": 2831
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "contracts/lp_reserve_add.go",
+    "sha256": "6a05d558e1f8f710a9ac2afca59caeaf7e43e2c608e939a510666049811ea3c0",
+    "bytes": 4202
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "contracts/pool_creation.go",
+    "sha256": "b96d83c0f4c77ecfd6d4bb7b444a98a4bd16934f7a27c2cbab60e2103c465af1",
+    "bytes": 2838
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "contracts/pool_a_remove.go",
+    "sha256": "fca237b6d6c3a7a5af3073d40beeeab3f6e2cf3a5dcd61ae8400abf9c554c23b",
+    "bytes": 4059
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "contracts/lp_reserve_remove.go",
+    "sha256": "84ab176e0f2e057e0b43c6ab8022bfa0e43158206e8f716846a78b911d36dd89",
+    "bytes": 2833
+  },
+  {
+    "repository": "https://github.com/0ceanSlim/anchor.git",
+    "revision": "581a61fb362b30b8dcfbe30a0461df7b1ca86189",
+    "path": "build/pool_a_swap.shl",
+    "sha256": "3634795601f90c72ed4e5494be9bc4442d1600b085045435d39aa1616a907305",
+    "bytes": 2786
+  },
+  {
+    "repository": "https://github.com/BlockstreamResearch/shrincs-simplicity-verifier",
+    "revision": "9d3791a2331928d6596abf922c5125ffec58aeeb",
+    "path": "docs/shrincs_liquid_benchmarks/performance_report.md",
+    "sha256": "d7c30dc571087bbfe759219ed26fef0ff98cc164f4f2e5075db7d7614ae8b359",
+    "bytes": 2337
+  }
+]

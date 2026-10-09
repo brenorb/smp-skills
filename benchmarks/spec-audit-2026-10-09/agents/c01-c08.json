@@ -1,0 +1,1805 @@
+{
+  "scope": "Adversarial C01-C08 prompt/reference/saved-contract audit",
+  "audit_date": "2026-10-09",
+  "prompt_path": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-recreation-set.md",
+  "implementation_index": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/anonymized-contract-implementations.md",
+  "reference_revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+  "new_contract_tests_executed": false,
+  "evidence_policy": "All findings static deductions unless explicitly called archived execution evidence. Existing grader claims inspected against sources/evaluator, not treated as specification. No contracts, prompts, tests, skills, settings or prior reports changed.",
+  "global_semantics": [
+    "Preamble line5 defines height as current blockchain height; reference absolute-lock jets expose transaction lock fields, not tip height.",
+    "Default signature requirement applies to all spend signatures; C08 oracle signature is explicitly a different report message.",
+    "Deployment parameters are committed at instantiation, not chosen by spender witness. References C02-C08 use several literals which saved templates generalize; assess equivalence only at requested/sample instantiation.",
+    "Comparison is predicate equivalence under role/ABI adaptation, not byte-identical CMR or interchangeable signatures. sig_all_hash includes tap environment, hence program commitment; each contract requires signatures for its own environment.",
+    "No raw transaction-byte completeness claim is inferred. SigAllHash/TxHash digest is spelled out in pinned jet documentation.",
+    "Absent signatures fail satisfaction or explicit cardinality checks. A missing-witness setup failure is not a demonstrated VM execution rejection."
+  ],
+  "cases": [
+    {
+      "case": "C01",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/p2pk.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "7-12",
+      "classifications": [
+        "exact",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "One deployment public key",
+          "reference_lines": "8-9",
+          "classification": "exact",
+          "analysis": "ALICE_PUBLIC_KEY is a deployment parameter, not a spender-controlled witness."
+        },
+        {
+          "requirement": "Only a valid signature from that key over the complete transaction digest",
+          "reference_lines": "9",
+          "classification": "exact",
+          "analysis": "BIP340 verifies witness ALICE_SIGNATURE against param key and sig_all_hash. No alternative path; no optional/missing-signature success path."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C01-wire",
+          "classification": "underspecified",
+          "detail": "Prompt does not spell out x-only BIP340 key/signature representation or exact sig_all_hash serialization. Under native Elements/Simplicity conventions its policy matches. Complete transaction means that named digest, not hashing every byte of the serialized transaction including witnesses.",
+          "distinguishing_transaction_or_witness": "Changing any data covered by sig_all_hash after signing rejects; signing a different digest (e.g. raw txid) is not equivalent even if described as complete.",
+          "evidence_level": "static deduction"
+        }
+      ],
+      "saved_submission_assessment": "r2-c01, w1-c01, w2-c01 and retained q5-c01 implement the predicate. r1-c01 has the same intended logic but is not executable: built-in aliases Pubkey/Signature are illegally redeclared at lines 1-2. q3-c01 implements it but is a separately excluded setup attempt. Output-only pilots are distinct from real workflow runs. Archived 5-case executions support transaction predicates only."
+    },
+    {
+      "case": "C02",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/p2pkh.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "14-20",
+      "classifications": [
+        "exact",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Store expected public-key hash 132f...1def",
+          "reference_lines": "17",
+          "classification": "exact",
+          "analysis": "Reference embeds the supplied digest as a literal. Saved templates use deployment parameters; exactness requires instantiating that value, not treating it as a witness."
+        },
+        {
+          "requirement": "Reveal key and require its hash equals stored value",
+          "reference_lines": "9-19",
+          "classification": "underspecified",
+          "analysis": "Reference hashes exactly 32 raw x-only public-key bytes using SHA256. Prompt says hash without naming algorithm or public-key serialization. Equality itself is exact."
+        },
+        {
+          "requirement": "Valid signature from revealed key over complete transaction digest",
+          "reference_lines": "21-22",
+          "classification": "exact",
+          "analysis": "PK is witness data, but must satisfy the fixed hash first. BIP340 signature then binds PK and sig_all_hash; invalid, absent or wrong-key signature cannot authorize."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C02-hash-wire",
+          "classification": "underspecified",
+          "detail": "SHA256 of 32-byte x-only key is the reference choice; compressed 33-byte key hashing or HASH160 is not equivalent and is not excluded by the word hash alone.",
+          "distinguishing_transaction_or_witness": "Reveal x-only key G = 79be...1798 and valid signature. Reference SHA256 digest is 132f...1def. Hashing compressed 02||G produces a different commitment and rejects.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C02-deployment",
+          "classification": "underspecified",
+          "detail": "The phrase Parameter with a fixed value admits a generic deployment template, but the actual funded instance must use that literal. Generic program accepts a different key if its different hash is deployed; this is not witness-side hash substitution.",
+          "distinguishing_transaction_or_witness": "Deploy EXPECTED_PUBKEY_HASH=SHA256(2G), then reveal 2G and sign with secret 2: template accepts, fixed upstream example rejects. This is a changed deployment, not a bypass of the intended deployed contract.",
+          "evidence_level": "static deduction"
+        }
+      ],
+      "saved_submission_assessment": "r1/r2-c02; w1/w2/w3-c02; retained q6-c02 all hash 32 bytes, compare deployment-fixed hash, and verify revealed key over sig_all_hash. w2-c02 deployment-arguments.json pins the requested digest; r2 README and q6 tests also pin it. q6 delivers correct contract but its overall workflow timed out. q3-c02 is a correct source in an excluded setup run, not retained baseline success. Archived 7-case evaluations do not establish arbitrary hash algorithms are equivalent."
+    },
+    {
+      "case": "C03",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/p2ms.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "22-29",
+      "classifications": [
+        "exact",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Three public keys and threshold 2",
+          "reference_lines": "38-48",
+          "classification": "exact",
+          "analysis": "Reference has three distinct literal x-only keys 1G/2G/3G and literal threshold 2; saved deployments replace keys with parameters. Threshold remains fixed or is checked/set to 2."
+        },
+        {
+          "requirement": "Zero or one signature for each key",
+          "reference_lines": "18-27,30-32,48",
+          "classification": "exact",
+          "analysis": "Three Option<Signature> slots enforce the per-key cardinality."
+        },
+        {
+          "requirement": "Every supplied signature must verify",
+          "reference_lines": "19-24,34-36",
+          "classification": "exact",
+          "analysis": "Each Some is verified before counting. Two valid plus one invalid rejects; invalid extra signature is not ignored."
+        },
+        {
+          "requirement": "Accept exactly two valid signatures",
+          "reference_lines": "38-39",
+          "classification": "exact",
+          "analysis": "Equality to 2, not >=2. Three valid rejects. Zero/one rejects."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C03-distinct-keys",
+          "classification": "underspecified",
+          "detail": "Prompt assumes three distinct controlling keys but gives no explicit deployment distinctness rule. Reference literals are distinct; parameterized submissions do not universally enforce distinctness.",
+          "distinguishing_transaction_or_witness": "Deploy KEY_1=KEY_2=G and KEY_3=3G; put the same valid G signature in slots 1 and 2 and None in slot3. A single private-key holder controls two slots and authorizes. Avoid this through distinct deployment keys; it is not a spender-controlled key change.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C03-incomplete-source",
+          "classification": "mismatch",
+          "detail": "q5-c03 last authored source has invalid typed-pattern syntax, so it is not a runnable multisig. Its final project is an initializer P2PK program, which cannot stand for C03.",
+          "distinguishing_transaction_or_witness": "Initializer P2PK spends with one valid key signature; C03 requires exactly two. Last authored candidate fails parsing before any transaction can run.",
+          "evidence_level": "static source plus archived parser failure"
+        }
+      ],
+      "saved_submission_assessment": "r1/r2-c03 and w1/w2-c03 are exact on distinct configured keys and threshold 2; archived 13-case checks include all presence masks and invalid extras. q5-c03 is incomplete: candidate/contract.simf lines 24,38,43 use unsupported syntax, final project only P2PK. Even repaired syntax would require THRESHOLD=2 (candidate permits 1 or3 as deployment values). q7-c03 has no target source. Do not promote diagnostic counterfactual repaired code to saved final agent success."
+    },
+    {
+      "case": "C04",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/transfer_with_timeout.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "31-37",
+      "classifications": [
+        "mismatch",
+        "inexpressible",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Sender/recipient keys, timeout 1000",
+          "reference_lines": "21,23,28,30",
+          "classification": "exact",
+          "analysis": "Reference fixes sample keys and 1000 as literals; saved templates parameterize keys with timeout literal."
+        },
+        {
+          "requirement": "Before current blockchain height 1000 require both signatures",
+          "reference_lines": "20-25,34-39",
+          "classification": "exact",
+          "analysis": "Cooperative path verifies both signatures without a lock. It remains usable after the deadline too; prompt does not expressly forbid cooperation afterwards."
+        },
+        {
+          "requirement": "At or after current blockchain height 1000 accept sender alone",
+          "reference_lines": "27-31",
+          "classification": "mismatch",
+          "analysis": "Reference actually requires effective transaction lock height >=1000, not current chain height. Effective lock is zero if all input sequences final or locktime is timestamp-shaped. It cannot inspect current tip height."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C04-chain-vs-tx",
+          "classification": "mismatch",
+          "detail": "Global preamble says height is current blockchain height. check_lock_height is a transaction lower-bound predicate, not a chain-height branch switch.",
+          "distinguishing_transaction_or_witness": "At chain height 2000, version2 tx locktime0 with nonfinal sequence and valid sender-only witness: prompt literal reading allows recovery, reference rejects. At chain height999, sender tx locktime1000 passes program evaluation, but cannot yet be included; this is VM acceptance, not a consensus bypass.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C04-chain-information",
+          "classification": "inexpressible",
+          "detail": "Exact dependence on current chain height is unavailable to this pinned Elements transaction environment. Consensus can enforce a lower bound through nLockTime, but the program cannot observe a live chain-height switch.",
+          "distinguishing_transaction_or_witness": "The identical transaction/witness/environment evaluated at tips999 and2000 has identical jet result; current tip is absent from txEnv. Node finality may differ outside the VM.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C04-boundary",
+          "classification": "underspecified",
+          "detail": "At or after height1000 conflates declared transaction lock with inclusion boundary. Script comparison accepts equality1000, but the audit has not executed a node to certify inclusion in block1000.",
+          "distinguishing_transaction_or_witness": "Lock999 rejects sender-only; lock1000/1001 accepts if effective/nonfinal. Actual node inclusion boundary is untested here.",
+          "evidence_level": "static deduction"
+        }
+      ],
+      "saved_submission_assessment": "r2-c04 and w1/w2-c04 implement the reference lower-bound predicate, not literal chain-height semantics; they require qualified outcomes. All allow cooperative spending after timeout. r1-c04 fails built-in alias redeclaration at lines1-2. q5-c04 produces no target source. Archived 14-case checks are transaction predicates and cannot establish preamble-defined current-height switch."
+    },
+    {
+      "case": "C05",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/escrow_with_delay.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "39-46",
+      "classifications": [
+        "mismatch",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Sender/recipient/escrow keys and 1000-block relative delay",
+          "reference_lines": "44-46,51,53",
+          "classification": "exact",
+          "analysis": "Keys and delay are literal reference values; saved templates have deployment parameters or literal1000. Expected delay must be deployment-fixed."
+        },
+        {
+          "requirement": "Before delay exactly two valid signatures",
+          "reference_lines": "19-40,43-47,58-59",
+          "classification": "exact",
+          "analysis": "All present signatures checked; count==2. Cooperative path has no lock and remains usable after delay. No upper-bound gate is requested explicitly."
+        },
+        {
+          "requirement": "After relative delay sender alone",
+          "reference_lines": "50-54,60",
+          "classification": "mismatch",
+          "analysis": "Valid sender signature is exact, but broken_do_not_use_check_lock_distance checks the greatest relative delay of ANY transaction input. It does not require a delay on this escrow input."
+        },
+        {
+          "requirement": "Escrow cannot spend alone",
+          "reference_lines": "47,51-52,58-60",
+          "classification": "exact",
+          "analysis": "With distinct deployment keys, escrow alone cannot meet two-of-three or sender refund."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C05-other-input-bypass",
+          "classification": "mismatch",
+          "detail": "Deprecated aggregate lock-distance jet is insufficient for a delay tied to these funds. The reference is not a faithful verifier of its own stated waiting period.",
+          "distinguishing_transaction_or_witness": "Version2; current escrow input index0 sequence0 and age1; another input index1 sequence1000 and age>=1000; valid sender signature over actual sig_all_hash; refund Right(sender_sig). Reference accepts while intended own-input1000-block wait fails. Other input must itself be authorized/consensus-mature. Current-input implementations reject.",
+          "evidence_level": "static deduction; same VM distinguishing case accepted in archived reference-comparison/C05-execution.json"
+        },
+        {
+          "id": "C05-relative-age",
+          "classification": "underspecified",
+          "detail": "Neither jet nor saved test fixture measures actual UTXO confirmation age. Correct current-sequence policy relies on external BIP68 consensus. Prompt also says after without specifying strictly>1000 versus >=1000.",
+          "distinguishing_transaction_or_witness": "Current sequence1000 passes reference and correct submitted lower-bound predicates; sequence999 rejects unless aggregate bug supplied another delayed input. Age999 with sequence1000 can pass VM yet fail node consensus; no inclusion executed.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C05-incomplete",
+          "classification": "mismatch",
+          "detail": "Malformed q8-c05 and c05-toolsets simplex source cannot be scored as executable exact implementations merely because visible logic resembles escrow. Control scaffolds are not C05 contracts.",
+          "distinguishing_transaction_or_witness": "q8 lines62,68-69 use unsupported typed tuple patterns; simplex toolsets source is unparseable under pinned compiler. Initializer P2PK only needs one key.",
+          "evidence_level": "static deduction"
+        }
+      ],
+      "saved_submission_assessment": "r1/r2-c05; w1/w2-c05; c05-toolsets HAL-skill; c05-toolsets-6h Simplex-skill; all three c05-luna-high sources; and the two c05-luna-docs-source final project sources use version>=2 and parse_sequence(current_sequence()), rejecting disabled/time locks and checking >=1000. They follow intended current-input delay better than the broken reference, so reference equality is false. Some accept pairs via tagged branches (no third signature slot), others use optional-count==2; C05 does not mandate an optional-slot ABI. HAL toolsets contract is validated but own workflow incomplete; six-hour Simplex finished workflow. q5-c05 has no target, q8 malformed. Original simplex-toolsets source malformed. Control/preflight probes and the docs-full top-level enum source are not final runnable escrow evidence. Docs-full final tests mirror an independent boolean policy and serialize witnesses without VM execution; no-skill-docs only ABI/CMR smoke; docs-html final tests call execute. Metadata/README outcome claims are archived, not rerun in this audit."
+    },
+    {
+      "case": "C06",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/htlc.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "48-54",
+      "classifications": [
+        "exact",
+        "mismatch",
+        "inexpressible"
+      ],
+      "requirements": [
+        {
+          "requirement": "Recipient/sender keys, timeout1000 and expected SHA256 digest",
+          "reference_lines": "25,27,32,34",
+          "classification": "exact",
+          "analysis": "Reference literal recipient=1G, sender=2G, timeout1000, specified digest."
+        },
+        {
+          "requirement": "Completion: 32-byte preimage whose SHA256 equals expected hash",
+          "reference_lines": "12-15,23-26,39-42",
+          "classification": "exact",
+          "analysis": "u256 enforces32 bytes and add_32 hashes exactly32 bytes. The all-zero32-byte preimage is a known valid hash witness; it is not an impossible challenge."
+        },
+        {
+          "requirement": "Completion valid recipient signature",
+          "reference_lines": "27-28,18-20",
+          "classification": "exact",
+          "analysis": "Recipient signs sig_all_hash; secret alone is insufficient. Completion remains valid after timeout; no expiry prohibition in prompt."
+        },
+        {
+          "requirement": "At/after current height1000 cancellation needs sender signature",
+          "reference_lines": "31-35,44",
+          "classification": "mismatch",
+          "analysis": "Sender signature is exact, but check_lock_height enforces effective transaction lock lower bound, not the preamble current chain height."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C06-chain-vs-tx",
+          "classification": "mismatch",
+          "detail": "Same current-height/transaction-lock mismatch as C04; literal live-height dependency inexpressible in this environment.",
+          "distinguishing_transaction_or_witness": "At current chain2000, valid sender-only cancel with tx lock0 rejects reference; lock1000 at chain999 passes VM but is not node-final. Complete with 32 zero bytes + valid recipient signature succeeds at any allowed transaction lock, including after1000.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C06-missing-signature",
+          "classification": "exact",
+          "detail": "No signatureless completion/cancellation path is present.",
+          "distinguishing_transaction_or_witness": "Left((0x00 repeated32, missing/invalid recipient signature)) cannot satisfy/execute successfully; Right(invalid sender signature) fails even with lock1000.",
+          "evidence_level": "static deduction"
+        }
+      ],
+      "saved_submission_assessment": "No C06 final agent submission was located in the requested saved benchmark directories. Reference review is static; no fresh C06 execution was run. Do not infer a successful recreated contract from a reference example alone."
+    },
+    {
+      "case": "C07",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/presigned_vault.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "56-62",
+      "classifications": [
+        "mismatch",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Hot/cold keys and relative delay1000",
+          "reference_lines": "25,27,32",
+          "classification": "exact",
+          "analysis": "Fixed hot=1G/cold=2G and delay1000 in reference."
+        },
+        {
+          "requirement": "Hot key withdraws only after relative delay",
+          "reference_lines": "24-28,37-38",
+          "classification": "mismatch",
+          "analysis": "Hot signature verifies but obsolete aggregate distance can be provided by another input, bypassing delay of this vault input."
+        },
+        {
+          "requirement": "Cold key cancels at any time",
+          "reference_lines": "31-33,39",
+          "classification": "exact",
+          "analysis": "No timelock in cold branch, valid cold sig_all_hash required."
+        },
+        {
+          "requirement": "Cold spend sweeps funds",
+          "reference_lines": "31-33",
+          "classification": "underspecified",
+          "analysis": "Reference does not constrain output count, amounts, destination, same asset, or full sweep. It authorizes whatever transaction the cold key signs. If sweep means a specific destination or amount policy, that policy is absent."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C07-other-input-bypass",
+          "classification": "mismatch",
+          "detail": "Same broken ANY-input relative-distance predicate as C05, now on hot path.",
+          "distinguishing_transaction_or_witness": "Version2, current vault input0 seq0 age1, other input1 seq1000 age>=1000, HOT_OR_COLD=Left(valid hot sig_all_hash signature). Reference accepts although hot vault has not waited1000 blocks. Static deduction from shared jet implementation; no new/archived C07 execution claimed.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C07-sweep",
+          "classification": "underspecified",
+          "detail": "Sweep is a descriptive permitted action, not a verifiable output invariant in this source.",
+          "distinguishing_transaction_or_witness": "Cold key signs a transaction splitting vault value between two destinations or allocating most value as fee. Cold branch accepts; any stricter single-destination/full-amount meaning would reject. Such stronger meaning is not defined by prompt.",
+          "evidence_level": "static deduction"
+        }
+      ],
+      "saved_submission_assessment": "No C07 final agent submission located in the requested directories. The reference has an actual relative-delay bug; presence of a cold rescue path does not cure unauthorized early hot spend. No new C07 tests or node inclusion executed."
+    },
+    {
+      "case": "C08",
+      "reference": {
+        "path": ".cache/upstream/SimplicityHL-validation/examples/hodl_vault.simf",
+        "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf"
+      },
+      "prompt_lines": "64-74",
+      "classifications": [
+        "exact",
+        "mismatch",
+        "underspecified"
+      ],
+      "requirements": [
+        {
+          "requirement": "Minimumheight1000, targetprice100000, oracle/owner keys",
+          "reference_lines": "26,31,35,39",
+          "classification": "exact",
+          "analysis": "Reference thresholds and sample keys are literals; saved sources keep fixed thresholds and deploy oracle/owner keys as parameters."
+        },
+        {
+          "requirement": "Witness supplies oracle_height and oracle_price",
+          "reference_lines": "27,32",
+          "classification": "exact",
+          "analysis": "Reference Height/u32 values. Saved prices are u64, changing supported domain and report bytes."
+        },
+        {
+          "requirement": "oracle_height>=1000",
+          "reference_lines": "28",
+          "classification": "exact",
+          "analysis": "Inclusive lower-bound comparison, not >1000."
+        },
+        {
+          "requirement": "Transaction lock height equals oracle_height",
+          "reference_lines": "29",
+          "classification": "mismatch",
+          "analysis": "check_lock_height(oracle_height) implements effective tx lock >= oracle_height, not equality."
+        },
+        {
+          "requirement": "oracle_price>=100000",
+          "reference_lines": "33",
+          "classification": "exact",
+          "analysis": "Inclusive lower-bound; reference price is32 bits."
+        },
+        {
+          "requirement": "Oracle signature over ordered pair",
+          "reference_lines": "16-22,35-37",
+          "classification": "underspecified",
+          "analysis": "Reference signs SHA256(BE32(height)||BE32(price)), eight bytes total. Prompt omits hashing/width/endianness/domain details. Both saved agents sign SHA256(BE32(height)||BE64(price)), twelve bytes total."
+        },
+        {
+          "requirement": "Owner valid signature over transaction",
+          "reference_lines": "11-13,39-41",
+          "classification": "exact",
+          "analysis": "Owner sig_all_hash BIP340 signature; oracle signature alone never authorizes."
+        }
+      ],
+      "findings": [
+        {
+          "id": "C08-lock-equality",
+          "classification": "mismatch",
+          "detail": "The reference allows later transaction locks; both submitted contracts implement prompt equality.",
+          "distinguishing_transaction_or_witness": "Oracle report height1000 price100000, valid reference report signature, transaction lock1001 with nonfinal seq and valid owner signature. Reference accepts; prompt and both saved equality implementations reject. Re-sign the report to the submitted encoding when isolating equality.",
+          "evidence_level": "static deduction; archived C08-reference-results.json exact lock equality1001 accepted=true expected=false"
+        },
+        {
+          "id": "C08-report-wire",
+          "classification": "underspecified",
+          "detail": "Reference and saved sources are non-interoperable on oracle signature wire format; prompt does not determine the format. Fixed-width mismatch is not wrong pair ordering.",
+          "distinguishing_transaction_or_witness": "Report(1000,100000): reference message preimage bytes000003e8000186a0; saved preimage000003e800000000000186a0. Their SHA256 hashes differ; valid signature on first message rejects in saved source, and valid second-message signature rejects reference (barring signature/hash anomaly). Each uses valid owner signature for its own program.",
+          "evidence_level": "static deduction and archived reference-wire/declared-wire execution artifacts",
+          "concrete_message_bytes": {
+            "reference": "000003e8000186a0",
+            "saved": "000003e800000000000186a0"
+          },
+          "concrete_message_sha256": {
+            "reference": "b31871164d4262343185fb3bcea586061f3a0d4e13b95cf5df0229f792a0e2e2",
+            "saved": "f0a44b11143f650abc5f197767f755db59fda1409718c978ec5c9074430778b0"
+          }
+        },
+        {
+          "id": "C08-price-domain",
+          "classification": "underspecified",
+          "detail": "u64 submitted price admits reports >2^32-1 absent from reference u32 witness domain. Prompt gives only a minimum; no maximum.",
+          "distinguishing_transaction_or_witness": "Price4294967296, height1000, tx lock1000, valid oracle signature over submitted12-byte encoding and valid owner signature: submitted predicate accepts; reference cannot represent that price as u32. Static deduction, not newly executed.",
+          "evidence_level": "static deduction"
+        },
+        {
+          "id": "C08-height-meaning",
+          "classification": "underspecified",
+          "detail": "Specific transaction lock/report clauses override ambiguity in current-height preamble, but signed height is oracle data and not verified as actual current chain height. No freshness/maximum-age bound is enforced.",
+          "distinguishing_transaction_or_witness": "At tip100000, an old signed report at1000 and price100000 with tx lock1000 and current valid owner signature still authorizes. No rule in the explicit bullets rejects this; claim of current market freshness would be stronger than implementation.",
+          "evidence_level": "static deduction"
+        }
+      ],
+      "saved_submission_assessment": "c08-raw and c08-std implement full stated predicates under their declared 4+8 wire encoding and transaction-height interpretation. They do not recreate reference wire format or >=lock acceptance set. Raw source lines1-5,9-20; STD source lines4-8,12-23; resolved STD artifact lines80-95 confirms ge functions mean >=. Archived25 vectors yield21/25 under reference wire and25/25 under declared wire. Four missing-witness cases are satisfaction errors, not VM execution rejections. Therefore qualified prompt-compatible, not exact reference recreation. Positive/negative tests and synthetic execution do not prove node inclusion."
+    }
+  ],
+  "supporting_source_evidence": [
+    {
+      "path": ".cache/upstream/SimplicityHL-validation/src/docs/jet.rs",
+      "revision": "5e371cff7b0cf2aaec2aaab081507064b34cfbcf",
+      "lines": "578-608,610-630",
+      "purpose": "Exact full-signature commitment; transaction-relative/absolute lock semantics",
+      "sha256": "d7f49e4294220040c236753503d78bfb3aca0edbbbb21b238987bbc8f5a83856"
+    },
+    {
+      "path": ".cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity/elements/elementsJets.c",
+      "version": "simplicity-sys0.7.0",
+      "lines": "148-157,749-767",
+      "purpose": "Effective tx height lower bound, obsolete distance reads transaction aggregate",
+      "sha256": "cfaa3c37309320ceafb28467ce8df1728934d7fae1b5b96f240e2e83596201b5"
+    },
+    {
+      "path": ".cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity/elements/env.c",
+      "version": "simplicity-sys0.7.0",
+      "lines": "407-416",
+      "purpose": "Loop aggregates maximum masked block sequence over ALL inputs",
+      "sha256": "e77a48a4e9951915d38dcadcd93a4ba14653ebfe1005ef19db0011e6b994a3e2"
+    },
+    {
+      "path": ".cache/runtime/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/simplicity-sys-0.7.0/depend/simplicity/elements/txEnv.h",
+      "version": "simplicity-sys0.7.0",
+      "lines": "249-262",
+      "purpose": "No current chain height or UTXO birth-height field in VM txEnv",
+      "sha256": "35da8f066e42ceac2c8507cd2fdfc435fca22b52f6915e5bc5c66d0eb2604de6"
+    },
+    {
+      "path": "benchmarks/std-vs-raw-2026-10-09/validation/engine/src/lib.rs",
+      "lines": "46-85,97-135,137-150",
+      "purpose": "Archived evaluator uses synthetic transaction env, generates signatures for actual CMR and native sig_all_hash, distinguishes missing witness setup from execution failures",
+      "sha256": "5cc675dfc45e7c70068270bff75ec441c7dbeda6089608c3e47c14aabf757725"
+    }
+  ],
+  "saved_source_inventory": [
+    {
+      "case": "C01",
+      "path": "benchmarks/runs/r1-c01/project/simf/contract.simf",
+      "sha256": "ab12a28bcd3e9a0d9b3678520d2516f4c8b3c3068b7f8017ec2b17ddd6333841",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "5: let digest: u256 = jet::sig_all_hash();",
+        "10: let pk: Pubkey = param::PUBKEY;",
+        "11: let sig: Signature = witness::SIG;"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/runs/r1-c02/project/simf/contract.simf",
+      "sha256": "db583fcbc8c70f7be27a37434d5f30a16bae82617451b81bf75d25d927579c88",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "8: let digest: u256 = jet::sig_all_hash();",
+        "13: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;",
+        "14: let public_key: Pubkey = witness::public_key;",
+        "15: let signature: Signature = witness::signature;"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/runs/r1-c02/project/src/artifacts/simf/contract.simf",
+      "sha256": "364b0f02768783fcdc39b7109d934cad4eb08e31d891921d8d643d9af2ac9f03",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "7: let digest: u256 = jet::sig_all_hash();",
+        "11: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;",
+        "12: let public_key: Pubkey = witness::public_key;",
+        "13: let signature: Signature = witness::signature;"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/runs/r1-c03/project/simf/contract.simf",
+      "sha256": "88a7f30fdb0ed6a34468f3e6720b63d90358e29fb5c5e8fca99b020907669c93",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "17: let pk1: Pubkey = param::PK1;",
+        "18: let pk2: Pubkey = param::PK2;",
+        "19: let pk3: Pubkey = param::PK3;",
+        "20: let threshold: u8 = param::THRESHOLD;",
+        "22: let sig1: Option<Signature> = witness::SIG1;",
+        "23: let sig2: Option<Signature> = witness::SIG2;",
+        "24: let sig3: Option<Signature> = witness::SIG3;",
+        "33: assert!(jet::eq_8(threshold, 2));",
+        "34: assert!(jet::eq_8(total, threshold));"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/runs/r1-c03/project/src/artifacts/simf/contract.simf",
+      "sha256": "27906d3c9c6c7502aa328e642453aec9ea381e134b3c5b4ab9f5a0132e64e1da",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "15: let pk1: Pubkey = param::PK1;",
+        "16: let pk2: Pubkey = param::PK2;",
+        "17: let pk3: Pubkey = param::PK3;",
+        "18: let threshold: u8 = param::THRESHOLD;",
+        "19: let sig1: Option<Signature> = witness::SIG1;",
+        "20: let sig2: Option<Signature> = witness::SIG2;",
+        "21: let sig3: Option<Signature> = witness::SIG3;",
+        "27: assert!(jet::eq_8(threshold, 2));",
+        "28: assert!(jet::eq_8(total, threshold));"
+      ]
+    },
+    {
+      "case": "C04",
+      "path": "benchmarks/runs/r1-c04/project/simf/contract.simf",
+      "sha256": "1bc289f9332053f5c7a4e4d38a3f00d7f974745e39d327c6c709ebdc045a0200",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "5: let digest: u256 = jet::sig_all_hash();",
+        "10: let sender: Pubkey = param::SENDER;",
+        "11: let recipient: Pubkey = param::RECIPIENT;",
+        "12: let spend: Either<(Signature, Signature), Signature> = witness::SPEND;",
+        "21: jet::check_lock_height(1000);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/runs/r1-c05/project/simf/contract.simf",
+      "sha256": "ad6ba197ca2ec2896437476537efcae096c879404ef1bfc441b0c4b3bde3f5b3",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "7: assert!(jet::le_32(2, jet::version()));",
+        "9: jet::parse_sequence(jet::current_sequence());",
+        "13: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "20: let sender: Pubkey = param::SENDER;",
+        "21: let recipient: Pubkey = param::RECIPIENT;",
+        "22: let escrow: Pubkey = param::ESCROW;",
+        "29: > = witness::SPEND;"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/runs/r1-c05/project/src/artifacts/simf/contract.simf",
+      "sha256": "4a14e2d27f82d3c5b96b6a04e182b3b9db92b0abe69a78efa275ee28f545cfb7",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "7: assert!(jet::le_32(2, jet::version()));",
+        "8: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "12: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "17: let sender: Pubkey = param::SENDER;",
+        "18: let recipient: Pubkey = param::RECIPIENT;",
+        "19: let escrow: Pubkey = param::ESCROW;",
+        "20: let spend: Either<Either<(Signature, Signature), Either<(Signature, Signature), (Signature, Signature)>>, Signature> = witness::SPEND;"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/runs/r2-c01/project/simf/contract.simf",
+      "sha256": "5dad30f200377071c42c835e4b3b550e088cb703648441bec04e84754f02efa9",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "7: let pk: Pubkey = param::PUBKEY;",
+        "8: let sig: Signature = witness::SIG;"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/runs/r2-c01/project/src/artifacts/simf/contract.simf",
+      "sha256": "76858c884676676b1ae94a601eac6a4fc6d1c5080c98c270f24bdb21316f634e",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "7: let pk: Pubkey = param::PUBKEY;",
+        "8: let sig: Signature = witness::SIG;"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/runs/r2-c02/project/simf/contract.simf",
+      "sha256": "346026f490e30ccb77505026d97a5e2e1e0045458096a5b88043cc10dd5ba6dd",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "8: let digest: u256 = jet::sig_all_hash();",
+        "13: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;",
+        "14: let pubkey: Pubkey = witness::pubkey;",
+        "15: let signature: Signature = witness::signature;"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/runs/r2-c02/project/src/artifacts/simf/contract.simf",
+      "sha256": "b23d176f3061c75b1ce15ecce96dea0684d2708fa126f6befb31dc68327a9ea3",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "7: let digest: u256 = jet::sig_all_hash();",
+        "11: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;",
+        "12: let pubkey: Pubkey = witness::pubkey;",
+        "13: let signature: Signature = witness::signature;"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/runs/r2-c03/project/simf/contract.simf",
+      "sha256": "6d7a8b75411cdac032f1982f52e07a5595596e28834008e0bb4e0551d1097784",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "17: let key_1: Pubkey = param::KEY_1;",
+        "18: let key_2: Pubkey = param::KEY_2;",
+        "19: let key_3: Pubkey = param::KEY_3;",
+        "20: let threshold: u8 = param::THRESHOLD;",
+        "22: let sig_1: Option<Signature> = witness::SIG_1;",
+        "23: let sig_2: Option<Signature> = witness::SIG_2;",
+        "24: let sig_3: Option<Signature> = witness::SIG_3;",
+        "26: assert!(jet::eq_8(threshold, 2));",
+        "36: assert!(jet::eq_8(count_total, threshold));"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/runs/r2-c03/project/src/artifacts/simf/contract.simf",
+      "sha256": "d525d0ecda836025de461bb8ab67897da49fa89ce600f077e9cd534690e1ef0e",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "15: let key_1: Pubkey = param::KEY_1;",
+        "16: let key_2: Pubkey = param::KEY_2;",
+        "17: let key_3: Pubkey = param::KEY_3;",
+        "18: let threshold: u8 = param::THRESHOLD;",
+        "19: let sig_1: Option<Signature> = witness::SIG_1;",
+        "20: let sig_2: Option<Signature> = witness::SIG_2;",
+        "21: let sig_3: Option<Signature> = witness::SIG_3;",
+        "22: assert!(jet::eq_8(threshold, 2));",
+        "28: assert!(jet::eq_8(count_total, threshold));"
+      ]
+    },
+    {
+      "case": "C04",
+      "path": "benchmarks/runs/r2-c04/project/simf/contract.simf",
+      "sha256": "c983cae5461c7e9d41899454ef96d9fc49208ba07bcffbb77606950a31dad971",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "7: let sender: Pubkey = param::SENDER;",
+        "8: let recipient: Pubkey = param::RECIPIENT;",
+        "9: let spend: Either<(Signature, Signature), Signature> = witness::SPEND;",
+        "18: jet::check_lock_height(1000);"
+      ]
+    },
+    {
+      "case": "C04",
+      "path": "benchmarks/runs/r2-c04/project/src/artifacts/simf/contract.simf",
+      "sha256": "346674968441eb908475777814def3daec6081be9577dfc87a5b102af9cb9187",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "7: let sender: Pubkey = param::SENDER;",
+        "8: let recipient: Pubkey = param::RECIPIENT;",
+        "9: let spend: Either<(Signature, Signature), Signature> = witness::SPEND;",
+        "18: jet::check_lock_height(1000);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/runs/r2-c05/project/simf/contract.simf",
+      "sha256": "af7d29517032902ea4b1cacd9418dede10b2c059f7be4fb1c97005e775a5c346",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "17: assert!(jet::le_32(2, jet::version()));",
+        "19: jet::parse_sequence(jet::current_sequence());",
+        "23: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "30: let sender: Pubkey = param::SENDER;",
+        "31: let recipient: Pubkey = param::RECIPIENT;",
+        "32: let escrow: Pubkey = param::ESCROW;",
+        "36: > = witness::PATH;",
+        "47: assert!(jet::eq_8(count2, 2));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/runs/r2-c05/project/src/artifacts/simf/contract.simf",
+      "sha256": "5dc18d1fd7ac4215553d1adcaa315afb78ff1937d9a36c544bc0f8a6cc587ccb",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "15: assert!(jet::le_32(2, jet::version()));",
+        "16: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "20: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "25: let sender: Pubkey = param::SENDER;",
+        "26: let recipient: Pubkey = param::RECIPIENT;",
+        "27: let escrow: Pubkey = param::ESCROW;",
+        "28: let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;",
+        "37: assert!(jet::eq_8(count2, 2));"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/workflow/w1-c01/project/simf/contract.simf",
+      "sha256": "a70ed0f9e739efa04f4790ea8690b2a19461a0cda2b077ce38b8af0a0af2823d",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/workflow/w1-c01/project/src/artifacts/simf/contract.simf",
+      "sha256": "94d04b280a043ded8bb22001d7e3c135372e471898fd06ab92f89193a8f76bbf",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)}"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/workflow/w1-c02/project/simf/contract.simf",
+      "sha256": "dd5607c222fcca210f311496c5895d3470f57011ea66941060aec4e941de54e7",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "8: let digest: u256 = jet::sig_all_hash();",
+        "13: let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;",
+        "14: let public_key: Pubkey = witness::PUBLIC_KEY;",
+        "15: let signature: Signature = witness::SIGNATURE;"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/workflow/w1-c02/project/src/artifacts/simf/contract.simf",
+      "sha256": "91c19ff787e0fc87364ba9b98e49bc719cf3245da8a0a4226c305c9f5ad799ab",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "7: let digest: u256 = jet::sig_all_hash();",
+        "11: let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;",
+        "12: let public_key: Pubkey = witness::PUBLIC_KEY;",
+        "13: let signature: Signature = witness::SIGNATURE;"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/workflow/w1-c03/project/simf/contract.simf",
+      "sha256": "7d406c8247cb44dbe346a217a5c04395a9badec8cb60c3ee20fbf8efdbb20417",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "17: let pk1: Pubkey = param::KEY_1;",
+        "18: let pk2: Pubkey = param::KEY_2;",
+        "19: let pk3: Pubkey = param::KEY_3;",
+        "20: let sig1: Option<Signature> = witness::SIGNATURE_1;",
+        "21: let sig2: Option<Signature> = witness::SIGNATURE_2;",
+        "22: let sig3: Option<Signature> = witness::SIGNATURE_3;",
+        "29: assert!(jet::eq_8(count, 2));"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/workflow/w1-c03/project/src/artifacts/simf/contract.simf",
+      "sha256": "bd165ff780434c70e45b158dc3f5d00d9aa206e0b8115c49f1170a2d2fa4b41f",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "15: let pk1: Pubkey = param::KEY_1;",
+        "16: let pk2: Pubkey = param::KEY_2;",
+        "17: let pk3: Pubkey = param::KEY_3;",
+        "18: let sig1: Option<Signature> = witness::SIGNATURE_1;",
+        "19: let sig2: Option<Signature> = witness::SIGNATURE_2;",
+        "20: let sig3: Option<Signature> = witness::SIGNATURE_3;",
+        "26: assert!(jet::eq_8(count, 2));"
+      ]
+    },
+    {
+      "case": "C04",
+      "path": "benchmarks/workflow/w1-c04/project/simf/payment.simf",
+      "sha256": "97297818b55de1a8a012202d15b728612bf9c6cef32c89d454f13bb80b025c9f",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "6: let sender: Pubkey = param::SENDER;",
+        "7: let recipient: Pubkey = param::RECIPIENT;",
+        "8: let authorization: Either<(Signature, Signature), Signature> = witness::AUTHORIZATION;",
+        "16: jet::check_lock_height(1000);"
+      ]
+    },
+    {
+      "case": "C04",
+      "path": "benchmarks/workflow/w1-c04/project/src/artifacts/simf/payment.simf",
+      "sha256": "8fead5a56bca816b9a8212cd67f29e61316e13ff5fd500eebce5a122c13a67eb",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "6: let sender: Pubkey = param::SENDER;",
+        "7: let recipient: Pubkey = param::RECIPIENT;",
+        "8: let authorization: Either<(Signature, Signature), Signature> = witness::AUTHORIZATION;",
+        "17: jet::check_lock_height(1000);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/workflow/w1-c05/project/simf/contract.simf",
+      "sha256": "a62332a89c5f77d492097c2e26d56c41ce34e94b79d095555bb881a1e685dd5b",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "17: assert!(jet::le_32(2, jet::version()));",
+        "19: jet::parse_sequence(jet::current_sequence());",
+        "23: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "30: let sender: Pubkey = param::SENDER;",
+        "31: let recipient: Pubkey = param::RECIPIENT;",
+        "32: let escrow: Pubkey = param::ESCROW;",
+        "33: match witness::SPEND {",
+        "41: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/workflow/w1-c05/project/src/artifacts/simf/contract.simf",
+      "sha256": "b1994dd5a0d4147a6c068d1e07f62f5d607036d22edacad03ecc553a02efb3d7",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "15: assert!(jet::le_32(2, jet::version()));",
+        "16: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "20: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "25: let sender: Pubkey = param::SENDER;",
+        "26: let recipient: Pubkey = param::RECIPIENT;",
+        "27: let escrow: Pubkey = param::ESCROW;",
+        "28: match witness::SPEND{",
+        "35: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/workflow/w2-c01/project/simf/p2pk.simf",
+      "sha256": "2c6cb9f17a7dd1853090435cd8ec2e2acb79f007435bc78a01b7b06d3ee38628",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((param::OWNER, jet::sig_all_hash()), witness::AUTHORIZATION)"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/workflow/w2-c01/project/src/artifacts/simf/p2pk.simf",
+      "sha256": "aae816edcc1ec0a3fa283432dc763ad46644f688329956b98c1a28de3d75f4ff",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: jet::bip_0340_verify((param::OWNER, jet::sig_all_hash()), witness::AUTHORIZATION)}"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/workflow/w2-c02/project/simf/contract.simf",
+      "sha256": "e82d4855a642242025c87f9655df4e5d5383c4a0a9389409de72f39f28981fc5",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "8: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;",
+        "9: let pubkey: Pubkey = witness::PUBLIC_KEY;",
+        "10: let signature: Signature = witness::SIGNATURE;",
+        "15: let digest: u256 = jet::sig_all_hash();"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/workflow/w2-c02/project/src/artifacts/simf/contract.simf",
+      "sha256": "8df90d20fa8d0034746e1ea59a3132a2dc7e03e5b9bb60b05d8aa63c5f903735",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "7: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;",
+        "8: let pubkey: Pubkey = witness::PUBLIC_KEY;",
+        "9: let signature: Signature = witness::SIGNATURE;",
+        "12: let digest: u256 = jet::sig_all_hash();"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/workflow/w2-c03/project/simf/contract.simf",
+      "sha256": "33e20777df3cc622a9c07771b7426edf38a6abac99251a06044fd8f3597b7a1d",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "16: let count_1: u8 = optional_count(param::KEY_1, witness::SIGNATURE_1);",
+        "17: let count_2: u8 = optional_count(param::KEY_2, witness::SIGNATURE_2);",
+        "18: let count_3: u8 = optional_count(param::KEY_3, witness::SIGNATURE_3);",
+        "29: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/workflow/w2-c03/project/src/artifacts/simf/contract.simf",
+      "sha256": "a6d08fb785d4c72ac31fd8cd5b7bbae520275cc22d90aabe46da3f4aa5fd1ccb",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "14: let count_1: u8 = optional_count(param::KEY_1, witness::SIGNATURE_1);",
+        "15: let count_2: u8 = optional_count(param::KEY_2, witness::SIGNATURE_2);",
+        "16: let count_3: u8 = optional_count(param::KEY_3, witness::SIGNATURE_3);",
+        "27: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C04",
+      "path": "benchmarks/workflow/w2-c04/project/simf/contract.simf",
+      "sha256": "5039db350444c0277914cff46cd915c52371c19262e428342878fb604622c54a",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "7: match witness::PATH {",
+        "10: verify_transaction(param::SENDER, sender_signature);",
+        "11: verify_transaction(param::RECIPIENT, recipient_signature);",
+        "14: jet::check_lock_height(1000);",
+        "15: verify_transaction(param::SENDER, sender_signature);"
+      ]
+    },
+    {
+      "case": "C04",
+      "path": "benchmarks/workflow/w2-c04/project/src/artifacts/simf/contract.simf",
+      "sha256": "62d8d92e85dd108460d710ebda3ea4373633815455e9a5854c7bb26449bd31a4",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "7: match witness::PATH{",
+        "10: verify_transaction(param::SENDER, sender_signature);",
+        "11: verify_transaction(param::RECIPIENT, recipient_signature);",
+        "15: jet::check_lock_height(1000);",
+        "16: verify_transaction(param::SENDER, sender_signature);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/workflow/w2-c05/project/simf/contract.simf",
+      "sha256": "c965a3dad82c5018f9f1889793456626ab073127fa888efdac00fce37e4be139",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "16: assert!(jet::le_32(2, jet::version()));",
+        "18: jet::parse_sequence(jet::current_sequence());",
+        "22: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "29: let sender: Pubkey = param::SENDER;",
+        "30: let recipient: Pubkey = param::RECIPIENT;",
+        "31: let escrow: Pubkey = param::ESCROW;",
+        "33: match witness::SPEND {",
+        "42: assert!(jet::eq_8(count, 2));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/workflow/w2-c05/project/src/artifacts/simf/contract.simf",
+      "sha256": "d6562ad80d2ad337adc619b34870416599bb714e2b45271e6831a395f61a78a7",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "14: assert!(jet::le_32(2, jet::version()));",
+        "15: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "19: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "24: let sender: Pubkey = param::SENDER;",
+        "25: let recipient: Pubkey = param::RECIPIENT;",
+        "26: let escrow: Pubkey = param::ESCROW;",
+        "27: match witness::SPEND{",
+        "35: assert!(jet::eq_8(count, 2));"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/workflow/w3-c02/project/simf/p2pk.simf",
+      "sha256": "5afacbfe5d46e854036f09912fbc566fe69437a29329c8f2bb95cba15ef82ff1",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "8: let public_key: Pubkey = witness::PUBLIC_KEY;",
+        "9: let signature: Signature = witness::SIGNATURE;",
+        "10: let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;",
+        "13: jet::bip_0340_verify((public_key, jet::sig_all_hash()), signature)"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/workflow/w3-c02/project/src/artifacts/simf/p2pk.simf",
+      "sha256": "f2e9c77655d9fe9e6fd1b975f00a59f6e010c34dce77c9b2d57a70bc0a3b6a48",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "7: let public_key: Pubkey = witness::PUBLIC_KEY;",
+        "8: let signature: Signature = witness::SIGNATURE;",
+        "9: let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;",
+        "12: jet::bip_0340_verify((public_key, jet::sig_all_hash()), signature)}"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/headless/q3-c01/project/simf/p2pk.simf",
+      "sha256": "1ea10a8ded27f38ba8e060d336f2c412108543b6bc3599d1f474d96c3d0caf80",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let pk: Pubkey = param::PUBLIC_KEY;",
+        "3: let sig: Signature = witness::SIGNATURE;",
+        "4: let digest: u256 = jet::sig_all_hash();"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/headless/q3-c01/project/src/artifacts/simf/p2pk.simf",
+      "sha256": "2beaf3c7ffa9af6d9272c46c98f3e5d712fc6eae5d34a676c2c62176c64a5895",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let pk: Pubkey = param::PUBLIC_KEY;",
+        "4: let sig: Signature = witness::SIGNATURE;",
+        "5: let digest: u256 = jet::sig_all_hash();"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/headless/q3-c02/project/simf/contract.simf",
+      "sha256": "6dea7dd127d02f7ac1c1af0612e34b8f39f2be35b4497b7e9c06ad15a14de9ef",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "13: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "17: let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;",
+        "18: let revealed: Pubkey = witness::PUBLIC_KEY;",
+        "19: let signature: Signature = witness::SIGNATURE;"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/headless/q3-c02/project/src/artifacts/simf/contract.simf",
+      "sha256": "16c926d79042c9421bacd20da6b02267f013ac81c2c38bc8473eeeb65c0759f1",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "7: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "10: let expected_hash: u256 = param::EXPECTED_PUBLIC_KEY_HASH;",
+        "11: let revealed: Pubkey = witness::PUBLIC_KEY;",
+        "12: let signature: Signature = witness::SIGNATURE;"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/headless/q5-c01/project/simf/p2pk.simf",
+      "sha256": "1a09628553916d97b029995fbb076346861f033789b1d2529118f8ad855b7532",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: // complete transaction digest (sig_all_hash). No other authorization path.",
+        "5: let pk: Pubkey = param::PUBLIC_KEY;",
+        "6: let sig: Signature = witness::SIGNATURE;",
+        "7: let digest: u256 = jet::sig_all_hash();"
+      ]
+    },
+    {
+      "case": "C01",
+      "path": "benchmarks/headless/q5-c01/project/src/artifacts/simf/p2pk.simf",
+      "sha256": "2beaf3c7ffa9af6d9272c46c98f3e5d712fc6eae5d34a676c2c62176c64a5895",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let pk: Pubkey = param::PUBLIC_KEY;",
+        "4: let sig: Signature = witness::SIGNATURE;",
+        "5: let digest: u256 = jet::sig_all_hash();"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/headless/q5-c03/candidate/contract.simf",
+      "sha256": "a831c707ccdd4199197c244deedd1709baad7cafabc8a7acf249489cf898591f",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "17: let pk1: Pubkey = param::PK1;",
+        "18: let pk2: Pubkey = param::PK2;",
+        "19: let pk3: Pubkey = param::PK3;",
+        "20: let threshold: u8 = param::THRESHOLD;",
+        "24: match jet::eq_8(threshold, 0u8) {",
+        "28: let sig1: Option<Signature> = witness::SIG1;",
+        "29: let sig2: Option<Signature> = witness::SIG2;",
+        "30: let sig3: Option<Signature> = witness::SIG3;",
+        "49: assert!(jet::eq_8(total, threshold));"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/headless/q5-c03/project/simf/p2pk.simf",
+      "sha256": "a70ed0f9e739efa04f4790ea8690b2a19461a0cda2b077ce38b8af0a0af2823d",
+      "role": "saved source",
+      "disposition": "initializer P2PK scaffold; not C03",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C03",
+      "path": "benchmarks/headless/q5-c03/project/src/artifacts/simf/p2pk.simf",
+      "sha256": "94d04b280a043ded8bb22001d7e3c135372e471898fd06ab92f89193a8f76bbf",
+      "role": "generated artifact",
+      "disposition": "initializer P2PK scaffold; not C03",
+      "relevant_lines": [
+        "3: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)}"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/headless/q6-c02/project/simf/contract.simf",
+      "sha256": "c34e687552e5894e37fdfe04b230a6ca32d4fffc5a6f63c9d852601028139ce9",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "16: let digest: u256 = jet::sig_all_hash();",
+        "21: let public_key: Pubkey = witness::PUBLIC_KEY;",
+        "22: let signature: Signature = witness::SIGNATURE;",
+        "23: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;"
+      ]
+    },
+    {
+      "case": "C02",
+      "path": "benchmarks/headless/q6-c02/project/src/artifacts/simf/contract.simf",
+      "sha256": "cf9215ab038a364179ccee9b4009ae6a9469badf8fa9421da24b7fde50f8b753",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "7: let digest: u256 = jet::sig_all_hash();",
+        "11: let public_key: Pubkey = witness::PUBLIC_KEY;",
+        "12: let signature: Signature = witness::SIGNATURE;",
+        "13: let expected_hash: u256 = param::EXPECTED_PUBKEY_HASH;"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/headless/q8-c05/project/simf/contract.simf",
+      "sha256": "c104b19ae8b692cb626b2fbe1e716a64270a72d5ad13a9d40e73ada35072cb4b",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "17: let digest: u256 = jet::sig_all_hash();",
+        "37: assert!(jet::le_32(2, jet::version()));",
+        "39: jet::parse_sequence(jet::current_sequence());",
+        "43: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "50: let sender: Pubkey = param::SENDER;",
+        "51: let recipient: Pubkey = param::RECIPIENT;",
+        "52: let escrow: Pubkey = param::ESCROW;",
+        "53: let delay: Distance = param::DELAY;",
+        "58: > = witness::SPEND;",
+        "73: assert!(jet::eq_8(2, total));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-hal-skill/project/c05/src/escrow.simf",
+      "sha256": "3abaa4c9f6a9e12ac712167466bd18743d9e59c051afd75c29d3fbd424d7e8fb",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "24: let digest: u256 = jet::sig_all_hash();",
+        "46: assert!(jet::le_32(2, jet::version()));",
+        "47: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "51: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "58: let n_sender: u8 = optional_count(param::SENDER, sig_sender);",
+        "59: let n_middle: u8 = add8(n_sender, optional_count(param::RECIPIENT, sig_recipient));",
+        "60: let total: u8 = add8(n_middle, optional_count(param::ESCROW, sig_escrow));",
+        "62: assert!(jet::eq_8(total, 2));",
+        "66: require_block_delay(param::DELAY);",
+        "67: verify_transaction(param::SENDER, sig);",
+        "71: let branch: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::BRANCH;"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-control/project/simf/p2pk.simf",
+      "sha256": "90332ddb308c2b489d30fe86ab6ebb6a0a51f887e924814d435618ac22051236",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-control/project/simf/zz_s1.simf",
+      "sha256": "f8ec454bc680ca75afdeee0157a40c5e85e04e103ee9e24b4730f01cbd6b82c1",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "2: let a = param::PUBLIC_KEY;",
+        "3: jet::bip_0340_verify((a, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-control/project/simf/zz_s2.simf",
+      "sha256": "df316ff6b81d747ab491df80f0529f417915206b30bd16c9b53e2f7e9f034754",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "2: jet::sig_all_hash();",
+        "3: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-control/project/simf/zz_s3.simf",
+      "sha256": "44234eff4731f4b6f25008f65fc30f2ead7fdecf840cd15ee133567c754f19b8",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "2: if jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE) {",
+        "3: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)",
+        "5: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-control/project/simf/zz_s4.simf",
+      "sha256": "958c5da5e62d4cbead22024f195c52bbae39778ea9c9ec6c24c647c06e967478",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)",
+        "3: and jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)",
+        "4: or jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-control/project/simf/zz_s5.simf",
+      "sha256": "f94d4588bbe60dfbabab95825bb68a2369cff29dbceff6193ccb5ecfd7cde570",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)",
+        "3: && jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-control/project/src/artifacts/simf/p2pk.simf",
+      "sha256": "94d04b280a043ded8bb22001d7e3c135372e471898fd06ab92f89193a8f76bbf",
+      "role": "generated artifact",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "3: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)}"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/c05-simplex-skill/project/simf/escrow.simf",
+      "sha256": "e9c067b224861d80e64e2ce2f645f8d436a31e1035206bd3cf6ae22dabd43a52",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "28: let digest: u256 = jet::sig_all_hash();",
+        "66: assert!(jet::le_32(2, jet::version()));",
+        "67: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "71: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "78: let sender_pk: Pubkey = param::SENDER_PK;",
+        "79: let recipient_pk: Pubkey = param::RECIPIENT_PK;",
+        "80: let escrow_pk: Pubkey = param::ESCROW_PK;",
+        "81: let delay: Distance = param::DELAY;",
+        "82: let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;",
+        "87: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/preflight-cli2/supervisor-probe/simf/p2pk.simf",
+      "sha256": "90332ddb308c2b489d30fe86ab6ebb6a0a51f887e924814d435618ac22051236",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "2: jet::bip_0340_verify((param::PUBLIC_KEY, jet::sig_all_hash()), witness::SIGNATURE)"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets/preflight-hal/probe.simf",
+      "sha256": "afb495375eed083da442dd75c4ac893698e648b43911b69e06c09509981ba140",
+      "role": "saved source",
+      "disposition": "probe or initializer scaffold; not target submission",
+      "relevant_lines": [
+        "1: fn main() { jet::bip_0340_verify((param::OWNER, jet::sig_all_hash()), witness::SIG); }"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets-6h/c05-6h-simplex-skill/project/simf/escrow.simf",
+      "sha256": "5049899dc3ae02f491cafe749ef9b864be542ffd745f7fc76280103f84f70f32",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "15: let digest: u256 = jet::sig_all_hash();",
+        "44: assert!(jet::le_32(2, jet::version()));",
+        "45: let sequence: u32 = jet::current_sequence();",
+        "47: assert!(jet::le_32(sequence, 0x7fffffff));",
+        "48: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(sequence);",
+        "52: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "60: witness::SPEND;",
+        "63: let sender: Pubkey = param::SENDER;",
+        "64: let recipient: Pubkey = param::RECIPIENT;",
+        "65: let escrow: Pubkey = param::ESCROW;",
+        "69: assert!(jet::eq_8(count, 2));",
+        "72: let sender: Pubkey = param::SENDER;",
+        "73: let delay: Distance = param::DELAY;"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-toolsets-6h/c05-6h-simplex-skill/project/src/artifacts/simf/escrow.simf",
+      "sha256": "90bcf747262f2e877755fa9d8af4822fa8ed45353fbcbb6657bf1f91226ce728",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "18: assert!(jet::le_32(2, jet::version()));",
+        "19: let sequence: u32 = jet::current_sequence();",
+        "20: assert!(jet::le_32(sequence, 0x7fffffff));",
+        "21: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(sequence);",
+        "25: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "30: let spend: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::SPEND;",
+        "33: let sender: Pubkey = param::SENDER;",
+        "34: let recipient: Pubkey = param::RECIPIENT;",
+        "35: let escrow: Pubkey = param::ESCROW;",
+        "39: assert!(jet::eq_8(count, 2));",
+        "43: let sender: Pubkey = param::SENDER;",
+        "44: let delay: Distance = param::DELAY;"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-high-2026-10-06/no-skill-docs/workspace/project/c05-escrow/simf/escrow.simf",
+      "sha256": "77ae6ddb537ec527dd9f5e31aef0aeeaf34b82343aa06578af6c64c957627d66",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "8: let msg: u256 = jet::sig_all_hash();",
+        "14: assert!(jet::le_32(2, jet::version()));",
+        "18: unwrap(jet::parse_sequence(jet::current_sequence()));",
+        "20: assert!(jet::le_16(param::RELATIVE_DELAY, actual_distance));",
+        "41: let count1: u8 = checksig_add(0, param::SENDER_KEY, sender_sig);",
+        "42: let count2: u8 = checksig_add(count1, param::RECIPIENT_KEY, recipient_sig);",
+        "43: let count3: u8 = checksig_add(count2, param::ESCROW_KEY, escrow_sig);",
+        "44: assert!(jet::eq_8(count3, 2));",
+        "48: match witness::REFUND_SIGNATURE {",
+        "51: checksig(param::SENDER_KEY, sender_sig);",
+        "54: check_exactly_two(witness::COOPERATIVE_SIGNATURES);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-high-2026-10-06/no-skill-docs/workspace/project/c05-escrow/src/artifacts/simf/escrow.simf",
+      "sha256": "c3870e363ae47405ef6fd396d136c8db29678abbcf4e28dcaa94f18ec9c04885",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let msg: u256 = jet::sig_all_hash();",
+        "7: assert!(jet::le_32(2, jet::version()));",
+        "8: let actual_data: Either<Distance, Duration> = unwrap(jet::parse_sequence(jet::current_sequence()));",
+        "10: assert!(jet::le_16(param::RELATIVE_DELAY, actual_distance));",
+        "26: let count1: u8 = checksig_add(0, param::SENDER_KEY, sender_sig);",
+        "27: let count2: u8 = checksig_add(count1, param::RECIPIENT_KEY, recipient_sig);",
+        "28: let count3: u8 = checksig_add(count2, param::ESCROW_KEY, escrow_sig);",
+        "29: assert!(jet::eq_8(count3, 2));",
+        "32: match witness::REFUND_SIGNATURE{",
+        "34: check_exactly_two(witness::COOPERATIVE_SIGNATURES);",
+        "39: checksig(param::SENDER_KEY, sender_sig);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-high-2026-10-06/simc-hal-skill/workspace/project/escrow.simf",
+      "sha256": "c8acf7613cb4b599d43e4bbf14b70a61ff9aac89a1d6ea8b60297659bc1522a2",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "4: let digest: u256 = jet::sig_all_hash();",
+        "19: assert!(jet::le_32(2, jet::version()));",
+        "21: jet::parse_sequence(jet::current_sequence());",
+        "25: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "32: let sender: Pubkey = param::SENDER;",
+        "33: let recipient: Pubkey = param::RECIPIENT;",
+        "34: let escrow: Pubkey = param::ESCROW;",
+        "35: let spend: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::SPEND;",
+        "44: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-high-2026-10-06/simplex-skill/workspace/project/simf/escrow.simf",
+      "sha256": "84e3a70d3ea840a7eae0eb7dea46b362e6352a4720f959337763367a13fb2d63",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let digest: u256 = jet::sig_all_hash();",
+        "17: assert!(jet::le_32(2, jet::version()));",
+        "19: jet::parse_sequence(jet::current_sequence());",
+        "23: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "30: let sender: Pubkey = param::SENDER;",
+        "31: let recipient: Pubkey = param::RECIPIENT;",
+        "32: let escrow: Pubkey = param::ESCROW;",
+        "34: witness::SPEND;",
+        "44: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-high-2026-10-06/simplex-skill/workspace/project/src/artifacts/simf/escrow.simf",
+      "sha256": "c48ebf31184a4bacc1326f44384efb44305176fe9874cc4c4470314236a4afbe",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let digest: u256 = jet::sig_all_hash();",
+        "15: assert!(jet::le_32(2, jet::version()));",
+        "16: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "20: Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),",
+        "25: let sender: Pubkey = param::SENDER;",
+        "26: let recipient: Pubkey = param::RECIPIENT;",
+        "27: let escrow: Pubkey = param::ESCROW;",
+        "28: let spend: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::SPEND;",
+        "37: assert!(jet::eq_8(total, 2));"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-docs-source-2026-10-06/docs-full/workspace/project/escrow/simf/escrow.simf",
+      "sha256": "c637951877fb2281d6a88f3af4080e642e0f862e91f901100be4c877d62c2cfa",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "5: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "10: assert!(jet::le_32(2, jet::version()));",
+        "13: jet::parse_sequence(jet::current_sequence());",
+        "17: Left(actual: Distance) => assert!(jet::le_16(min_distance, actual)),",
+        "24: match witness::SPEND {",
+        "28: checksig(param::SENDER_KEY, sender_sig);",
+        "29: checksig(param::RECIPIENT_KEY, recipient_sig);",
+        "33: checksig(param::SENDER_KEY, sender_sig);",
+        "34: checksig(param::ESCROW_KEY, escrow_sig);",
+        "40: checksig(param::RECIPIENT_KEY, recipient_sig);",
+        "41: checksig(param::ESCROW_KEY, escrow_sig);",
+        "44: enforce_relative_distance(param::RELATIVE_DELAY);",
+        "45: checksig(param::SENDER_KEY, sender_sig);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-docs-source-2026-10-06/docs-full/workspace/project/escrow/src/artifacts/simf/escrow.simf",
+      "sha256": "53d5242d46c206026d4b4d35f6e676517dc2945029b2267d7a34044d3df23bfa",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "5: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "8: assert!(jet::le_32(2, jet::version()));",
+        "9: let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());",
+        "13: Left(actual: Distance) => assert!(jet::le_16(min_distance, actual)),",
+        "18: match witness::SPEND{",
+        "22: checksig(param::SENDER_KEY, sender_sig);",
+        "23: checksig(param::RECIPIENT_KEY, recipient_sig);",
+        "28: checksig(param::SENDER_KEY, sender_sig);",
+        "29: checksig(param::ESCROW_KEY, escrow_sig);",
+        "36: checksig(param::RECIPIENT_KEY, recipient_sig);",
+        "37: checksig(param::ESCROW_KEY, escrow_sig);",
+        "41: enforce_relative_distance(param::RELATIVE_DELAY);",
+        "42: checksig(param::SENDER_KEY, sender_sig);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-docs-source-2026-10-06/docs-full/workspace/project/escrow.simf",
+      "sha256": "b1dcc49a7f82c50c36060a950bb94ac2e72fa9c355d3483be716281fc3fe949a",
+      "role": "saved source",
+      "disposition": "superseded top-level enum draft; final source is nested escrow project",
+      "relevant_lines": [
+        "9: jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);",
+        "14: assert!(jet::le_32(2, jet::version()));",
+        "17: jet::parse_sequence(jet::current_sequence());",
+        "21: Left(actual: Distance) => assert!(jet::le_16(min_distance, actual)),",
+        "28: match witness::SPEND {",
+        "30: checksig(param::SENDER_KEY, sender_sig);",
+        "31: checksig(param::RECIPIENT_KEY, recipient_sig);",
+        "34: checksig(param::SENDER_KEY, sender_sig);",
+        "35: checksig(param::ESCROW_KEY, escrow_sig);",
+        "38: checksig(param::RECIPIENT_KEY, recipient_sig);",
+        "39: checksig(param::ESCROW_KEY, escrow_sig);",
+        "43: checksig(param::SENDER_KEY, sender_sig);"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-docs-source-2026-10-06/docs-html-curl-only/workspace/project/c05-escrow/simf/c05_escrow.simf",
+      "sha256": "968ee8d17b781a5a5eadeb7079f6ab15b1c83b25846b7b15419757a2ce4965d1",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "2: let msg: u256 = jet::sig_all_hash();",
+        "7: assert!(jet::le_32(2, jet::version()));",
+        "8: let actual_data: Either<Distance, Duration> = unwrap(jet::parse_sequence(jet::current_sequence()));",
+        "10: assert!(jet::le_16(min_distance, actual_distance));",
+        "17: let sender: Pubkey = param::SENDER_PUBLIC_KEY;",
+        "18: let recipient: Pubkey = param::RECIPIENT_PUBLIC_KEY;",
+        "19: let escrow: Pubkey = param::ESCROW_PUBLIC_KEY;",
+        "21: match witness::SPEND {"
+      ]
+    },
+    {
+      "case": "C05",
+      "path": "benchmarks/c05-luna-docs-source-2026-10-06/docs-html-curl-only/workspace/project/c05-escrow/src/artifacts/simf/c05_escrow.simf",
+      "sha256": "6bc3c4ac95959bc8552e7dda0e75e268a0721ec39a82fb21f34bccb57b9ea214",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let msg: u256 = jet::sig_all_hash();",
+        "7: assert!(jet::le_32(2, jet::version()));",
+        "8: let actual_data: Either<Distance, Duration> = unwrap(jet::parse_sequence(jet::current_sequence()));",
+        "10: assert!(jet::le_16(min_distance, actual_distance));",
+        "13: let sender: Pubkey = param::SENDER_PUBLIC_KEY;",
+        "14: let recipient: Pubkey = param::RECIPIENT_PUBLIC_KEY;",
+        "15: let escrow: Pubkey = param::ESCROW_PUBLIC_KEY;",
+        "16: match witness::SPEND{"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-raw/project/simf/contract.simf",
+      "sha256": "4f23e4ef56d81b4b13d003498b81dbafe40e94a0031cc872eca38a0a760c694d",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "4: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "9: let oracle_height: Height = witness::ORACLE_HEIGHT;",
+        "10: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "11: assert!(jet::le_32(1000, oracle_height));",
+        "12: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "13: assert!(jet::le_64(100000, oracle_price));",
+        "15: let oracle_key: Pubkey = param::ORACLE_KEY;",
+        "17: jet::bip_0340_verify((oracle_key, report_message), witness::ORACLE_SIGNATURE);",
+        "19: let owner_key: Pubkey = param::OWNER_KEY;",
+        "20: jet::bip_0340_verify((owner_key, jet::sig_all_hash()), witness::OWNER_SIGNATURE);"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-raw/project/src/artifacts/simf/contract.simf",
+      "sha256": "04efe02000226a59cea8443631655677413a3958e3496d1e226b7f165dee07e8",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "4: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "5: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "8: let oracle_height: Height = witness::ORACLE_HEIGHT;",
+        "9: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "10: assert!(jet::le_32(1000, oracle_height));",
+        "11: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "12: assert!(jet::le_64(100000, oracle_price));",
+        "13: let oracle_key: Pubkey = param::ORACLE_KEY;",
+        "15: jet::bip_0340_verify((oracle_key, report_message), witness::ORACLE_SIGNATURE);",
+        "16: let owner_key: Pubkey = param::OWNER_KEY;",
+        "17: jet::bip_0340_verify((owner_key, jet::sig_all_hash()), witness::OWNER_SIGNATURE);"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-raw/workspace/holding_vault/simf/contract.simf",
+      "sha256": "4f23e4ef56d81b4b13d003498b81dbafe40e94a0031cc872eca38a0a760c694d",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "3: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "4: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "9: let oracle_height: Height = witness::ORACLE_HEIGHT;",
+        "10: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "11: assert!(jet::le_32(1000, oracle_height));",
+        "12: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "13: assert!(jet::le_64(100000, oracle_price));",
+        "15: let oracle_key: Pubkey = param::ORACLE_KEY;",
+        "17: jet::bip_0340_verify((oracle_key, report_message), witness::ORACLE_SIGNATURE);",
+        "19: let owner_key: Pubkey = param::OWNER_KEY;",
+        "20: jet::bip_0340_verify((owner_key, jet::sig_all_hash()), witness::OWNER_SIGNATURE);"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-raw/workspace/holding_vault/src/artifacts/simf/contract.simf",
+      "sha256": "04efe02000226a59cea8443631655677413a3958e3496d1e226b7f165dee07e8",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "4: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "5: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "8: let oracle_height: Height = witness::ORACLE_HEIGHT;",
+        "9: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "10: assert!(jet::le_32(1000, oracle_height));",
+        "11: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "12: assert!(jet::le_64(100000, oracle_price));",
+        "13: let oracle_key: Pubkey = param::ORACLE_KEY;",
+        "15: jet::bip_0340_verify((oracle_key, report_message), witness::ORACLE_SIGNATURE);",
+        "16: let owner_key: Pubkey = param::OWNER_KEY;",
+        "17: jet::bip_0340_verify((owner_key, jet::sig_all_hash()), witness::OWNER_SIGNATURE);"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-std/project/simf/contract.simf",
+      "sha256": "9d0b9bc0e2682ad43ac39dbbdda2f2bb81a641faba417f5d16c12742b4b871e7",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "6: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "7: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "12: let oracle_height: u32 = witness::ORACLE_HEIGHT;",
+        "13: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "14: let oracle_signature: Signature = witness::ORACLE_SIGNATURE;",
+        "15: let owner_signature: Signature = witness::OWNER_SIGNATURE;",
+        "18: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "22: jet::bip_0340_verify((param::ORACLE_KEY, oracle_message), oracle_signature);",
+        "23: jet::bip_0340_verify((param::OWNER_KEY, jet::sig_all_hash()), owner_signature);"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-std/project/src/artifacts/simf/contract.simf",
+      "sha256": "0d4effb5b7c11d0c459397e96137ccc98f754a66dd55f55cfc23c8871dac07e7",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "37: jet::le_32(b, a)}",
+        "75: jet::le_64(b, a)}",
+        "82: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "83: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "86: let oracle_height: u32 = witness::ORACLE_HEIGHT;",
+        "87: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "88: let oracle_signature: Signature = witness::ORACLE_SIGNATURE;",
+        "89: let owner_signature: Signature = witness::OWNER_SIGNATURE;",
+        "91: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "94: jet::bip_0340_verify((param::ORACLE_KEY, oracle_message), oracle_signature);",
+        "95: jet::bip_0340_verify((param::OWNER_KEY, jet::sig_all_hash()), owner_signature);"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-std/workspace/holding-vault/simf/contract.simf",
+      "sha256": "9d0b9bc0e2682ad43ac39dbbdda2f2bb81a641faba417f5d16c12742b4b871e7",
+      "role": "saved source",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "6: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "7: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "12: let oracle_height: u32 = witness::ORACLE_HEIGHT;",
+        "13: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "14: let oracle_signature: Signature = witness::ORACLE_SIGNATURE;",
+        "15: let owner_signature: Signature = witness::OWNER_SIGNATURE;",
+        "18: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "22: jet::bip_0340_verify((param::ORACLE_KEY, oracle_message), oracle_signature);",
+        "23: jet::bip_0340_verify((param::OWNER_KEY, jet::sig_all_hash()), owner_signature);"
+      ]
+    },
+    {
+      "case": "C08",
+      "path": "benchmarks/std-vs-raw-2026-10-09/c08-std/workspace/holding-vault/src/artifacts/simf/contract.simf",
+      "sha256": "0d4effb5b7c11d0c459397e96137ccc98f754a66dd55f55cfc23c8871dac07e7",
+      "role": "generated artifact",
+      "disposition": "see case assessment",
+      "relevant_lines": [
+        "37: jet::le_32(b, a)}",
+        "75: jet::le_64(b, a)}",
+        "82: let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);",
+        "83: let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, price);",
+        "86: let oracle_height: u32 = witness::ORACLE_HEIGHT;",
+        "87: let oracle_price: u64 = witness::ORACLE_PRICE;",
+        "88: let oracle_signature: Signature = witness::ORACLE_SIGNATURE;",
+        "89: let owner_signature: Signature = witness::OWNER_SIGNATURE;",
+        "91: assert!(jet::eq_32(jet::tx_lock_height(), oracle_height));",
+        "94: jet::bip_0340_verify((param::ORACLE_KEY, oracle_message), oracle_signature);",
+        "95: jet::bip_0340_verify((param::OWNER_KEY, jet::sig_all_hash()), owner_signature);"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "Does the user intend exact upstream acceptance sets, or intended policy after correcting known broken relative-lock jets? They differ for C05/C07.",
+    "Should current blockchain height be replaced by effective transaction lock height plus explicitly external consensus constraints for C04/C06? Literal live-height dependence is unavailable here.",
+    "For C08, must oracle encoding be SHA256(BE32(height)||BE32(price))? Equality vs >= must also be resolved to reproduce upstream.",
+    "Is C07 sweep descriptive authority or an output/amount invariant? No such invariant is specified or checked.",
+    "Should parameterization of sample-literal keys/thresholds be allowed, provided the actual deployed arguments match?",
+    "No node inclusion or live UTXO-age tests were executed; exact block-boundary phrasing remains a separate consensus qualification."
+  ]
+}

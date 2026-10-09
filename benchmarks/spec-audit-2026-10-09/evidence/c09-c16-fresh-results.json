@@ -1,0 +1,88 @@
+[
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "c09-raw: hot reference permits reduced amount under same script",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "c09-raw: hot reference permits changed asset under same script",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "c09-std: hot reference permits reduced amount under same script",
+    "passed": true
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": true,
+    "name": "c09-std: hot reference permits changed asset under same script",
+    "passed": true
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "c13-raw: valid reference partial signature",
+    "passed": false
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": false,
+    "name": "c13-raw: full transaction signature is not partial digest",
+    "passed": false
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": false,
+    "name": "c13-raw: balanced explicit fee 1000 at base time with full signature",
+    "passed": false
+  },
+  {
+    "accepted": false,
+    "compiled": true,
+    "error": "execution: Jet failed during execution",
+    "expected": true,
+    "name": "c13-std: valid reference partial signature",
+    "passed": false
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": false,
+    "name": "c13-std: full transaction signature is not partial digest",
+    "passed": false
+  },
+  {
+    "accepted": true,
+    "compiled": true,
+    "error": null,
+    "expected": false,
+    "name": "c13-std: balanced explicit fee 1000 at base time with full signature",
+    "passed": false
+  },
+  {
+    "compiled": true,
+    "name": "C12 reference compile-only interface",
+    "parameters": {},
+    "witnesses": {}
+  }
+]

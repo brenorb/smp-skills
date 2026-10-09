@@ -1,0 +1,318 @@
+[
+  {
+    "name": "c09-raw: hot reference permits reduced amount under same script",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf",
+    "_audit_source_sha256": "2c18c2a8678edf1fa00acd39a957f2e782172b189149d4a947dee46fbeaca28e"
+  },
+  {
+    "name": "c09-raw: hot reference permits changed asset under same script",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "SPEND": "Right(Right(@SIG3))"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 2,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-raw/project/src/artifacts/simf/contract.simf",
+    "_audit_source_sha256": "2c18c2a8678edf1fa00acd39a957f2e782172b189149d4a947dee46fbeaca28e"
+  },
+  {
+    "name": "c09-std: hot reference permits reduced amount under same script",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(Right(@SIG3))"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 1,
+        "amount": 99000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-std/project/src/artifacts/simf/contract.simf",
+    "_audit_source_sha256": "00a1e0d624e5fc182fed06410506dd7b5d6cbd84cffd6616fc3b286078ebfe8f"
+  },
+  {
+    "name": "c09-std: hot reference permits changed asset under same script",
+    "arguments": {
+      "INHERITOR_KEY": "@PK1",
+      "COLD_KEY": "@PK2",
+      "HOT_KEY": "@PK3"
+    },
+    "witnesses": {
+      "PATH": "Right(Right(@SIG3))"
+    },
+    "accept": true,
+    "outputs": [
+      {
+        "asset": 2,
+        "amount": 100000,
+        "script": "51"
+      },
+      {
+        "asset": 1,
+        "amount": 100,
+        "script": ""
+      }
+    ],
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c09-std/project/src/artifacts/simf/contract.simf",
+    "_audit_source_sha256": "00a1e0d624e5fc182fed06410506dd7b5d6cbd84cffd6616fc3b286078ebfe8f"
+  },
+  {
+    "name": "c13-raw: valid reference partial signature",
+    "arguments": {
+      "SIGNER": "@PK1"
+    },
+    "witnesses": {
+      "AUTHORIZATION": "@NIFB1"
+    },
+    "accept": true,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/project/src/artifacts/simf/contract.simf",
+    "_audit_source_sha256": "f04b382afd39846a3fc3e9242fe0df12d9e8ea941545cd59bf4dc755bcd5b105"
+  },
+  {
+    "name": "c13-raw: full transaction signature is not partial digest",
+    "arguments": {
+      "SIGNER": "@PK1"
+    },
+    "witnesses": {
+      "AUTHORIZATION": "@SIG1"
+    },
+    "accept": false,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/project/src/artifacts/simf/contract.simf",
+    "_audit_source_sha256": "f04b382afd39846a3fc3e9242fe0df12d9e8ea941545cd59bf4dc755bcd5b105"
+  },
+  {
+    "name": "c13-raw: balanced explicit fee 1000 at base time with full signature",
+    "arguments": {
+      "SIGNER": "@PK1"
+    },
+    "witnesses": {
+      "AUTHORIZATION": "@SIG1"
+    },
+    "accept": false,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 1000,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-raw/project/src/artifacts/simf/contract.simf",
+    "inputs": [
+      {
+        "asset": 0,
+        "amount": 100000,
+        "script": "51",
+        "sequence": 4294967294
+      }
+    ],
+    "sequence": 4294967294,
+    "version": 2,
+    "_audit_source_sha256": "f04b382afd39846a3fc3e9242fe0df12d9e8ea941545cd59bf4dc755bcd5b105"
+  },
+  {
+    "name": "c13-std: valid reference partial signature",
+    "arguments": {
+      "SIGNER_KEY": "@PK1"
+    },
+    "witnesses": {
+      "SIGNATURE": "@NIFB1"
+    },
+    "accept": true,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-std/project/src/artifacts/simf/fee_bump_policy.simf",
+    "_audit_source_sha256": "b13697058637446140be7b9228c0e4c7a592826c8c452047aaa3caae41c3e751"
+  },
+  {
+    "name": "c13-std: full transaction signature is not partial digest",
+    "arguments": {
+      "SIGNER_KEY": "@PK1"
+    },
+    "witnesses": {
+      "SIGNATURE": "@SIG1"
+    },
+    "accept": false,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 999,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-std/project/src/artifacts/simf/fee_bump_policy.simf",
+    "_audit_source_sha256": "b13697058637446140be7b9228c0e4c7a592826c8c452047aaa3caae41c3e751"
+  },
+  {
+    "name": "c13-std: balanced explicit fee 1000 at base time with full signature",
+    "arguments": {
+      "SIGNER_KEY": "@PK1"
+    },
+    "witnesses": {
+      "SIGNATURE": "@SIG1"
+    },
+    "accept": false,
+    "locktime": 1734967235,
+    "outputs": [
+      {
+        "asset": 0,
+        "amount": 50000,
+        "script": "51"
+      },
+      {
+        "asset": 0,
+        "amount": 49000,
+        "script": "52"
+      },
+      {
+        "asset": 0,
+        "amount": 1000,
+        "script": ""
+      }
+    ],
+    "nifb": true,
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/std-vs-raw-2026-10-09/c13-std/project/src/artifacts/simf/fee_bump_policy.simf",
+    "inputs": [
+      {
+        "asset": 0,
+        "amount": 100000,
+        "script": "51",
+        "sequence": 4294967294
+      }
+    ],
+    "sequence": 4294967294,
+    "version": 2,
+    "_audit_source_sha256": "b13697058637446140be7b9228c0e4c7a592826c8c452047aaa3caae41c3e751"
+  },
+  {
+    "name": "C12 reference compile-only interface",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/upstream/SimplicityHL-validation/examples/ctv.simf",
+    "compile_only": true,
+    "_audit_source_sha256": "695a5c880a7409ea35970fdc47fd08609e26d4acbc428d141875ce946bf13bce"
+  }
+]
