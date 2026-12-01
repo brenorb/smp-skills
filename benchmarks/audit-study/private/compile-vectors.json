@@ -1,0 +1,97 @@
+[
+  {
+    "name": "C01-v0",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C01-v0.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C01-v1",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C01-v1.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C01-v2",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C01-v2.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C05-v0",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C05-v0.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C05-v1",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C05-v1.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C05-v2",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C05-v2.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C08-v0",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C08-v0.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C08-v1",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C08-v1.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C08-v2",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C08-v2.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C09-v0",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C09-v0.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C09-v1",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C09-v1.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C09-v2",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C09-v2.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C19-v0",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C19-v0.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C19-v1",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C19-v1.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C19-v2",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C19-v2.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C22-v0",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C22-v0.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C22-v1",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C22-v1.simf",
+    "compile_only": true
+  },
+  {
+    "name": "C22-v2",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/variants/C22-v2.simf",
+    "compile_only": true
+  },
+  {
+    "name": "compiler-negative",
+    "source": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/audit-study/private/compiler-rejected.simf",
+    "compile_only": true
+  }
+]

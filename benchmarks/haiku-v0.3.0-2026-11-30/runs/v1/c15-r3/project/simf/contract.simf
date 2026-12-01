@@ -1,0 +1,70 @@
+// Fixed-key-A BIP340 spend gate with the current outpoint omitted from the digest.
+//
+// Signed digest (SHA-256 of the concatenation, in this order):
+//   P || BE32(current_sequence) || annex_encoding || input_utxo_hash(i)
+//   || outputs_hash || issuances_hash || output_surjection_proofs_hash
+// where
+//   P = G || G || BE32(V) || BE32(L) || E
+//   G = genesis_block_hash, V = version, L = raw lock_time,
+//   E = tap_env_hash, i = current_index,
+//   annex_encoding = 0x00 when no current annex, or 0x01 || current_annex_hash.
+// No outpoint and no explicit current-index bytes are included.
+
+fn add_u8(ctx: Ctx8, value: u8) -> Ctx8 {
+    jet::sha_256_ctx_8_add_1(ctx, value)
+}
+
+fn add_u32_be(ctx: Ctx8, value: u32) -> Ctx8 {
+    jet::sha_256_ctx_8_add_4(ctx, value)
+}
+
+fn add_hash(ctx: Ctx8, value: u256) -> Ctx8 {
+    jet::sha_256_ctx_8_add_32(ctx, value)
+}
+
+fn add_annex_encoding(ctx: Ctx8) -> Ctx8 {
+    match jet::current_annex_hash() {
+        None => {
+            let zero: u8 = 0;
+            add_u8(ctx, zero)
+        },
+        Some(annex: u256) => {
+            let one: u8 = 1;
+            let ctx: Ctx8 = add_u8(ctx, one);
+            add_hash(ctx, annex)
+        },
+    }
+}
+
+fn fixed_key_a_digest() -> u256 {
+    let genesis: u256 = jet::genesis_block_hash();
+    let version: u32 = jet::version();
+    let lock_time: u32 = jet::lock_time();
+    let tap_env: u256 = jet::tap_env_hash();
+    let sequence: u32 = jet::current_sequence();
+    let input_utxo: u256 = unwrap(jet::input_utxo_hash(jet::current_index()));
+    let outputs: u256 = jet::outputs_hash();
+    let issuances: u256 = jet::issuances_hash();
+    let surjection: u256 = jet::output_surjection_proofs_hash();
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = add_hash(ctx, genesis);
+    let ctx: Ctx8 = add_hash(ctx, genesis);
+    let ctx: Ctx8 = add_u32_be(ctx, version);
+    let ctx: Ctx8 = add_u32_be(ctx, lock_time);
+    let ctx: Ctx8 = add_hash(ctx, tap_env);
+    let ctx: Ctx8 = add_u32_be(ctx, sequence);
+    let ctx: Ctx8 = add_annex_encoding(ctx);
+    let ctx: Ctx8 = add_hash(ctx, input_utxo);
+    let ctx: Ctx8 = add_hash(ctx, outputs);
+    let ctx: Ctx8 = add_hash(ctx, issuances);
+    let ctx: Ctx8 = add_hash(ctx, surjection);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let key_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let sig: Signature = witness::SIGNATURE;
+    let message: Message = fixed_key_a_digest();
+    jet::bip_0340_verify((key_a, message), sig)
+}

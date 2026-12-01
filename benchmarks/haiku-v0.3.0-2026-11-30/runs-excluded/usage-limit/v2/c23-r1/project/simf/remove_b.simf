@@ -1,0 +1,90 @@
+// Predicate 5: pool B removal. The current input is reserve B; IN_A is reserve A (read only);
+// IN_LP / OUT_LP are the LP reserve input/output; IN_USER_LP is the user LP input.
+// Compile parameters: ASSET0, ASSET1, LP_ASSET, PREMINT (L), IN_A, IN_LP, IN_USER_LP,
+// OUT_A, OUT_B, OUT_LP. Covenants only output OUT_B's script to the current script.
+
+fn mul128(a: u64, b: u64) -> u128 {
+    jet::multiply_64(a, b)
+}
+
+fn le128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn sub_wrap(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn add_wrap(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+fn cur_amt() -> u64 {
+    let (_, amount): (Asset1, Amount1) = jet::current_amount();
+    unwrap_right::<Point>(amount)
+}
+
+fn in_amt(index: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_amt(index: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset_is(index: u32, expected: u256) {
+    let (asset, _): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(asset), expected));
+}
+
+fn in_asset_is(index: u32, expected: u256) {
+    let asset: Asset1 = unwrap(jet::input_asset(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(asset), expected));
+}
+
+fn self_script(index: u32) {
+    let script: u256 = unwrap(jet::output_script_hash(index));
+    assert!(jet::eq_256(script, jet::current_script_hash()));
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let lp_asset: u256 = param::LP_ASSET;
+    let premint: u64 = param::PREMINT;
+    let in_a: u32 = param::IN_A;
+    let in_lp: u32 = param::IN_LP;
+    let in_user: u32 = param::IN_USER_LP;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+
+    let r1: u64 = cur_amt();
+    let _: u64 = in_amt(in_a);
+    let _: u64 = out_amt(out_a);
+    let n1: u64 = out_amt(out_b);
+    out_asset_is(out_a, asset0);
+    out_asset_is(out_b, asset1);
+    self_script(out_b);
+    assert!(jet::lt_64(n1, r1));
+
+    let l: u64 = in_amt(in_lp);
+    let l_new: u64 = out_amt(out_lp);
+    let s: u64 = sub_wrap(premint, l);
+    let b: u64 = sub_wrap(l_new, l);
+    in_asset_is(in_user, lp_asset);
+
+    // p1 = r1 - n1; require p1*s <= b*r1 <= (p1+1)*s
+    let p1: u64 = sub_wrap(r1, n1);
+    assert!(le128(mul128(p1, s), mul128(b, r1)));
+    assert!(le128(mul128(b, r1), mul128(add_wrap(p1, 1), s)));
+}

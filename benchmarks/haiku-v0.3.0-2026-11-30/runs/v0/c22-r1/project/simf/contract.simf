@@ -1,0 +1,674 @@
+// Binary collateral-backed prediction-market covenant.
+// Eight physical script slots (0..7), 17 spending branches.
+// Slot s script = SHA256(0x5120 || tweaked_x), tweaked_x = build_taptweak(INTERNAL,
+//                 build_tapbranch(slot_leaf(s), current_tapleaf)), slot_leaf(s)=SHA256_final(tapdata_init()||0x01||s).
+
+// Witness bundle, read in main and passed to every branch:
+// (YES_IN_ABF, YES_IN_VBF, NO_IN_ABF, NO_IN_VBF, YES_OUT_ABF, YES_OUT_VBF, NO_OUT_ABF, NO_OUT_VBF,
+//  ORACLE_SIG, OUTCOME, TOKENS_BURNED, BURN_TOKEN_ASSET, PAIRS_BURNED)
+
+// ---------- constants ----------
+fn internal_key() -> u256 {
+    let k: u256 = 0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0;
+    k
+}
+
+fn burn_hash() -> u256 {
+    let h: u256 = 0xcb87c4abf1ab1968f184f55a0ddbbb54a4da8123c05437a4fcc71c5bc2cab8c9;
+    h
+}
+
+fn fee_hash() -> u256 {
+    let h: u256 = 0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855;
+    h
+}
+
+// ---------- deployment parameters ----------
+fn p_oracle() -> u256 {
+    let v: u256 = param::ORACLE_PK;
+    v
+}
+
+fn p_ca() -> u256 {
+    let v: u256 = param::CA;
+    v
+}
+
+fn p_yes() -> u256 {
+    let v: u256 = param::YES;
+    v
+}
+
+fn p_no() -> u256 {
+    let v: u256 = param::NO;
+    v
+}
+
+fn p_yr() -> u256 {
+    let v: u256 = param::YR;
+    v
+}
+
+fn p_nr() -> u256 {
+    let v: u256 = param::NR;
+    v
+}
+
+fn p_cpt() -> u64 {
+    let v: u64 = param::CPT;
+    v
+}
+
+fn p_expiry() -> u32 {
+    let v: u32 = param::E;
+    v
+}
+
+// ---------- arithmetic ----------
+// BLOCKED: jet::multiply_64 (u64 x u64 -> u128) exists, but no jet that splits a u128 into
+// 64-bit halves was found in this toolchain. The required high-64-zero check cannot be written,
+// so this fails closed for every use.
+fn safe_mul(a: u64, b: u64) -> u64 {
+    let p: u128 = jet::multiply_64(a, b);
+    panic!()
+}
+
+// B(n) = n * (2 * CPT)
+fn b_of(n: u64) -> u64 {
+    let two_cpt: u64 = safe_mul(2, p_cpt());
+    safe_mul(n, two_cpt)
+}
+
+fn sub64(a: u64, b: u64) -> u64 {
+    let (borrow, d): (bool, u64) = jet::subtract_64(a, b);
+    match borrow {
+        true => panic!(),
+        false => d,
+    }
+}
+
+fn add64(a: u64, b: u64) -> u64 {
+    let (carry, s): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        true => panic!(),
+        false => s,
+    }
+}
+
+fn is_zero64(a: u64) -> bool {
+    jet::eq_64(a, 0)
+}
+
+// ---------- slot scripts ----------
+fn slot_leaf(s: u8) -> u256 {
+    let c0: Ctx8 = jet::tapdata_init();
+    let c1: Ctx8 = jet::sha_256_ctx_8_add_1(c0, 0x01);
+    let c2: Ctx8 = jet::sha_256_ctx_8_add_1(c1, s);
+    jet::sha_256_ctx_8_finalize(c2)
+}
+
+fn slot_script(s: u8) -> u256 {
+    let leaf: u256 = jet::tapleaf_hash();
+    let branch: u256 = jet::build_tapbranch(slot_leaf(s), leaf);
+    let tweaked: u256 = jet::build_taptweak(internal_key(), branch);
+    let c0: Ctx8 = jet::sha_256_ctx_8_init();
+    let c1: Ctx8 = jet::sha_256_ctx_8_add_2(c0, 0x5120);
+    let c2: Ctx8 = jet::sha_256_ctx_8_add_32(c1, tweaked);
+    jet::sha_256_ctx_8_finalize(c2)
+}
+
+// Entry: the witness slot's script must be the current input's script.
+fn enter_any(slot: u8, idx: u32) {
+    assert!(jet::eq_32(jet::current_index(), idx));
+    assert!(jet::eq_256(slot_script(slot), jet::current_script_hash()));
+}
+
+fn enter(slot: u8, want: u8, idx: u32) {
+    assert!(jet::eq_8(slot, want));
+    enter_any(slot, idx);
+}
+
+// ---------- explicit input/output accessors ----------
+// input_asset/output_asset: Option<Either<(parity, x) confidential, explicit u256>>
+// input_amount/output_amount: Option<(asset, Either<(parity, x) confidential, explicit u64>)>
+fn in_asset(i: u32) -> u256 {
+    let a: Either<(u1, u256), u256> = unwrap(jet::input_asset(i));
+    unwrap_right::<(u1, u256)>(a)
+}
+
+fn in_asset_commit(i: u32) -> (u1, u256) {
+    let a: Either<(u1, u256), u256> = unwrap(jet::input_asset(i));
+    unwrap_left::<u256>(a)
+}
+
+fn in_value(i: u32) -> Either<(u1, u256), u64> {
+    let p: (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::input_amount(i));
+    let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = p;
+    v
+}
+
+fn in_amount(i: u32) -> u64 {
+    unwrap_right::<(u1, u256)>(in_value(i))
+}
+
+fn in_amount_commit(i: u32) -> (u1, u256) {
+    unwrap_left::<u64>(in_value(i))
+}
+
+fn in_script(i: u32) -> u256 {
+    unwrap(jet::input_script_hash(i))
+}
+
+fn out_asset(i: u32) -> u256 {
+    let a: Either<(u1, u256), u256> = unwrap(jet::output_asset(i));
+    unwrap_right::<(u1, u256)>(a)
+}
+
+fn out_asset_commit(i: u32) -> (u1, u256) {
+    let a: Either<(u1, u256), u256> = unwrap(jet::output_asset(i));
+    unwrap_left::<u256>(a)
+}
+
+fn out_value(i: u32) -> Either<(u1, u256), u64> {
+    let p: (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(i));
+    let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = p;
+    v
+}
+
+fn out_amount(i: u32) -> u64 {
+    unwrap_right::<(u1, u256)>(out_value(i))
+}
+
+fn out_amount_commit(i: u32) -> (u1, u256) {
+    unwrap_left::<u64>(out_value(i))
+}
+
+fn out_script(i: u32) -> u256 {
+    unwrap(jet::output_script_hash(i))
+}
+
+fn assert_in_ca(i: u32) {
+    assert!(jet::eq_256(in_asset(i), p_ca()));
+}
+
+fn assert_in_script(i: u32, s: u256) {
+    assert!(jet::eq_256(in_script(i), s));
+}
+
+fn assert_out_script(i: u32, s: u256) {
+    assert!(jet::eq_256(out_script(i), s));
+}
+
+// Explicit output asset/amount and script.
+fn assert_out(i: u32, asset: u256, amount: u64, script: u256) {
+    assert!(jet::eq_256(out_asset(i), asset));
+    assert!(jet::eq_64(out_amount(i), amount));
+    assert!(jet::eq_256(out_script(i), script));
+}
+
+fn last_fee() {
+    let (borrow, last): (bool, u32) = jet::subtract_32(jet::num_outputs(), 1);
+    match borrow {
+        true => panic!(),
+        false => assert_out_script(last, fee_hash()),
+    };
+}
+
+// ---------- issuance ----------
+// issuance_*(i): Option<Option<Either<(parity, x), u64>>>; outer None = no input, inner None = no issuance.
+fn issuance_amount(i: u32) -> u64 {
+    let outer: Option<Option<Either<(u1, u256), u64>>> = jet::issuance_asset_amount(i);
+    let inner: Option<Either<(u1, u256), u64>> = unwrap(outer);
+    let v: Either<(u1, u256), u64> = unwrap(inner);
+    unwrap_right::<(u1, u256)>(v)
+}
+
+fn no_issuance_asset(i: u32) {
+    match jet::issuance_asset_amount(i) {
+        None => panic!(),
+        Some(x: Option<Either<(u1, u256), u64>>) => match x {
+            None => (),
+            Some(y: Either<(u1, u256), u64>) => panic!(),
+        },
+    };
+}
+
+fn no_issuance_token(i: u32) {
+    match jet::issuance_token_amount(i) {
+        None => panic!(),
+        Some(x: Option<Either<(u1, u256), u64>>) => match x {
+            None => (),
+            Some(y: Either<(u1, u256), u64>) => panic!(),
+        },
+    };
+}
+
+fn no_issuance(i: u32) {
+    no_issuance_asset(i);
+    no_issuance_token(i);
+}
+
+// ---------- reissuance-token commitments ----------
+// Stored commitments are (parity, x). Constructed commitments:
+// A = generate(abf) + hash_to_curve(token), V = A + generate(vbf).
+// Parity bit = 1 iff fe_square_root(y) is none.
+fn nonres_bit(y: u256) -> u1 {
+    match jet::fe_square_root(y) {
+        None => 1,
+        Some(r: u256) => 0,
+    }
+}
+
+fn rt_check(token: u256, abf: u256, vbf: u256, asset_c: (u1, u256), value_c: (u1, u256)) {
+    let ga: Gej = jet::gej_ge_add(jet::generate(abf), jet::hash_to_curve(token));
+    let gv: Gej = jet::gej_add(ga, jet::generate(vbf));
+    let (ax, ay): (u256, u256) = unwrap(jet::gej_normalize(ga));
+    let (vx, vy): (u256, u256) = unwrap(jet::gej_normalize(gv));
+    let (ap, asx): (u1, u256) = asset_c;
+    let (vp, vsx): (u1, u256) = value_c;
+    assert!(jet::eq_256(asx, ax));
+    assert!(jet::eq_1(ap, nonres_bit(ay)));
+    assert!(jet::eq_256(vsx, vx));
+    assert!(jet::eq_1(vp, nonres_bit(vy)));
+}
+
+fn in_rt(i: u32, token: u256, abf: u256, vbf: u256) {
+    rt_check(token, abf, vbf, in_asset_commit(i), in_amount_commit(i));
+}
+
+fn out_rt(i: u32, token: u256, abf: u256, vbf: u256) {
+    rt_check(token, abf, vbf, out_asset_commit(i), out_amount_commit(i));
+}
+
+// ---------- oracle ----------
+// market_id = SHA256(Y || N); message = SHA256(market_id || outcome_byte), YES=1, NO=0.
+fn oracle_msg(outcome: u8) -> u256 {
+    let c0: Ctx8 = jet::sha_256_ctx_8_init();
+    let c1: Ctx8 = jet::sha_256_ctx_8_add_32(c0, p_yes());
+    let c2: Ctx8 = jet::sha_256_ctx_8_add_32(c1, p_no());
+    let market: u256 = jet::sha_256_ctx_8_finalize(c2);
+    let d0: Ctx8 = jet::sha_256_ctx_8_init();
+    let d1: Ctx8 = jet::sha_256_ctx_8_add_32(d0, market);
+    let d2: Ctx8 = jet::sha_256_ctx_8_add_1(d1, outcome);
+    jet::sha_256_ctx_8_finalize(d2)
+}
+
+fn oracle_verify(sig: Signature, outcome: u8) {
+    jet::bip_0340_verify((p_oracle(), oracle_msg(outcome)), sig);
+}
+
+fn pair_eq(a: u256, b: u256) {
+    assert!(jet::eq_256(a, b));
+}
+
+// ---------- branches ----------
+// Witness bundle type: see header comment.
+// 1: initial issuance primary (slot 0, input 0)
+fn b1(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 0, 0);
+    assert_in_script(1, slot_script(1));
+    in_rt(0, p_yr(), yia, yiv);
+    in_rt(1, p_nr(), nia, niv);
+    let n: u64 = issuance_amount(0);
+    assert!(jet::eq_64(issuance_amount(1), n));
+    out_rt(0, p_yr(), yoa, yov);
+    assert_out_script(0, slot_script(2));
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, slot_script(3));
+    assert_out(2, p_ca(), b_of(n), slot_script(4));
+    assert_out_script(5, fee_hash());
+}
+
+// 2: initial issuance secondary (slot 1, input 1)
+fn b2(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 1, 1);
+    assert_in_script(0, slot_script(0));
+    in_rt(1, p_nr(), nia, niv);
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, slot_script(3));
+}
+
+// 3: subsequent issuance primary (slot 2, input 0)
+fn b3(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 2, 0);
+    assert_in_script(1, slot_script(3));
+    assert_in_script(2, slot_script(4));
+    in_rt(0, p_yr(), yia, yiv);
+    in_rt(1, p_nr(), nia, niv);
+    let n: u64 = issuance_amount(0);
+    assert!(jet::eq_64(issuance_amount(1), n));
+    assert_in_ca(2);
+    let c: u64 = in_amount(2);
+    out_rt(0, p_yr(), yoa, yov);
+    assert_out_script(0, slot_script(2));
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, slot_script(3));
+    assert_out(2, p_ca(), add64(c, b_of(n)), slot_script(4));
+    assert_out_script(5, fee_hash());
+}
+
+// 4: subsequent issuance NO secondary (slot 3, input 1)
+fn b4(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 3, 1);
+    assert_in_script(0, slot_script(2));
+    in_rt(1, p_nr(), nia, niv);
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, slot_script(3));
+}
+
+// 5: subsequent issuance collateral secondary (slot 4, input 2)
+fn b5(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 4, 2);
+    assert_in_script(0, slot_script(2));
+    assert_in_ca(2);
+    no_issuance(2);
+    assert_out_script(2, slot_script(4));
+}
+
+// 6: oracle resolution primary (slot 2, input 0)
+fn b6(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 2, 0);
+    assert_in_script(1, slot_script(3));
+    assert_in_script(2, slot_script(4));
+    let is_yes: bool = jet::eq_8(outcome, 1);
+    match is_yes {
+        true => (),
+        false => assert!(jet::eq_8(outcome, 0)),
+    };
+    oracle_verify(sig, outcome);
+    in_rt(0, p_yr(), yia, yiv);
+    no_issuance(0);
+    out_rt(0, p_yr(), yoa, yov);
+    assert_out_script(0, burn_hash());
+    assert_in_ca(2);
+    let c: u64 = in_amount(2);
+    let dst: u256 = match is_yes {
+        true => slot_script(5),
+        false => slot_script(6),
+    };
+    assert_out(2, p_ca(), c, dst);
+    last_fee();
+}
+
+// 7: oracle resolution NO secondary (slot 3, input 1)
+fn b7(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 3, 1);
+    assert_in_script(0, slot_script(2));
+    in_rt(1, p_nr(), nia, niv);
+    no_issuance(1);
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, burn_hash());
+}
+
+// 8: oracle resolution collateral secondary (slot 4, input 2)
+fn b8(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 4, 2);
+    assert_in_script(0, slot_script(2));
+    assert_in_ca(2);
+    no_issuance(2);
+    last_fee();
+}
+
+// 9: resolved redemption (slot 5 or 6, input 0)
+fn b9(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter_any(slot, 0);
+    let is5: bool = jet::eq_8(slot, 5);
+    let is6: bool = jet::eq_8(slot, 6);
+    match is5 {
+        true => (),
+        false => assert!(is6),
+    };
+    let winner: u256 = match is5 {
+        true => p_yes(),
+        false => p_no(),
+    };
+    no_issuance(0);
+    assert_in_ca(0);
+    let c: u64 = in_amount(0);
+    let remaining: u64 = sub64(c, b_of(tokens));
+    match is_zero64(remaining) {
+        true => assert_out(0, winner, tokens, burn_hash()),
+        false => {
+            assert_out(0, p_ca(), remaining, slot_script(slot));
+            assert_out(1, winner, tokens, burn_hash());
+        },
+    };
+    last_fee();
+}
+
+// 10: expiry transition primary (slot 2, input 0)
+fn b10(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 2, 0);
+    assert_in_script(1, slot_script(3));
+    assert_in_script(2, slot_script(4));
+    jet::check_lock_height(p_expiry());
+    in_rt(0, p_yr(), yia, yiv);
+    no_issuance(0);
+    out_rt(0, p_yr(), yoa, yov);
+    assert_out_script(0, burn_hash());
+    assert_in_ca(2);
+    let c: u64 = in_amount(2);
+    assert_out(2, p_ca(), c, slot_script(7));
+    last_fee();
+}
+
+// 11: expiry NO secondary (slot 3, input 1)
+fn b11(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 3, 1);
+    assert_in_script(0, slot_script(2));
+    jet::check_lock_height(p_expiry());
+    in_rt(1, p_nr(), nia, niv);
+    no_issuance(1);
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, burn_hash());
+}
+
+// 12: expiry collateral secondary (slot 4, input 2)
+fn b12(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 4, 2);
+    assert_in_script(0, slot_script(2));
+    jet::check_lock_height(p_expiry());
+    assert_in_ca(2);
+    no_issuance(2);
+    last_fee();
+}
+
+// 13: expired redemption (slot 7, input 0)
+fn b13(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 7, 0);
+    jet::check_lock_height(p_expiry());
+    no_issuance(0);
+    assert_in_ca(0);
+    let c: u64 = in_amount(0);
+    let is_yes: bool = jet::eq_256(burn_asset, p_yes());
+    let is_no: bool = jet::eq_256(burn_asset, p_no());
+    match is_yes {
+        true => (),
+        false => assert!(is_no),
+    };
+    let chosen: u256 = match is_yes {
+        true => p_yes(),
+        false => p_no(),
+    };
+    let remaining: u64 = sub64(c, safe_mul(tokens, p_cpt()));
+    match is_zero64(remaining) {
+        true => assert_out(0, chosen, tokens, burn_hash()),
+        false => {
+            assert_out(0, p_ca(), remaining, slot_script(7));
+            assert_out(1, chosen, tokens, burn_hash());
+        },
+    };
+    last_fee();
+}
+
+// 14: partial cancellation (slot 4, input 0)
+fn b14(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 4, 0);
+    no_issuance(0);
+    assert_in_ca(0);
+    let c: u64 = in_amount(0);
+    let remaining: u64 = sub64(c, b_of(pairs));
+    match is_zero64(remaining) {
+        true => panic!(),
+        false => (),
+    };
+    assert_out(0, p_ca(), remaining, slot_script(4));
+    assert_out(1, p_yes(), pairs, burn_hash());
+    assert_out(2, p_no(), pairs, burn_hash());
+    last_fee();
+}
+
+// 15: full cancellation primary (slot 4, input 0)
+fn b15(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 4, 0);
+    assert_in_script(1, slot_script(2));
+    assert_in_script(2, slot_script(3));
+    no_issuance(0);
+    assert_in_ca(0);
+    let c: u64 = in_amount(0);
+    assert!(jet::eq_64(c, b_of(pairs)));
+    out_rt(0, p_yr(), yoa, yov);
+    assert_out_script(0, slot_script(0));
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, slot_script(1));
+    assert_out(2, p_yes(), pairs, burn_hash());
+    assert_out(3, p_no(), pairs, burn_hash());
+    last_fee();
+}
+
+// 16: full cancellation YES secondary (slot 2, input 1)
+fn b16(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 2, 1);
+    assert_in_script(0, slot_script(4));
+    in_rt(1, p_yr(), yia, yiv);
+    no_issuance(1);
+    out_rt(0, p_yr(), yoa, yov);
+    assert_out_script(0, slot_script(0));
+}
+
+// 17: full cancellation NO secondary (slot 3, input 2)
+fn b17(slot: u8, w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64)) {
+    let (yia, yiv, nia, niv, yoa, yov, noa, nov, sig, outcome, tokens, burn_asset, pairs): (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = w;
+    enter(slot, 3, 2);
+    assert_in_script(0, slot_script(4));
+    in_rt(2, p_nr(), nia, niv);
+    no_issuance(2);
+    out_rt(1, p_nr(), noa, nov);
+    assert_out_script(1, slot_script(1));
+}
+
+fn main() {
+    let pa: u256 = witness::PAD_A;
+    let pb: u256 = witness::PAD_B;
+    let pc: u256 = witness::PAD_C;
+    let pd: u256 = witness::PAD_D;
+    let pe: u256 = witness::PAD_E;
+    let pf: u256 = witness::PAD_F;
+    let pg: u256 = witness::PAD_G;
+    let ph: u256 = witness::PAD_H;
+    let pi: u256 = witness::PAD_I;
+    let pj: u256 = witness::PAD_J;
+    let pk: u256 = witness::PAD_K;
+    let pl: u256 = witness::PAD_L;
+    let pm: u256 = witness::PAD_M;
+    let pn: u256 = witness::PAD_N;
+    let po: u256 = witness::PAD_O;
+    let pp: u256 = witness::PAD_P;
+    let pq: u256 = witness::PAD_Q;
+    let pr: u256 = witness::PAD_R;
+    let ps: u256 = witness::PAD_S;
+    let pt: u256 = witness::PAD_T;
+    let pu: u256 = witness::PAD_U;
+    let pv: u256 = witness::PAD_V;
+    let pw: u256 = witness::PAD_W;
+    let px: u256 = witness::PAD_X;
+    pair_eq(pa, pb);
+    pair_eq(pc, pd);
+    pair_eq(pe, pf);
+    pair_eq(pg, ph);
+    pair_eq(pi, pj);
+    pair_eq(pk, pl);
+    pair_eq(pm, pn);
+    pair_eq(po, pp);
+    pair_eq(pq, pr);
+    pair_eq(ps, pt);
+    pair_eq(pu, pv);
+    pair_eq(pw, px);
+
+    let slot: u8 = witness::SLOT;
+    let w: (u256, u256, u256, u256, u256, u256, u256, u256, Signature, u8, u64, u256, u64) = (
+        witness::YES_IN_ABF, witness::YES_IN_VBF, witness::NO_IN_ABF, witness::NO_IN_VBF,
+        witness::YES_OUT_ABF, witness::YES_OUT_VBF, witness::NO_OUT_ABF, witness::NO_OUT_VBF,
+        witness::ORACLE_SIG, witness::OUTCOME, witness::TOKENS_BURNED, witness::BURN_TOKEN_ASSET,
+        witness::PAIRS_BURNED
+    );
+    let sel: Either<
+        Either<Either<Either<(), ()>, Either<(), ()>>, Either<Either<(), ()>, Either<(), ()>>>,
+        Either<Either<Either<(), ()>, Either<(), ()>>, Either<Either<(), ()>, Either<(), Either<(), ()>>>>
+    > = witness::BRANCH;
+    match sel {
+        Left(a: Either<Either<Either<(), ()>, Either<(), ()>>, Either<Either<(), ()>, Either<(), ()>>>) => match a {
+            Left(b: Either<Either<(), ()>, Either<(), ()>>) => match b {
+                Left(c: Either<(), ()>) => match c {
+                    Left(x: ()) => b1(slot, w),
+                    Right(x: ()) => b2(slot, w),
+                },
+                Right(c: Either<(), ()>) => match c {
+                    Left(x: ()) => b3(slot, w),
+                    Right(x: ()) => b4(slot, w),
+                },
+            },
+            Right(b: Either<Either<(), ()>, Either<(), ()>>) => match b {
+                Left(c: Either<(), ()>) => match c {
+                    Left(x: ()) => b5(slot, w),
+                    Right(x: ()) => b6(slot, w),
+                },
+                Right(c: Either<(), ()>) => match c {
+                    Left(x: ()) => b7(slot, w),
+                    Right(x: ()) => b8(slot, w),
+                },
+            },
+        },
+        Right(bb: Either<Either<Either<(), ()>, Either<(), ()>>, Either<Either<(), ()>, Either<(), Either<(), ()>>>>) => match bb {
+            Left(b: Either<Either<(), ()>, Either<(), ()>>) => match b {
+                Left(c: Either<(), ()>) => match c {
+                    Left(x: ()) => b9(slot, w),
+                    Right(x: ()) => b10(slot, w),
+                },
+                Right(c: Either<(), ()>) => match c {
+                    Left(x: ()) => b11(slot, w),
+                    Right(x: ()) => b12(slot, w),
+                },
+            },
+            Right(r: Either<Either<(), ()>, Either<(), Either<(), ()>>>) => match r {
+                Left(c: Either<(), ()>) => match c {
+                    Left(x: ()) => b13(slot, w),
+                    Right(x: ()) => b14(slot, w),
+                },
+                Right(d: Either<(), Either<(), ()>>) => match d {
+                    Left(x: ()) => b15(slot, w),
+                    Right(e: Either<(), ()>) => match e {
+                        Left(x: ()) => b16(slot, w),
+                        Right(x: ()) => b17(slot, w),
+                    },
+                },
+            },
+        },
+    }
+}

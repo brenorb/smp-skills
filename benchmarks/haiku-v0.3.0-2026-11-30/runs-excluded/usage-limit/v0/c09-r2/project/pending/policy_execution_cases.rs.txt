@@ -1,0 +1,221 @@
+mod common;
+use common::{evaluate, fixture_pubkey, Failure, Out, Tx};
+
+const SOURCE: &str = include_str!("../simf/contract.simf");
+
+/// Sample literal key A (x-coordinate of G, i.e. secret scalar 1).
+const LITERAL_A: &str = "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798";
+
+/// Deployment with fixture stand-in keys (secret scalars 1, 2, 3).
+const FIXTURE_KEYS: [(&str, &str); 3] = [("KEY_A", "@PK1"), ("KEY_B", "@PK2"), ("KEY_C", "@PK3")];
+
+const INHERIT: &str = "Left(@SIG1)";
+const COLD: &str = "Right(Left(@SIG2))";
+const REFRESH: &str = "Right(Right(@SIG3))";
+
+fn run(keys: &[(&str, &str)], witness: &str, tx: Tx) -> Result<(), Failure> {
+    evaluate(SOURCE, keys, &[("SPEND", witness)], tx)
+}
+
+fn expect_accept(result: Result<(), Failure>) {
+    if let Err(e) = result {
+        panic!("expected acceptance, got {e:?}");
+    }
+}
+
+fn expect_reject(result: Result<(), Failure>) {
+    let e = result.expect_err("expected rejection, but the spend executed successfully");
+    assert_eq!(e.stage, "execution", "rejection must be a policy/signature failure: {e:?}");
+}
+
+/// Inheritance (Left) tx with the given current-input sequence and version.
+fn inherit_tx(sequence: u32, version: u32) -> Tx {
+    Tx { sequence, version, ..Tx::default() }
+}
+
+// ---------- fixture sanity ----------
+
+#[test]
+fn literal_key_a_matches_fixture_secret_one() {
+    // Ensures the literal A deployment is exercised with a real signing key.
+    assert_eq!(fixture_pubkey(1), LITERAL_A);
+}
+
+// ---------- inheritance branch (key A) ----------
+
+#[test]
+fn inherit_accepts_block_lock_at_threshold() {
+    expect_accept(run(&FIXTURE_KEYS, INHERIT, inherit_tx(25920, 2)));
+}
+
+#[test]
+fn inherit_accepts_block_lock_above_threshold() {
+    expect_accept(run(&FIXTURE_KEYS, INHERIT, inherit_tx(30000, 2)));
+}
+
+#[test]
+fn inherit_accepts_higher_transaction_version() {
+    expect_accept(run(&FIXTURE_KEYS, INHERIT, inherit_tx(30000, 3)));
+}
+
+#[test]
+fn inherit_accepts_with_literal_key_a_deployment() {
+    expect_accept(run(&[("KEY_A", LITERAL_A), ("KEY_B", "@PK2"), ("KEY_C", "@PK3")], INHERIT, inherit_tx(30000, 2)));
+}
+
+#[test]
+fn inherit_rejects_one_below_threshold() {
+    expect_reject(run(&FIXTURE_KEYS, INHERIT, inherit_tx(25919, 2)));
+}
+
+#[test]
+fn inherit_rejects_version_one() {
+    expect_reject(run(&FIXTURE_KEYS, INHERIT, inherit_tx(30000, 1)));
+}
+
+#[test]
+fn inherit_rejects_disabled_sequence_bit31() {
+    expect_reject(run(&FIXTURE_KEYS, INHERIT, inherit_tx(0x8000_0000 | 30000, 2)));
+}
+
+#[test]
+fn inherit_rejects_time_based_sequence_bit22() {
+    expect_reject(run(&FIXTURE_KEYS, INHERIT, inherit_tx(0x0040_0000 | 30000, 2)));
+}
+
+#[test]
+fn inherit_rejects_final_sequence() {
+    expect_reject(run(&FIXTURE_KEYS, INHERIT, inherit_tx(0xffff_ffff, 2)));
+}
+
+#[test]
+fn inherit_ignores_other_inputs_large_sequence() {
+    // Current input is below threshold; another input's delay must not satisfy it.
+    let tx = Tx { other_sequence: Some(30000), ..inherit_tx(25919, 2) };
+    expect_reject(run(&FIXTURE_KEYS, INHERIT, tx));
+}
+
+#[test]
+fn inherit_rejects_key_b_signature_in_key_a_branch() {
+    expect_reject(run(&FIXTURE_KEYS, "Left(@SIG2)", inherit_tx(30000, 2)));
+}
+
+#[test]
+fn inherit_rejects_invalid_signature() {
+    expect_reject(run(&FIXTURE_KEYS, "Left(@INVALID)", inherit_tx(30000, 2)));
+}
+
+#[test]
+fn inherit_rejects_tx_mutated_after_signing() {
+    let tx = Tx { mutate_output_after_signing: true, ..inherit_tx(30000, 2) };
+    expect_reject(run(&FIXTURE_KEYS, INHERIT, tx));
+}
+
+// ---------- cold spending branch (key B) ----------
+
+#[test]
+fn cold_accepts_without_timelock_or_outputs_constraints() {
+    let tx = Tx { version: 1, sequence: 0xffff_ffff, ..Tx::default() };
+    expect_accept(run(&FIXTURE_KEYS, COLD, tx));
+}
+
+#[test]
+fn cold_accepts_with_zero_outputs() {
+    let tx = Tx { outputs: vec![], ..Tx::default() };
+    expect_accept(run(&FIXTURE_KEYS, COLD, tx));
+}
+
+#[test]
+fn cold_rejects_key_a_signature() {
+    expect_reject(run(&FIXTURE_KEYS, "Right(Left(@SIG1))", Tx::default()));
+}
+
+#[test]
+fn cold_rejects_invalid_signature() {
+    expect_reject(run(&FIXTURE_KEYS, "Right(Left(@INVALID))", Tx::default()));
+}
+
+#[test]
+fn cold_rejects_tx_mutated_after_signing() {
+    let tx = Tx { mutate_output_after_signing: true, ..Tx::default() };
+    expect_reject(run(&FIXTURE_KEYS, COLD, tx));
+}
+
+// ---------- refresh branch (key C) ----------
+
+fn refresh_outputs(script0: Vec<u8>, fee: Out) -> Vec<Out> {
+    vec![Out::script(script0, 99_000), fee]
+}
+
+#[test]
+fn refresh_accepts_unchanged_script_and_fee_output() {
+    let tx = Tx { outputs: refresh_outputs(vec![0x51], Out::fee(1_000)), ..Tx::default() };
+    expect_accept(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_does_not_constrain_amount_or_fee_asset() {
+    // Output0 amount and asset differ from the input; fee output uses another asset.
+    let out0 = Out { script: vec![0x51], asset_byte: 7, value: 12_345 };
+    let fee = Out { script: vec![], asset_byte: 9, value: 1 };
+    let tx = Tx { outputs: vec![out0, fee], ..Tx::default() };
+    expect_accept(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_ignores_timelock_fields() {
+    let tx = Tx { version: 1, sequence: 0, outputs: refresh_outputs(vec![0x51], Out::fee(1_000)), ..Tx::default() };
+    expect_accept(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_rejects_changed_output_script() {
+    let tx = Tx { outputs: refresh_outputs(vec![0x52], Out::fee(1_000)), ..Tx::default() };
+    expect_reject(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_rejects_single_output() {
+    let tx = Tx { outputs: vec![Out::script(vec![0x51], 99_000)], ..Tx::default() };
+    expect_reject(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_rejects_three_outputs() {
+    let tx = Tx {
+        outputs: vec![Out::script(vec![0x51], 98_000), Out::fee(1_000), Out::fee(1)],
+        ..Tx::default()
+    };
+    expect_reject(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_rejects_non_fee_output1() {
+    let tx = Tx {
+        outputs: vec![Out::script(vec![0x51], 99_000), Out::script(vec![0x51], 1_000)],
+        ..Tx::default()
+    };
+    expect_reject(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_rejects_swapped_outputs() {
+    let tx = Tx { outputs: vec![Out::fee(1_000), Out::script(vec![0x51], 99_000)], ..Tx::default() };
+    expect_reject(run(&FIXTURE_KEYS, REFRESH, tx));
+}
+
+#[test]
+fn refresh_rejects_key_a_signature_in_key_c_branch() {
+    expect_reject(run(&FIXTURE_KEYS, "Right(Right(@SIG1))", Tx { outputs: refresh_outputs(vec![0x51], Out::fee(1_000)), ..Tx::default() }));
+}
+
+#[test]
+fn refresh_rejects_invalid_signature() {
+    expect_reject(run(&FIXTURE_KEYS, "Right(Right(@INVALID))", Tx { outputs: refresh_outputs(vec![0x51], Out::fee(1_000)), ..Tx::default() }));
+}
+
+#[test]
+fn refresh_rejects_tx_mutated_after_signing() {
+    let tx = Tx { mutate_output_after_signing: true, outputs: refresh_outputs(vec![0x51], Out::fee(1_000)), ..Tx::default() };
+    expect_reject(run(&FIXTURE_KEYS, REFRESH, tx));
+}

@@ -1,0 +1,36 @@
+// Secret-based transfer.
+// Deployment parameters: RECIPIENT (A), SENDER (B), HASH (SHA-256 of the secret).
+// Witness PATH:
+//   Left((preimage, sig))  -> completion: SHA-256(preimage) == HASH and RECIPIENT signs.
+//   Right(sig)             -> cancellation: SENDER signs and effective tx lock height >= 1000.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn complete(preimage: u256, sig: Signature) {
+    let digest: u256 = sha256_32(preimage);
+    let expected: u256 = param::HASH;
+    assert!(jet::eq_256(digest, expected));
+    let recipient: Pubkey = param::RECIPIENT;
+    jet::bip_0340_verify((recipient, jet::sig_all_hash()), sig);
+}
+
+fn cancel(sig: Signature) {
+    let sender: Pubkey = param::SENDER;
+    jet::bip_0340_verify((sender, jet::sig_all_hash()), sig);
+    jet::check_lock_height(1000);
+}
+
+fn main() {
+    let path: Either<(u256, Signature), Signature> = witness::PATH;
+    match path {
+        Left(completion: (u256, Signature)) => {
+            let (preimage, sig): (u256, Signature) = completion;
+            complete(preimage, sig);
+        },
+        Right(sig: Signature) => cancel(sig),
+    }
+}

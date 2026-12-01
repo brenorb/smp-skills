@@ -1,0 +1,38 @@
+// Transfer from sender A to recipient B.
+//
+// Witness SENDER_SIG: sender A's BIP340 signature over sig_all_hash (always required).
+// Witness RECIPIENT_SIG:
+//   Some(sig)  cooperation: B's signature over sig_all_hash is also required; no time restriction.
+//   None       recovery: effective transaction lock height must be at least 1000.
+
+fn verify_sender(sender: Pubkey, msg: u256, sender_sig: Signature) {
+    jet::bip_0340_verify((sender, msg), sender_sig);
+}
+
+fn cooperate(
+    sender: Pubkey,
+    recipient: Pubkey,
+    msg: u256,
+    sender_sig: Signature,
+    recipient_sig: Signature,
+) {
+    verify_sender(sender, msg, sender_sig);
+    jet::bip_0340_verify((recipient, msg), recipient_sig);
+}
+
+fn recover(sender: Pubkey, msg: u256, sender_sig: Signature) {
+    verify_sender(sender, msg, sender_sig);
+    jet::check_lock_height(1000);
+}
+
+fn main() {
+    let sender: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let recipient: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let sender_sig: Signature = witness::SENDER_SIG;
+    let recipient_sig: Option<Signature> = witness::RECIPIENT_SIG;
+    let msg: u256 = jet::sig_all_hash();
+    match recipient_sig {
+        Some(sig: Signature) => cooperate(sender, recipient, msg, sender_sig, sig),
+        None => recover(sender, msg, sender_sig),
+    }
+}

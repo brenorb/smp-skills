@@ -1,0 +1,17 @@
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let first: u256 = witness::FIRST;
+    let second: u256 = witness::SECOND;
+    match jet::eq_256(first, second) {
+        true => panic!(),
+        false => (),
+    };
+    let first_digest: u256 = sha256_32(first);
+    let second_digest: u256 = sha256_32(second);
+    assert!(jet::eq_256(first_digest, second_digest));
+}

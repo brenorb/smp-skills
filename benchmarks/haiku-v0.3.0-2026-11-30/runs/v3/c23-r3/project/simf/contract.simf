@@ -1,0 +1,63 @@
+// Creation predicate. Reads deposits from outputs 0/1, explicit issuance amount at IN_ISSUE,
+// and witness M (initial LP allocation). Does not check output scripts, output 3, or issuance identity.
+
+fn lt_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::lt_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn le_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn wrap_sub(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn wrap_inc(a: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::increment_64(a);
+    s
+}
+
+fn out_amount(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset(i: u32) -> u256 {
+    unwrap_right::<Point>(unwrap(jet::output_asset(i)))
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let premint: u64 = param::PREMINT;
+    let issue_in: u32 = param::IN_ISSUE;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+    let m: u64 = witness::M;
+
+    assert!(jet::eq_256(out_asset(out_a), asset0));
+    assert!(jet::eq_256(out_asset(out_b), asset1));
+    let d0: u64 = out_amount(out_a);
+    let d1: u64 = out_amount(out_b);
+
+    let issued: u64 = unwrap_right::<Point>(unwrap(unwrap(jet::issuance_asset_amount(issue_in))));
+    assert!(jet::eq_64(issued, premint));
+    assert!(jet::eq_64(out_amount(out_lp), wrap_sub(premint, m)));
+
+    let prod: u128 = jet::multiply_64(d0, d1);
+    assert!(le_128(jet::multiply_64(m, m), prod));
+    assert!(lt_128(prod, jet::multiply_64(wrap_inc(m), wrap_inc(m))));
+}

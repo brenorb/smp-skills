@@ -1,0 +1,17 @@
+{"utc":"2026-10-06T05:35:01.102Z","tool":"files","input":{"action":"mkdir","path":"."},"blocked":false}
+{"utc":"2026-10-06T05:35:01.104Z","tool":"cli","input":{"program":"simc","argv":["--help"]},"blocked":false}
+{"utc":"2026-10-06T05:35:01.104Z","tool":"cli","input":{"program":"hal-simplicity","argv":["--help"]},"blocked":false}
+{"utc":"2026-10-06T05:35:05.550Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:35:05.551Z","tool":"cli","input":{"program":"hal-simplicity","argv":["tx","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:35:05.551Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:35:05.552Z","tool":"cli","input":{"program":"hal-simplicity","argv":["block","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:17.631Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:17.631Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","sighash","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:17.632Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","info","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:17.632Z","tool":"cli","input":{"program":"hal-simplicity","argv":["tx","create","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:17.632Z","tool":"cli","input":{"program":"hal-simplicity","argv":["keypair","generate","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:23.348Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","create","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:23.348Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","finalize","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:23.349Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","run","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:23.349Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","update-input","--help"]},"blocked":false}
+{"utc":"2026-10-06T05:36:23.350Z","tool":"cli","input":{"program":"hal-simplicity","argv":["simplicity","pset","extract","--help"]},"blocked":false}

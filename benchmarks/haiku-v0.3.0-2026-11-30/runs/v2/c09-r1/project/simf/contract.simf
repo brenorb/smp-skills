@@ -1,0 +1,56 @@
+// Will-like vault with three spending actions.
+//
+// witness::VAULT_ACTION selects the action and supplies its signature:
+//   Left(sig)            inheritance, signed by key A (version >= 2, block-based
+//                        relative lock of at least 25920 on the current input)
+//   Right(Left(sig))     unrestricted cold spend, signed by key B
+//   Right(Right(sig))    refresh, signed by hot key C: exactly two outputs,
+//                        output0 keeps the current script hash, output1 is a fee
+// Every signature is BIP340 over the native full-transaction digest sig_all_hash().
+
+fn verify_with(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+// bit31 clear (enabled), bit22 clear (block units), low 16 bits >= 25920.
+fn require_inheritance_sequence(sequence: u32) {
+    let bit31: u1 = jet::leftmost_32_1(sequence);
+    assert!(jet::eq_1(bit31, 0));
+    let bit22: u1 = jet::rightmost_32_1(jet::right_shift_32(22, sequence));
+    assert!(jet::eq_1(bit22, 0));
+    let low: u16 = jet::rightmost_32_16(sequence);
+    assert!(jet::le_16(25920, low));
+}
+
+fn inheritance(sig: Signature) {
+    let key: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    assert!(jet::le_32(2, jet::version()));
+    require_inheritance_sequence(jet::current_sequence());
+    verify_with(key, sig);
+}
+
+fn cold_spend(sig: Signature) {
+    let key: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    verify_with(key, sig);
+}
+
+fn refresh(sig: Signature) {
+    let key: Pubkey = 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9;
+    assert!(jet::eq_32(jet::num_outputs(), 2));
+    let output0_script: u256 = unwrap(jet::output_script_hash(0));
+    assert!(jet::eq_256(output0_script, jet::current_script_hash()));
+    let output1_is_fee: bool = unwrap(jet::output_is_fee(1));
+    assert!(output1_is_fee);
+    verify_with(key, sig);
+}
+
+fn main() {
+    let action: Either<Signature, Either<Signature, Signature>> = witness::VAULT_ACTION;
+    match action {
+        Left(sig: Signature) => inheritance(sig),
+        Right(rest: Either<Signature, Signature>) => match rest {
+            Left(sig: Signature) => cold_spend(sig),
+            Right(sig: Signature) => refresh(sig),
+        },
+    }
+}

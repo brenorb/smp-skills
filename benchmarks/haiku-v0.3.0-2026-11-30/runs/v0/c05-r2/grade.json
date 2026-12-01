@@ -1,0 +1,116 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PATH": "Either<(Option<[u8; 64]>, Option<[u8; 64]>, Option<[u8; 64]>), [u8; 64]>"
+ },
+ "parameters": {
+  "ESCROW": "u256",
+  "RECIPIENT": "u256",
+  "SENDER": "u256"
+ },
+ "args": {
+  "ESCROW": "@PK1",
+  "RECIPIENT": "@PK2",
+  "SENDER": "@PK3"
+ },
+ "passed": 16,
+ "total": 35,
+ "ok": false,
+ "failed": [
+  {
+   "check": "recovery",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "recovery {'sequence': 999}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 1000}",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 1001}",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 0}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 2147484648}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 4195304}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 4294967295}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 1000, 'version': 1}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 1000, 'version': 3}",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "recovery {'sequence': 66536}",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "recovery {'inputs': [{'sequence': 0}, {'sequence': 1000}]}",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "recovery {'inputs': [{'sequence': 4294967295}, {'sequence': 1000}]}",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "recovery {'inputs': [{'sequence': 0}, {'sequence': 999}]}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery {'inputs': [{'sequence': 0}, {'sequence': 4195304}]}",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery: @SIG1 replaced by @SIG2",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery: @SIG1 replaced by @SIG3",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery: @SIG1 invalid",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "recovery: output altered after signing",
+   "expected": false,
+   "got": null
+  }
+ ]
+}

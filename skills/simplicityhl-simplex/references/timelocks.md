@@ -8,7 +8,7 @@ The program sees transaction fields, not current blockchain height/time or the a
 
 ## Relative minimum blocks: current input workaround
 
-Do not use `check_lock_distance`, `check_lock_duration`, `tx_lock_distance`, or `tx_lock_duration`: these deprecated jets aggregate input locks incorrectly. Inspect the current input's sequence, require transaction version at least 2, and reject a disabled or time-based sequence for a block delay:
+Do not use the aggregate relative-lock jets: they take the maximum over all inputs, so another input can satisfy the delay. They are named `broken_do_not_use_check_lock_distance`, `broken_do_not_use_check_lock_duration`, `broken_do_not_use_tx_lock_distance` and `broken_do_not_use_tx_lock_duration`; the unprefixed names no longer exist. Use them only when a specification explicitly asks for that aggregate behavior. Inspect the current input's sequence, require transaction version at least 2, and reject a disabled or time-based sequence for a block delay:
 
 ```simplicityhl
 fn require_block_delay(minimum: Distance) {

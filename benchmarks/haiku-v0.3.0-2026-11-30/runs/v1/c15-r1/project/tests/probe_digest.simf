@@ -1,0 +1,33 @@
+// Test-only probe: identical digest construction to simf/contract.simf.
+// Output is printed via dbg! so the harness can read the digest.
+
+fn add_annex(ctx: Ctx8, annex: Option<u256>) -> Ctx8 {
+    match annex {
+        None => jet::sha_256_ctx_8_add_1(ctx, 0x00),
+        Some(hash: u256) => {
+            let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, 0x01);
+            jet::sha_256_ctx_8_add_32(ctx, hash)
+        },
+    }
+}
+
+fn custom_digest() -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::version());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::lock_time());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::tap_env_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_sequence());
+    let ctx: Ctx8 = add_annex(ctx, jet::current_annex_hash());
+    let utxo: u256 = unwrap(jet::input_utxo_hash(jet::current_index()));
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, utxo);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::outputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::issuances_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::output_surjection_proofs_hash());
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let d: u256 = dbg!(custom_digest());
+}

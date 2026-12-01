@@ -1,0 +1,18 @@
+// Single-key authorization gated by a fixed SHA256 key hash.
+// The expected hash is a literal baked into the program (deployment constant).
+// The spender reveals the 32-byte x-only public key and a BIP340 signature.
+
+fn hash_key(pk: Pubkey) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, pk);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let pk: Pubkey = witness::PUBLIC_KEY;
+    let sig: Signature = witness::SIGNATURE;
+    let expected: u256 = 0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def;
+    let computed: u256 = hash_key(pk);
+    assert!(jet::eq_256(computed, expected));
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig)
+}

@@ -1,0 +1,5 @@
+use crate::contract::lp_add_check;
+
+fn main() {
+    lp_add_check();
+}

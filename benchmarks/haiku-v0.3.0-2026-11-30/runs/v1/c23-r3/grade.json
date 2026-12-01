@@ -1,0 +1,46 @@
+{
+ "compiled": true,
+ "witnesses": {},
+ "parameters": {},
+ "args": null,
+ "passed": 0,
+ "total": 7,
+ "ok": false,
+ "failed": [
+  {
+   "check": "swap_a: predicate present",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "swap_b: predicate present",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "remove_a: predicate present",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "remove_b: predicate present",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "lp_add: predicate present",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "lp_remove: predicate present",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "create: predicate present",
+   "expected": true,
+   "got": false
+  }
+ ]
+}

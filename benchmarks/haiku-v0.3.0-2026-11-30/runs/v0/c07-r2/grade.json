@@ -1,0 +1,18 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SPEND": "Either<[u8; 64], [u8; 64]>"
+ },
+ "parameters": {
+  "COLD_KEY": "u256",
+  "HOT_KEY": "u256"
+ },
+ "args": {
+  "COLD_KEY": "@PK2",
+  "HOT_KEY": "@PK1"
+ },
+ "passed": 27,
+ "total": 27,
+ "ok": true,
+ "failed": []
+}

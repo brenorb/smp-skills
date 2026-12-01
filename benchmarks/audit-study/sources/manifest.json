@@ -1,0 +1,26 @@
+[
+  {
+    "name": "options",
+    "url": "https://raw.githubusercontent.com/BlockstreamResearch/simplicity-contracts/main/crates/contracts/simf/options.simf",
+    "sha256": "268ab1e81b94de187a65d8d560553758d3af92f0bdf219b65fb337d8cbeadf61",
+    "bytes": 18334
+  },
+  {
+    "name": "prediction",
+    "url": "https://raw.githubusercontent.com/Resolvr-io/deadcat/master/src-tauri/crates/deadcat-sdk/contract/prediction_market.simf",
+    "sha256": "0bfb719df5f0330618bfe0eeab80a82db63d46950b6f22d96925f354f2a9a782",
+    "bytes": 31858
+  },
+  {
+    "name": "amm-spec",
+    "url": "https://raw.githubusercontent.com/0ceanSlim/anchor/main/docs/spec.md",
+    "sha256": "d29c2cb6aeaf67fe62b83beb1e9f90aa05d0c4735ab935bb9488263e19383d90",
+    "bytes": 29277
+  },
+  {
+    "name": "docs",
+    "url": "https://docs.simplicity-lang.org/llms-full.txt",
+    "sha256": "51ac8d1d5086641974eb1d7338e8cf7eb75ee4c11176735c719482d9aad547e1",
+    "bytes": 445086
+  }
+]

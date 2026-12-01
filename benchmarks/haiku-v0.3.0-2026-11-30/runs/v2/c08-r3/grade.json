@@ -1,0 +1,15 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "ORACLE_SIG": "[u8; 64]",
+  "OWNER_SIG": "[u8; 64]",
+  "REPORT_HEIGHT": "u32",
+  "REPORT_PRICE": "u32"
+ },
+ "parameters": {},
+ "args": {},
+ "passed": 24,
+ "total": 24,
+ "ok": true,
+ "failed": []
+}

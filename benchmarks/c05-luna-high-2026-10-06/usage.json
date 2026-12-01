@@ -1,0 +1,30 @@
+{
+  "source": "Codex rollout token_count.info.total_token_usage; latest cumulative event per run",
+  "accounting": "cached_input_tokens is a subset of input_tokens; reasoning_output_tokens is a subset of output_tokens",
+  "runs": {
+    "simplex-skill": {
+      "thread_id": "01a111af-fc71-7cb3-9545-c7e53ae73fdc",
+      "input_tokens": 1191309,
+      "cached_input_tokens": 1118208,
+      "output_tokens": 7685,
+      "reasoning_output_tokens": 3212,
+      "total_tokens": 1198994
+    },
+    "simc-hal-skill": {
+      "thread_id": "01a111af-fea1-7803-91cf-f2c4c5fccb9f",
+      "input_tokens": 1762162,
+      "cached_input_tokens": 1670656,
+      "output_tokens": 20792,
+      "reasoning_output_tokens": 7079,
+      "total_tokens": 1782954
+    },
+    "no-skill-docs": {
+      "thread_id": "01a111b0-00bc-7fe0-8c12-66e41b8ebd73",
+      "input_tokens": 11001446,
+      "cached_input_tokens": 10787328,
+      "output_tokens": 41375,
+      "reasoning_output_tokens": 23666,
+      "total_tokens": 11042821
+    }
+  }
+}

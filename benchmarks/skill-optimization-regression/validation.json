@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-28",
+  "manifest_validation": "passed",
+  "deterministic_reproduction": "passed",
+  "python_syntax": "passed",
+  "scorer_schema_tests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "scored_tasks": 28,
+  "source_families": 22,
+  "excluded_source_ids": [
+    "C10",
+    "C11"
+  ],
+  "unscored_report_status_counts": {
+    "complete": 0,
+    "excluded": 0,
+    "incomplete": 28,
+    "missing": 0
+  },
+  "model_runs_performed": 0,
+  "contract_executions_performed": 0,
+  "limitations": "Structural/scorer validation only; no new independent rubric calibration or evaluated model outcomes.",
+  "expert_rubric_checks": 435,
+  "c23_context_validation": {
+    "predicates": 7,
+    "shared_suffix_paragraphs_per_task": 3,
+    "checks_per_task": 17,
+    "one_selected_predicate_per_task": true,
+    "prompt_and_oracle_hashes": "passed"
+  },
+  "caches_remaining": 0
+}

@@ -1,0 +1,5 @@
+use crate::contract::swap_b_check;
+
+fn main() {
+    swap_b_check();
+}

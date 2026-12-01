@@ -1,0 +1,10 @@
+# Simplex configuration.
+# Omitted settings use the built-in defaults.
+
+[build]
+src_dir = "./simf"
+simf_files = ["*.simf"]
+out_dir = "./src/artifacts"
+
+[test]
+verbosity = "None"

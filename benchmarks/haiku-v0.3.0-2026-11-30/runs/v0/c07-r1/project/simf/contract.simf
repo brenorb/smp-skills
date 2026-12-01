@@ -1,0 +1,36 @@
+fn verify_sig(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+// Aggregate relative block distance (C05 semantics) is >= minimum iff
+// version >= 2 and SOME input j has a block-based relative lock (bit31 clear,
+// bit22 clear) with low-16-bit distance >= minimum. The spender only supplies
+// the index j as a pointer; the sequence is read from the environment with
+// jet::input_sequence, and an out-of-range index or non-qualifying input rejects.
+fn require_aggregate_distance(minimum: Distance, lock_input: u32) {
+    assert!(jet::le_32(2, jet::version()));
+    let sequence: Option<u32> = jet::input_sequence(lock_input);
+    let seq: u32 = unwrap(sequence);
+    let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(seq);
+    match parsed {
+        None => panic!(),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+
+fn main() {
+    let hot_key: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let cold_key: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let path: Either<(Signature, u32), Signature> = witness::SPEND_PATH;
+    match path {
+        Left(hot: (Signature, u32)) => {
+            let (hot_sig, lock_input): (Signature, u32) = hot;
+            require_aggregate_distance(1000, lock_input);
+            verify_sig(hot_key, hot_sig);
+        },
+        Right(cold_sig: Signature) => verify_sig(cold_key, cold_sig),
+    }
+}

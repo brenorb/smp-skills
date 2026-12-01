@@ -1,0 +1,24 @@
+// Hash-collision challenge: accept two distinct 32-byte witnesses A and B
+// whose raw SHA-256 digests are equal. No signature or transaction constraint.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn assert_distinct(a: u256, b: u256) {
+    match jet::eq_256(a, b) {
+        true => panic!(),
+        false => (),
+    };
+}
+
+fn main() {
+    let a: u256 = witness::A;
+    let b: u256 = witness::B;
+    assert_distinct(a, b);
+    let digest_a: u256 = sha256_32(a);
+    let digest_b: u256 = sha256_32(b);
+    assert!(jet::eq_256(digest_a, digest_b));
+}

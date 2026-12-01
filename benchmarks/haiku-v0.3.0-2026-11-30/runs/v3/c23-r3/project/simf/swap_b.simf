@@ -1,0 +1,66 @@
+// Pool B swap/add predicate (current input = reserve B).
+
+fn le_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn add_lo(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        true => panic!(),
+        false => sum,
+    }
+}
+
+fn mul_lo(a: u64, b: u64) -> u64 {
+    let (hi, lo): (u64, u64) = <u128>::into(jet::multiply_64(a, b));
+    assert!(jet::is_zero_64(hi));
+    lo
+}
+
+// (r_s*F + n_s*N) * n_o >= (r_s*D) * r_o, with checked low-limb products.
+fn swap_ok(r_s: u64, n_s: u64, r_o: u64, n_o: u64, f: u64, n: u64, d: u64) {
+    let adjusted: u64 = add_lo(mul_lo(r_s, f), mul_lo(n_s, n));
+    let rhs_d: u64 = mul_lo(r_s, d);
+    assert!(le_128(jet::multiply_64(rhs_d, r_o), jet::multiply_64(adjusted, n_o)));
+}
+
+fn out_amount(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(amount)
+}
+
+fn in_amount(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    unwrap_right::<Point>(amount)
+}
+
+fn cur_amount() -> u64 {
+    let (_, amount): (Asset1, Amount1) = jet::current_amount();
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset(i: u32) -> u256 {
+    unwrap_right::<Point>(unwrap(jet::output_asset(i)))
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let fee_n: u64 = param::FEE_N;
+    let fee_d: u64 = param::FEE_D;
+    let fee_f: u64 = param::FEE_F;
+    let in_a: u32 = param::IN_A;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+
+    assert!(jet::eq_256(out_asset(out_a), asset0));
+    assert!(jet::eq_256(out_asset(out_b), asset1));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(out_b)), jet::current_script_hash()));
+    swap_ok(cur_amount(), out_amount(out_b), in_amount(in_a), out_amount(out_a), fee_f, fee_n, fee_d);
+}

@@ -1,0 +1,57 @@
+{
+  "review": "all24-round2",
+  "independent_primary_source_review": true,
+  "major_findings": [],
+  "minor_findings": [],
+  "cases_inspected": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ],
+  "candidate_sha256": {
+    "anonymized-contract-recreation-set.md": "d4252b5e1a92519bde26686eadc54ee4c16459c015269d4adb0556f4e17eaaf2",
+    "anonymized-contract-implementations.md": "4c96c4f5e8a245b7b67f6dc7365405d5406bbb45ddf879ed9d8384fe5fbeabe6"
+  },
+  "parent_sha256_matches_candidate": true,
+  "checker": {
+    "status": "passed",
+    "cases": 24,
+    "pinned_repositories": 6,
+    "pinned_source_files": 60,
+    "native_source_files": 4,
+    "parent_copies_checked": true
+  },
+  "secondary_c24_fixtures": {
+    "stateful": true,
+    "stateless": true,
+    "computed_root": "0f8fbe02641f3479bd3131c0d5253926"
+  },
+  "limits": [
+    "Static predicate and reconstruction completeness review",
+    "No fresh contract recreation or historical benchmark rerun",
+    "No formal all-input equivalence proof",
+    "No practical positive collision or fixed-point witness"
+  ],
+  "evidence": "all24-round2.md"
+}

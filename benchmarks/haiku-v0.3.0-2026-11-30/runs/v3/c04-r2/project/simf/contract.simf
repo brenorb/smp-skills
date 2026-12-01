@@ -1,0 +1,36 @@
+// Transfer from sender A to recipient B.
+//
+// Sender signature (A) is always required.
+// Witness RECIPIENT_SIG = Some(sig): cooperation, requires the recipient signature (B) too; no time restriction.
+// Witness RECIPIENT_SIG = None: recovery, requires the effective transaction lock height to be at least 1000.
+
+fn sender_key() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn recipient_key() -> Pubkey {
+    0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5
+}
+
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+fn recover(sender_sig: Signature) {
+    jet::check_lock_height(1000);
+    verify_transaction(sender_key(), sender_sig);
+}
+
+fn cooperate(sender_sig: Signature, recipient_sig: Signature) {
+    verify_transaction(sender_key(), sender_sig);
+    verify_transaction(recipient_key(), recipient_sig);
+}
+
+fn main() {
+    let sender_sig: Signature = witness::SENDER_SIG;
+    let recipient_sig: Option<Signature> = witness::RECIPIENT_SIG;
+    match recipient_sig {
+        None => recover(sender_sig),
+        Some(sig: Signature) => cooperate(sender_sig, sig),
+    }
+}

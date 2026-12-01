@@ -1,0 +1,14 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SIG_A": "Option<[u8; 64]>",
+  "SIG_B": "Option<[u8; 64]>",
+  "SIG_C": "Option<[u8; 64]>"
+ },
+ "parameters": {},
+ "args": {},
+ "passed": 16,
+ "total": 16,
+ "ok": true,
+ "failed": []
+}

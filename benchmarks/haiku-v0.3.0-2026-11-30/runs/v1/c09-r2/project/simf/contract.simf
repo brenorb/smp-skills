@@ -1,0 +1,53 @@
+// Will-like vault. Three actions, each authorized by one BIP340 signature over
+// the native full transaction digest (jet::sig_all_hash):
+//   Left(sig)            inheritance: key A, plus relative-timelock checks
+//   Right(Left(sig))     cold spending: key B, unrestricted
+//   Right(Right(sig))    refresh: key C, covenant-style output checks
+
+fn verify_full_digest(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+// Current input must carry a block-based relative lock (bit31 and bit22 clear)
+// with low16 >= 25920, in a version-2+ transaction. Uses only the current input.
+fn require_inheritance_timelock() {
+    assert!(jet::le_32(2, jet::version()));
+    let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());
+    match parsed {
+        None => panic!(),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(blocks: Distance) => assert!(jet::le_16(25920, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+
+// Exactly two outputs; output0 keeps the spent script; output1 is a fee output.
+fn require_refresh_shape() {
+    assert!(jet::eq_32(jet::num_outputs(), 2));
+    let current: u256 = jet::current_script_hash();
+    let out0_script: u256 = unwrap(jet::output_script_hash(0));
+    assert!(jet::eq_256(current, out0_script));
+    assert!(unwrap(jet::output_is_fee(1)));
+}
+
+fn main() {
+    let key_a: Pubkey = param::KEY_A;
+    let key_b: Pubkey = param::KEY_B;
+    let key_c: Pubkey = param::KEY_C;
+    let action: Either<Signature, Either<Signature, Signature>> = witness::ACTION;
+    match action {
+        Left(inherit_sig: Signature) => {
+            verify_full_digest(key_a, inherit_sig);
+            require_inheritance_timelock();
+        },
+        Right(rest: Either<Signature, Signature>) => match rest {
+            Left(cold_sig: Signature) => verify_full_digest(key_b, cold_sig),
+            Right(refresh_sig: Signature) => {
+                verify_full_digest(key_c, refresh_sig);
+                require_refresh_shape();
+            },
+        },
+    }
+}

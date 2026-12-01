@@ -1,0 +1,40 @@
+// Fixed key A authorizes the spend over H(P || inputs_hash || input_utxos_hash || BE32(i)),
+// where P = G || G || BE32(V) || BE32(L) || E.
+// No output, issuance, or output-surjection commitment is included.
+
+fn spend_message(
+    genesis: u256,
+    version: u32,
+    lock_time: u32,
+    tap_env: u256,
+    inputs: u256,
+    input_utxos: u256,
+    index: u32,
+) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, version);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, lock_time);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tap_env);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, inputs);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, input_utxos);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, index);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let key_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let sig: Signature = witness::SIG;
+
+    let genesis: u256 = jet::genesis_block_hash();
+    let version: u32 = jet::version();
+    let lock_time: u32 = jet::lock_time();
+    let tap_env: u256 = jet::tap_env_hash();
+    let inputs: u256 = jet::inputs_hash();
+    let input_utxos: u256 = jet::input_utxos_hash();
+    let index: u32 = jet::current_index();
+
+    let message: u256 = spend_message(genesis, version, lock_time, tap_env, inputs, input_utxos, index);
+    jet::bip_0340_verify((key_a, message), sig);
+}

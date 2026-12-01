@@ -1,0 +1,20 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "ACTION": "Either<[u8; 64], Either<[u8; 64], [u8; 64]>>"
+ },
+ "parameters": {
+  "KEY_A": "u256",
+  "KEY_B": "u256",
+  "KEY_C": "u256"
+ },
+ "args": {
+  "KEY_A": "@PK1",
+  "KEY_B": "@PK2",
+  "KEY_C": "@PK3"
+ },
+ "passed": 46,
+ "total": 46,
+ "ok": true,
+ "failed": []
+}

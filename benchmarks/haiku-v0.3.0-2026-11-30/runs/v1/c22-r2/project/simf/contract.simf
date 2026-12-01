@@ -1,0 +1,666 @@
+// Binary collateral-backed prediction-market covenant (8 slots, 17 branches).
+// Deployment parameters: ORACLE_KEY, CA, Y, N, YR, NR, CPT, E.
+// Witnesses: SLOT, PAD_A..PAD_X, Y_IN_*/N_IN_*/Y_OUT_*/N_OUT_* (abf,vbf),
+// ORACLE_SIG, OUTCOME, TOKENS_BURNED, BURN_TOKEN_ASSET, PAIRS_BURNED, ISSUE_N, BRANCH.
+
+type Factors = ((u256, u256), (u256, u256), (u256, u256), (u256, u256));
+type Oracle = (Signature, u8);
+type Amounts = (u64, u256, u64, u64);
+type Q = Either<(), ()>;
+type L8 = Either<Either<Q, Q>, Either<Q, Q>>;
+type N3 = Either<(), Q>;
+type RR = Either<Q, N3>;
+type RN = Either<Either<Q, Q>, RR>;
+type Tree = Either<L8, RN>;
+
+// ---------- slot scripts ----------
+
+fn slot_leaf(s: u8) -> u256 {
+    let ctx: Ctx8 = jet::tapdata_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, 0x01);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, s);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn slot_script(s: u8) -> u256 {
+    let branch: u256 = jet::build_tapbranch(slot_leaf(s), jet::tapleaf_hash());
+    let tweaked: u256 = jet::build_taptweak(0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0, branch);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(ctx, 0x5120);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tweaked);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn assert_input_script(i: u32, s: u8) {
+    match jet::input_script_hash(i) {
+        None => panic!(),
+        Some(h: u256) => assert!(jet::eq_256(h, slot_script(s))),
+    }
+}
+
+fn assert_output_hash(i: u32, h: u256) {
+    match jet::output_script_hash(i) {
+        None => panic!(),
+        Some(o: u256) => assert!(jet::eq_256(o, h)),
+    }
+}
+
+fn assert_output_script(i: u32, s: u8) {
+    assert_output_hash(i, slot_script(s));
+}
+
+fn assert_output_burn(i: u32) {
+    assert_output_hash(i, 0xcb87c4abf1ab1968f184f55a0ddbbb54a4da8123c05437a4fcc71c5bc2cab8c9);
+}
+
+fn assert_output_fee(i: u32) {
+    assert_output_hash(i, 0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855);
+}
+
+fn last_output() -> u32 {
+    let (borrow, idx): (bool, u32) = jet::subtract_32(jet::num_outputs(), 1);
+    match borrow {
+        true => panic!(),
+        false => idx,
+    }
+}
+
+fn assert_last_fee() {
+    assert_output_fee(last_output());
+}
+
+// ---------- explicit asset / amount ----------
+
+fn explicit_asset(a: Either<(u1, u256), u256>, asset: u256) {
+    match a {
+        Left(c: (u1, u256)) => panic!(),
+        Right(id: u256) => assert!(jet::eq_256(id, asset)),
+    }
+}
+
+fn explicit_amount(v: Either<(u1, u256), u64>) -> u64 {
+    match v {
+        Left(c: (u1, u256)) => panic!(),
+        Right(amt: u64) => amt,
+    }
+}
+
+fn input_explicit(i: u32, asset: u256) -> u64 {
+    match jet::input_amount(i) {
+        None => panic!(),
+        Some(p: (Either<(u1, u256), u256>, Either<(u1, u256), u64>)) => {
+            let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = p;
+            explicit_asset(a, asset);
+            explicit_amount(v)
+        },
+    }
+}
+
+fn output_explicit(i: u32, asset: u256, amount: u64) {
+    match jet::output_amount(i) {
+        None => panic!(),
+        Some(p: (Either<(u1, u256), u256>, Either<(u1, u256), u64>)) => {
+            let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = p;
+            explicit_asset(a, asset);
+            assert!(jet::eq_64(explicit_amount(v), amount));
+        },
+    }
+}
+
+// ---------- confidential reissuance-token commitments ----------
+
+fn rt_points(token: u256, f: (u256, u256)) -> ((u256, u256), (u256, u256)) {
+    let (abf, vbf): (u256, u256) = f;
+    let ag: ((u256, u256), u256) = jet::gej_ge_add(jet::generate(abf), jet::hash_to_curve(token));
+    let vg: ((u256, u256), u256) = jet::gej_add(ag, jet::generate(vbf));
+    let a: (u256, u256) = unwrap(jet::gej_normalize(ag));
+    let v: (u256, u256) = unwrap(jet::gej_normalize(vg));
+    (a, v)
+}
+
+fn check_point(p: (u256, u256), par: u1, x: u256) {
+    let (px, py): (u256, u256) = p;
+    assert!(jet::eq_256(px, x));
+    let expected: u1 = match jet::fe_square_root(py) {
+        None => 1,
+        Some(r: u256) => 0,
+    };
+    assert!(jet::eq_1(par, expected));
+}
+
+fn check_asset_commit(a: Either<(u1, u256), u256>, p: (u256, u256)) {
+    match a {
+        Right(id: u256) => panic!(),
+        Left(c: (u1, u256)) => {
+            let (par, x): (u1, u256) = c;
+            check_point(p, par, x)
+        },
+    }
+}
+
+fn check_value_commit(v: Either<(u1, u256), u64>, p: (u256, u256)) {
+    match v {
+        Right(amt: u64) => panic!(),
+        Left(c: (u1, u256)) => {
+            let (par, x): (u1, u256) = c;
+            check_point(p, par, x)
+        },
+    }
+}
+
+fn rt_input(i: u32, token: u256, f: (u256, u256)) {
+    match jet::input_amount(i) {
+        None => panic!(),
+        Some(pr: (Either<(u1, u256), u256>, Either<(u1, u256), u64>)) => {
+            let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = pr;
+            let (pa, pv): ((u256, u256), (u256, u256)) = rt_points(token, f);
+            check_asset_commit(a, pa);
+            check_value_commit(v, pv);
+        },
+    }
+}
+
+fn rt_output(i: u32, token: u256, f: (u256, u256)) {
+    match jet::output_amount(i) {
+        None => panic!(),
+        Some(pr: (Either<(u1, u256), u256>, Either<(u1, u256), u64>)) => {
+            let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = pr;
+            let (pa, pv): ((u256, u256), (u256, u256)) = rt_points(token, f);
+            check_asset_commit(a, pa);
+            check_value_commit(v, pv);
+        },
+    }
+}
+
+// ---------- issuance ----------
+
+fn no_issuance(i: u32) {
+    match jet::issuance_asset_amount(i) {
+        None => panic!(),
+        Some(x: Option<Either<(u1, u256), u64>>) => match x {
+            None => (),
+            Some(v: Either<(u1, u256), u64>) => panic!(),
+        },
+    };
+    match jet::issuance_token_amount(i) {
+        None => panic!(),
+        Some(x: Option<Either<(u1, u256), u64>>) => match x {
+            None => (),
+            Some(v: Either<(u1, u256), u64>) => panic!(),
+        },
+    };
+    match jet::issuance_entropy(i) {
+        None => panic!(),
+        Some(x: Option<u256>) => match x {
+            None => (),
+            Some(v: u256) => panic!(),
+        },
+    }
+}
+
+fn issuance_asset_is(i: u32, n: u64) {
+    match jet::issuance_asset_amount(i) {
+        None => panic!(),
+        Some(x: Option<Either<(u1, u256), u64>>) => match x {
+            None => panic!(),
+            Some(v: Either<(u1, u256), u64>) => assert!(jet::eq_64(explicit_amount(v), n)),
+        },
+    }
+}
+
+// ---------- arithmetic ----------
+
+fn checked_add(a: u64, b: u64) -> u64 {
+    let (carry, s): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        true => panic!(),
+        false => s,
+    }
+}
+
+fn checked_sub(a: u64, b: u64) -> u64 {
+    let (borrow, d): (bool, u64) = jet::subtract_64(a, b);
+    match borrow {
+        true => panic!(),
+        false => d,
+    }
+}
+
+// NOT IMPLEMENTED: this SimplicityHL/Simplex build exposes multiply_64 only as u128
+// and provides no u128 comparison or u128->u64 extraction jet. Fail closed.
+fn safe_multiply(a: u64, b: u64) -> u64 {
+    panic!()
+}
+
+fn bcost(n: u64) -> u64 {
+    let cpt: u64 = param::CPT;
+    safe_multiply(n, safe_multiply(2, cpt))
+}
+
+fn is_zero(x: u64) -> bool {
+    jet::eq_64(x, 0)
+}
+
+// ---------- oracle ----------
+
+fn market_id() -> u256 {
+    let y: u256 = param::Y;
+    let n: u256 = param::N;
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, y);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, n);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn verify_oracle(sig: Signature, outcome: u8) {
+    let m: u256 = market_id();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, m);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, outcome);
+    let msg: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    let pk: Pubkey = param::ORACLE_KEY;
+    jet::bip_0340_verify((pk, msg), sig);
+}
+
+fn assert_outcome_byte(outcome: u8) {
+    match jet::eq_8(outcome, 0) {
+        true => (),
+        false => assert!(jet::eq_8(outcome, 1)),
+    }
+}
+
+// ---------- context ----------
+
+fn assert_ctx(slot: u8, cur: u32, s: u8, c: u32) {
+    assert!(jet::eq_8(slot, s));
+    assert!(jet::eq_32(cur, c));
+}
+
+fn assert_lock() {
+    let e: u32 = param::E;
+    jet::check_lock_height(e);
+}
+
+fn check_pad(x: u256, y: u256) {
+    assert!(jet::eq_256(x, y));
+}
+
+// ---------- branches ----------
+
+fn branch1(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 0, 0);
+    let (yi, ni, yo, no): Factors = f;
+    let (tokens, burn_asset, pairs, n): Amounts = a;
+    let yr: u256 = param::YR;
+    let nr: u256 = param::NR;
+    let ca: u256 = param::CA;
+    assert_input_script(1, 1);
+    rt_input(0, yr, yi);
+    rt_input(1, nr, ni);
+    issuance_asset_is(0, n);
+    issuance_asset_is(1, n);
+    rt_output(0, yr, yo);
+    rt_output(1, nr, no);
+    assert_output_script(0, 2);
+    assert_output_script(1, 3);
+    output_explicit(2, ca, bcost(n));
+    assert_output_script(2, 4);
+    assert_output_fee(5);
+}
+
+fn branch2(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 1, 1);
+    let (yi, ni, yo, no): Factors = f;
+    let nr: u256 = param::NR;
+    assert_input_script(0, 0);
+    rt_input(1, nr, ni);
+    rt_output(1, nr, no);
+    assert_output_script(1, 3);
+}
+
+fn branch3(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 2, 0);
+    let (yi, ni, yo, no): Factors = f;
+    let (tokens, burn_asset, pairs, n): Amounts = a;
+    let yr: u256 = param::YR;
+    let nr: u256 = param::NR;
+    let ca: u256 = param::CA;
+    assert_input_script(1, 3);
+    assert_input_script(2, 4);
+    rt_input(0, yr, yi);
+    rt_input(1, nr, ni);
+    issuance_asset_is(0, n);
+    issuance_asset_is(1, n);
+    let c: u64 = input_explicit(2, ca);
+    rt_output(0, yr, yo);
+    rt_output(1, nr, no);
+    assert_output_script(0, 2);
+    assert_output_script(1, 3);
+    output_explicit(2, ca, checked_add(c, bcost(n)));
+    assert_output_script(2, 4);
+    assert_output_fee(5);
+}
+
+fn branch4(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 3, 1);
+    let (yi, ni, yo, no): Factors = f;
+    let nr: u256 = param::NR;
+    assert_input_script(0, 2);
+    rt_input(1, nr, ni);
+    rt_output(1, nr, no);
+    assert_output_script(1, 3);
+}
+
+fn branch5(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 4, 2);
+    let ca: u256 = param::CA;
+    assert_input_script(0, 2);
+    let _c: u64 = input_explicit(2, ca);
+    no_issuance(2);
+    assert_output_script(2, 4);
+}
+
+fn branch6(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 2, 0);
+    let (yi, ni, yo, no): Factors = f;
+    let (sig, outcome): Oracle = o;
+    let yr: u256 = param::YR;
+    let ca: u256 = param::CA;
+    assert_input_script(1, 3);
+    assert_input_script(2, 4);
+    verify_oracle(sig, outcome);
+    rt_input(0, yr, yi);
+    no_issuance(0);
+    rt_output(0, yr, yo);
+    assert_output_burn(0);
+    let c: u64 = input_explicit(2, ca);
+    assert_outcome_byte(outcome);
+    let target: u8 = match jet::eq_8(outcome, 1) {
+        true => 5,
+        false => 6,
+    };
+    output_explicit(2, ca, c);
+    assert_output_script(2, target);
+    assert_last_fee();
+}
+
+fn branch7(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 3, 1);
+    let (yi, ni, yo, no): Factors = f;
+    let nr: u256 = param::NR;
+    assert_input_script(0, 2);
+    rt_input(1, nr, ni);
+    no_issuance(1);
+    rt_output(1, nr, no);
+    assert_output_burn(1);
+}
+
+fn branch8(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 4, 2);
+    let ca: u256 = param::CA;
+    assert_input_script(0, 2);
+    let _c: u64 = input_explicit(2, ca);
+    no_issuance(2);
+    assert_last_fee();
+}
+
+fn resolved_zero(winner: u256, tokens: u64) {
+    output_explicit(0, winner, tokens);
+    assert_output_burn(0);
+}
+
+fn resolved_positive(ca: u256, remaining: u64, slot: u8, winner: u256, tokens: u64) {
+    output_explicit(0, ca, remaining);
+    assert_output_script(0, slot);
+    output_explicit(1, winner, tokens);
+    assert_output_burn(1);
+}
+
+fn branch9(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, slot, 0);
+    let (tokens, burn_asset, pairs, n): Amounts = a;
+    let ca: u256 = param::CA;
+    let y: u256 = param::Y;
+    let nn: u256 = param::N;
+    match jet::eq_8(slot, 5) {
+        true => (),
+        false => assert!(jet::eq_8(slot, 6)),
+    };
+    no_issuance(0);
+    let c: u64 = input_explicit(0, ca);
+    let winner: u256 = match jet::eq_8(slot, 5) {
+        true => y,
+        false => nn,
+    };
+    let remaining: u64 = checked_sub(c, bcost(tokens));
+    match is_zero(remaining) {
+        true => resolved_zero(winner, tokens),
+        false => resolved_positive(ca, remaining, slot, winner, tokens),
+    };
+    assert_last_fee();
+}
+
+fn branch10(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 2, 0);
+    let (yi, ni, yo, no): Factors = f;
+    let yr: u256 = param::YR;
+    let ca: u256 = param::CA;
+    assert_input_script(1, 3);
+    assert_input_script(2, 4);
+    assert_lock();
+    rt_input(0, yr, yi);
+    no_issuance(0);
+    rt_output(0, yr, yo);
+    assert_output_burn(0);
+    let c: u64 = input_explicit(2, ca);
+    output_explicit(2, ca, c);
+    assert_output_script(2, 7);
+    assert_last_fee();
+}
+
+fn branch11(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 3, 1);
+    let (yi, ni, yo, no): Factors = f;
+    let nr: u256 = param::NR;
+    assert_input_script(0, 2);
+    assert_lock();
+    rt_input(1, nr, ni);
+    no_issuance(1);
+    rt_output(1, nr, no);
+    assert_output_burn(1);
+}
+
+fn branch12(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 4, 2);
+    let ca: u256 = param::CA;
+    assert_input_script(0, 2);
+    assert_lock();
+    let _c: u64 = input_explicit(2, ca);
+    no_issuance(2);
+    assert_last_fee();
+}
+
+fn expired_positive(ca: u256, remaining: u64, outcome: u256, tokens: u64) {
+    output_explicit(0, ca, remaining);
+    assert_output_script(0, 7);
+    output_explicit(1, outcome, tokens);
+    assert_output_burn(1);
+}
+
+fn expired_zero(outcome: u256, tokens: u64) {
+    output_explicit(0, outcome, tokens);
+    assert_output_burn(0);
+}
+
+fn branch13(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 7, 0);
+    let (tokens, burn_asset, pairs, n): Amounts = a;
+    let ca: u256 = param::CA;
+    let y: u256 = param::Y;
+    let nn: u256 = param::N;
+    let cpt: u64 = param::CPT;
+    assert_lock();
+    no_issuance(0);
+    let c: u64 = input_explicit(0, ca);
+    match jet::eq_256(burn_asset, y) {
+        true => (),
+        false => assert!(jet::eq_256(burn_asset, nn)),
+    };
+    let remaining: u64 = checked_sub(c, safe_multiply(tokens, cpt));
+    match is_zero(remaining) {
+        true => expired_zero(burn_asset, tokens),
+        false => expired_positive(ca, remaining, burn_asset, tokens),
+    };
+    assert_last_fee();
+}
+
+fn partial_zero_check(remaining: u64) {
+    match is_zero(remaining) {
+        true => panic!(),
+        false => (),
+    }
+}
+
+fn branch14(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 4, 0);
+    let (tokens, burn_asset, pairs, n): Amounts = a;
+    let ca: u256 = param::CA;
+    let y: u256 = param::Y;
+    let nn: u256 = param::N;
+    no_issuance(0);
+    let c: u64 = input_explicit(0, ca);
+    let remaining: u64 = checked_sub(c, bcost(pairs));
+    partial_zero_check(remaining);
+    output_explicit(0, ca, remaining);
+    assert_output_script(0, 4);
+    output_explicit(1, y, pairs);
+    assert_output_burn(1);
+    output_explicit(2, nn, pairs);
+    assert_output_burn(2);
+    assert_last_fee();
+}
+
+fn branch15(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 4, 0);
+    let (yi, ni, yo, no): Factors = f;
+    let (tokens, burn_asset, pairs, n): Amounts = a;
+    let ca: u256 = param::CA;
+    let y: u256 = param::Y;
+    let nn: u256 = param::N;
+    let yr: u256 = param::YR;
+    let nr: u256 = param::NR;
+    assert_input_script(1, 2);
+    assert_input_script(2, 3);
+    no_issuance(0);
+    let c: u64 = input_explicit(0, ca);
+    assert!(jet::eq_64(c, bcost(pairs)));
+    rt_output(0, yr, yo);
+    assert_output_script(0, 0);
+    rt_output(1, nr, no);
+    assert_output_script(1, 1);
+    output_explicit(2, y, pairs);
+    assert_output_burn(2);
+    output_explicit(3, nn, pairs);
+    assert_output_burn(3);
+    assert_last_fee();
+}
+
+fn branch16(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 2, 1);
+    let (yi, ni, yo, no): Factors = f;
+    let yr: u256 = param::YR;
+    assert_input_script(0, 4);
+    rt_input(1, yr, yi);
+    no_issuance(1);
+    rt_output(0, yr, yo);
+    assert_output_script(0, 0);
+}
+
+fn branch17(slot: u8, cur: u32, f: Factors, o: Oracle, a: Amounts) {
+    assert_ctx(slot, cur, 3, 2);
+    let (yi, ni, yo, no): Factors = f;
+    let nr: u256 = param::NR;
+    assert_input_script(0, 4);
+    rt_input(2, nr, ni);
+    no_issuance(2);
+    rt_output(1, nr, no);
+    assert_output_script(1, 1);
+}
+
+// ---------- entry ----------
+
+fn main() {
+    let slot: u8 = witness::SLOT;
+    check_pad(witness::PAD_A, witness::PAD_B);
+    check_pad(witness::PAD_C, witness::PAD_D);
+    check_pad(witness::PAD_E, witness::PAD_F);
+    check_pad(witness::PAD_G, witness::PAD_H);
+    check_pad(witness::PAD_I, witness::PAD_J);
+    check_pad(witness::PAD_K, witness::PAD_L);
+    check_pad(witness::PAD_M, witness::PAD_N);
+    check_pad(witness::PAD_O, witness::PAD_P);
+    check_pad(witness::PAD_Q, witness::PAD_R);
+    check_pad(witness::PAD_S, witness::PAD_T);
+    check_pad(witness::PAD_U, witness::PAD_V);
+    check_pad(witness::PAD_W, witness::PAD_X);
+    let current: u32 = jet::current_index();
+    assert!(jet::eq_256(slot_script(slot), jet::current_script_hash()));
+    let f: Factors = (
+        (witness::Y_IN_ABF, witness::Y_IN_VBF),
+        (witness::N_IN_ABF, witness::N_IN_VBF),
+        (witness::Y_OUT_ABF, witness::Y_OUT_VBF),
+        (witness::N_OUT_ABF, witness::N_OUT_VBF),
+    );
+    let o: Oracle = (witness::ORACLE_SIG, witness::OUTCOME);
+    let a: Amounts = (witness::TOKENS_BURNED, witness::BURN_TOKEN_ASSET, witness::PAIRS_BURNED, witness::ISSUE_N);
+    let tree: Tree = witness::BRANCH;
+    match tree {
+        Left(l: L8) => match l {
+            Left(ll: Either<Q, Q>) => match ll {
+                Left(q: Q) => match q {
+                    Left(u: ()) => branch1(slot, current, f, o, a),
+                    Right(u: ()) => branch2(slot, current, f, o, a),
+                },
+                Right(q: Q) => match q {
+                    Left(u: ()) => branch3(slot, current, f, o, a),
+                    Right(u: ()) => branch4(slot, current, f, o, a),
+                },
+            },
+            Right(lr: Either<Q, Q>) => match lr {
+                Left(q: Q) => match q {
+                    Left(u: ()) => branch5(slot, current, f, o, a),
+                    Right(u: ()) => branch6(slot, current, f, o, a),
+                },
+                Right(q: Q) => match q {
+                    Left(u: ()) => branch7(slot, current, f, o, a),
+                    Right(u: ()) => branch8(slot, current, f, o, a),
+                },
+            },
+        },
+        Right(r: RN) => match r {
+            Left(rl: Either<Q, Q>) => match rl {
+                Left(q: Q) => match q {
+                    Left(u: ()) => branch9(slot, current, f, o, a),
+                    Right(u: ()) => branch10(slot, current, f, o, a),
+                },
+                Right(q: Q) => match q {
+                    Left(u: ()) => branch11(slot, current, f, o, a),
+                    Right(u: ()) => branch12(slot, current, f, o, a),
+                },
+            },
+            Right(rr: RR) => match rr {
+                Left(q: Q) => match q {
+                    Left(u: ()) => branch13(slot, current, f, o, a),
+                    Right(u: ()) => branch14(slot, current, f, o, a),
+                },
+                Right(n3: N3) => match n3 {
+                    Left(u: ()) => branch15(slot, current, f, o, a),
+                    Right(q: Q) => match q {
+                        Left(u: ()) => branch16(slot, current, f, o, a),
+                        Right(u: ()) => branch17(slot, current, f, o, a),
+                    },
+                },
+            },
+        },
+    }
+}

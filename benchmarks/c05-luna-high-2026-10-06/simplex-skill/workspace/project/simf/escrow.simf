@@ -1,0 +1,52 @@
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+fn require_block_delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    let parsed: Option<Either<Distance, Duration>> =
+        jet::parse_sequence(jet::current_sequence());
+    match parsed {
+        None => panic!(),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let escrow: Pubkey = param::ESCROW;
+    let spend: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> =
+        witness::SPEND;
+    match spend {
+        Left(signatures: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sender_sig, recipient_sig, escrow_sig):
+                (Option<Signature>, Option<Signature>, Option<Signature>) = signatures;
+            let sender_count: u8 = optional_count(sender, sender_sig);
+            let recipient_count: u8 = optional_count(recipient, recipient_sig);
+            let escrow_count: u8 = optional_count(escrow, escrow_sig);
+            let (_, first_two): (bool, u8) = jet::add_8(sender_count, recipient_count);
+            let (_, total): (bool, u8) = jet::add_8(first_two, escrow_count);
+            assert!(jet::eq_8(total, 2));
+        },
+        Right(sender_sig: Signature) => {
+            verify_transaction(sender, sender_sig);
+            let delay: Distance = 1000;
+            require_block_delay(delay);
+        },
+    }
+}

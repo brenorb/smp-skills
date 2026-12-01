@@ -1,0 +1,28 @@
+// Fixed transaction-structure commitment.
+//
+// H(BE32(V) || BE32(L) || input_script_sigs_hash || BE32(num_inputs)
+//   || input_sequences_hash || BE32(num_outputs) || outputs_hash || BE32(i))
+// must equal the literal below. Every component comes from the transaction
+// environment; there are no witnesses and no signatures.
+// Each named hash contributes exactly 32 bytes; each BE32 field 4 bytes.
+// Total preimage: 4 + 4 + 32 + 4 + 32 + 4 + 32 + 4 = 116 bytes.
+
+fn commitment_hash() -> u256 {
+    let version: u32 = jet::version();
+    let lock_time: u32 = jet::lock_time();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, version);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, lock_time);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::input_script_sigs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::num_inputs());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::input_sequences_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::num_outputs());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::outputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_index());
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let digest: u256 = commitment_hash();
+    assert!(jet::eq_256(digest, 0xae3d019b30529c6044d2b3d7ee2e0ee5db51a7f05ed5db8f089cd5d455f1fc5d));
+}

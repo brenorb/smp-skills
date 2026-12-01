@@ -1,0 +1,82 @@
+// Predicate 1: pool creation. Compile parameters: ASSET0, ASSET1, PREMINT (L),
+// ISSUE_IN (issuance input index), OUT_A, OUT_B, OUT_LP (output positions).
+// Witness M: proposed initial LP allocation. No script covenant (by specification).
+
+fn mul128(a: u64, b: u64) -> u128 {
+    jet::multiply_64(a, b)
+}
+
+fn add64(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+fn sub64(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn hi128(x: u128) -> u64 {
+    let (h, _): (u64, u64) = <u128>::into(x);
+    h
+}
+
+fn lo128(x: u128) -> u64 {
+    let (_, l): (u64, u64) = <u128>::into(x);
+    l
+}
+
+fn le128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn lt128(a: u128, b: u128) -> bool {
+    match le128(b, a) {
+        true => false,
+        false => true,
+    }
+}
+
+fn out_amount(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset(i: u32) -> u256 {
+    unwrap_right::<Point>(unwrap(jet::output_asset(i)))
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let premint: u64 = param::PREMINT;
+    let issue_in: u32 = param::ISSUE_IN;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+    let m: u64 = witness::M;
+
+    // Explicit issuance amount of input0 must equal L.
+    let issued: Option<Amount1> = unwrap(jet::issuance_asset_amount(issue_in));
+    let issued_amount: Amount1 = unwrap(issued);
+    assert!(jet::eq_64(unwrap_right::<Point>(issued_amount), premint));
+
+    // Deposits: explicit assets asset0/asset1 on outputs 0/1.
+    let d0: u64 = out_amount(out_a);
+    let d1: u64 = out_amount(out_b);
+    assert!(jet::eq_256(out_asset(out_a), asset0));
+    assert!(jet::eq_256(out_asset(out_b), asset1));
+
+    // Output 2 amount is (L - m) mod 2^64; its asset is not checked.
+    assert!(jet::eq_64(out_amount(out_lp), sub64(premint, m)));
+
+    // m*m <= d0*d1 < ((m+1) mod 2^64)^2, full 128-bit products.
+    let prod: u128 = mul128(d0, d1);
+    assert!(le128(mul128(m, m), prod));
+    assert!(lt128(prod, mul128(add64(m, 1), add64(m, 1))));
+}

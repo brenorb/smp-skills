@@ -1,0 +1,92 @@
+/// Two-key vault.
+///
+/// Hot path:  Left(sig)  - BIP340 signature by HOT_KEY over jet::sig_all_hash(),
+///                         AND aggregate relative block distance >= 1000.
+/// Cold path: Right(sig) - BIP340 signature by COLD_KEY over jet::sig_all_hash(),
+///                         no time check.
+///
+/// C05 aggregate distance: 0 when version < 2; otherwise the maximum low-16-bit
+/// block distance over inputs whose sequence has bit 31 clear and bit 22 clear
+/// (0 if none). "max >= 1000" is equivalent to "some qualifying input has
+/// distance >= 1000", which is what is checked here.
+///
+/// Limitation: SimplicityHL has no loops and no aggregate-sequence jet (the
+/// jet::tx_lock_distance / check_lock_distance jets do not exist in this toolchain).
+/// Inputs are therefore scanned at indices 0..=15 with jet::input_sequence. A
+/// qualifying input at index >= 16 is not seen, so the hot path fails closed for
+/// such transactions unless a qualifying input exists among the first 16.
+
+/// True iff input `index` exists, is height-based (bit 31 and bit 22 clear, so
+/// parse_sequence yields Left) and has distance >= minimum.
+fn input_qualifies(index: u32, minimum: Distance) -> bool {
+    match jet::input_sequence(index) {
+        None => false,
+        Some(seq: u32) => match jet::parse_sequence(seq) {
+            None => false,
+            Some(lock: Either<Distance, Duration>) => match lock {
+                Left(blocks: Distance) => jet::le_16(minimum, blocks),
+                Right(seconds: Duration) => false,
+            },
+        },
+    }
+}
+
+fn or_bool(first: bool, rest: bool) -> bool {
+    match first {
+        true => true,
+        false => rest,
+    }
+}
+
+fn any_input_qualifies(minimum: Distance) -> bool {
+    let q0: bool = input_qualifies(0, minimum);
+    let q1: bool = input_qualifies(1, minimum);
+    let q2: bool = input_qualifies(2, minimum);
+    let q3: bool = input_qualifies(3, minimum);
+    let q4: bool = input_qualifies(4, minimum);
+    let q5: bool = input_qualifies(5, minimum);
+    let q6: bool = input_qualifies(6, minimum);
+    let q7: bool = input_qualifies(7, minimum);
+    let q8: bool = input_qualifies(8, minimum);
+    let q9: bool = input_qualifies(9, minimum);
+    let q10: bool = input_qualifies(10, minimum);
+    let q11: bool = input_qualifies(11, minimum);
+    let q12: bool = input_qualifies(12, minimum);
+    let q13: bool = input_qualifies(13, minimum);
+    let q14: bool = input_qualifies(14, minimum);
+    let q15: bool = input_qualifies(15, minimum);
+    let found: bool = or_bool(q0, q1);
+    let found: bool = or_bool(found, q2);
+    let found: bool = or_bool(found, q3);
+    let found: bool = or_bool(found, q4);
+    let found: bool = or_bool(found, q5);
+    let found: bool = or_bool(found, q6);
+    let found: bool = or_bool(found, q7);
+    let found: bool = or_bool(found, q8);
+    let found: bool = or_bool(found, q9);
+    let found: bool = or_bool(found, q10);
+    let found: bool = or_bool(found, q11);
+    let found: bool = or_bool(found, q12);
+    let found: bool = or_bool(found, q13);
+    let found: bool = or_bool(found, q14);
+    let found: bool = or_bool(found, q15);
+    found
+}
+
+fn require_hot_delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    assert!(any_input_qualifies(minimum));
+}
+
+fn main() {
+    let hot_key: Pubkey = param::HOT_KEY;
+    let cold_key: Pubkey = param::COLD_KEY;
+    let spend: Either<Signature, Signature> = witness::SPEND;
+    match spend {
+        Left(hot_sig: Signature) => {
+            require_hot_delay(1000);
+            jet::bip_0340_verify((hot_key, jet::sig_all_hash()), hot_sig)
+        },
+        Right(cold_sig: Signature) => jet::bip_0340_verify((cold_key, jet::sig_all_hash()), cold_sig),
+    }
+}

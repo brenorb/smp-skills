@@ -1,0 +1,13 @@
+// SHA-256 hash challenge.
+// Deployment parameter: EXPECTED_HASH, the 32-byte SHA-256 digest (u256).
+// Spend witness: PREIMAGE, exactly 32 raw bytes (u256).
+// Accepts iff SHA256(PREIMAGE raw 32 bytes) == EXPECTED_HASH.
+// No signature or transaction field constraint is imposed.
+fn main() {
+    let preimage: u256 = witness::PREIMAGE;
+    let expected: u256 = param::EXPECTED_HASH;
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, preimage);
+    let digest: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    assert!(jet::eq_256(digest, expected));
+}

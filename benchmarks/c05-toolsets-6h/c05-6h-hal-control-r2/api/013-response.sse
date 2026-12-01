@@ -1,0 +1,6 @@
+data: {"id":"chatcmpl-2614085aea41c052ae6f2ed07bc77bbf","object":"chat.completion.chunk","created":1791264983,"model":"incoai/Qwen3.8-27B-Splash","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+data: {"error":{"message":"Metal backend is unhealthy: Metal command exceeded 120.000000 seconds without completing","type":"server_error","code":"runtime_unavailable"}}
+
+data: [DONE]
+

@@ -1,0 +1,46 @@
+enum Spend {
+    SenderRecipient(Signature, Signature),
+    SenderEscrow(Signature, Signature),
+    RecipientEscrow(Signature, Signature),
+    SenderRefund(Signature),
+}
+
+fn checksig(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+fn enforce_relative_distance(min_distance: Distance) {
+    // BIP68 relative block delays apply only when the transaction version is >= 2.
+    assert!(jet::le_32(2, jet::version()));
+
+    let parsed: Option<Either<Distance, Duration>> =
+        jet::parse_sequence(jet::current_sequence());
+    match parsed {
+        None => assert!(false),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(actual: Distance) => assert!(jet::le_16(min_distance, actual)),
+            Right(_: Duration) => assert!(false),
+        },
+    }
+}
+
+fn main() {
+    match witness::SPEND {
+        Spend::SenderRecipient(sender_sig: Signature, recipient_sig: Signature) => {
+            checksig(param::SENDER_KEY, sender_sig);
+            checksig(param::RECIPIENT_KEY, recipient_sig);
+        },
+        Spend::SenderEscrow(sender_sig: Signature, escrow_sig: Signature) => {
+            checksig(param::SENDER_KEY, sender_sig);
+            checksig(param::ESCROW_KEY, escrow_sig);
+        },
+        Spend::RecipientEscrow(recipient_sig: Signature, escrow_sig: Signature) => {
+            checksig(param::RECIPIENT_KEY, recipient_sig);
+            checksig(param::ESCROW_KEY, escrow_sig);
+        },
+        Spend::SenderRefund(sender_sig: Signature) => {
+            enforce_relative_distance(1000);
+            checksig(param::SENDER_KEY, sender_sig);
+        },
+    }
+}

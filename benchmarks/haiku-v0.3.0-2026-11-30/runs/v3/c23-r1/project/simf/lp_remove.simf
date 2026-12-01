@@ -1,0 +1,5 @@
+use crate::contract::lp_remove_check;
+
+fn main() {
+    lp_remove_check();
+}

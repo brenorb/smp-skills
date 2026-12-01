@@ -1,0 +1,226 @@
+// Hash-based signature verifier: a supplied 32-byte digest, a 16-byte seed and
+// 16-byte expected composite root, a selected stateful (Left) or stateless (Right)
+// proof, and the 16-byte root of the unselected branch.
+// All hashes: H(X) = first 16 bytes of SHA256(X) as u128. P = E16(seed) || 48 zero bytes.
+// A(L,T_high,T_low,type,u,v,w) = E4(L)||E4(T_high)||E8(T_low)||E4(type)||E4(u)||E4(v)||E4(w), T_high = 0.
+
+type OneTimeSig = (u256, u32, [u128; 64]);
+type Stateful = (OneTimeSig, List<u128, 512>, u32);
+type ForestPart = (u128, [u128; 22]);
+type Forest = (u256, ([ForestPart; 4], [ForestPart; 1]));
+type TreeLayer = (OneTimeSig, [u128; 12]);
+type Stateless = (Forest, [TreeLayer; 2]);
+type Proof = (u256, (u128, u128), Either<Stateful, Stateless>, u128);
+type PathAcc = (u128, u32, u32, u32, u32, u32, u32, u128);
+type OtAcc = (u128, u32, u32, u32, u32, u32, u64, u64, Ctx8, u32);
+type StAcc = (u128, u128, u32, bool);
+
+// Context whose first 64 bytes are P = E16(seed) || 48 zero bytes.
+fn ctx_p(seed: u128) -> Ctx8 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, seed);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, 0);
+    jet::sha_256_ctx_8_add_16(ctx, 0)
+}
+
+// Appends the 32-byte address A(l, 0, tl, ty, u, v, w).
+fn absorb_addr(ctx: Ctx8, l: u32, tl: u32, ty: u32, u: u32, v: u32, w: u32) -> Ctx8 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, l);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, <(u32, u32)>::into((0, tl)));
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, ty);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, u);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, v);
+    jet::sha_256_ctx_8_add_4(ctx, w)
+}
+
+// First 16 bytes of the finalized digest, as u128 (high half).
+fn trunc(ctx: Ctx8) -> u128 {
+    let digest: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    let (h, _): (u128, u128) = <u256>::into(digest);
+    h
+}
+
+// Chain step: H(P || A(l,0,tl,c,q,j,t) || E16(x)).
+fn chain_hash(seed: u128, l: u32, tl: u32, c: u32, q: u32, j: u32, t: u32, x: u128) -> u128 {
+    let ctx: Ctx8 = absorb_addr(ctx_p(seed), l, tl, c, q, j, t);
+    trunc(jet::sha_256_ctx_8_add_16(ctx, x))
+}
+
+// Applies steps t = d, ..., 2 in order.
+fn walk(seed: u128, l: u32, tl: u32, c: u32, q: u32, j: u32, d: u8, x: u128) -> u128 {
+    let x: u128 = match jet::le_8(d, 0) {
+        true => chain_hash(seed, l, tl, c, q, j, 0, x),
+        false => x,
+    };
+    let x: u128 = match jet::le_8(d, 1) {
+        true => chain_hash(seed, l, tl, c, q, j, 1, x),
+        false => x,
+    };
+    match jet::le_8(d, 2) {
+        true => chain_hash(seed, l, tl, c, q, j, 2, x),
+        false => x,
+    }
+}
+
+// Fold body over the 64 chain values. Acc: seed, l, tl, c, q, j, digit bits hi/lo,
+// leaf context, digit sum. Digits are read from the most significant end.
+fn ot_step(s: u128, acc: OtAcc) -> OtAcc {
+    let (seed, l, tl, c, q, j, hi, lo, ctx, sum): OtAcc = acc;
+    let d: u8 = jet::rightmost_64_8(jet::right_shift_64(62, hi));
+    let x: u128 = walk(seed, l, tl, c, q, j, d, s);
+    let hi2: u64 = jet::or_64(jet::left_shift_64(2, hi), jet::right_shift_64(62, lo));
+    let lo2: u64 = jet::left_shift_64(2, lo);
+    let (_, sum2): (bool, u32) = jet::add_32(sum, <(u8, u8, u8, u8)>::into((0, 0, 0, d)));
+    let (_, j2): (bool, u32) = jet::increment_32(j);
+    (seed, l, tl, c, q, j2, hi2, lo2, jet::sha_256_ctx_8_add_16(ctx, x), sum2)
+}
+
+// One-time reconstruction. Returns (leaf, digit sum); the caller requires sum = 140.
+fn one_time_leaf(seed: u128, d: u128, l: u32, tl: u32, q: u32, c: u32, p: u32, chains: [u128; 64]) -> (u128, u32) {
+    let (hi, lo): (u64, u64) = <u128>::into(d);
+    let ctx: Ctx8 = absorb_addr(ctx_p(seed), l, tl, p, q, 0, 0);
+    let (_, _, _, _, _, _, _, _, ctx_f, sum): OtAcc =
+        array_fold::<ot_step, 64>(chains, (seed, l, tl, c, q, 0, hi, lo, ctx, 0));
+    (trunc(ctx_f), sum)
+}
+
+// Merkle sibling step. Address A(l, 0, tl, ty, u, r, i) with i the already-halved index.
+fn path_step(b: u128, acc: PathAcc) -> PathAcc {
+    let (seed, l, tl, ty, u, r, i, v): PathAcc = acc;
+    let (left, right): (u128, u128) = match jet::eq_32(jet::and_32(i, 1), 0) {
+        true => (v, b),
+        false => (b, v),
+    };
+    let i2: u32 = jet::right_shift_32(1, i);
+    let (_, r2): (bool, u32) = jet::increment_32(r);
+    let ctx: Ctx8 = absorb_addr(ctx_p(seed), l, tl, ty, u, r2, i2);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, left);
+    (seed, l, tl, ty, u, r2, i2, trunc(jet::sha_256_ctx_8_add_16(ctx, right)))
+}
+
+// Stateful sibling step: H(P || A(0,0,0,2,0,h,0) || left || right).
+fn stateful_step(b: u128, acc: StAcc) -> StAcc {
+    let (seed, v, h, right): StAcc = acc;
+    let (left, rnode): (u128, u128) = match right {
+        true => (b, v),
+        false => (v, b),
+    };
+    let ctx: Ctx8 = absorb_addr(ctx_p(seed), 0, 0, 2, 0, h, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, left);
+    let v2: u128 = trunc(jet::sha_256_ctx_8_add_16(ctx, rnode));
+    let (_, h2): (bool, u32) = jet::increment_32(h);
+    (seed, v2, h2, true)
+}
+
+fn stateful_root(seed: u128, expected: u128, msg: u256, sig: Stateful) -> u128 {
+    let (ots, path, q): Stateful = sig;
+    let (r, c, s): OneTimeSig = ots;
+    let ctx: Ctx8 = absorb_addr(jet::sha_256_ctx_8_init(), 0, 0, 4, 0, 0, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, r);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, seed);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, expected);
+    let d0: u128 = trunc(jet::sha_256_ctx_8_add_32(ctx, msg));
+    let ctx: Ctx8 = absorb_addr(jet::sha_256_ctx_8_init(), 0, 0, 3, q, 0, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, seed);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, d0);
+    let d1: u128 = trunc(jet::sha_256_ctx_8_add_4(ctx, c));
+    let (leaf, sum): (u128, u32) = one_time_leaf(seed, d1, 0, 0, q, 0, 1, s);
+    assert!(jet::eq_32(sum, 140));
+    let (h0, right0): (u32, bool) = match jet::eq_32(q, 207) {
+        true => (1, true),
+        false => {
+            let (_, diff): (bool, u32) = jet::subtract_32(207, q);
+            (diff, false)
+        },
+    };
+    let (_, v, _, _): StAcc = fold::<stateful_step, 512>(path, (seed, leaf, h0, right0));
+    v
+}
+
+// One forest part: leaf H(P || A(0,0,z,6,j,0,i) || E16(s)), then 22 levels of A(0,0,z,7,j,r,i).
+fn forest_part_root(seed: u128, z: u32, j: u32, i: u32, part: ForestPart) -> u128 {
+    let (s, path): ForestPart = part;
+    let ctx: Ctx8 = absorb_addr(ctx_p(seed), 0, z, 6, j, 0, i);
+    let v0: u128 = trunc(jet::sha_256_ctx_8_add_16(ctx, s));
+    let (_, _, _, _, _, _, _, v): PathAcc =
+        array_fold::<path_step, 22>(path, (seed, 0, z, 7, j, 0, i, v0));
+    v
+}
+
+// One stateless tree layer: one-time leaf from D = H(A(l,0,tl,13,q,0,0) || seed || M || E4(C)),
+// then 12 levels of A(l,0,tl,12,0,r,i) starting at key index q.
+fn layer_root(seed: u128, m: u128, l: u32, tl: u32, q: u32, layer: TreeLayer) -> u128 {
+    let (ots, path): TreeLayer = layer;
+    let (_, c, s): OneTimeSig = ots;
+    let ctx: Ctx8 = absorb_addr(jet::sha_256_ctx_8_init(), l, tl, 13, q, 0, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, seed);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, m);
+    let d: u128 = trunc(jet::sha_256_ctx_8_add_4(ctx, c));
+    let (leaf, sum): (u128, u32) = one_time_leaf(seed, d, l, tl, q, 10, 11, s);
+    assert!(jet::eq_32(sum, 140));
+    let (_, _, _, _, _, _, _, v): PathAcc = array_fold::<path_step, 12>(path, (seed, l, tl, 12, 0, 0, q, leaf));
+    v
+}
+
+fn stateless_root(seed: u128, expected: u128, msg: u256, sig: Stateless) -> u128 {
+    let (forest, layers): Stateless = sig;
+    let (r, parts): Forest = forest;
+    let (first, fifth): ([ForestPart; 4], [ForestPart; 1]) = parts;
+    let [p0, p1, p2, p3]: [ForestPart; 4] = first;
+    let [p4]: [ForestPart; 1] = fifth;
+    let ctx: Ctx8 = absorb_addr(jet::sha_256_ctx_8_init(), 0, 0, 14, 0, 0, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, r);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, seed);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, expected);
+    let f: u256 = jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(ctx, msg));
+    let [w0, w1, w2, w3, w4, _, _, _]: [u32; 8] = <u256>::into(f);
+    // 22-bit windows i_j = bits (234 - 22j) .. (255 - 22j) of F, big-endian words.
+    let i0: u32 = jet::right_shift_32(10, w0);
+    let i1: u32 = jet::or_32(jet::left_shift_32(12, jet::and_32(w0, 1023)), jet::right_shift_32(20, w1));
+    let i2: u32 = jet::or_32(jet::left_shift_32(2, jet::and_32(w1, 1048575)), jet::right_shift_32(30, w2));
+    let i3: u32 = jet::and_32(jet::right_shift_32(8, w2), 4194303);
+    let i4: u32 = jet::or_32(jet::left_shift_32(14, jet::and_32(w2, 255)), jet::right_shift_32(18, w3));
+    let i5: u32 = jet::or_32(jet::left_shift_32(4, jet::and_32(w3, 262143)), jet::right_shift_32(28, w4));
+    assert!(jet::eq_32(i5, 0));
+    // B = w4 (bits 96..127); z = ((B << 4) mod 2^32) >> 8, 24 bits.
+    let z: u32 = jet::right_shift_32(8, jet::left_shift_32(4, w4));
+    let q: u32 = jet::and_32(z, 4095);
+    let t: u32 = jet::right_shift_32(12, z);
+    let v0: u128 = forest_part_root(seed, z, 0, i0, p0);
+    let v1: u128 = forest_part_root(seed, z, 1, i1, p1);
+    let v2: u128 = forest_part_root(seed, z, 2, i2, p2);
+    let v3: u128 = forest_part_root(seed, z, 3, i3, p3);
+    let v4: u128 = forest_part_root(seed, z, 4, i4, p4);
+    let ctx: Ctx8 = absorb_addr(ctx_p(seed), 0, z, 8, 0, 0, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, v0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, v1);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, v2);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, v3);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, v4);
+    let m: u128 = trunc(ctx);
+    let [l0, l1]: [TreeLayer; 2] = layers;
+    // Layer 0: key index q, tree id t. Layer 1: key index t, tree id (t >> 12) & 0xfff = 0.
+    let t1: u32 = jet::and_32(jet::right_shift_32(12, t), 4095);
+    let m0: u128 = layer_root(seed, m, 0, t, q, l0);
+    layer_root(seed, m0, 1, t1, t, l1)
+}
+
+// Final composite root: H(P || A(0,0,0,16,0,0,0) || E16(left) || E16(right)).
+fn final_root(seed: u128, left: u128, right: u128) -> u128 {
+    let ctx: Ctx8 = absorb_addr(ctx_p(seed), 0, 0, 16, 0, 0, 0);
+    trunc(jet::sha_256_ctx_8_add_16(jet::sha_256_ctx_8_add_16(ctx, left), right))
+}
+
+fn main() {
+    let proof: Proof = witness::PROOF;
+    let (msg, pk, sel, unselected): Proof = proof;
+    let (seed, expected): (u128, u128) = pk;
+    let root: u128 = match sel {
+        Left(sf: Stateful) => final_root(seed, stateful_root(seed, expected, msg, sf), unselected),
+        Right(sl: Stateless) => final_root(seed, unselected, stateless_root(seed, expected, msg, sl)),
+    };
+    let got: u256 = <(u128, u128)>::into((0, root));
+    let want: u256 = <(u128, u128)>::into((0, expected));
+    assert!(jet::eq_256(got, want));
+}

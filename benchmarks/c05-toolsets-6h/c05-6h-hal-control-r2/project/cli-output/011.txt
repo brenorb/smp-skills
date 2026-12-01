@@ -1,0 +1,13 @@
+hal-simplicity-block 0.2.0
+manipulate blocks
+
+USAGE:
+    hal-simplicity block [FLAGS] <SUBCOMMAND>
+
+FLAGS:
+    -h, --help       Prints help information
+    -v, --verbose    print verbose logging output to stderr
+
+SUBCOMMANDS:
+    create    create a raw block from JSON
+    decode    decode a raw block to JSON

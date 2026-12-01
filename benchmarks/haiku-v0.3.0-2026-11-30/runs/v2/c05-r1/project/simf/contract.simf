@@ -1,0 +1,77 @@
+// Escrow with sender A, recipient B and escrow C.
+//
+// Witness `SPEND_PATH` selects one of two paths:
+//   Left((Option<Signature>, Option<Signature>, Option<Signature>)):
+//     cooperation. Slots are A, B, C in that order. Every present signature
+//     must verify, and exactly two slots must be present.
+//   Right(Signature):
+//     recovery. Requires a valid signature by A and an aggregate relative
+//     block distance of at least 1000 (see `recovery_distance_met`).
+//
+// The escrow key C has no unilateral path.
+
+fn sender_key() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn recipient_key() -> Pubkey {
+    0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5
+}
+
+fn escrow_key() -> Pubkey {
+    0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9
+}
+
+fn minimum_distance() -> Distance {
+    1000
+}
+
+// Verifies a present signature over sig_all_hash and returns 1; returns 0
+// for an absent slot. A present invalid signature rejects.
+fn verify_optional(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+// Each contribution is 0 or 1, so the sum of three is at most 3 and cannot
+// overflow u8; the carries of the two additions are therefore always false.
+fn count_cooperate(a: Option<Signature>, b: Option<Signature>, c: Option<Signature>) -> u8 {
+    let count_a: u8 = verify_optional(sender_key(), a);
+    let count_b: u8 = verify_optional(recipient_key(), b);
+    let count_c: u8 = verify_optional(escrow_key(), c);
+    let (_carry_ab, count_ab): (bool, u8) = jet::add_8(count_a, count_b);
+    let (_carry_abc, count_abc): (bool, u8) = jet::add_8(count_ab, count_c);
+    count_abc
+}
+
+fn cooperate(a: Option<Signature>, b: Option<Signature>, c: Option<Signature>) {
+    let count: u8 = count_cooperate(a, b, c);
+    assert!(jet::eq_8(count, 2));
+}
+
+// Aggregate relative block distance over all inputs (version < 2 yields 0),
+// checked against the 1000 minimum. The qualifying input may be any input.
+fn recovery_distance_met() {
+    jet::broken_do_not_use_check_lock_distance(minimum_distance());
+}
+
+fn recover(sig: Signature) {
+    jet::bip_0340_verify((sender_key(), jet::sig_all_hash()), sig);
+    recovery_distance_met();
+}
+
+fn main() {
+    let spend_path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::SPEND_PATH;
+    match spend_path {
+        Left(slots: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (a, b, c): (Option<Signature>, Option<Signature>, Option<Signature>) = slots;
+            cooperate(a, b, c);
+        },
+        Right(sig: Signature) => recover(sig),
+    }
+}

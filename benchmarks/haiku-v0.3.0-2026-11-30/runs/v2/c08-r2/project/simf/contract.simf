@@ -1,0 +1,38 @@
+// Oracle-gated holding vault.
+// Fixed keys: ORACLE = A, OWNER = B (x-only secp256k1 keys).
+// Witnesses: REPORT_HEIGHT, REPORT_PRICE (u32, big-endian in the oracle message),
+// ORACLE_SIG (BIP340 over H(BE32(height) || BE32(price))),
+// OWNER_SIG (BIP340 over the native sig_all_hash).
+
+fn require_report_bounds(height: u32, price: u32) {
+    assert!(jet::le_32(1000, height));
+    assert!(jet::le_32(100000, price));
+}
+
+fn report_digest(height: u32, price: u32) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, price);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn verify_oracle(oracle: Pubkey, height: u32, price: u32, sig: Signature) {
+    jet::bip_0340_verify((oracle, report_digest(height, price)), sig);
+}
+
+fn verify_owner(owner: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((owner, jet::sig_all_hash()), sig);
+}
+
+fn main() {
+    let oracle: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let owner: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let height: u32 = witness::REPORT_HEIGHT;
+    let price: u32 = witness::REPORT_PRICE;
+    let oracle_sig: Signature = witness::ORACLE_SIG;
+    let owner_sig: Signature = witness::OWNER_SIG;
+    require_report_bounds(height, price);
+    jet::check_lock_height(height);
+    verify_oracle(oracle, height, price, oracle_sig);
+    verify_owner(owner, owner_sig);
+}

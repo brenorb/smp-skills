@@ -1,0 +1,19 @@
+[build]
+src_dir = "./simf"
+simf_files = ["*.simf"]
+out_dir = "./src/artifacts"
+
+# Simplex configuration.
+# Omitted settings use the built-in defaults.
+
+# [dependencies]
+# std = { git = "https://github.com/BlockstreamResearch/simplicityhl-std.git", tag = "v0.1.0" }
+
+# [regtest]
+# mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+# bitcoins = 10_000_000
+
+# [test]
+# mnemonic = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about"
+# bitcoins = 10_000_000
+# verbosity = "None"

@@ -1,0 +1,8 @@
+// Single-key authorization: accept exactly when the deployment key's BIP340
+// signature verifies over the native full-transaction digest (sig_all_hash).
+// There is no alternate path.
+fn main() {
+    let public_key: Pubkey = param::PUBLIC_KEY;
+    let signature: Signature = witness::SIGNATURE;
+    jet::bip_0340_verify((public_key, jet::sig_all_hash()), signature)
+}

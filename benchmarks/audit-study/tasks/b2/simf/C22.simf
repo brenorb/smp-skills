@@ -1,0 +1,41 @@
+fn output(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    (unwrap_right::<(u1, u256)>(asset), unwrap_right::<(u1, u256)>(amount))
+}
+fn input(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    (unwrap_right::<(u1, u256)>(asset), unwrap_right::<(u1, u256)>(amount))
+}
+fn same_asset(a: u256, b: u256) { assert!(jet::eq_256(a, b)); }
+fn same_amount(a: u64, b: u64) { assert!(jet::eq_64(a, b)); }
+fn same_script(index: u32) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(index)), jet::current_script_hash()));
+}
+fn payout(n: u64, cpt: u64) -> u64 {
+    let wide: u128 = jet::multiply_64(n, cpt);
+    let (high, low): (u64, u64) = <u128>::into(wide);
+    assert!(jet::is_zero_64(high));
+    let (carry, result): (bool, u64) = jet::add_64(low, low);
+    assert!(jet::eq_1(<bool>::into(carry), 0));
+    result
+}
+fn main() {
+    let n: u64 = witness::N;
+    assert!(jet::lt_64(0, n));
+    let pay: u64 = payout(n, param::CPT);
+    let (ia, reserve): (u256, u64) = input(0);
+    same_asset(ia, param::COLLATERAL);
+    let (borrow, remaining): (bool, u64) = jet::subtract_64(reserve, pay);
+    assert!(jet::eq_1(<bool>::into(borrow), 0));
+    let (ca, change): (u256, u64) = output(0);
+    same_asset(ca, param::COLLATERAL);
+    same_amount(change, remaining);
+    same_script(0);
+    let (ta, burn): (u256, u64) = output(1);
+    same_asset(ta, param::WINNING);
+    same_amount(burn, n);
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(1)), param::BURN_SCRIPT));
+    let (pa, paid): (u256, u64) = output(2);
+    same_asset(pa, param::COLLATERAL);
+    same_amount(paid, pay);
+}

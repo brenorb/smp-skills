@@ -1,0 +1,15 @@
+// Cryptographic challenge: accept iff SHA-256 of the 32 raw bytes of the
+// witness equals the deployment parameter CHALLENGE.
+// No signature or other transaction constraint is imposed.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let challenge: u256 = param::CHALLENGE;
+    let preimage: u256 = witness::PREIMAGE;
+    assert!(jet::eq_256(sha256_32(preimage), challenge));
+}

@@ -1,0 +1,19 @@
+fn main() {
+    let a: u64 = 5;
+    let x: u32 = 5;
+    let p: u64 = jet::multiply_32(x, x);
+    let h1: u32 = jet::low_32(a);
+    let h2: u32 = jet::high_32(a);
+    let h3: u64 = jet::leftshift_64(a, 4);
+    let h4: u64 = jet::rightshift_64(a, 4);
+    let h5: u64 = jet::full_leftshift_64(a, 4);
+    let h6: u64 = jet::and_64(a, a);
+    let h7: u64 = jet::xor_64(a, a);
+    let h8: u64 = jet::or_64(a, a);
+    let h9: u64 = jet::modulo_64(a, a);
+    let h10: u64 = jet::complement_64(a);
+    let h11: bool = jet::eq_256(0x00, 0x00);
+    let h12: u64 = jet::multiply_64(a, a);
+    let h13: u64 = jet::leftshift_32(x, 4);
+    let h14: u64 = jet::full_left_shift_32(x, 4);
+}

@@ -1,0 +1,43 @@
+// 2-of-3 shared account with fixed keys A, B and C.
+// Each optional signature slot is verified against its assigned key over the
+// native full-transaction digest (jet::sig_all_hash). Exactly two slots must
+// be present; zero, one or three present signatures reject, and any present
+// signature that fails verification rejects immediately.
+
+fn optional_verify(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+fn main() {
+    let pk_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let pk_b: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let pk_c: Pubkey = 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9;
+
+    let sig_a: Option<Signature> = witness::SIG_A;
+    let sig_b: Option<Signature> = witness::SIG_B;
+    let sig_c: Option<Signature> = witness::SIG_C;
+
+    let count_a: u8 = optional_verify(pk_a, sig_a);
+    let count_b: u8 = optional_verify(pk_b, sig_b);
+    let count_c: u8 = optional_verify(pk_c, sig_c);
+
+    // Sum of three 0/1 values is at most 3, so no carry is possible.
+    let (carry_ab, partial): (bool, u8) = jet::add_8(count_a, count_b);
+    match carry_ab {
+        false => (),
+        true => panic!(),
+    };
+    let (carry_total, total): (bool, u8) = jet::add_8(partial, count_c);
+    match carry_total {
+        false => (),
+        true => panic!(),
+    };
+
+    assert!(jet::eq_8(total, 2));
+}

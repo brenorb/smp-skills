@@ -1,0 +1,14 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SIG": "[u8; 64]"
+ },
+ "parameters": {
+  "SIGNER": "u256"
+ },
+ "args": null,
+ "passed": 25,
+ "total": 25,
+ "ok": true,
+ "failed": []
+}

@@ -1,0 +1,84 @@
+// Predicate 2: pool A swap/add. The current input is reserve A; input IN_B is reserve B.
+// Compile parameters: ASSET0, ASSET1, FEE_N (N), FEE_D (D), FEE_F (F = D-N, host-set, unchecked),
+// IN_B, OUT_A, OUT_B. Covenants only output OUT_A's script to the current script.
+
+fn mul128(a: u64, b: u64) -> u128 {
+    jet::multiply_64(a, b)
+}
+
+fn le128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+// Rejects a nonzero high limb; returns the low limb.
+fn low_checked(p: u128) -> u64 {
+    let (high, low): (u64, u64) = <u128>::into(p);
+    assert!(jet::is_zero_64(high));
+    low
+}
+
+// Rejects carry out of a u64 addition.
+fn add_checked(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        false => sum,
+        true => panic!(),
+    }
+}
+
+fn cur_amt() -> u64 {
+    let (_, amount): (Asset1, Amount1) = jet::current_amount();
+    unwrap_right::<Point>(amount)
+}
+
+fn in_amt(index: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_amt(index: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset_is(index: u32, expected: u256) {
+    let (asset, _): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(asset), expected));
+}
+
+fn self_script(index: u32) {
+    let script: u256 = unwrap(jet::output_script_hash(index));
+    assert!(jet::eq_256(script, jet::current_script_hash()));
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let fee_n: u64 = param::FEE_N;
+    let fee_d: u64 = param::FEE_D;
+    let fee_f: u64 = param::FEE_F;
+    let in_b: u32 = param::IN_B;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+
+    let r0: u64 = cur_amt();
+    let r1: u64 = in_amt(in_b);
+    let n0: u64 = out_amt(out_a);
+    let n1: u64 = out_amt(out_b);
+    out_asset_is(out_a, asset0);
+    out_asset_is(out_b, asset1);
+    self_script(out_a);
+
+    let t1: u128 = mul128(r0, fee_f);
+    let t2: u128 = mul128(n0, fee_n);
+    let t3: u128 = mul128(r0, fee_d);
+    let adjusted: u64 = add_checked(low_checked(t1), low_checked(t2));
+    let scaled: u64 = low_checked(t3);
+    // (r0*F + n0*N) * n1 >= (r0*D) * r1
+    assert!(le128(mul128(scaled, r1), mul128(adjusted, n1)));
+}

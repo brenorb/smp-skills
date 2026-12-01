@@ -1,0 +1,21 @@
+// TEST-ONLY fragment: the fee-ceiling tail of simf/contract.simf with the
+// output0 / digest / signature steps removed. Used only to exercise the
+// time-to-ceiling arithmetic and native total_fee check, because a valid
+// signature over the contract digest cannot be produced offline (see contract.rs).
+// It is NOT the deliverable policy.
+fn main() {
+    let lock: u32 = jet::tx_lock_time();
+    let (borrow, elapsed): (bool, u32) = jet::subtract_32(lock, 1734967235);
+    match borrow {
+        false => (),
+        true => panic!(),
+    };
+    let elapsed64: u64 = jet::left_pad_low_32_64(elapsed);
+    let (overflow, ceiling): (bool, u64) = jet::add_64(1000, elapsed64);
+    match overflow {
+        false => (),
+        true => panic!(),
+    };
+    let fee: u64 = jet::total_fee(0x0000000000000000000000000000000000000000000000000000000000000000);
+    assert!(jet::lt_64(fee, ceiling));
+}

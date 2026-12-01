@@ -1,0 +1,36 @@
+// Fixed key A authorizes an input without authorizing outputs.
+//
+// Message: H(G || G || BE32(V) || BE32(L) || E || inputs_hash || input_utxos_hash || BE32(i))
+//   G = genesis_block_hash, V = version, L = raw lock_time,
+//   E = tap_env_hash, i = current_index.
+// The witness SIG is a BIP340 signature over that message under key A.
+
+fn key_a() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn input_authorization_message() -> Message {
+    let genesis: u256 = jet::genesis_block_hash();
+    let version: u32 = jet::version();
+    let lock: u32 = jet::lock_time();
+    let tap_env: u256 = jet::tap_env_hash();
+    let inputs: u256 = jet::inputs_hash();
+    let utxos: u256 = jet::input_utxos_hash();
+    let index: u32 = jet::current_index();
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, version);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, lock);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tap_env);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, inputs);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, utxos);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, index);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let sig: Signature = witness::SIG;
+    jet::bip_0340_verify((key_a(), input_authorization_message()), sig);
+}

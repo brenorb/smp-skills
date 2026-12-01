@@ -1,0 +1,31 @@
+fn checksig(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+fn delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    let lock: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());
+    match lock {
+        None => panic!(),
+        Some(value: Either<Distance, Duration>) => match value {
+            Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+fn count(pk: Pubkey, sig: Option<Signature>) -> u8 {
+    match sig { None => 0, Some(s: Signature) => { checksig(pk, s); 1 } }
+}
+fn main() {
+    match witness::SPEND {
+        Left(sigs: [Option<Signature>; 3]) => {
+            let [a, b, c]: [Option<Signature>; 3] = sigs;
+            let a: u8 = count(param::SENDER, a);
+            let b: u8 = count(param::RECIPIENT, b);
+            let c: u8 = count(param::ESCROW, c);
+            let (_, ab): (bool, u8) = jet::add_8(a, b);
+            let (_, abc): (bool, u8) = jet::add_8(ab, c);
+            assert!(jet::eq_8(abc, 2));
+        },
+        Right(sig: Signature) => { checksig(param::SENDER, sig); delay(1000); },
+    }
+}

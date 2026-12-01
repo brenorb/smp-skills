@@ -1,0 +1,13 @@
+fn u1(a: u128) -> u64 { jet::high_64_128(a) }
+fn u2(a: u128) -> u64 { jet::low_64_128(a) }
+fn u3(a: u128) -> (u64, u64) { jet::decompose_64_128(a) }
+fn u4(a: u128) -> (u64, u64) { jet::split_128_64(a) }
+fn u5(a: u128) -> u64 { jet::full_right_shift_128_64(a) }
+fn u6(a: u128, b: u128) -> bool { jet::eq_128(a, b) }
+fn u7(a: u128, b: u128) -> u128 { jet::add_128(a, b) }
+fn u8(a: u128) -> (u64, u64) { jet::full_right_shift_32_64(a) }
+fn u9(a: u64) -> (u32, u32) { jet::decompose_32_64(a) }
+fn u10(a: u64) -> (u32, u32) { jet::split_32_64(a) }
+fn main() {
+    ()
+}

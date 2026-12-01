@@ -1,0 +1,8 @@
+[package]
+name = "simplex_escrow"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+smplx-std = "=0.0.12"
+anyhow = "=1.0.104"

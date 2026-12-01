@@ -1,0 +1,18 @@
+hal-simplicity-simplicity-pset-finalize 0.2.0
+Attach a Simplicity program and witness to a PSET input
+
+USAGE:
+    hal-simplicity simplicity pset finalize [FLAGS] <pset> <input-index> <program> <witness>
+
+FLAGS:
+    -r, --elementsregtest    run in elementsregtest mode
+    -g, --genesis-hash       genesis hash of the blockchain the transaction belongs to (hex)
+    -h, --help               Prints help information
+        --liquid             run in liquid mode
+    -v, --verbose            print verbose logging output to stderr
+
+ARGS:
+    <pset>           PSET to update (base64)
+    <input-index>    the index of the input to sign (decimal)
+    <program>        Simplicity program (base64)
+    <witness>        Simplicity program witness (hex)

@@ -1,0 +1,32 @@
+{
+  "run_id": "replace-with-unique-id",
+  "started_at_utc": "",
+  "model": "",
+  "reasoning_effort": "",
+  "skill_revision": "",
+  "skill_file_sha256": {},
+  "toolchain": {
+    "simplex": "",
+    "simplicityhl": "",
+    "grader_revision": ""
+  },
+  "limits": {
+    "time_seconds_per_task": null,
+    "max_output_tokens": null
+  },
+  "suite_manifest_sha256": "",
+  "excluded_attempts": [],
+  "notes": "",
+  "evaluation_mode": "expert_policy_review",
+  "prompt_source_version": "corrected root snapshot; 2026-10-28",
+  "reviewers": [],
+  "access_policy": "Only provisioned prompt, selected skill, and pinned tools; oracle/reference sources withheld.",
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "duration_seconds": null,
+    "tool_calls": null,
+    "measurement_complete": false
+  }
+}

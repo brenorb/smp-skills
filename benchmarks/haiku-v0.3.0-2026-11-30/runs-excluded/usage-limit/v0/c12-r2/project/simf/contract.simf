@@ -1,0 +1,24 @@
+// Fixed transaction-structure commitment.
+//
+// Requires, with every component read from the spending transaction environment:
+//   H(BE32(V) || BE32(L) || input_script_sigs_hash || BE32(num_inputs)
+//     || input_sequences_hash || BE32(num_outputs) || outputs_hash || BE32(i))
+//   == ae3d019b30529c6044d2b3d7ee2e0ee5db51a7f05ed5db8f089cd5d455f1fc5d
+//
+// No deployment parameters and no witnesses: the predicate is fully determined by
+// the transaction environment. u32 jet results are serialized as 4 big-endian bytes
+// by the SHA-256 add_4 jet; u256 jet results are 32 bytes in native order.
+
+fn main() {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::version());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::lock_time());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::input_script_sigs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::num_inputs());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::input_sequences_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::num_outputs());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::outputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_index());
+    let digest: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    assert!(jet::eq_256(digest, 0xae3d019b30529c6044d2b3d7ee2e0ee5db51a7f05ed5db8f089cd5d455f1fc5d));
+}

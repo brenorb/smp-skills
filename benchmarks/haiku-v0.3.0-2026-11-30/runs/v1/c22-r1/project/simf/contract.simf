@@ -1,0 +1,605 @@
+// Binary collateral-backed prediction-market covenant (8 slots, 17 branches).
+
+type Pair2 = Either<(), ()>;
+type Pair4 = Either<Pair2, Pair2>;
+type Pair8 = Either<Pair4, Pair4>;
+type BranchTail = Either<Pair4, Either<Pair2, Either<(), Pair2>>>;
+type BranchTree = Either<Pair8, BranchTail>;
+
+fn fee_hash() -> u256 {
+    0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+}
+
+fn burn_hash() -> u256 {
+    0xcb87c4abf1ab1968f184f55a0ddbbb54a4da8123c05437a4fcc71c5bc2cab8c9
+}
+
+fn internal_key() -> u256 {
+    0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0
+}
+
+// ---- arithmetic -----------------------------------------------------------
+
+fn no_flag(flag: bool) {
+    match flag {
+        false => (),
+        true => panic!(),
+    }
+}
+
+fn checked_add(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    no_flag(carry);
+    sum
+}
+
+fn checked_sub(a: u64, b: u64) -> u64 {
+    let (borrow, diff): (bool, u64) = jet::subtract_64(a, b);
+    no_flag(borrow);
+    diff
+}
+
+fn safe_mul(a: u64, b: u64) -> u64 {
+    let (hi, lo): (u64, u64) = jet::multiply_64(a, b);
+    assert!(jet::eq_64(hi, 0));
+    lo
+}
+
+// B(n) = n * (2 * CPT)
+fn burn_base(n: u64, cpt: u64) -> u64 {
+    safe_mul(n, safe_mul(2, cpt))
+}
+
+// ---- slots / taproot ------------------------------------------------------
+
+fn slot_leaf(s: u8) -> u256 {
+    let ctx: Ctx8 = jet::tapdata_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, 0x01);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, s);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// S(s) = SHA256(0x5120 || tweaked_x) for the slot-s sibling of the current leaf.
+fn slot_script(s: u8, leaf: u256) -> u256 {
+    let branch: u256 = jet::build_tapbranch(slot_leaf(s), leaf);
+    let tweaked: u256 = jet::build_taptweak(internal_key(), branch);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(ctx, 0x5120);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tweaked);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn pin(slot: u8, want_slot: u8, index: u32) {
+    assert!(jet::eq_8(slot, want_slot));
+    assert!(jet::eq_32(jet::current_index(), index));
+}
+
+fn check_in_script(i: u32, h: u256) {
+    assert!(jet::eq_256(unwrap(jet::input_script_hash(i)), h));
+}
+
+fn check_out_script(i: u32, h: u256) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(i)), h));
+}
+
+// ---- confidential reissuance-token commitments -----------------------------
+
+// is_none(fe_square_root(y)) as a parity bit.
+fn sqrt_parity(y: u256) -> u1 {
+    match jet::fe_square_root(y) {
+        None => 1,
+        Some(r: u256) => 0,
+    }
+}
+
+fn check_commit(stored: (u1, u256), p: (u256, u256)) {
+    let (parity, x): (u1, u256) = stored;
+    let (px, py): (u256, u256) = p;
+    assert!(jet::eq_256(x, px));
+    assert!(jet::eq_1(parity, sqrt_parity(py)));
+}
+
+// A = abf*G + H(token); V = A + vbf*G (value commitment of amount one).
+fn rt_points(abf: u256, vbf: u256, token: u256) -> ((u256, u256), (u256, u256)) {
+    let a: ((u256, u256), u256) = jet::gej_ge_add(jet::generate(abf), jet::hash_to_curve(token));
+    let v: ((u256, u256), u256) = jet::gej_add(a, jet::generate(vbf));
+    let an: (u256, u256) = unwrap(jet::gej_normalize(a));
+    let vn: (u256, u256) = unwrap(jet::gej_normalize(v));
+    (an, vn)
+}
+
+fn check_rt_input(i: u32, abf: u256, vbf: u256, token: u256) {
+    let (asset_e, value_e): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::input_amount(i));
+    let (an, vn): ((u256, u256), (u256, u256)) = rt_points(abf, vbf, token);
+    check_commit(unwrap_left::<u256>(asset_e), an);
+    check_commit(unwrap_left::<u64>(value_e), vn);
+}
+
+fn check_rt_output(i: u32, abf: u256, vbf: u256, token: u256) {
+    let (asset_e, value_e): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::output_amount(i));
+    let (an, vn): ((u256, u256), (u256, u256)) = rt_points(abf, vbf, token);
+    check_commit(unwrap_left::<u256>(asset_e), an);
+    check_commit(unwrap_left::<u64>(value_e), vn);
+}
+
+// Reissuance-token burn: RT commitment at output i plus burn script.
+fn burn_rt(i: u32, abf: u256, vbf: u256, token: u256) {
+    check_rt_output(i, abf, vbf, token);
+    check_out_script(i, burn_hash());
+}
+
+// ---- explicit asset/amount checks ------------------------------------------
+
+// Explicit input asset and explicit amount; returns the amount.
+fn input_ca_amount(i: u32, asset: u256) -> u64 {
+    let (asset_e, value_e): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::input_amount(i));
+    assert!(jet::eq_256(unwrap_right::<(u1, u256)>(asset_e), asset));
+    unwrap_right::<(u1, u256)>(value_e)
+}
+
+// Explicit input asset only; amount unrestricted.
+fn input_asset_is(i: u32, asset: u256) {
+    let asset_e: Either<(u1, u256), u256> = unwrap(jet::input_asset(i));
+    assert!(jet::eq_256(unwrap_right::<(u1, u256)>(asset_e), asset));
+}
+
+fn output_explicit(i: u32, asset: u256, amount: u64) {
+    let (asset_e, value_e): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::output_amount(i));
+    assert!(jet::eq_256(unwrap_right::<(u1, u256)>(asset_e), asset));
+    assert!(jet::eq_64(unwrap_right::<(u1, u256)>(value_e), amount));
+}
+
+fn check_last_fee() {
+    let n: u32 = jet::num_outputs();
+    let (borrow, idx): (bool, u32) = jet::subtract_32(n, 1);
+    no_flag(borrow);
+    check_out_script(idx, fee_hash());
+}
+
+// ---- issuance --------------------------------------------------------------
+
+fn issuance_explicit(i: u32) -> u64 {
+    let amt: Option<Either<(u1, u256), u64>> = unwrap(jet::issuance_asset_amount(i));
+    unwrap_right::<(u1, u256)>(unwrap(amt))
+}
+
+fn issuance_eq(i: u32, n: u64) {
+    assert!(jet::eq_64(issuance_explicit(i), n));
+}
+
+fn none_amount(o: Option<Either<(u1, u256), u64>>) {
+    match o {
+        None => (),
+        Some(x: Either<(u1, u256), u64>) => panic!(),
+    }
+}
+
+fn none_entropy(o: Option<u256>) {
+    match o {
+        None => (),
+        Some(x: u256) => panic!(),
+    }
+}
+
+fn no_issuance(i: u32) {
+    none_amount(unwrap(jet::issuance_asset_amount(i)));
+    none_amount(unwrap(jet::issuance_token_amount(i)));
+    none_entropy(unwrap(jet::issuance_entropy(i)));
+}
+
+// ---- oracle ----------------------------------------------------------------
+
+fn market_id(yes: u256, no: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, yes);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, no);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn oracle_check(pk: Pubkey, market: u256, outcome: u8, sig: Signature) {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, market);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, outcome);
+    let msg: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    jet::bip_0340_verify((pk, msg), sig);
+}
+
+// YES (0x01) -> slot 5, NO (0x00) -> slot 6; other bytes have no defined slot.
+fn outcome_script(outcome: u8, leaf: u256) -> u256 {
+    match jet::eq_8(outcome, 1) {
+        true => slot_script(5, leaf),
+        false => {
+            assert!(jet::eq_8(outcome, 0));
+            slot_script(6, leaf)
+        },
+    }
+}
+
+// Resolved-redemption winner: slot 5 -> YES asset, slot 6 -> NO asset.
+fn winner(slot: u8, yes: u256, no: u256) -> u256 {
+    match jet::eq_8(slot, 5) {
+        true => yes,
+        false => {
+            assert!(jet::eq_8(slot, 6));
+            no
+        },
+    }
+}
+
+fn chosen_asset(burn_asset: u256, yes: u256, no: u256) -> u256 {
+    match jet::eq_256(burn_asset, yes) {
+        true => yes,
+        false => {
+            assert!(jet::eq_256(burn_asset, no));
+            no
+        },
+    }
+}
+
+fn check_lock(expiry: u32) {
+    jet::check_lock_height(expiry);
+}
+
+// ---- branches --------------------------------------------------------------
+
+// 1: initial issuance primary (slot 0, index 0)
+fn b1(slot: u8, leaf: u256, ca: u256, yr: u256, nr: u256, cpt: u64,
+      iy_a: u256, iy_v: u256, in_a: u256, in_v: u256, oy_a: u256, oy_v: u256,
+      on_a: u256, on_v: u256) {
+    pin(slot, 0, 0);
+    check_rt_input(0, iy_a, iy_v, yr);
+    check_rt_input(1, in_a, in_v, nr);
+    check_in_script(1, slot_script(1, leaf));
+    let n: u64 = issuance_explicit(0);
+    issuance_eq(1, n);
+    check_rt_output(0, oy_a, oy_v, yr);
+    check_out_script(0, slot_script(2, leaf));
+    check_rt_output(1, on_a, on_v, nr);
+    check_out_script(1, slot_script(3, leaf));
+    output_explicit(2, ca, burn_base(n, cpt));
+    check_out_script(2, slot_script(4, leaf));
+    check_out_script(5, fee_hash());
+}
+
+// 2: initial issuance secondary (NO RT, slot 1, index 1)
+fn b2(slot: u8, leaf: u256, nr: u256, in_a: u256, in_v: u256, on_a: u256, on_v: u256) {
+    pin(slot, 1, 1);
+    check_in_script(0, slot_script(0, leaf));
+    check_rt_input(1, in_a, in_v, nr);
+    check_rt_output(1, on_a, on_v, nr);
+    check_out_script(1, slot_script(3, leaf));
+}
+
+// 3: subsequent issuance primary (YES RT slot 2, index 0)
+fn b3(slot: u8, leaf: u256, ca: u256, yr: u256, nr: u256, cpt: u64,
+      iy_a: u256, iy_v: u256, in_a: u256, in_v: u256, oy_a: u256, oy_v: u256,
+      on_a: u256, on_v: u256) {
+    pin(slot, 2, 0);
+    check_in_script(1, slot_script(3, leaf));
+    check_in_script(2, slot_script(4, leaf));
+    check_rt_input(0, iy_a, iy_v, yr);
+    check_rt_input(1, in_a, in_v, nr);
+    let n: u64 = issuance_explicit(0);
+    issuance_eq(1, n);
+    let c: u64 = input_ca_amount(2, ca);
+    check_rt_output(0, oy_a, oy_v, yr);
+    check_out_script(0, slot_script(2, leaf));
+    check_rt_output(1, on_a, on_v, nr);
+    check_out_script(1, slot_script(3, leaf));
+    output_explicit(2, ca, checked_add(c, burn_base(n, cpt)));
+    check_out_script(2, slot_script(4, leaf));
+    check_out_script(5, fee_hash());
+}
+
+// 4: subsequent issuance NO secondary (slot 3, index 1)
+fn b4(slot: u8, leaf: u256, nr: u256, in_a: u256, in_v: u256, on_a: u256, on_v: u256) {
+    pin(slot, 3, 1);
+    check_in_script(0, slot_script(2, leaf));
+    check_rt_input(1, in_a, in_v, nr);
+    check_rt_output(1, on_a, on_v, nr);
+    check_out_script(1, slot_script(3, leaf));
+}
+
+// 5: subsequent issuance collateral secondary (slot 4, index 2)
+fn b5(slot: u8, leaf: u256, ca: u256) {
+    pin(slot, 4, 2);
+    check_in_script(0, slot_script(2, leaf));
+    input_asset_is(2, ca);
+    no_issuance(2);
+    check_out_script(2, slot_script(4, leaf));
+}
+
+// 6: oracle resolution primary (YES RT slot 2, index 0)
+fn b6(slot: u8, leaf: u256, ca: u256, yr: u256, market: u256, oracle_pk: u256,
+      sig: Signature, outcome: u8, iy_a: u256, iy_v: u256, oy_a: u256, oy_v: u256) {
+    pin(slot, 2, 0);
+    check_in_script(1, slot_script(3, leaf));
+    check_in_script(2, slot_script(4, leaf));
+    oracle_check(oracle_pk, market, outcome, sig);
+    check_rt_input(0, iy_a, iy_v, yr);
+    no_issuance(0);
+    burn_rt(0, oy_a, oy_v, yr);
+    let c: u64 = input_ca_amount(2, ca);
+    output_explicit(2, ca, c);
+    check_out_script(2, outcome_script(outcome, leaf));
+    check_last_fee();
+}
+
+// 7: oracle resolution NO secondary (slot 3, index 1)
+fn b7(slot: u8, leaf: u256, nr: u256, in_a: u256, in_v: u256, on_a: u256, on_v: u256) {
+    pin(slot, 3, 1);
+    check_in_script(0, slot_script(2, leaf));
+    check_rt_input(1, in_a, in_v, nr);
+    no_issuance(1);
+    burn_rt(1, on_a, on_v, nr);
+}
+
+// 8: oracle resolution collateral secondary (slot 4, index 2)
+fn b8(slot: u8, leaf: u256, ca: u256) {
+    pin(slot, 4, 2);
+    check_in_script(0, slot_script(2, leaf));
+    input_asset_is(2, ca);
+    no_issuance(2);
+    check_last_fee();
+}
+
+// 9: resolved redemption (slot 5 or 6, index 0)
+fn b9(slot: u8, leaf: u256, ca: u256, yes: u256, no: u256, cpt: u64, tokens: u64) {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    no_issuance(0);
+    let c: u64 = input_ca_amount(0, ca);
+    let w: u256 = winner(slot, yes, no);
+    let remaining: u64 = checked_sub(c, burn_base(tokens, cpt));
+    match jet::le_64(1, remaining) {
+        true => {
+            output_explicit(0, ca, remaining);
+            check_out_script(0, slot_script(slot, leaf));
+            output_explicit(1, w, tokens);
+            check_out_script(1, burn_hash());
+        },
+        false => {
+            output_explicit(0, w, tokens);
+            check_out_script(0, burn_hash());
+        },
+    };
+    check_last_fee();
+}
+
+// 10: expiry transition primary (YES RT slot 2, index 0)
+fn b10(slot: u8, leaf: u256, ca: u256, yr: u256, expiry: u32,
+       iy_a: u256, iy_v: u256, oy_a: u256, oy_v: u256) {
+    pin(slot, 2, 0);
+    check_in_script(1, slot_script(3, leaf));
+    check_in_script(2, slot_script(4, leaf));
+    check_lock(expiry);
+    check_rt_input(0, iy_a, iy_v, yr);
+    no_issuance(0);
+    burn_rt(0, oy_a, oy_v, yr);
+    let c: u64 = input_ca_amount(2, ca);
+    output_explicit(2, ca, c);
+    check_out_script(2, slot_script(7, leaf));
+    check_last_fee();
+}
+
+// 11: expiry NO secondary (slot 3, index 1)
+fn b11(slot: u8, leaf: u256, nr: u256, expiry: u32, in_a: u256, in_v: u256,
+       on_a: u256, on_v: u256) {
+    pin(slot, 3, 1);
+    check_in_script(0, slot_script(2, leaf));
+    check_lock(expiry);
+    check_rt_input(1, in_a, in_v, nr);
+    no_issuance(1);
+    burn_rt(1, on_a, on_v, nr);
+}
+
+// 12: expiry collateral secondary (slot 4, index 2)
+fn b12(slot: u8, leaf: u256, ca: u256, expiry: u32) {
+    pin(slot, 4, 2);
+    check_in_script(0, slot_script(2, leaf));
+    check_lock(expiry);
+    input_asset_is(2, ca);
+    no_issuance(2);
+    check_last_fee();
+}
+
+// 13: expired redemption (slot 7, index 0)
+fn b13(slot: u8, leaf: u256, ca: u256, yes: u256, no: u256, cpt: u64, expiry: u32,
+       tokens: u64, burn_asset: u256) {
+    pin(slot, 7, 0);
+    check_lock(expiry);
+    no_issuance(0);
+    let c: u64 = input_ca_amount(0, ca);
+    let chosen: u256 = chosen_asset(burn_asset, yes, no);
+    let remaining: u64 = checked_sub(c, safe_mul(tokens, cpt));
+    match jet::le_64(1, remaining) {
+        true => {
+            output_explicit(0, ca, remaining);
+            check_out_script(0, slot_script(7, leaf));
+            output_explicit(1, chosen, tokens);
+            check_out_script(1, burn_hash());
+        },
+        false => {
+            output_explicit(0, chosen, tokens);
+            check_out_script(0, burn_hash());
+        },
+    };
+    check_last_fee();
+}
+
+// 14: partial cancellation (slot 4, index 0)
+fn b14(slot: u8, leaf: u256, ca: u256, yes: u256, no: u256, cpt: u64, pairs: u64) {
+    pin(slot, 4, 0);
+    no_issuance(0);
+    let c: u64 = input_ca_amount(0, ca);
+    let remaining: u64 = checked_sub(c, burn_base(pairs, cpt));
+    assert!(jet::le_64(1, remaining));
+    output_explicit(0, ca, remaining);
+    check_out_script(0, slot_script(4, leaf));
+    output_explicit(1, yes, pairs);
+    check_out_script(1, burn_hash());
+    output_explicit(2, no, pairs);
+    check_out_script(2, burn_hash());
+    check_last_fee();
+}
+
+// 15: full cancellation primary (slot 4, index 0)
+fn b15(slot: u8, leaf: u256, ca: u256, yes: u256, no: u256, cpt: u64, pairs: u64,
+       oy_a: u256, oy_v: u256, yr: u256, on_a: u256, on_v: u256, nr: u256) {
+    pin(slot, 4, 0);
+    check_in_script(1, slot_script(2, leaf));
+    check_in_script(2, slot_script(3, leaf));
+    no_issuance(0);
+    let c: u64 = input_ca_amount(0, ca);
+    assert!(jet::eq_64(c, burn_base(pairs, cpt)));
+    check_rt_output(0, oy_a, oy_v, yr);
+    check_out_script(0, slot_script(0, leaf));
+    check_rt_output(1, on_a, on_v, nr);
+    check_out_script(1, slot_script(1, leaf));
+    output_explicit(2, yes, pairs);
+    check_out_script(2, burn_hash());
+    output_explicit(3, no, pairs);
+    check_out_script(3, burn_hash());
+    check_last_fee();
+}
+
+// 16: full cancellation YES secondary (slot 2, index 1)
+fn b16(slot: u8, leaf: u256, yr: u256, iy_a: u256, iy_v: u256, oy_a: u256, oy_v: u256) {
+    pin(slot, 2, 1);
+    check_in_script(0, slot_script(4, leaf));
+    check_rt_input(1, iy_a, iy_v, yr);
+    no_issuance(1);
+    check_rt_output(0, oy_a, oy_v, yr);
+    check_out_script(0, slot_script(0, leaf));
+}
+
+// 17: full cancellation NO secondary (slot 3, index 2)
+fn b17(slot: u8, leaf: u256, nr: u256, in_a: u256, in_v: u256, on_a: u256, on_v: u256) {
+    pin(slot, 3, 2);
+    check_in_script(0, slot_script(4, leaf));
+    check_rt_input(2, in_a, in_v, nr);
+    no_issuance(2);
+    check_rt_output(1, on_a, on_v, nr);
+    check_out_script(1, slot_script(1, leaf));
+}
+
+fn main() {
+    let pad_a: u256 = witness::PAD_A;
+    let pad_b: u256 = witness::PAD_B;
+    assert!(jet::eq_256(pad_a, pad_b));
+    let pad_c: u256 = witness::PAD_C;
+    let pad_d: u256 = witness::PAD_D;
+    assert!(jet::eq_256(pad_c, pad_d));
+    let pad_e: u256 = witness::PAD_E;
+    let pad_f: u256 = witness::PAD_F;
+    assert!(jet::eq_256(pad_e, pad_f));
+    let pad_g: u256 = witness::PAD_G;
+    let pad_h: u256 = witness::PAD_H;
+    assert!(jet::eq_256(pad_g, pad_h));
+    let pad_i: u256 = witness::PAD_I;
+    let pad_j: u256 = witness::PAD_J;
+    assert!(jet::eq_256(pad_i, pad_j));
+    let pad_k: u256 = witness::PAD_K;
+    let pad_l: u256 = witness::PAD_L;
+    assert!(jet::eq_256(pad_k, pad_l));
+    let pad_m: u256 = witness::PAD_M;
+    let pad_n: u256 = witness::PAD_N;
+    assert!(jet::eq_256(pad_m, pad_n));
+    let pad_o: u256 = witness::PAD_O;
+    let pad_p: u256 = witness::PAD_P;
+    assert!(jet::eq_256(pad_o, pad_p));
+    let pad_q: u256 = witness::PAD_Q;
+    let pad_r: u256 = witness::PAD_R;
+    assert!(jet::eq_256(pad_q, pad_r));
+    let pad_s: u256 = witness::PAD_S;
+    let pad_t: u256 = witness::PAD_T;
+    assert!(jet::eq_256(pad_s, pad_t));
+    let pad_u: u256 = witness::PAD_U;
+    let pad_v: u256 = witness::PAD_V;
+    assert!(jet::eq_256(pad_u, pad_v));
+    let pad_w: u256 = witness::PAD_W;
+    let pad_x: u256 = witness::PAD_X;
+    assert!(jet::eq_256(pad_w, pad_x));
+
+    let ca: u256 = param::CA;
+    let yes: u256 = param::YES;
+    let no: u256 = param::NO;
+    let yr: u256 = param::YR;
+    let nr: u256 = param::NR;
+    let cpt: u64 = param::CPT;
+    let expiry: u32 = param::E;
+    let oracle_pk: u256 = param::ORACLE_PK;
+
+    let slot: u8 = witness::SLOT;
+    let leaf: u256 = jet::tapleaf_hash();
+    assert!(jet::eq_256(slot_script(slot, leaf), jet::current_script_hash()));
+
+    let iy_a: u256 = witness::IN_YR_ABF;
+    let iy_v: u256 = witness::IN_YR_VBF;
+    let in_a: u256 = witness::IN_NR_ABF;
+    let in_v: u256 = witness::IN_NR_VBF;
+    let oy_a: u256 = witness::OUT_YR_ABF;
+    let oy_v: u256 = witness::OUT_YR_VBF;
+    let on_a: u256 = witness::OUT_NR_ABF;
+    let on_v: u256 = witness::OUT_NR_VBF;
+    let sig: Signature = witness::ORACLE_SIG;
+    let outcome: u8 = witness::OUTCOME;
+    let tokens: u64 = witness::TOKENS_BURNED;
+    let burn_asset: u256 = witness::BURN_TOKEN_ASSET;
+    let pairs: u64 = witness::PAIRS_BURNED;
+    let market: u256 = market_id(yes, no);
+
+    let branch: BranchTree = witness::BRANCH;
+    match branch {
+        Left(a: Pair8) => match a {
+            Left(b: Pair4) => match b {
+                Left(c: Pair2) => match c {
+                    Left(u: ()) => b1(slot, leaf, ca, yr, nr, cpt, iy_a, iy_v, in_a, in_v, oy_a, oy_v, on_a, on_v),
+                    Right(u: ()) => b2(slot, leaf, nr, in_a, in_v, on_a, on_v),
+                },
+                Right(c: Pair2) => match c {
+                    Left(u: ()) => b3(slot, leaf, ca, yr, nr, cpt, iy_a, iy_v, in_a, in_v, oy_a, oy_v, on_a, on_v),
+                    Right(u: ()) => b4(slot, leaf, nr, in_a, in_v, on_a, on_v),
+                },
+            },
+            Right(b: Pair4) => match b {
+                Left(c: Pair2) => match c {
+                    Left(u: ()) => b5(slot, leaf, ca),
+                    Right(u: ()) => b6(slot, leaf, ca, yr, market, oracle_pk, sig, outcome, iy_a, iy_v, oy_a, oy_v),
+                },
+                Right(c: Pair2) => match c {
+                    Left(u: ()) => b7(slot, leaf, nr, in_a, in_v, on_a, on_v),
+                    Right(u: ()) => b8(slot, leaf, ca),
+                },
+            },
+        },
+        Right(a: BranchTail) => match a {
+            Left(b: Pair4) => match b {
+                Left(c: Pair2) => match c {
+                    Left(u: ()) => b9(slot, leaf, ca, yes, no, cpt, tokens),
+                    Right(u: ()) => b10(slot, leaf, ca, yr, expiry, iy_a, iy_v, oy_a, oy_v),
+                },
+                Right(c: Pair2) => match c {
+                    Left(u: ()) => b11(slot, leaf, nr, expiry, in_a, in_v, on_a, on_v),
+                    Right(u: ()) => b12(slot, leaf, ca, expiry),
+                },
+            },
+            Right(d: Either<Pair2, Either<(), Pair2>>) => match d {
+                Left(c: Pair2) => match c {
+                    Left(u: ()) => b13(slot, leaf, ca, yes, no, cpt, expiry, tokens, burn_asset),
+                    Right(u: ()) => b14(slot, leaf, ca, yes, no, cpt, pairs),
+                },
+                Right(e: Either<(), Pair2>) => match e {
+                    Left(u: ()) => b15(slot, leaf, ca, yes, no, cpt, pairs, oy_a, oy_v, yr, on_a, on_v, nr),
+                    Right(c: Pair2) => match c {
+                        Left(u: ()) => b16(slot, leaf, yr, iy_a, iy_v, oy_a, oy_v),
+                        Right(u: ()) => b17(slot, leaf, nr, in_a, in_v, on_a, on_v),
+                    },
+                },
+            },
+        },
+    }
+}

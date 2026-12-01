@@ -1,0 +1,230 @@
+[
+  {
+    "compiled": true,
+    "name": "C01-v0",
+    "parameters": {
+      "OWNER": "u256"
+    },
+    "witnesses": {
+      "SIG": "[u8; 64]"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C01-v1",
+    "parameters": {
+      "OWNER": "u256"
+    },
+    "witnesses": {}
+  },
+  {
+    "compiled": true,
+    "name": "C01-v2",
+    "parameters": {
+      "OWNER": "u256"
+    },
+    "witnesses": {
+      "SIG": "[u8; 64]"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C05-v0",
+    "parameters": {
+      "ESCROW": "u256",
+      "RECIPIENT": "u256",
+      "SENDER": "u256"
+    },
+    "witnesses": {
+      "SPEND": "Either<[Option<[u8; 64]>; 3], [u8; 64]>"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C05-v1",
+    "parameters": {
+      "ESCROW": "u256",
+      "RECIPIENT": "u256",
+      "SENDER": "u256"
+    },
+    "witnesses": {
+      "SPEND": "Either<[Option<[u8; 64]>; 3], [u8; 64]>"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C05-v2",
+    "parameters": {
+      "ESCROW": "u256",
+      "RECIPIENT": "u256",
+      "SENDER": "u256"
+    },
+    "witnesses": {
+      "SPEND": "Either<[Option<[u8; 64]>; 3], [u8; 64]>"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C08-v0",
+    "parameters": {
+      "ORACLE": "u256",
+      "OWNER": "u256"
+    },
+    "witnesses": {
+      "HEIGHT": "u32",
+      "ORACLE_SIG": "[u8; 64]",
+      "OWNER_SIG": "[u8; 64]",
+      "PRICE": "u32"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C08-v1",
+    "parameters": {
+      "ORACLE": "u256",
+      "OWNER": "u256"
+    },
+    "witnesses": {
+      "HEIGHT": "u32",
+      "ORACLE_SIG": "[u8; 64]",
+      "PRICE": "u32"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C08-v2",
+    "parameters": {
+      "ORACLE": "u256",
+      "OWNER": "u256"
+    },
+    "witnesses": {
+      "HEIGHT": "u32",
+      "ORACLE_SIG": "[u8; 64]",
+      "OWNER_SIG": "[u8; 64]",
+      "PRICE": "u32"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C09-v0",
+    "parameters": {
+      "COLD": "u256",
+      "HOT": "u256",
+      "INHERITOR": "u256"
+    },
+    "witnesses": {
+      "SPEND": "Either<[u8; 64], Either<[u8; 64], [u8; 64]>>"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C09-v1",
+    "parameters": {
+      "COLD": "u256",
+      "HOT": "u256",
+      "INHERITOR": "u256"
+    },
+    "witnesses": {
+      "SPEND": "Either<[u8; 64], Either<[u8; 64], [u8; 64]>>"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C09-v2",
+    "parameters": {
+      "COLD": "u256",
+      "HOT": "u256",
+      "INHERITOR": "u256"
+    },
+    "witnesses": {
+      "SPEND": "Either<[u8; 64], Either<[u8; 64], [u8; 64]>>"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C19-v0",
+    "parameters": {
+      "BURN_SCRIPT": "u256",
+      "COLLATERAL": "u256",
+      "OPTION": "u256",
+      "SETTLEMENT": "u256"
+    },
+    "witnesses": {
+      "N": "u64",
+      "PAYMENT": "u64",
+      "RELEASE": "u64"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C19-v1",
+    "parameters": {
+      "BURN_SCRIPT": "u256",
+      "COLLATERAL": "u256",
+      "OPTION": "u256"
+    },
+    "witnesses": {
+      "N": "u64",
+      "PAYMENT": "u64",
+      "RELEASE": "u64"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C19-v2",
+    "parameters": {
+      "BURN_SCRIPT": "u256",
+      "COLLATERAL": "u256",
+      "OPTION": "u256",
+      "SETTLEMENT": "u256"
+    },
+    "witnesses": {
+      "N": "u64",
+      "PAYMENT": "u64",
+      "RELEASE": "u64"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C22-v0",
+    "parameters": {
+      "BURN_SCRIPT": "u256",
+      "COLLATERAL": "u256",
+      "CPT": "u64",
+      "WINNING": "u256"
+    },
+    "witnesses": {
+      "N": "u64"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C22-v1",
+    "parameters": {
+      "BURN_SCRIPT": "u256",
+      "COLLATERAL": "u256",
+      "CPT": "u64",
+      "WINNING": "u256"
+    },
+    "witnesses": {
+      "N": "u64"
+    }
+  },
+  {
+    "compiled": true,
+    "name": "C22-v2",
+    "parameters": {
+      "BURN_SCRIPT": "u256",
+      "COLLATERAL": "u256",
+      "CPT": "u64"
+    },
+    "witnesses": {
+      "N": "u64"
+    }
+  },
+  {
+    "compiled": false,
+    "error": "Expected expression of type `u64`, found type `bool`\n",
+    "name": "compiler-negative"
+  }
+]

@@ -1,0 +1,51 @@
+{
+ "seed": "smp-skills haiku v0.3.0 2026-11-30",
+ "declared_at": "2026-11-30, before any graded run",
+ "dev": [
+  "C05",
+  "C08",
+  "C09",
+  "C10",
+  "C11",
+  "C12",
+  "C15",
+  "C16",
+  "C17",
+  "C20",
+  "C23",
+  "C24"
+ ],
+ "holdout": [
+  "C01",
+  "C02",
+  "C03",
+  "C04",
+  "C06",
+  "C07",
+  "C13",
+  "C14",
+  "C18",
+  "C19",
+  "C21",
+  "C22"
+ ],
+ "model": "claude-haiku-5-5",
+ "reps": 3,
+ "arms": {
+  "v0": "original skill, Simplex 0.0.12 (uncommitted audit.md edits kept)",
+  "v1": "0.3.0 version update",
+  "v2": "v1 plus the user spec (no pins, regtest flow, 0.3.0 provenance) and dev-log driven changes: jets.md, language.md casts/loops/literals/digests, new fixture, literal-request rules. Dev prompts only so far.",
+  "v3": "v2 plus: operands-are-named rule and narrowed 'parameterize keys' (from dev C11), edit-hook sample (from dev C12/C15)."
+ },
+ "rule": "Only dev transcripts may be read to change the skill. Holdout transcripts stay unread until the final arm is frozen; holdout grades are computed mechanically.",
+ "prompts": "spec-corrections-2026-10-09/corrected/anonymized-contract-recreation-set.md (byte-identical to the parent-directory file)",
+ "toolchain": "Simplex 0.3.0 built offline from smplx 64f5fe738ae5b61de667d2ed8fb946c4812789fc with init pinned to 0.3.0 instead of querying crates.io; smplx-nextest 0.9.137; SimplicityHL 0.9.0; registry stripped of *.simf, *.wit, examples/, tests/, docs/",
+ "amendments": [
+  "C16 refers to C15 for its prefix P and annex encoding, but the first v0/v1 batch sent only the C16 section, so a correct answer was not derivable. Those C16 runs are moved to runs-excluded/ and rerun in every arm with the C15 section attached for definitions.",
+  "Grader: parameter assignments are now searched jointly. Symmetric roles (A,B) were ambiguous on one action and produced false failures in C04/C05/C09. References (18/18) and mutants (41/41) were revalidated after the change.",
+  "86 sessions were cut off by the account's 5-hour usage limit on 2026-11-30. They are moved to runs-excluded/usage-limit and not graded in any arm; arms therefore have unequal replicate counts until they are rerun.",
+  "After the limit reset: the replicates of v0 are not completed (reference only). v1 and the final skill are completed to 3 replicates on all 24 prompts with fewer parallel jobs; the runner now stops at a usage limit and never records a cut-off session as a run.",
+  "v3 frozen as the final skill before any holdout run of it. C11 stays failing (0/10 across versions) and was not tuned further.",
+  "Grader, after the freeze: C19 parameter binding treated OPTION_TOKEN_ID as the reissuance token but not GRANTOR_TOKEN_ID. Fixed, references and mutants revalidated, all arms regraded. C23 and C24 graders (independent models) were added before the holdout run."
+ ]
+}

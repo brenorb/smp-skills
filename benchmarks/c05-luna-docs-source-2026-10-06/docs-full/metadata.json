@@ -1,0 +1,32 @@
+{
+  "run": "docs-full",
+  "case": "C05",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "workspace": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/c05-luna-docs-source-2026-10-06/docs-full/workspace",
+  "skill": null,
+  "skill_hashes": {},
+  "network_policy": "External information is restricted to regular HTML pages at https://docs.simplicity-lang.org/ fetched only with `./toolbox/run docs-curl https://docs.simplicity-lang.org/<path>`. Do not use the browser/web tools or any other network path. This run simulates the pre-machine-readable-docs site: do not request or open `llms.txt`, `llms-full.txt`, any `.md`, `.mdx`, or other Markdown file, any WebMCP endpoint, or any non-HTML response. The fetch helper rejects those paths, redirects, and non-HTML content types; browse by following links found in returned HTML and fetching the next permitted URL. Do not use search engines, GitHub, or any other host.",
+  "allowed_docs_origin": "https://docs.simplicity-lang.org/",
+  "tools": [
+    "simplex-offline",
+    "smplx-nextest",
+    "elementsd",
+    "electrs"
+  ],
+  "tool_sha256": {
+    "simplex-offline": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97",
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "elementsd": "cd603974f12b037fcb21d707db05bef89315d1aa66609a4e41d987a6d1501994",
+    "electrs": "04b9e4566eac41fbccde9a4cbe9f3574a8eab61716f895bf263b94e564194cd4"
+  },
+  "prompt_sha256": "1395897d2df6ac4d1ef3cf86e35216af1d17ce707cee02524fcadee1809c6a85",
+  "created_utc": "2026-10-06T20:55:42Z",
+  "run_deadline_seconds": null,
+  "notes": "No benchmark timer. Fresh task and workspace; same binary hashes as the prior no-skill docs run.",
+  "deadline_note": "No time cap; continue beyond 20 minutes or one hour until complete.",
+  "baseline_tool_bundle_matches_prior_no_skill_docs_run": true,
+  "thread_id": "01a11300-5a61-7443-8eec-d3a3a5804a3a",
+  "host_id": "local",
+  "status": "launched"
+}

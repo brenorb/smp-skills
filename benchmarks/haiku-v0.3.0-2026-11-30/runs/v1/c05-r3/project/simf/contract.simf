@@ -1,0 +1,75 @@
+// Escrow with sender A, recipient B and escrow key C.
+//
+// Deployment parameters (fixed at instantiation):
+//   param::SENDER    = A
+//   param::RECIPIENT = B
+//   param::ESCROW    = C
+//
+// Spend witness:
+//   witness::PATH : Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>
+//     Left((sig_a, sig_b, sig_c)) : cooperation. Exactly two present signatures,
+//                                   each verified, from slots A, B, C in that order.
+//     Right(sig)                  : recovery. Sender signature plus aggregate relative
+//                                   block distance >= 1000 (any input may satisfy it).
+//
+// The escrow key C has no unilateral path: it appears only in the cooperation branch.
+
+// Verifies a present signature against pk and returns 1; an absent signature counts 0.
+// An invalid present signature rejects.
+fn verify_present(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+// Requires exactly two valid present signatures among the three slots.
+fn cooperate(
+    pk_a: Pubkey,
+    pk_b: Pubkey,
+    pk_c: Pubkey,
+    sig_a: Option<Signature>,
+    sig_b: Option<Signature>,
+    sig_c: Option<Signature>,
+) {
+    let count_a: u8 = verify_present(pk_a, sig_a);
+    let count_b: u8 = verify_present(pk_b, sig_b);
+    let count_c: u8 = verify_present(pk_c, sig_c);
+    // Each count is 0 or 1; a sum of at most three such values cannot overflow u8.
+    let (carry_ab, partial): (bool, u8) = jet::add_8(count_a, count_b);
+    let (carry_all, total): (bool, u8) = jet::add_8(partial, count_c);
+    match carry_ab {
+        false => (),
+        true => panic!(),
+    };
+    match carry_all {
+        false => (),
+        true => panic!(),
+    };
+    assert!(jet::eq_8(total, 2));
+}
+
+// Sender signature plus the aggregate relative-block-distance check from the
+// shared conventions (version < 2 gives zero; otherwise the maximum over all
+// inputs whose sequence has bit31 and bit22 clear). No current-input age check.
+fn recover(pk_sender: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk_sender, jet::sig_all_hash()), sig);
+    jet::broken_do_not_use_check_lock_distance(1000);
+}
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let escrow: Pubkey = param::ESCROW;
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;
+    match path {
+        Left(coop: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sig_a, sig_b, sig_c): (Option<Signature>, Option<Signature>, Option<Signature>) = coop;
+            cooperate(sender, recipient, escrow, sig_a, sig_b, sig_c);
+        },
+        Right(sig: Signature) => recover(sender, sig),
+    };
+}

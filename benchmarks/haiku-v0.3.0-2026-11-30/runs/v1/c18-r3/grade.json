@@ -1,0 +1,16 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "AUTH_SIG": "[u8; 64]"
+ },
+ "parameters": {
+  "AUTH_KEY": "u256"
+ },
+ "args": {
+  "AUTH_KEY": "@PK1"
+ },
+ "passed": 24,
+ "total": 24,
+ "ok": true,
+ "failed": []
+}

@@ -1,0 +1,41 @@
+{
+  "run": "docs-html-curl-only",
+  "case": "C05",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "workspace": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/c05-luna-docs-source-2026-10-06/docs-html-curl-only/workspace",
+  "skill": null,
+  "skill_hashes": {},
+  "network_policy": "Ordinary CLI child processes are offline. Dedicated immutable docs-curl helper performs requests only to pinned HTTPS docs.simplicity-lang.org IPs after validating exact host/path; it accepts only text/html and refuses redirects. Browser/web tools are prohibited by prompt but remain app-level capability and require transcript audit.",
+  "allowed_docs_origin": "https://docs.simplicity-lang.org/",
+  "tools": [
+    "simplex-offline",
+    "smplx-nextest",
+    "elementsd",
+    "electrs"
+  ],
+  "tool_sha256": {
+    "simplex-offline": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97",
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "elementsd": "cd603974f12b037fcb21d707db05bef89315d1aa66609a4e41d987a6d1501994",
+    "electrs": "04b9e4566eac41fbccde9a4cbe9f3574a8eab61716f895bf263b94e564194cd4"
+  },
+  "prompt_sha256": "26c31a99523d0f6f6d3542f9f7fda2f5720977e85b61c60ace16366d5b8e9d75",
+  "created_utc": "2026-10-06T20:55:42Z",
+  "run_deadline_seconds": null,
+  "notes": "No benchmark timer. Fresh task and workspace; same binary hashes as the prior no-skill docs run.",
+  "docs_access": "curl only",
+  "docs_path_policy": "HTTPS exact official host; pinned IP; regular text/html response only; no redirects; blocks llms, .txt, .md/.mdx/Markdown, MCP/WebMCP, queries, and other hosts.",
+  "pinned_host_ips": [
+    "185.199.108.153",
+    "185.199.109.153",
+    "185.199.110.153",
+    "185.199.111.153"
+  ],
+  "fetcher_sha256": "1d7a647806804611f23603b25c2a30fc9677326a57b782688ee6c8314f5232a7",
+  "deadline_note": "No time cap; continue beyond 20 minutes or one hour until complete.",
+  "baseline_tool_bundle_matches_prior_no_skill_docs_run": true,
+  "thread_id": "01a11300-5cb2-7430-a7e3-a4c84cfe52fe",
+  "host_id": "local",
+  "status": "launched"
+}

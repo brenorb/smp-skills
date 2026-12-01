@@ -1,0 +1,15 @@
+hal-simplicity-simplicity-pset-create 0.2.0
+create an empty PSET
+
+USAGE:
+    hal-simplicity simplicity pset create [FLAGS] <inputs> <outputs>
+
+FLAGS:
+    -r, --elementsregtest    run in elementsregtest mode
+    -h, --help               Prints help information
+        --liquid             run in liquid mode
+    -v, --verbose            print verbose logging output to stderr
+
+ARGS:
+    <inputs>     input outpoints (JSON array of objects containing txid, vout, sequence)
+    <outputs>    outputs (JSON array of objects containing address, asset, amount)

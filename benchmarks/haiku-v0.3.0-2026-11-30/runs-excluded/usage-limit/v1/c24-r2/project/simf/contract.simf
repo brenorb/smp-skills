@@ -1,0 +1,6 @@
+fn main() {
+    let x: u128 = witness::XS;
+    let (hi, lo): (u64, u64) = x;
+    let (b0, b1): (u1, u1) = (hi, lo);
+    assert!(jet::eq_32(1, 1));
+}

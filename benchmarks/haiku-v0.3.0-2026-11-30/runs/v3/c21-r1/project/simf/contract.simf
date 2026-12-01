@@ -1,0 +1,279 @@
+// Stateful lending spending predicate.
+// Deployment parameters: param::CA, C, PA, P, R, E, BN, LN, PH, LA, LF, FA, FF.
+// Spender witness: witness::SELECTOR. State (a, d) is authenticated by the input script hash.
+
+// ---- deployment parameters -------------------------------------------------
+
+fn ca() -> u256 { let v: u256 = param::CA; v }
+fn c_amt() -> u64 { let v: u64 = param::C; v }
+fn pa() -> u256 { let v: u256 = param::PA; v }
+fn p_amt() -> u64 { let v: u64 = param::P; v }
+fn rate() -> u64 { let v: u64 = param::R; v }
+fn expiry() -> u32 { let v: u32 = param::E; v }
+fn bn() -> u256 { let v: u256 = param::BN; v }
+fn ln() -> u256 { let v: u256 = param::LN; v }
+fn ph() -> u256 { let v: u256 = param::PH; v }
+fn la() -> u256 { let v: u256 = param::LA; v }
+fn lf() -> u256 { let v: u256 = param::LF; v }
+fn fa() -> u256 { let v: u256 = param::FA; v }
+fn ff() -> u256 { let v: u256 = param::FF; v }
+
+// ---- checked arithmetic ----------------------------------------------------
+
+fn no_carry(flag: bool) {
+    match flag {
+        false => (),
+        true => panic!(),
+    };
+}
+
+fn checked_add(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    no_carry(carry);
+    sum
+}
+
+fn checked_sub(a: u64, b: u64) -> u64 {
+    let (borrow, diff): (bool, u64) = jet::subtract_64(a, b);
+    no_carry(borrow);
+    diff
+}
+
+// M(x, y, z): full product must fit u64; then floor(product / z) (z = 0 yields 0 per jet).
+fn mul_div(x: u64, y: u64, z: u64) -> u64 {
+    let product: u128 = jet::multiply_64(x, y);
+    let (high, low): (u64, u64) = <u128>::into(product);
+    assert!(jet::is_zero_64(high));
+    jet::divide_64(low, z)
+}
+
+// I = M(P, R, 10000)
+fn interest() -> u64 { mul_div(p_amt(), rate(), 10000) }
+// T = P + I
+fn total() -> u64 { checked_add(p_amt(), interest()) }
+// Q(x) = M(x, 1000, 10000)
+fn protocol_share(x: u64) -> u64 { mul_div(x, 1000, 10000) }
+// U(x) = M(x, C, T)
+fn release(x: u64) -> u64 { mul_div(x, c_amt(), total()) }
+
+// ---- state commitment ------------------------------------------------------
+
+// 32-byte zero-extended big-endian u64.
+fn u64_word(v: u64) -> u256 {
+    let wide: u128 = <(u64, u64)>::into((0, v));
+    <(u128, u128)>::into((0, wide))
+}
+
+fn flag_word(flag: bool) -> u256 {
+    match flag {
+        false => 0,
+        true => 1,
+    }
+}
+
+// tapdata leaf: SHA256 of tapdata_init() extended with the 32-byte value.
+fn tap_data(value: u256) -> u256 {
+    let ctx: Ctx8 = jet::tapdata_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, value);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// S(a, d) = SHA256(0x5120 || tweaked_x), tree = branch(branch(current_leaf, leaf(a)), leaf(d)).
+fn state_hash(flag: bool, d: u64) -> u256 {
+    let leaf_a: u256 = tap_data(flag_word(flag));
+    let leaf_d: u256 = tap_data(u64_word(d));
+    let branch: u256 = jet::build_tapbranch(jet::tapleaf_hash(), leaf_a);
+    let root: u256 = jet::build_tapbranch(branch, leaf_d);
+    let internal: Pubkey = 0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0;
+    let tweaked: u256 = jet::build_taptweak(internal, root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(ctx, 0x5120);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tweaked);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// ---- explicit inspection helpers -------------------------------------------
+
+fn explicit_input(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+
+fn explicit_output(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+
+// Output is a null-data (burn) output.
+fn is_burn(index: u32) -> bool {
+    let datum: Option<Option<Either<(u2, u256), Either<u1, u4>>>> = jet::output_null_datum(index, 0);
+    match unwrap(datum) {
+        None => false,
+        Some(entry: Either<(u2, u256), Either<u1, u4>>) => true,
+    }
+}
+
+fn input_asset_at(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = explicit_input(index);
+    assert!(jet::eq_256(a, asset));
+    assert!(jet::eq_64(v, amount));
+}
+
+fn input_at(index: u32, asset: u256, amount: u64, script: u256) {
+    input_asset_at(index, asset, amount);
+    assert!(jet::eq_256(unwrap(jet::input_script_hash(index)), script));
+}
+
+fn output_asset_at(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = explicit_output(index);
+    assert!(jet::eq_256(a, asset));
+    assert!(jet::eq_64(v, amount));
+}
+
+fn output_at(index: u32, asset: u256, amount: u64, script: u256) {
+    output_asset_at(index, asset, amount);
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(index)), script));
+}
+
+fn burn_at(index: u32, asset: u256, amount: u64) {
+    output_asset_at(index, asset, amount);
+    assert!(is_burn(index));
+}
+
+// Vault input: explicit PA at the given script; returns its amount.
+fn vault_input(index: u32, script: u256) -> u64 {
+    let (a, v): (u256, u64) = explicit_input(index);
+    assert!(jet::eq_256(a, pa()));
+    assert!(jet::eq_256(unwrap(jet::input_script_hash(index)), script));
+    v
+}
+
+// Collateral validation at state debt d, read from input index; returns c.
+fn collateral_at(index: u32, d: u64) -> u64 {
+    let (asset, c): (u256, u64) = explicit_input(index);
+    assert!(jet::eq_256(asset, ca()));
+    assert!(jet::eq_256(unwrap(jet::input_script_hash(index)), state_hash(true, d)));
+    let already_paid: u64 = checked_sub(total(), d);
+    assert!(jet::eq_64(checked_add(c, release(already_paid)), c_amt()));
+    c
+}
+
+// ---- vault rules for repayment x at debt d ---------------------------------
+
+fn lender_script(d: u64, x: u64) -> u256 {
+    match jet::eq_64(d, x) {
+        true => lf(),
+        false => la(),
+    }
+}
+
+fn protocol_script(protocol_total: u64) -> u256 {
+    match jet::eq_64(protocol_total, protocol_share(interest())) {
+        true => ff(),
+        false => fa(),
+    }
+}
+
+fn protocol_step(fee_in: u32, fee_out: u32, protocol_this: u64, p_script: u256) {
+    let fee_before: u64 = vault_input(fee_in, fa());
+    output_at(fee_out, pa(), checked_add(fee_before, protocol_this), p_script);
+}
+
+fn continue_vaults(lender_in: u32, lender_out: u32, fee_in: u32, fee_out: u32, lender_this: u64, protocol_this: u64, protocol_paid: u64, l_script: u256, p_script: u256) {
+    let lender_before: u64 = vault_input(lender_in, la());
+    output_at(lender_out, pa(), checked_add(lender_before, lender_this), l_script);
+    match jet::lt_64(protocol_paid, protocol_share(interest())) {
+        true => protocol_step(fee_in, fee_out, protocol_this, p_script),
+        false => (),
+    };
+}
+
+fn start_vaults(lender_out: u32, fee_out: u32, lender_this: u64, protocol_this: u64, l_script: u256, p_script: u256) {
+    output_at(lender_out, pa(), lender_this, l_script);
+    output_at(fee_out, pa(), protocol_this, p_script);
+}
+
+fn vault_rules(x: u64, d: u64, lender_in: u32, lender_out: u32, fee_in: u32, fee_out: u32) {
+    let fee_all: u64 = interest();
+    let paid: u64 = checked_sub(total(), d);
+    let fee_paid: u64 = jet::min_64(fee_all, paid);
+    let protocol_paid: u64 = protocol_share(fee_paid);
+    let fee_left: u64 = checked_sub(fee_all, fee_paid);
+    let fee_this: u64 = jet::min_64(fee_left, x);
+    let protocol_this: u64 = protocol_share(fee_this);
+    let protocol_total: u64 = checked_add(protocol_paid, protocol_this);
+    let lender_this: u64 = checked_sub(x, protocol_this);
+    let l_script: u256 = lender_script(d, x);
+    let p_script: u256 = protocol_script(protocol_total);
+    match jet::is_zero_64(paid) {
+        true => start_vaults(lender_out, fee_out, lender_this, protocol_this, l_script, p_script),
+        false => continue_vaults(lender_in, lender_out, fee_in, fee_out, lender_this, protocol_this, protocol_paid, l_script, p_script),
+    };
+}
+
+// ---- spend branches --------------------------------------------------------
+
+fn accept() {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    input_at(0, ca(), c_amt(), state_hash(false, total()));
+    output_at(0, ca(), c_amt(), state_hash(true, total()));
+    input_asset_at(1, ln(), 1);
+    output_asset_at(2, ln(), 1);
+    output_at(1, pa(), p_amt(), ph());
+}
+
+fn cancel() {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    input_at(0, ca(), c_amt(), state_hash(false, total()));
+    input_asset_at(1, ln(), 1);
+    burn_at(0, ln(), 1);
+    input_asset_at(2, bn(), 1);
+    burn_at(1, bn(), 1);
+}
+
+fn partial(d: u64, x: u64) {
+    assert!(jet::eq_32(jet::current_index(), 1));
+    assert!(jet::lt_64(0, x));
+    assert!(jet::lt_64(x, d));
+    let c: u64 = collateral_at(1, d);
+    input_asset_at(0, bn(), 1);
+    output_asset_at(0, bn(), 1);
+    output_at(1, ca(), checked_sub(c, release(x)), state_hash(true, checked_sub(d, x)));
+    vault_rules(x, d, 2, 2, 3, 3);
+}
+
+fn full(d: u64) {
+    assert!(jet::eq_32(jet::current_index(), 1));
+    let _c: u64 = collateral_at(1, d);
+    input_asset_at(0, bn(), 1);
+    burn_at(0, bn(), 1);
+    vault_rules(d, d, 2, 1, 3, 2);
+}
+
+fn liquidate(d: u64) {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    let _c: u64 = collateral_at(0, d);
+    jet::check_lock_height(expiry());
+    input_asset_at(1, ln(), 1);
+    burn_at(0, ln(), 1);
+}
+
+fn main() {
+    let selector: Either<Either<(), ()>, Either<Either<(u64, u64), u64>, u64>> = witness::SELECTOR;
+    match selector {
+        Left(setup: Either<(), ()>) => match setup {
+            Left(accepted: ()) => accept(),
+            Right(cancelled: ()) => cancel(),
+        },
+        Right(repay: Either<Either<(u64, u64), u64>, u64>) => match repay {
+            Left(partial_or_full: Either<(u64, u64), u64>) => match partial_or_full {
+                Left(dx: (u64, u64)) => {
+                    let (d, x): (u64, u64) = dx;
+                    partial(d, x)
+                },
+                Right(full_d: u64) => full(full_d),
+            },
+            Right(liq_d: u64) => liquidate(liq_d),
+        },
+    }
+}

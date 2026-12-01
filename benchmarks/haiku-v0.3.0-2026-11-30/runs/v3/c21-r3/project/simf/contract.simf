@@ -1,0 +1,305 @@
+// Stateful lending spending predicate.
+//
+// Deployment parameters (fixed when the program is instantiated):
+//   CA, C        collateral asset and original collateral amount
+//   PA, P        principal asset and original principal amount
+//   R            interest in basis points
+//   E            expiration height (liquidation lock height)
+//   BN, LN       borrower NFT asset and lender NFT asset
+//   PH           principal-output script hash (acceptance)
+//   LA, LF       active / finalized lender-vault script hashes
+//   FA, FF       active / finalized protocol-fee-vault script hashes
+//
+// Witness:
+//   SELECTOR     Either<Either<(),()>, Either<Either<(d,x), d>, d>>
+//                Left(Left)  acceptance
+//                Left(Right) cancellation
+//                Right(Left(Left((d,x)))) partial repayment
+//                Right(Left(Right(d)))    full repayment
+//                Right(Right(d))         liquidation
+//
+// All arithmetic is u64 with checked add/sub and M(x,y,z) = floor(x*y/z) where the
+// product must fit in u64 (high 64 bits of the u128 product must be zero).
+
+// ---------- arithmetic ----------
+
+// M(x,y,z): product of x and y must fit in u64; then floor(product / z) (0 when z = 0).
+fn mul_div(x: u64, y: u64, z: u64) -> u64 {
+    let product: u128 = jet::multiply_64(x, y);
+    let (high, low): (u64, u64) = <u128>::into(product);
+    assert!(jet::is_zero_64(high));
+    jet::divide_64(low, z)
+}
+
+fn checked_add(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        false => sum,
+        true => panic!(),
+    }
+}
+
+fn checked_sub(a: u64, b: u64) -> u64 {
+    let (borrow, diff): (bool, u64) = jet::subtract_64(a, b);
+    match borrow {
+        false => diff,
+        true => panic!(),
+    }
+}
+
+// Q(x) = M(x, 1000, 10000): protocol share of an interest amount.
+fn fee_q(x: u64) -> u64 {
+    mul_div(x, 1000, 10000)
+}
+
+// I = M(P, R, 10000): total interest.
+fn interest() -> u64 {
+    let p: u64 = param::P;
+    let r: u64 = param::R;
+    mul_div(p, r, 10000)
+}
+
+// T = P + I: total debt including original interest.
+fn total() -> u64 {
+    let p: u64 = param::P;
+    checked_add(p, interest())
+}
+
+// U(x) = M(x, C, T): collateral released for x of repayment.
+fn release(x: u64) -> u64 {
+    let c: u64 = param::C;
+    mul_div(x, c, total())
+}
+
+// ---------- state commitment ----------
+
+fn bool_word_u64(a: bool) -> u64 {
+    match a {
+        false => 0,
+        true => 1,
+    }
+}
+
+// Zero-extended 32-byte big-endian representation of a u64.
+fn u64_word(x: u64) -> u256 {
+    let low: u128 = <(u64, u64)>::into((0, x));
+    <(u128, u128)>::into((0, low))
+}
+
+// Tapdata leaf: SHA256(tapdata_init || 32-byte value).
+fn tap_state_leaf(word: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(jet::tapdata_init(), word);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// S(a,d) = SHA256(0x5120 || tweaked_x), where tweaked_x is the internal key tweaked by
+// build_tapbranch(build_tapbranch(current_tapleaf, leaf(a)), leaf(d)).
+fn state_script_hash(a: bool, d: u64) -> u256 {
+    let leaf_a: u256 = tap_state_leaf(u64_word(bool_word_u64(a)));
+    let leaf_d: u256 = tap_state_leaf(u64_word(d));
+    let branch: u256 = jet::build_tapbranch(jet::tapleaf_hash(), leaf_a);
+    let root: u256 = jet::build_tapbranch(branch, leaf_d);
+    let tweaked: u256 = jet::build_taptweak(0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0, root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(ctx, 0x5120);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tweaked);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// ---------- transaction assertions ----------
+
+fn assert_index(expected: u32) {
+    assert!(jet::eq_32(jet::current_index(), expected));
+}
+
+fn assert_in(index: u32, asset: u256, amount: u64) {
+    let (a, v): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(a), asset));
+    assert!(jet::eq_64(unwrap_right::<Point>(v), amount));
+}
+
+fn assert_in_script(index: u32, script: u256) {
+    assert!(jet::eq_256(unwrap(jet::input_script_hash(index)), script));
+}
+
+fn assert_out(index: u32, asset: u256, amount: u64) {
+    let (a, v): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(a), asset));
+    assert!(jet::eq_64(unwrap_right::<Point>(v), amount));
+}
+
+fn assert_out_script(index: u32, script: u256) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(index)), script));
+}
+
+// Burn: explicit asset/amount preserved and output carries a null datum at key 0.
+fn assert_null_out(index: u32, asset: u256, amount: u64) {
+    assert_out(index, asset, amount);
+    let datum: Option<Option<Either<(u2, u256), Either<u1, u4>>>> = jet::output_null_datum(index, 0);
+    let inner: Option<Either<(u2, u256), Either<u1, u4>>> = unwrap(datum);
+    match inner {
+        None => panic!(),
+        Some(present: Either<(u2, u256), Either<u1, u4>>) => (),
+    }
+}
+
+// Validated collateral at input `index` for state debt d: returns c.
+fn collateral_at(index: u32, d: u64) -> u64 {
+    let ca: u256 = param::CA;
+    let c_orig: u64 = param::C;
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(asset), ca));
+    let c: u64 = unwrap_right::<Point>(amount);
+    assert_in_script(index, state_script_hash(true, d));
+    let already_paid: u64 = checked_sub(total(), d);
+    let restored: u64 = checked_add(c, release(already_paid));
+    assert!(jet::eq_64(restored, c_orig));
+    c
+}
+
+// Explicit PA input at `index` with script `script`; returns its amount.
+fn vault_input(index: u32, asset: u256, script: u256) -> u64 {
+    let (a, v): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(a), asset));
+    assert_in_script(index, script);
+    unwrap_right::<Point>(v)
+}
+
+// Vault settlement for repayment x at current debt d.
+// li/lo: lender input/output indices; fi/fo: protocol input/output indices.
+fn settle(d: u64, x: u64, li: u32, lo: u32, fi: u32, fo: u32) {
+    let pa: u256 = param::PA;
+    let la: u256 = param::LA;
+    let lf: u256 = param::LF;
+    let fa: u256 = param::FA;
+    let ff: u256 = param::FF;
+    let i: u64 = interest();
+    let qi: u64 = fee_q(i);
+    let paid: u64 = checked_sub(total(), d);
+    let fee_paid: u64 = jet::min_64(i, paid);
+    let protocol_paid: u64 = fee_q(fee_paid);
+    let fee_left: u64 = checked_sub(i, fee_paid);
+    let fee_this: u64 = jet::min_64(fee_left, x);
+    let protocol_this: u64 = fee_q(fee_this);
+    let protocol_total: u64 = checked_add(protocol_paid, protocol_this);
+    let lender_this: u64 = checked_sub(x, protocol_this);
+    let lender_script: u256 = match jet::eq_64(d, x) {
+        true => lf,
+        false => la,
+    };
+    let protocol_script: u256 = match jet::eq_64(protocol_total, qi) {
+        true => ff,
+        false => fa,
+    };
+    match jet::eq_64(paid, 0) {
+        true => {
+            assert_out(lo, pa, lender_this);
+            assert_out_script(lo, lender_script);
+            assert_out(fo, pa, protocol_this);
+            assert_out_script(fo, protocol_script);
+        },
+        false => {
+            let lender_in: u64 = vault_input(li, pa, la);
+            assert_out(lo, pa, checked_add(lender_in, lender_this));
+            assert_out_script(lo, lender_script);
+            match jet::lt_64(protocol_paid, qi) {
+                true => {
+                    let protocol_in: u64 = vault_input(fi, pa, fa);
+                    assert_out(fo, pa, checked_add(protocol_in, protocol_this));
+                    assert_out_script(fo, protocol_script);
+                },
+                false => (),
+            }
+        },
+    }
+}
+
+// ---------- spending branches ----------
+
+fn accept() {
+    assert_index(0);
+    let ca: u256 = param::CA;
+    let c: u64 = param::C;
+    let pa: u256 = param::PA;
+    let p: u64 = param::P;
+    let ph: u256 = param::PH;
+    let ln: u256 = param::LN;
+    let t: u64 = total();
+    assert_in(0, ca, c);
+    assert_in_script(0, state_script_hash(false, t));
+    assert_out(0, ca, c);
+    assert_out_script(0, state_script_hash(true, t));
+    assert_in(1, ln, 1);
+    assert_out(1, pa, p);
+    assert_out_script(1, ph);
+    assert_out(2, ln, 1);
+}
+
+fn cancel() {
+    assert_index(0);
+    let ca: u256 = param::CA;
+    let c: u64 = param::C;
+    let ln: u256 = param::LN;
+    let bn: u256 = param::BN;
+    let t: u64 = total();
+    assert_in(0, ca, c);
+    assert_in_script(0, state_script_hash(false, t));
+    assert_in(1, ln, 1);
+    assert_null_out(0, ln, 1);
+    assert_in(2, bn, 1);
+    assert_null_out(1, bn, 1);
+}
+
+fn liquidate(d: u64) {
+    assert_index(0);
+    let _: u64 = collateral_at(0, d);
+    let e: u32 = param::E;
+    jet::check_lock_height(e);
+    let ln: u256 = param::LN;
+    assert_in(1, ln, 1);
+    assert_null_out(0, ln, 1);
+}
+
+fn repay_partial(d: u64, x: u64) {
+    assert_index(1);
+    let c: u64 = collateral_at(1, d);
+    assert!(jet::lt_64(0, x));
+    assert!(jet::lt_64(x, d));
+    let bn: u256 = param::BN;
+    let ca: u256 = param::CA;
+    assert_in(0, bn, 1);
+    assert_out(0, bn, 1);
+    let remaining: u64 = checked_sub(c, release(x));
+    assert_out(1, ca, remaining);
+    assert_out_script(1, state_script_hash(true, checked_sub(d, x)));
+    settle(d, x, 2, 2, 3, 3);
+}
+
+fn repay_full(d: u64) {
+    assert_index(1);
+    let _: u64 = collateral_at(1, d);
+    let bn: u256 = param::BN;
+    assert_in(0, bn, 1);
+    assert_null_out(0, bn, 1);
+    settle(d, d, 2, 1, 3, 2);
+}
+
+fn main() {
+    let selector: Either<Either<(), ()>, Either<Either<(u64, u64), u64>, u64>> = witness::SELECTOR;
+    match selector {
+        Left(setup: Either<(), ()>) => match setup {
+            Left(accept_flag: ()) => accept(),
+            Right(cancel_flag: ()) => cancel(),
+        },
+        Right(repay: Either<Either<(u64, u64), u64>, u64>) => match repay {
+            Left(partial_or_full: Either<(u64, u64), u64>) => match partial_or_full {
+                Left(args: (u64, u64)) => {
+                    let (d, x): (u64, u64) = args;
+                    repay_partial(d, x)
+                },
+                Right(full_d: u64) => repay_full(full_d),
+            },
+            Right(liq_d: u64) => liquidate(liq_d),
+        },
+    }
+}

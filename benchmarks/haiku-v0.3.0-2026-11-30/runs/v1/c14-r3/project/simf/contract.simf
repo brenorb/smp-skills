@@ -1,0 +1,50 @@
+// Custom signature gate with fixed key A (x-only secp256k1 public key).
+//
+// Message (all hashes are native jet values, all integers big-endian):
+//   P = G || G || BE32(V) || BE32(L) || E
+//   m = H(P || input_hash(i) || input_utxo_hash(i) || outputs_hash
+//           || issuances_hash || output_surjection_proofs_hash)
+// where i = current_index, V = version, L = raw lock_time, E = tap_env_hash.
+//
+// The signature is a BIP340 Schnorr signature over m, verified with key A.
+
+fn sha_add_32(ctx: Ctx8, data: u256) -> Ctx8 {
+    jet::sha_256_ctx_8_add_32(ctx, data)
+}
+
+fn sha_add_4(ctx: Ctx8, data: u32) -> Ctx8 {
+    jet::sha_256_ctx_8_add_4(ctx, data)
+}
+
+fn custom_message(index: u32) -> Message {
+    let g: u256 = jet::genesis_block_hash();
+    let e: u256 = jet::tap_env_hash();
+    let v: u32 = jet::version();
+    let l: u32 = jet::lock_time();
+    let input_h: u256 = unwrap(jet::input_hash(index));
+    let input_utxo_h: u256 = unwrap(jet::input_utxo_hash(index));
+    let outputs_h: u256 = jet::outputs_hash();
+    let issuances_h: u256 = jet::issuances_hash();
+    let surjection_h: u256 = jet::output_surjection_proofs_hash();
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = sha_add_32(ctx, g);
+    let ctx: Ctx8 = sha_add_32(ctx, g);
+    let ctx: Ctx8 = sha_add_4(ctx, v);
+    let ctx: Ctx8 = sha_add_4(ctx, l);
+    let ctx: Ctx8 = sha_add_32(ctx, e);
+    let ctx: Ctx8 = sha_add_32(ctx, input_h);
+    let ctx: Ctx8 = sha_add_32(ctx, input_utxo_h);
+    let ctx: Ctx8 = sha_add_32(ctx, outputs_h);
+    let ctx: Ctx8 = sha_add_32(ctx, issuances_h);
+    let ctx: Ctx8 = sha_add_32(ctx, surjection_h);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let pk: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let sig: Signature = witness::SIG;
+    let index: u32 = jet::current_index();
+    let message: Message = custom_message(index);
+    jet::bip_0340_verify((pk, message), sig);
+}

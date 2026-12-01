@@ -1,0 +1,13 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "RECIPIENT_SIG": "Option<[u8; 64]>",
+  "SENDER_SIG": "[u8; 64]"
+ },
+ "parameters": {},
+ "args": {},
+ "passed": 25,
+ "total": 25,
+ "ok": true,
+ "failed": []
+}

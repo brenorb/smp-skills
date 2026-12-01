@@ -1,0 +1,20 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SPEND": "Either<(u256, [u8; 64]), [u8; 64]>"
+ },
+ "parameters": {
+  "RECIPIENT": "u256",
+  "SECRET_HASH": "u256",
+  "SENDER": "u256"
+ },
+ "args": {
+  "RECIPIENT": "@PK1",
+  "SECRET_HASH": "0x66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+  "SENDER": "@PK2"
+ },
+ "passed": 20,
+ "total": 20,
+ "ok": true,
+ "failed": []
+}

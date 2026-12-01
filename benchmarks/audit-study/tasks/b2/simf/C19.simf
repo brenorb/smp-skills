@@ -1,0 +1,48 @@
+fn output(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    (unwrap_right::<(u1, u256)>(asset), unwrap_right::<(u1, u256)>(amount))
+}
+fn input(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    (unwrap_right::<(u1, u256)>(asset), unwrap_right::<(u1, u256)>(amount))
+}
+fn same_asset(a: u256, b: u256) { assert!(jet::eq_256(a, b)); }
+fn same_amount(a: u64, b: u64) { assert!(jet::eq_64(a, b)); }
+fn same_script(index: u32) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(index)), jet::current_script_hash()));
+}
+fn ratio(amount: u64, per: u64, n: u64) {
+    let (q, r): (u64, u64) = jet::div_mod_64(amount, per);
+    same_amount(q, n);
+    let remainder: u64 = r; assert!(jet::le_64(remainder, per));
+}
+fn main() {
+    let n: u64 = witness::N;
+    let release: u64 = witness::RELEASE;
+    let payment: u64 = witness::PAYMENT;
+    assert!(jet::lt_64(0, n));
+    ratio(release, 11, n);
+    ratio(payment, 7, n);
+    let (ia, reserve): (u256, u64) = input(0);
+    same_asset(ia, param::COLLATERAL);
+    let (token, qty): (u256, u64) = input(1);
+    same_asset(token, param::OPTION);
+    same_amount(qty, n);
+    let (borrow, remaining): (bool, u64) = jet::subtract_64(reserve, release);
+    assert!(jet::eq_1(<bool>::into(borrow), 0));
+    let (change_asset, change): (u256, u64) = output(0);
+    same_asset(change_asset, param::COLLATERAL);
+    same_amount(change, remaining);
+    same_script(0);
+    let (burn_asset, burn): (u256, u64) = output(1);
+    same_asset(burn_asset, param::OPTION);
+    same_amount(burn, n);
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(1)), param::BURN_SCRIPT));
+    let (settlement_asset, settlement): (u256, u64) = output(2);
+    same_asset(settlement_asset, param::SETTLEMENT);
+    same_amount(settlement, payment);
+    same_script(2);
+    let (release_asset, released): (u256, u64) = output(3);
+    same_asset(release_asset, param::COLLATERAL);
+    same_amount(released, release);
+}

@@ -1,0 +1,42 @@
+// Transfer from sender A to recipient B.
+//
+// The sender signature is always required.
+//   - Cooperation: witness RECIPIENT_SIG = Some(sig by B). Both signatures
+//     must verify over the same sig_all_hash digest. No time restriction.
+//   - Recovery: witness RECIPIENT_SIG = None. The effective transaction
+//     lock height must be at least 1000 (lower bound only).
+
+fn sender_key() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn recipient_key() -> Pubkey {
+    0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5
+}
+
+fn recovery_min_height() -> Height {
+    1000
+}
+
+fn verify_sender(digest: u256, sig: Signature) {
+    jet::bip_0340_verify((sender_key(), digest), sig);
+}
+
+fn verify_recipient(digest: u256, sig: Signature) {
+    jet::bip_0340_verify((recipient_key(), digest), sig);
+}
+
+fn require_recovery_height() {
+    jet::check_lock_height(recovery_min_height());
+}
+
+fn main() {
+    let sender_sig: Signature = witness::SENDER_SIG;
+    let recipient_sig: Option<Signature> = witness::RECIPIENT_SIG;
+    let digest: u256 = jet::sig_all_hash();
+    verify_sender(digest, sender_sig);
+    match recipient_sig {
+        Some(sig: Signature) => verify_recipient(digest, sig),
+        None => require_recovery_height(),
+    }
+}

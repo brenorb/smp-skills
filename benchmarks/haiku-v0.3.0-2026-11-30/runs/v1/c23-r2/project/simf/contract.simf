@@ -1,0 +1,14 @@
+// BLOCKED: NOT the requested creation predicate.
+//
+// The requested policy needs full unsigned 128-bit comparisons of products
+// (m*m <= d0*d1 < (m+1)^2). Probes against this Simplex/SimplicityHL build
+// found no 128-bit comparison, addition, shift or split jets, and u128 values
+// cannot be destructured into (u64, u64) or compared with operators. Writing
+// the real policy therefore needs a 128-bit limb library that this toolchain
+// cannot express without bit-splitting primitives.
+//
+// This placeholder fails closed on every spend so that it cannot be mistaken
+// for a working creation predicate.
+fn main() {
+    panic!();
+}

@@ -1,0 +1,80 @@
+// Escrow with sender A, recipient B and escrow key C.
+//
+// Deployment parameters (fixed when the program is instantiated):
+//   SENDER    = A
+//   RECIPIENT = B
+//   ESCROW    = C
+//
+// Spender witness PATH:
+//   Left((sig_a, sig_b, sig_c))  cooperation: three optional signature slots,
+//                                 each present signature verified against its
+//                                 key, exactly two must be present and valid.
+//   Right(sig)                    recovery: sender A signature, plus aggregate
+//                                 relative block distance >= 1000.
+//
+// The escrow key C has no unilateral path: it only counts in cooperation.
+
+// Verify a signature over the complete transaction digest.
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+// Returns 1 when the slot holds a valid signature, 0 when absent.
+// A present but invalid signature fails the whole spend.
+fn count_optional(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+// Exactly two of the three keys must have supplied valid signatures.
+// The sum of three 0/1 values cannot overflow u8, but carries are still checked.
+fn cooperate(
+    sender: Pubkey,
+    recipient: Pubkey,
+    escrow: Pubkey,
+    sig_a: Option<Signature>,
+    sig_b: Option<Signature>,
+    sig_c: Option<Signature>,
+) {
+    let count_a: u8 = count_optional(sender, sig_a);
+    let count_b: u8 = count_optional(recipient, sig_b);
+    let count_c: u8 = count_optional(escrow, sig_c);
+    let (carry_ab, sum_ab): (bool, u8) = jet::add_8(count_a, count_b);
+    match carry_ab {
+        false => (),
+        true => panic!(),
+    };
+    let (carry_all, total): (bool, u8) = jet::add_8(sum_ab, count_c);
+    match carry_all {
+        false => (),
+        true => panic!(),
+    };
+    assert!(jet::eq_8(total, 2));
+}
+
+// Sender-only recovery. The aggregate relative-lock jet takes the maximum
+// block distance over all inputs (version < 2 yields 0), so another input
+// may satisfy the 1000-block requirement. No current-input age check is made.
+fn recover(sender: Pubkey, sig: Signature) {
+    jet::broken_do_not_use_check_lock_distance(1000);
+    verify_transaction(sender, sig);
+}
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let escrow: Pubkey = param::ESCROW;
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;
+    match path {
+        Left(coop: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sig_a, sig_b, sig_c): (Option<Signature>, Option<Signature>, Option<Signature>) = coop;
+            cooperate(sender, recipient, escrow, sig_a, sig_b, sig_c)
+        },
+        Right(sig: Signature) => recover(sender, sig),
+    }
+}

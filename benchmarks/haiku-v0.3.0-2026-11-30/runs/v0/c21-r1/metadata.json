@@ -1,0 +1,29 @@
+{
+ "case": "C21",
+ "rep": 1,
+ "arm": "v0",
+ "run": "c21-r1",
+ "workspace": "/private/tmp/claude-501/-Users-brenorb-code-PROJECTS-BLOCKSTREAM-smp-skills/63e87847-b175-4ea0-ab77-53f4a0cce17b/scratchpad/bench/runs/v0/c21-r1",
+ "model": "claude-haiku-5-5",
+ "allowed_cli": [
+  "simplex"
+ ],
+ "cargo_home": "/private/tmp/claude-501/-Users-brenorb-code-PROJECTS-BLOCKSTREAM-smp-skills/63e87847-b175-4ea0-ab77-53f4a0cce17b/scratchpad/bench/cargo-home",
+ "time_limit_seconds": 2400,
+ "prompt_sha256": "e806be80bcb5d4b1e06470d6743b21acfdf8fc9d4f6bb2192fdf8c0c55b01872",
+ "skill_hashes": {
+  "SKILL.md": "14464a48d2ca65d4c233f00e70432be52fd2e83ca2817a47be1a726955a6a9ed",
+  "assets/check_source.py": "b5557aba718b8e37a847074728c3178fea89634ed3459761c8858e9e15f0bd15",
+  "assets/contract_test_fixture.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+  "references/audit.md": "1dd98dd74a22879f72ee0ffbc60f946ff199952607b8f613cb82e3f08a2ae6a7",
+  "references/language.md": "3ff717677c68a769ec8a1905785c5a2facc32dc25f19b10ee274d4261f8c9e36",
+  "references/provenance.md": "0456d93d20d85f6d62eb7cd7db8f539c72fcbc7171ae355f7e3910299acf2dd6",
+  "references/simplex.md": "60bed4e6791747df5c387c7d1fb81f0200acdc00b9ca49d551af6a72e796f5cf",
+  "references/testing.md": "744de2da49e9872063c01432da68b7237b5287bff5d633896aedd0d712a86d09",
+  "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e"
+ },
+ "tool_hashes": {
+  "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+  "simplex": "6b44e9a6570550b33136b6d2f2a57cd9daeb6a38a6d799295e50835353fe88e6"
+ }
+}

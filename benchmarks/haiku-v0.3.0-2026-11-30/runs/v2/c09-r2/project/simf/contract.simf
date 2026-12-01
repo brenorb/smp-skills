@@ -1,0 +1,58 @@
+// Will-like vault.
+//   Left(sig)            : inheritance, signed by key A, with version >= 2 and a
+//                          current-input relative block lock of at least 25920.
+//   Right(Left(sig))     : unrestricted cold spend, signed by key B.
+//   Right(Right(sig))    : refresh, signed by hot key C; exactly two outputs, output0
+//                          keeps the current script hash, output1 is a native fee output.
+// Keys are fixed literals. Witness data supplies only the branch and its signature.
+
+// Inheritance: transaction version >= 2.
+fn require_version_2() {
+    assert!(jet::le_32(2, jet::version()));
+}
+
+// Inheritance: current input has bit31 and bit22 clear and low16 >= 25920.
+fn require_inheritance_sequence(sequence: u32) {
+    assert!(jet::is_zero_32(jet::and_32(sequence, 0x80000000)));
+    assert!(jet::is_zero_32(jet::and_32(sequence, 0x00400000)));
+    let (_, low16): (u16, u16) = <u32>::into(sequence);
+    assert!(jet::le_16(25920, low16));
+}
+
+fn inherit(key: Pubkey, sig: Signature) {
+    require_version_2();
+    require_inheritance_sequence(jet::current_sequence());
+    jet::bip_0340_verify((key, jet::sig_all_hash()), sig);
+}
+
+fn cold_spend(key: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((key, jet::sig_all_hash()), sig);
+}
+
+// Refresh: exactly two outputs; output0 script hash equals the spent script hash;
+// output1 is a fee output (empty script, explicit asset and value).
+fn require_refresh_outputs() {
+    assert!(jet::eq_32(jet::num_outputs(), 2));
+    let script0: u256 = unwrap(jet::output_script_hash(0));
+    assert!(jet::eq_256(script0, jet::current_script_hash()));
+    assert!(unwrap(jet::output_is_fee(1)));
+}
+
+fn refresh(key: Pubkey, sig: Signature) {
+    require_refresh_outputs();
+    jet::bip_0340_verify((key, jet::sig_all_hash()), sig);
+}
+
+fn main() {
+    let key_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let key_b: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let key_c: Pubkey = 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9;
+    let action: Either<Signature, Either<Signature, Signature>> = witness::ACTION;
+    match action {
+        Left(sig: Signature) => inherit(key_a, sig),
+        Right(rest: Either<Signature, Signature>) => match rest {
+            Left(sig: Signature) => cold_spend(key_b, sig),
+            Right(sig: Signature) => refresh(key_c, sig),
+        },
+    }
+}

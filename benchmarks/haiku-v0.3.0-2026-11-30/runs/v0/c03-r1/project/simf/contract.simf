@@ -1,0 +1,37 @@
+// 2-of-3 shared account with fixed keys A, B and C.
+//
+// Witness: three optional BIP340 signatures, one per slot in the order A, B, C.
+// Every present signature must verify against its assigned key over the native
+// full-transaction digest (jet::sig_all_hash). Exactly two signatures must be
+// present. Zero, one or three present signatures reject, and any present
+// invalid signature rejects (bip_0340_verify panics).
+
+// Fixed keys (x-only secp256k1 public keys).
+// A = 79be667e...798, B = c6047f94...9ee5, C = f9308a01...36f9
+
+// Verifies a present signature against its key and returns 1; returns 0 when absent.
+// An invalid present signature fails inside bip_0340_verify.
+fn slot_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+fn main() {
+    let sig_a: Option<Signature> = witness::SIG_A;
+    let sig_b: Option<Signature> = witness::SIG_B;
+    let sig_c: Option<Signature> = witness::SIG_C;
+
+    let count_a: u8 = slot_count(0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798, sig_a);
+    let count_b: u8 = slot_count(0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5, sig_b);
+    let count_c: u8 = slot_count(0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9, sig_c);
+
+    // Sum of three 0/1 values is at most 3, so the u8 addition cannot overflow.
+    let (carry_ab, partial): (bool, u8) = jet::add_8(count_a, count_b);
+    let (carry_abc, total): (bool, u8) = jet::add_8(partial, count_c);
+    assert!(jet::eq_8(total, 2));
+}

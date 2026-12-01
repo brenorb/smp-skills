@@ -1,0 +1,11 @@
+mod common;
+use common::{evaluate, Tx};
+
+const SOURCE: &str = include_str!("../simf/contract.simf");
+
+// Key A (0x79be...) is the x-only public key of secret 1, i.e. fixture @PK1.
+#[test]
+fn probe_wrong_message_signature_rejected() {
+    let error = evaluate(SOURCE, &[], &[("SIG", "@SIG1")], Tx::default()).unwrap_err();
+    assert_eq!(error.stage, "execution", "{error:?}");
+}

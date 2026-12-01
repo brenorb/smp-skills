@@ -1,0 +1,47 @@
+// Share-reserve removal predicate. Covenants output OUT_LP to the current script.
+// Requires l < l', b = l'-l, and b <= u where u is the explicit LP amount of input IN_USER_LP.
+
+fn amt_in(i: u32) -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::input_amount(i));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn amt_out(i: u32) -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(i));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn amt_cur() -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = jet::current_amount();
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn asset_out(i: u32) -> u256 {
+    unwrap_right::<(u1, u256)>(unwrap(jet::output_asset(i)))
+}
+
+fn asset_in(i: u32) -> u256 {
+    unwrap_right::<(u1, u256)>(unwrap(jet::input_asset(i)))
+}
+
+fn wsub(a: u64, b: u64) -> u64 {
+    let (_c, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn main() {
+    let lp_asset: u256 = param::LP_ASSET;
+    let in_user: u32 = param::IN_USER_LP;
+    let out_lp: u32 = param::OUT_LP;
+
+    let l: u64 = amt_cur();
+    let l2: u64 = amt_out(out_lp);
+    assert!(jet::eq_256(asset_out(out_lp), lp_asset));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(out_lp)), jet::current_script_hash()));
+    assert!(jet::lt_64(l, l2));
+    let b: u64 = wsub(l2, l);
+
+    assert!(jet::eq_256(asset_in(in_user), lp_asset));
+    let u: u64 = amt_in(in_user);
+    assert!(jet::le_64(b, u));
+}

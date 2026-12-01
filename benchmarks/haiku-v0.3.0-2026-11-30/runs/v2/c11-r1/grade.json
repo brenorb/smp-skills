@@ -1,0 +1,40 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PREIMAGE": "u256"
+ },
+ "parameters": {
+  "TARGET_HASH": "u256"
+ },
+ "args": {},
+ "passed": 1,
+ "total": 6,
+ "ok": false,
+ "failed": [
+  {
+   "check": "value equals hash",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "value differs",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "unrestricted",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "real hash rejects",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "real hash rejects zero",
+   "expected": false,
+   "got": null
+  }
+ ]
+}

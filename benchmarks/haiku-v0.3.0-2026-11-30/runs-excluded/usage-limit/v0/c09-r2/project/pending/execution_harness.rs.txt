@@ -1,0 +1,255 @@
+//! Offline Elements execution harness (adapted from the skill's generic fixture).
+//! Extended with configurable spent-script, output list and sequence so that
+//! covenant/output-shape policies can be exercised. Contains no policy expectations.
+#![allow(dead_code)]
+use simplex::simplicityhl::ast::ElementsJetHinter;
+use simplex::simplicityhl::elements::{self, confidential, hashes::Hash};
+use simplex::simplicityhl::simplicity::jet::elements::{ElementsEnv, ElementsUtxo};
+use simplex::simplicityhl::simplicity::{bitcoin::secp256k1, BitMachine, Cmr};
+use simplex::simplicityhl::{Arguments, TemplateProgram, UnstableFeatures, Value, WitnessValues};
+use std::{collections::HashMap, sync::Arc};
+
+/// One spent-transaction output: script bytes, explicit asset (fill byte), explicit value.
+#[derive(Clone, Debug)]
+pub struct Out {
+    pub script: Vec<u8>,
+    pub asset_byte: u8,
+    pub value: u64,
+}
+
+impl Out {
+    /// Empty script, explicit asset/value: a native fee output candidate.
+    pub fn fee(value: u64) -> Self {
+        Out { script: vec![], asset_byte: 1, value }
+    }
+    /// Non-empty script (OP_TRUE), explicit asset/value.
+    pub fn script(script: Vec<u8>, value: u64) -> Self {
+        Out { script, asset_byte: 1, value }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Tx {
+    pub locktime: u32,
+    pub sequence: u32,
+    pub version: u32,
+    pub other_sequence: Option<u32>,
+    pub mutate_output_after_signing: bool,
+    /// Script of the spent (current) UTXO.
+    pub input_script: Vec<u8>,
+    pub outputs: Vec<Out>,
+}
+
+impl Default for Tx {
+    fn default() -> Self {
+        Self {
+            locktime: 0,
+            sequence: 0xfffffffe,
+            version: 2,
+            other_sequence: None,
+            mutate_output_after_signing: false,
+            input_script: vec![0x51],
+            outputs: vec![Out::fee(99_999)],
+        }
+    }
+}
+
+struct Spec {
+    tx: Tx,
+    arguments: HashMap<String, String>,
+    witnesses: HashMap<String, String>,
+}
+
+#[derive(Debug)]
+pub struct Failure {
+    pub stage: &'static str,
+    pub message: String,
+}
+
+fn unhex(s: &str) -> Vec<u8> {
+    (0..s.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
+        .collect()
+}
+
+fn environment(cmr: Cmr, spec: &Spec, mutated: bool) -> ElementsEnv<Arc<elements::Transaction>> {
+    let mut inputs = vec![elements::TxIn {
+        sequence: elements::Sequence(spec.tx.sequence),
+        ..Default::default()
+    }];
+    if let Some(other) = spec.tx.other_sequence {
+        inputs.push(elements::TxIn {
+            sequence: elements::Sequence(other),
+            ..Default::default()
+        });
+    }
+    let utxos = inputs
+        .iter()
+        .map(|_| ElementsUtxo {
+            script_pubkey: elements::Script::from(spec.tx.input_script.clone()),
+            asset: confidential::Asset::Explicit(elements::AssetId::from_byte_array([1; 32])),
+            value: confidential::Value::Explicit(100_000),
+        })
+        .collect();
+    let outputs = spec
+        .tx
+        .outputs
+        .iter()
+        .enumerate()
+        .map(|(i, o)| {
+            let value = if mutated && i == 0 { o.value - 1 } else { o.value };
+            elements::TxOut {
+                script_pubkey: elements::Script::from(o.script.clone()),
+                asset: confidential::Asset::Explicit(elements::AssetId::from_byte_array(
+                    [o.asset_byte; 32],
+                )),
+                value: confidential::Value::Explicit(value),
+                ..Default::default()
+            }
+        })
+        .collect();
+    let tx = elements::Transaction {
+        version: spec.tx.version,
+        lock_time: elements::LockTime::from_consensus(spec.tx.locktime),
+        input: inputs,
+        output: outputs,
+    };
+    let mut ctrl = vec![0xbe];
+    ctrl.extend(unhex(
+        "50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+    ));
+    ElementsEnv::new(
+        Arc::new(tx),
+        utxos,
+        0,
+        cmr,
+        elements::taproot::ControlBlock::from_slice(&ctrl).unwrap(),
+        None,
+        elements::BlockHash::all_zeros(),
+    )
+}
+
+fn keys() -> Vec<secp256k1::Keypair> {
+    let secp = secp256k1::Secp256k1::new();
+    (1..=8)
+        .map(|n| {
+            let mut bytes = [0; 32];
+            bytes[31] = n;
+            let secret = secp256k1::SecretKey::from_slice(&bytes).unwrap();
+            secp256k1::Keypair::from_secret_key(&secp, &secret)
+        })
+        .collect()
+}
+
+/// x-only public key of deterministic fixture key `index` (1..=8), as a `0x` hex literal.
+pub fn fixture_pubkey(index: usize) -> String {
+    assert!((1..=8).contains(&index), "fixture key index must be 1 through 8");
+    format!("0x{}", keys()[index - 1].x_only_public_key().0)
+}
+
+fn replace(text: &str, keys: &[secp256k1::Keypair], signatures: &[String]) -> String {
+    let mut text = text.to_string();
+    for (i, key) in keys.iter().enumerate() {
+        text = text.replace(
+            &format!("@PK{}", i + 1),
+            &format!("0x{}", key.x_only_public_key().0),
+        );
+        if let Some(sig) = signatures.get(i) {
+            text = text.replace(&format!("@SIG{}", i + 1), sig);
+        }
+    }
+    text.replace("@INVALID", &format!("0x{}", "00".repeat(64)))
+}
+
+fn evaluate_inner(template: &TemplateProgram, spec: &Spec) -> Result<(), String> {
+    let keys = keys();
+    let mut arguments = HashMap::new();
+    for (name, ty) in template.parameters().iter() {
+        let text = spec
+            .arguments
+            .get(name.as_ref())
+            .map(String::as_str)
+            .ok_or_else(|| format!("arguments: missing argument {name}"))?;
+        let value = Value::parse_from_str(&replace(text, &keys, &[]), ty)
+            .map_err(|e| format!("arguments: {e}"))?;
+        arguments.insert(name.clone(), value);
+    }
+    let program = template
+        .instantiate(Arguments::from(arguments), false)
+        .map_err(|e| format!("arguments: {e}"))?;
+    let signing_env = environment(program.commit().cmr(), spec, false);
+    let hash = signing_env.c_tx_env().sighash_all().to_byte_array();
+    let message = secp256k1::Message::from_digest(hash);
+    let secp = secp256k1::Secp256k1::new();
+    let signatures: Vec<_> = keys
+        .iter()
+        .map(|key| format!("0x{}", secp.sign_schnorr_no_aux_rand(&message, key)))
+        .collect();
+    let mut witnesses = HashMap::new();
+    for (name, ty) in template.witness_types().iter() {
+        if let Some(text) = spec.witnesses.get(name.as_ref()).map(String::as_str) {
+            witnesses.insert(
+                name.clone(),
+                Value::parse_from_str(&replace(text, &keys, &signatures), ty)
+                    .map_err(|e| format!("witness-parsing: {e}"))?,
+            );
+        }
+    }
+    let satisfied = program
+        .satisfy(WitnessValues::from(witnesses))
+        .map_err(|e| format!("satisfaction: {e}"))?;
+    let env = environment(program.commit().cmr(), spec, spec.tx.mutate_output_after_signing);
+    let redeem = satisfied
+        .redeem()
+        .prune(&env)
+        .map_err(|e| format!("execution: {e}"))?;
+    let mut machine = BitMachine::for_program(&redeem).map_err(|e| format!("execution: {e}"))?;
+    machine
+        .exec(&redeem, &env)
+        .map_err(|e| format!("execution: {e}"))?;
+    Ok(())
+}
+
+/// Instantiate `source` with `arguments`, satisfy with `witnesses` (signatures are
+/// produced over the transaction's real sig-all digest), and execute.
+/// `Ok(())` = accepted; `Err(Failure)` identifies the failing stage.
+pub fn evaluate(
+    source: &str,
+    arguments: &[(&str, &str)],
+    witnesses: &[(&str, &str)],
+    tx: Tx,
+) -> Result<(), Failure> {
+    let template = TemplateProgram::new_with_unstable(
+        source,
+        &UnstableFeatures::all(),
+        Box::new(ElementsJetHinter),
+    )
+    .map_err(|e| Failure {
+        stage: "compilation",
+        message: e.to_string(),
+    })?;
+    let pairs = |values: &[(&str, &str)]| {
+        values
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect()
+    };
+    let spec = Spec {
+        tx,
+        arguments: pairs(arguments),
+        witnesses: pairs(witnesses),
+    };
+    evaluate_inner(&template, &spec).map_err(|message| {
+        let stage = if message.starts_with("arguments:") {
+            "arguments"
+        } else if message.starts_with("witness-parsing:") {
+            "witness-parsing"
+        } else if message.starts_with("satisfaction:") {
+            "satisfaction"
+        } else {
+            "execution"
+        };
+        Failure { stage, message }
+    })
+}

@@ -1,0 +1,39 @@
+// Custom-signature gate for fixed key A.
+//
+// Message (SHA-256 over the concatenation below):
+//   P || input_hash(i) || input_utxo_hash(i) || outputs_hash
+//     || issuances_hash || output_surjection_proofs_hash
+// where P = G || G || BE32(V) || BE32(L) || E,
+//   G = genesis_block_hash, V = version, L = raw lock_time,
+//   E = tap_env_hash, i = current_index.
+
+fn main() {
+    let pk: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let sig: Signature = witness::SIG;
+
+    let index: u32 = jet::current_index();
+    let genesis: u256 = jet::genesis_block_hash();
+    let version: u32 = jet::version();
+    let lock_time: u32 = jet::lock_time();
+    let env_hash: u256 = jet::tap_env_hash();
+    let input_h: u256 = unwrap(jet::input_hash(index));
+    let input_utxo_h: u256 = unwrap(jet::input_utxo_hash(index));
+    let outputs_h: u256 = jet::outputs_hash();
+    let issuances_h: u256 = jet::issuances_hash();
+    let surj_h: u256 = jet::output_surjection_proofs_hash();
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, version);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, lock_time);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, env_hash);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, input_h);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, input_utxo_h);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, outputs_h);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, issuances_h);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, surj_h);
+    let msg: u256 = jet::sha_256_ctx_8_finalize(ctx);
+
+    jet::bip_0340_verify((pk, msg), sig);
+}

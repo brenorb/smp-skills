@@ -1,0 +1,65 @@
+{
+ "run": "c22-r1",
+ "arm": "v1",
+ "case": "C22",
+ "rep": 1,
+ "exit": 0,
+ "timed_out": false,
+ "seconds": 434.7,
+ "skill_unchanged": true,
+ "session": {
+  "tools": [
+   "mcp__bench__cli",
+   "mcp__bench__files"
+  ],
+  "model": "claude-haiku-5-5",
+  "skills": [],
+  "mcp": [
+   {
+    "name": "bench",
+    "status": "connected",
+    "source": "dynamic"
+   }
+  ]
+ },
+ "project": true,
+ "subtype": "success",
+ "is_error": false,
+ "num_turns": 51,
+ "duration_ms": 433708,
+ "total_cost_usd": 0.25756003,
+ "usage": {
+  "input_tokens": 44,
+  "cache_creation_input_tokens": 132835,
+  "cache_read_input_tokens": 1561437,
+  "output_tokens": 102416,
+  "output_tokens_details": {
+   "thinking_tokens": 77479
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 132835,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2334,
+    "cache_read_input_tokens": 133735,
+    "cache_creation_input_tokens": 2374,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 2374
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ }
+}

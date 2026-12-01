@@ -1,0 +1,40 @@
+// Secret-based transfer: recipient A (completion) or sender B (cancellation).
+//
+// Witness PATH:
+//   Left((preimage, sig))  completion: SHA256(preimage) == H and A's signature.
+//                          No time restriction.
+//   Right(sig)             cancellation: B's signature and effective transaction
+//                          lock height >= 1000.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn verify_as(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+fn complete(preimage: u256, sig: Signature) {
+    let digest: u256 = sha256_32(preimage);
+    assert!(jet::eq_256(digest, 0x66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925));
+    verify_as(0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798, sig);
+}
+
+fn cancel(sig: Signature) {
+    assert!(jet::le_32(1000, jet::tx_lock_height()));
+    verify_as(0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5, sig);
+}
+
+fn main() {
+    let path: Either<(u256, Signature), Signature> = witness::PATH;
+    match path {
+        Left(claim: (u256, Signature)) => {
+            let (preimage, sig): (u256, Signature) = claim;
+            complete(preimage, sig);
+        },
+        Right(sig: Signature) => cancel(sig),
+    }
+}

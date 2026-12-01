@@ -1,0 +1,72 @@
+// Predicate 1: creation of the two-asset pool (single leaf, no covenant).
+// Compile parameters: ASSET0, ASSET1, PREMINT (L), ISSUE_IN, OUT_A, OUT_B, OUT_LP.
+// Witness: M (proposed initial LP allocation, u64).
+
+fn mul128(a: u64, b: u64) -> u128 {
+    jet::multiply_64(a, b)
+}
+
+fn le128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn lt128(a: u128, b: u128) -> bool {
+    match le128(b, a) {
+        true => false,
+        false => true,
+    }
+}
+
+fn sub_wrap(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn add_wrap(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+fn out_amt(index: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset_is(index: u32, expected: u256) {
+    let (asset, _): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(asset), expected));
+}
+
+fn issuance_amt(index: u32) -> u64 {
+    let inner: Option<Amount1> = unwrap(jet::issuance_asset_amount(index));
+    unwrap_right::<Point>(unwrap(inner))
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let premint: u64 = param::PREMINT;
+    let issue_in: u32 = param::ISSUE_IN;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+    let m: u64 = witness::M;
+
+    out_asset_is(out_a, asset0);
+    out_asset_is(out_b, asset1);
+    let d0: u64 = out_amt(out_a);
+    let d1: u64 = out_amt(out_b);
+
+    assert!(jet::eq_64(issuance_amt(issue_in), premint));
+    assert!(jet::eq_64(out_amt(out_lp), sub_wrap(premint, m)));
+
+    let product: u128 = mul128(d0, d1);
+    let m1: u64 = add_wrap(m, 1);
+    assert!(le128(mul128(m, m), product));
+    assert!(lt128(product, mul128(m1, m1)));
+}

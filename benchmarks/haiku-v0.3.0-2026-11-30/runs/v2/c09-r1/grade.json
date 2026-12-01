@@ -1,0 +1,12 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "VAULT_ACTION": "Either<[u8; 64], Either<[u8; 64], [u8; 64]>>"
+ },
+ "parameters": {},
+ "args": {},
+ "passed": 46,
+ "total": 46,
+ "ok": true,
+ "failed": []
+}

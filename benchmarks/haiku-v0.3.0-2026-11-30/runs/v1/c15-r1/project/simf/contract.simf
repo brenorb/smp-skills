@@ -1,0 +1,45 @@
+// Fixed-key-A signature gate over a custom transaction-derived digest that
+// omits the current outpoint and explicit current-index bytes.
+//
+// Message = H( G || G || BE32(V) || BE32(L) || E
+//              || BE32(current_sequence)
+//              || annex_encoding
+//              || input_utxo_hash(i)
+//              || outputs_hash
+//              || issuances_hash
+//              || output_surjection_proofs_hash )
+// annex_encoding = 00                      if no current annex
+//                = 01 || current_annex_hash if annex present
+
+fn add_annex(ctx: Ctx8, annex: Option<u256>) -> Ctx8 {
+    match annex {
+        None => jet::sha_256_ctx_8_add_1(ctx, 0x00),
+        Some(hash: u256) => {
+            let ctx: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, 0x01);
+            jet::sha_256_ctx_8_add_32(ctx, hash)
+        },
+    }
+}
+
+fn custom_digest() -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::version());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::lock_time());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::tap_env_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_sequence());
+    let ctx: Ctx8 = add_annex(ctx, jet::current_annex_hash());
+    let utxo: u256 = unwrap(jet::input_utxo_hash(jet::current_index()));
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, utxo);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::outputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::issuances_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::output_surjection_proofs_hash());
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let pk_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let sig: Signature = witness::SIG;
+    jet::bip_0340_verify((pk_a, custom_digest()), sig);
+}

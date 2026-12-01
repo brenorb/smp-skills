@@ -1,0 +1,47 @@
+fn checksig(pk: Pubkey, sig: Signature) {
+    let msg: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, msg), sig);
+}
+
+fn enforce_relative_distance(min_distance: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    let actual_data: Either<Distance, Duration> = unwrap(jet::parse_sequence(jet::current_sequence()));
+    let actual_distance: Distance = unwrap_left::<Duration>(actual_data);
+    assert!(jet::le_16(min_distance, actual_distance));
+}
+
+// SPEND selects one of three two-party paths or the delayed sender refund:
+// Left = sender + recipient; Right(Left) = sender + escrow;
+// Right(Right(Left)) = recipient + escrow; Right(Right(Right)) = sender refund.
+fn main() {
+    let sender: Pubkey = param::SENDER_PUBLIC_KEY;
+    let recipient: Pubkey = param::RECIPIENT_PUBLIC_KEY;
+    let escrow: Pubkey = param::ESCROW_PUBLIC_KEY;
+
+    match witness::SPEND {
+        Left(pair: (Signature, Signature)) => {
+            let (sender_sig, recipient_sig): (Signature, Signature) = pair;
+            checksig(sender, sender_sig);
+            checksig(recipient, recipient_sig);
+        },
+        Right(rest: Either<(Signature, Signature), Either<(Signature, Signature), Signature>>) => match rest {
+            Left(pair: (Signature, Signature)) => {
+                let (sender_sig, escrow_sig): (Signature, Signature) = pair;
+                checksig(sender, sender_sig);
+                checksig(escrow, escrow_sig);
+            },
+            Right(rest2: Either<(Signature, Signature), Signature>) => match rest2 {
+                Left(pair: (Signature, Signature)) => {
+                    let (recipient_sig, escrow_sig): (Signature, Signature) = pair;
+                    checksig(recipient, recipient_sig);
+                    checksig(escrow, escrow_sig);
+                },
+                Right(sender_sig: Signature) => {
+                    let min_distance: Distance = 1000;
+                    enforce_relative_distance(min_distance);
+                    checksig(sender, sender_sig);
+                },
+            },
+        },
+    }
+}

@@ -1,0 +1,14 @@
+hal-simplicity-simplicity-pset-extract 0.2.0
+extract a raw transaction from a completed PSET
+
+USAGE:
+    hal-simplicity simplicity pset extract [FLAGS] <pset>
+
+FLAGS:
+    -r, --elementsregtest    run in elementsregtest mode
+    -h, --help               Prints help information
+        --liquid             run in liquid mode
+    -v, --verbose            print verbose logging output to stderr
+
+ARGS:
+    <pset>    PSET to update (base64)

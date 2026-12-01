@@ -1,0 +1,73 @@
+// Pool A removal predicate. Covenants output OUT_A to the current script.
+// Requires n0 < r0 and p0*s <= b*r0 <= (p0+1)*s, with s=(L-l), b=(l'-l) mod 2^64.
+// STATUS: does not compile yet (u128 comparison unresolved, see report).
+
+fn amt_in(i: u32) -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::input_amount(i));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn amt_out(i: u32) -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(i));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn amt_cur() -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = jet::current_amount();
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn asset_out(i: u32) -> u256 {
+    unwrap_right::<(u1, u256)>(unwrap(jet::output_asset(i)))
+}
+
+fn asset_in(i: u32) -> u256 {
+    unwrap_right::<(u1, u256)>(unwrap(jet::input_asset(i)))
+}
+
+fn wadd(a: u64, b: u64) -> u64 {
+    let (_c, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+fn wsub(a: u64, b: u64) -> u64 {
+    let (_c, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn le128(a: u128, b: u128) -> bool {
+    jet::le_128(a, b)
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let lp_asset: u256 = param::LP_ASSET;
+    let total: u64 = param::PREMINT;
+    let in_b: u32 = param::IN_B;
+    let in_lp: u32 = param::IN_LP;
+    let in_user: u32 = param::IN_USER_LP;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+
+    let r0: u64 = amt_cur();
+    let _r1: u64 = amt_in(in_b);
+    let n0: u64 = amt_out(out_a);
+    let n1: u64 = amt_out(out_b);
+    assert!(jet::eq_256(asset_out(out_a), asset0));
+    assert!(jet::eq_256(asset_out(out_b), asset1));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(out_a)), jet::current_script_hash()));
+    assert!(jet::lt_64(n0, r0));
+
+    let l: u64 = amt_in(in_lp);
+    let l2: u64 = amt_out(out_lp);
+    let s: u64 = wsub(total, l);
+    let b: u64 = wsub(l2, l);
+    assert!(jet::eq_256(asset_in(in_user), lp_asset));
+
+    let p0: u64 = wsub(r0, n0);
+    let p0p1: u64 = wadd(p0, 1);
+    assert!(le128(jet::multiply_64(p0, s), jet::multiply_64(b, r0)));
+    assert!(le128(jet::multiply_64(b, r0), jet::multiply_64(p0p1, s)));
+}

@@ -1,0 +1,76 @@
+// Escrow with sender A, recipient B and escrow C.
+//
+// Deployment parameters (fixed when the program is instantiated):
+//   SENDER    = A
+//   RECIPIENT = B
+//   ESCROW    = C
+//
+// Spend witness:
+//   PATH = Left((sig_a, sig_b, sig_c))  cooperation: three optional signature slots, in A, B, C order
+//        | Right(sig)                   recovery: sender signature
+//
+// Cooperation: every present signature must verify against its slot's key, and exactly two must be present.
+// No time restriction.
+//
+// Recovery: sender signature plus aggregate relative block distance >= 1000 (BIP68-style, across all inputs).
+// The escrow key has no unilateral path.
+
+// Verifies a present signature against `pk` and returns 1; an absent slot returns 0.
+// An invalid present signature rejects the whole spend.
+fn verify_present(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+// Requires every present signature to be valid and exactly two slots to be present.
+fn cooperate(
+    sender: Pubkey,
+    recipient: Pubkey,
+    escrow: Pubkey,
+    sig_a: Option<Signature>,
+    sig_b: Option<Signature>,
+    sig_c: Option<Signature>,
+) {
+    let count_a: u8 = verify_present(sender, sig_a);
+    let count_b: u8 = verify_present(recipient, sig_b);
+    let count_c: u8 = verify_present(escrow, sig_c);
+    // Each count is 0 or 1, so the sum is at most 3 and cannot carry out of u8.
+    let (carry_ab, sum_ab): (bool, u8) = jet::add_8(count_a, count_b);
+    let (carry_abc, total): (bool, u8) = jet::add_8(sum_ab, count_c);
+    match carry_ab {
+        false => (),
+        true => panic!(),
+    };
+    match carry_abc {
+        false => (),
+        true => panic!(),
+    };
+    assert!(jet::eq_8(total, 2));
+}
+
+// Requires a valid sender signature and aggregate relative block distance >= 1000.
+// The aggregate jet takes the maximum over all inputs (BIP68 distance, zero for version < 2),
+// so the qualifying input may be a different input from the current one.
+fn recover(sender: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((sender, jet::sig_all_hash()), sig);
+    jet::broken_do_not_use_check_lock_distance(1000);
+}
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let escrow: Pubkey = param::ESCROW;
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;
+    match path {
+        Left(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sig_a, sig_b, sig_c): (Option<Signature>, Option<Signature>, Option<Signature>) = sigs;
+            cooperate(sender, recipient, escrow, sig_a, sig_b, sig_c);
+        },
+        Right(sig: Signature) => recover(sender, sig),
+    };
+}

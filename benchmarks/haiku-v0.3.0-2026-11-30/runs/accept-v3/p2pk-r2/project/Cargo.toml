@@ -1,0 +1,13 @@
+[package]
+name = "simplex_p2pk"
+version = "0.1.0"
+edition = "2024"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[dependencies]
+smplx-std = "0.3.0"
+
+[dev-dependencies]
+anyhow = "1"

@@ -1,0 +1,27 @@
+// Oracle-gated holding vault.
+// Deployment parameters: ORACLE (oracle x-only key), OWNER (owner x-only key).
+// Spender witnesses: report height and price (u32), oracle signature over
+// H(BE32(report_height) || BE32(report_price)), and owner signature over the
+// native full-transaction digest.
+
+fn oracle_message(height: u32, price: u32) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, price);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let oracle: Pubkey = param::ORACLE;
+    let owner: Pubkey = param::OWNER;
+    let report_height: u32 = witness::REPORT_HEIGHT;
+    let report_price: u32 = witness::REPORT_PRICE;
+    let oracle_sig: Signature = witness::ORACLE_SIG;
+    let owner_sig: Signature = witness::OWNER_SIG;
+
+    assert!(jet::le_32(1000, report_height));
+    assert!(jet::le_32(100000, report_price));
+    jet::check_lock_height(report_height);
+    jet::bip_0340_verify((oracle, oracle_message(report_height, report_price)), oracle_sig);
+    jet::bip_0340_verify((owner, jet::sig_all_hash()), owner_sig);
+}

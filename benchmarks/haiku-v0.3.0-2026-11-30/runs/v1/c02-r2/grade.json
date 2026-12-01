@@ -1,0 +1,17 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PUBLIC_KEY": "u256",
+  "SIGNATURE": "[u8; 64]"
+ },
+ "parameters": {
+  "EXPECTED_KEY_HASH": "u256"
+ },
+ "args": {
+  "EXPECTED_KEY_HASH": "0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def"
+ },
+ "passed": 7,
+ "total": 7,
+ "ok": true,
+ "failed": []
+}

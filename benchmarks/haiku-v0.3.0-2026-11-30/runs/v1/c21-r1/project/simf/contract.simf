@@ -1,0 +1,413 @@
+// Stateful lending spending predicate.
+// Deployment parameters: CA, C, PA, P, R, E, BN, LN, PH, LA, LF, FA, FF.
+// Spender witness: SEL (branch selector and repayment amounts).
+// State (a, d) is never trusted from the witness: each state input must
+// hash to the script S(a, d) computed from the executing leaf and the state.
+
+// ---------- checked integer helpers ----------
+
+fn checked_add_u64(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        false => sum,
+        true => panic!(),
+    }
+}
+
+fn checked_sub_u64(a: u64, b: u64) -> u64 {
+    let (borrow, diff): (bool, u64) = jet::subtract_64(a, b);
+    match borrow {
+        false => diff,
+        true => panic!(),
+    }
+}
+
+fn lt_u64(a: u64, b: u64) -> bool {
+    match jet::eq_64(a, b) {
+        true => false,
+        false => jet::le_64(a, b),
+    }
+}
+
+fn min_u64(a: u64, b: u64) -> u64 {
+    match jet::le_64(a, b) {
+        true => a,
+        false => b,
+    }
+}
+
+// Horner step, most significant bit first: acc' = 2*acc + bit*x, where
+// y_div = floor(y / 2^k) and bit = y_div mod 2. Every partial value is
+// x*(y >> k) <= x*y, so checked_add rejects exactly when x*y >= 2^64.
+fn horner_step(acc: u64, x: u64, y_div: u64) -> u64 {
+    let doubled: u64 = checked_add_u64(acc, acc);
+    let bit: u64 = jet::modulo_64(y_div, 2);
+    match jet::eq_64(bit, 1) {
+        true => checked_add_u64(doubled, x),
+        false => doubled,
+    }
+}
+
+// Exact product x*y, rejecting when it does not fit in u64.
+fn mul_checked(x: u64, y: u64) -> u64 {
+    let a63: u64 = horner_step(0, x, jet::divide_64(y, 0x8000000000000000));
+    let a62: u64 = horner_step(a63, x, jet::divide_64(y, 0x4000000000000000));
+    let a61: u64 = horner_step(a62, x, jet::divide_64(y, 0x2000000000000000));
+    let a60: u64 = horner_step(a61, x, jet::divide_64(y, 0x1000000000000000));
+    let a59: u64 = horner_step(a60, x, jet::divide_64(y, 0x0800000000000000));
+    let a58: u64 = horner_step(a59, x, jet::divide_64(y, 0x0400000000000000));
+    let a57: u64 = horner_step(a58, x, jet::divide_64(y, 0x0200000000000000));
+    let a56: u64 = horner_step(a57, x, jet::divide_64(y, 0x0100000000000000));
+    let a55: u64 = horner_step(a56, x, jet::divide_64(y, 0x0080000000000000));
+    let a54: u64 = horner_step(a55, x, jet::divide_64(y, 0x0040000000000000));
+    let a53: u64 = horner_step(a54, x, jet::divide_64(y, 0x0020000000000000));
+    let a52: u64 = horner_step(a53, x, jet::divide_64(y, 0x0010000000000000));
+    let a51: u64 = horner_step(a52, x, jet::divide_64(y, 0x0008000000000000));
+    let a50: u64 = horner_step(a51, x, jet::divide_64(y, 0x0004000000000000));
+    let a49: u64 = horner_step(a50, x, jet::divide_64(y, 0x0002000000000000));
+    let a48: u64 = horner_step(a49, x, jet::divide_64(y, 0x0001000000000000));
+    let a47: u64 = horner_step(a48, x, jet::divide_64(y, 0x0000800000000000));
+    let a46: u64 = horner_step(a47, x, jet::divide_64(y, 0x0000400000000000));
+    let a45: u64 = horner_step(a46, x, jet::divide_64(y, 0x0000200000000000));
+    let a44: u64 = horner_step(a45, x, jet::divide_64(y, 0x0000100000000000));
+    let a43: u64 = horner_step(a44, x, jet::divide_64(y, 0x0000080000000000));
+    let a42: u64 = horner_step(a43, x, jet::divide_64(y, 0x0000040000000000));
+    let a41: u64 = horner_step(a42, x, jet::divide_64(y, 0x0000020000000000));
+    let a40: u64 = horner_step(a41, x, jet::divide_64(y, 0x0000010000000000));
+    let a39: u64 = horner_step(a40, x, jet::divide_64(y, 0x0000008000000000));
+    let a38: u64 = horner_step(a39, x, jet::divide_64(y, 0x0000004000000000));
+    let a37: u64 = horner_step(a38, x, jet::divide_64(y, 0x0000002000000000));
+    let a36: u64 = horner_step(a37, x, jet::divide_64(y, 0x0000001000000000));
+    let a35: u64 = horner_step(a36, x, jet::divide_64(y, 0x0000000800000000));
+    let a34: u64 = horner_step(a35, x, jet::divide_64(y, 0x0000000400000000));
+    let a33: u64 = horner_step(a34, x, jet::divide_64(y, 0x0000000200000000));
+    let a32: u64 = horner_step(a33, x, jet::divide_64(y, 0x0000000100000000));
+    let a31: u64 = horner_step(a32, x, jet::divide_64(y, 0x0000000080000000));
+    let a30: u64 = horner_step(a31, x, jet::divide_64(y, 0x0000000040000000));
+    let a29: u64 = horner_step(a30, x, jet::divide_64(y, 0x0000000020000000));
+    let a28: u64 = horner_step(a29, x, jet::divide_64(y, 0x0000000010000000));
+    let a27: u64 = horner_step(a28, x, jet::divide_64(y, 0x0000000008000000));
+    let a26: u64 = horner_step(a27, x, jet::divide_64(y, 0x0000000004000000));
+    let a25: u64 = horner_step(a26, x, jet::divide_64(y, 0x0000000002000000));
+    let a24: u64 = horner_step(a25, x, jet::divide_64(y, 0x0000000001000000));
+    let a23: u64 = horner_step(a24, x, jet::divide_64(y, 0x0000000000800000));
+    let a22: u64 = horner_step(a23, x, jet::divide_64(y, 0x0000000000400000));
+    let a21: u64 = horner_step(a22, x, jet::divide_64(y, 0x0000000000200000));
+    let a20: u64 = horner_step(a21, x, jet::divide_64(y, 0x0000000000100000));
+    let a19: u64 = horner_step(a20, x, jet::divide_64(y, 0x0000000000080000));
+    let a18: u64 = horner_step(a19, x, jet::divide_64(y, 0x0000000000040000));
+    let a17: u64 = horner_step(a18, x, jet::divide_64(y, 0x0000000000020000));
+    let a16: u64 = horner_step(a17, x, jet::divide_64(y, 0x0000000000010000));
+    let a15: u64 = horner_step(a16, x, jet::divide_64(y, 0x0000000000008000));
+    let a14: u64 = horner_step(a15, x, jet::divide_64(y, 0x0000000000004000));
+    let a13: u64 = horner_step(a14, x, jet::divide_64(y, 0x0000000000002000));
+    let a12: u64 = horner_step(a13, x, jet::divide_64(y, 0x0000000000001000));
+    let a11: u64 = horner_step(a12, x, jet::divide_64(y, 0x0000000000000800));
+    let a10: u64 = horner_step(a11, x, jet::divide_64(y, 0x0000000000000400));
+    let a9: u64 = horner_step(a10, x, jet::divide_64(y, 0x0000000000000200));
+    let a8: u64 = horner_step(a9, x, jet::divide_64(y, 0x0000000000000100));
+    let a7: u64 = horner_step(a8, x, jet::divide_64(y, 0x0000000000000080));
+    let a6: u64 = horner_step(a7, x, jet::divide_64(y, 0x0000000000000040));
+    let a5: u64 = horner_step(a6, x, jet::divide_64(y, 0x0000000000000020));
+    let a4: u64 = horner_step(a5, x, jet::divide_64(y, 0x0000000000000010));
+    let a3: u64 = horner_step(a4, x, jet::divide_64(y, 0x0000000000000008));
+    let a2: u64 = horner_step(a3, x, jet::divide_64(y, 0x0000000000000004));
+    let a1: u64 = horner_step(a2, x, jet::divide_64(y, 0x0000000000000002));
+    horner_step(a1, x, y)
+}
+
+// M(x, y, z) = floor(x*y / z); the product x*y must fit in u64.
+fn mul_div(x: u64, y: u64, z: u64) -> u64 {
+    jet::divide_64(mul_checked(x, y), z)
+}
+
+// ---------- lending arithmetic ----------
+
+// I = M(P, R, 10000)
+fn interest() -> u64 {
+    let p: u64 = param::P;
+    let r: u64 = param::R;
+    mul_div(p, r, 10000)
+}
+
+// T = checked_add(P, I)
+fn total_debt() -> u64 {
+    let p: u64 = param::P;
+    checked_add_u64(p, interest())
+}
+
+// Q(x) = M(x, 1000, 10000)
+fn q(x: u64) -> u64 {
+    mul_div(x, 1000, 10000)
+}
+
+// U(x) = M(x, C, T)
+fn u_of(x: u64) -> u64 {
+    let c: u64 = param::C;
+    mul_div(x, c, total_debt())
+}
+
+// ---------- state commitment S(a, d) = SHA256(0x5120 || tweaked_x) ----------
+
+fn bool_u64(a: bool) -> u64 {
+    match a {
+        false => 0,
+        true => 1,
+    }
+}
+
+// Tapdata leaf of a u64 zero-extended to 32 bytes big-endian.
+fn tapdata_leaf(v: u64) -> u256 {
+    let ctx: Ctx8 = jet::tapdata_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, 0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, v);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn state_script(a: bool, d: u64) -> u256 {
+    let leaf_a: u256 = tapdata_leaf(bool_u64(a));
+    let leaf_d: u256 = tapdata_leaf(d);
+    let current: u256 = jet::tapleaf_hash();
+    let branch_a: u256 = jet::build_tapbranch(current, leaf_a);
+    let root: u256 = jet::build_tapbranch(branch_a, leaf_d);
+    let internal: u256 = 0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0;
+    let tweaked: u256 = jet::build_taptweak(internal, root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(ctx, 0x5120);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tweaked);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// ---------- explicit asset/amount extraction ----------
+
+fn explicit_asset(a: Either<(u1, u256), u256>) -> u256 {
+    match a {
+        Left(c: (u1, u256)) => panic!(),
+        Right(x: u256) => x,
+    }
+}
+
+fn explicit_value(v: Either<(u1, u256), u64>) -> u64 {
+    match v {
+        Left(c: (u1, u256)) => panic!(),
+        Right(x: u64) => x,
+    }
+}
+
+fn input_asset(idx: u32) -> u256 {
+    explicit_asset(unwrap(jet::input_asset(idx)))
+}
+
+fn input_amount(idx: u32) -> u64 {
+    let (_asset, value): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::input_amount(idx));
+    explicit_value(value)
+}
+
+fn output_asset(idx: u32) -> u256 {
+    explicit_asset(unwrap(jet::output_asset(idx)))
+}
+
+fn output_amount(idx: u32) -> u64 {
+    let (_asset, value): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::output_amount(idx));
+    explicit_value(value)
+}
+
+// ---------- transaction assertions ----------
+
+fn assert_index(idx: u32) {
+    assert!(jet::eq_32(jet::current_index(), idx));
+}
+
+fn assert_in(idx: u32, asset: u256, amount: u64) {
+    assert!(jet::eq_256(input_asset(idx), asset));
+    assert!(jet::eq_64(input_amount(idx), amount));
+}
+
+fn assert_in_script(idx: u32, script: u256) {
+    assert!(jet::eq_256(unwrap(jet::input_script_hash(idx)), script));
+}
+
+fn assert_out(idx: u32, asset: u256, amount: u64) {
+    assert!(jet::eq_256(output_asset(idx), asset));
+    assert!(jet::eq_64(output_amount(idx), amount));
+}
+
+fn assert_out_script(idx: u32, script: u256) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(idx)), script));
+}
+
+// Null-datum (burn) output: output_null_datum(idx, 0) is Some.
+fn assert_null(idx: u32) {
+    match jet::output_null_datum(idx, 0) {
+        None => panic!(),
+        Some(datum: Option<Either<(u2, u256), Either<u1, u4>>>) => (),
+    }
+}
+
+// Burn: null-datum output that preserves the NFT asset and amount.
+fn assert_burn(idx: u32, asset: u256, amount: u64) {
+    assert_null(idx);
+    assert_out(idx, asset, amount);
+}
+
+// Amount of a vault input that must be PA at the given script.
+fn vault_input(idx: u32, script: u256) -> u64 {
+    let pa: u256 = param::PA;
+    assert!(jet::eq_256(input_asset(idx), pa));
+    assert_in_script(idx, script);
+    input_amount(idx)
+}
+
+// Validates the collateral input at index idx against state debt d.
+fn validate_collateral(idx: u32, d: u64) {
+    let ca: u256 = param::CA;
+    let c_target: u64 = param::C;
+    assert!(jet::eq_256(input_asset(idx), ca));
+    assert_in_script(idx, state_script(true, d));
+    let c: u64 = input_amount(idx);
+    let already_paid: u64 = checked_sub_u64(total_debt(), d);
+    assert!(jet::eq_64(checked_add_u64(c, u_of(already_paid)), c_target));
+}
+
+fn select_script(b: bool, yes: u256, no: u256) -> u256 {
+    match b {
+        true => yes,
+        false => no,
+    }
+}
+
+// ---------- vault rules for a repayment of x against debt d ----------
+
+fn vault_rules(d: u64, x: u64, li: u32, lo: u32, pi: u32, po: u32) {
+    let pa: u256 = param::PA;
+    let la: u256 = param::LA;
+    let lf: u256 = param::LF;
+    let fa: u256 = param::FA;
+    let ff: u256 = param::FF;
+    let i: u64 = interest();
+    let paid: u64 = checked_sub_u64(total_debt(), d);
+    let fee_paid: u64 = min_u64(i, paid);
+    let protocol_paid: u64 = q(fee_paid);
+    let fee_left: u64 = checked_sub_u64(i, fee_paid);
+    let fee_this: u64 = min_u64(fee_left, x);
+    let protocol_this: u64 = q(fee_this);
+    let protocol_total: u64 = checked_add_u64(protocol_paid, protocol_this);
+    let lender_this: u64 = checked_sub_u64(x, protocol_this);
+    let full_fee: u64 = q(i);
+    let lender_script: u256 = select_script(jet::eq_64(d, x), lf, la);
+    let protocol_script: u256 = select_script(jet::eq_64(protocol_total, full_fee), ff, fa);
+    match jet::eq_64(paid, 0) {
+        true => {
+            assert_out(lo, pa, lender_this);
+            assert_out_script(lo, lender_script);
+            assert_out(po, pa, protocol_this);
+            assert_out_script(po, protocol_script);
+        },
+        false => {
+            let lender_in: u64 = vault_input(li, la);
+            assert_out(lo, pa, checked_add_u64(lender_in, lender_this));
+            assert_out_script(lo, lender_script);
+            match lt_u64(protocol_paid, full_fee) {
+                true => {
+                    let protocol_in: u64 = vault_input(pi, fa);
+                    assert_out(po, pa, checked_add_u64(protocol_in, protocol_this));
+                    assert_out_script(po, protocol_script);
+                },
+                false => (),
+            }
+        },
+    }
+}
+
+// ---------- branches ----------
+
+fn accept() {
+    assert_index(0);
+    let t: u64 = total_debt();
+    let ca: u256 = param::CA;
+    let c: u64 = param::C;
+    let pa: u256 = param::PA;
+    let p: u64 = param::P;
+    let ln: u256 = param::LN;
+    let ph: u256 = param::PH;
+    assert_in(0, ca, c);
+    assert_in_script(0, state_script(false, t));
+    assert_out(0, ca, c);
+    assert_out_script(0, state_script(true, t));
+    assert_in(1, ln, 1);
+    assert_out(1, pa, p);
+    assert_out_script(1, ph);
+    assert_out(2, ln, 1);
+}
+
+fn cancel() {
+    assert_index(0);
+    let t: u64 = total_debt();
+    let ca: u256 = param::CA;
+    let c: u64 = param::C;
+    let ln: u256 = param::LN;
+    let bn: u256 = param::BN;
+    assert_in(0, ca, c);
+    assert_in_script(0, state_script(false, t));
+    assert_in(1, ln, 1);
+    assert_burn(0, ln, 1);
+    assert_in(2, bn, 1);
+    assert_burn(1, bn, 1);
+}
+
+fn partial(d: u64, x: u64) {
+    assert_index(1);
+    assert!(lt_u64(0, x));
+    assert!(lt_u64(x, d));
+    let ca: u256 = param::CA;
+    let bn: u256 = param::BN;
+    validate_collateral(1, d);
+    let c_in: u64 = input_amount(1);
+    assert_in(0, bn, 1);
+    assert_out(0, bn, 1);
+    assert_out(1, ca, checked_sub_u64(c_in, u_of(x)));
+    assert_out_script(1, state_script(true, checked_sub_u64(d, x)));
+    vault_rules(d, x, 2, 2, 3, 3);
+}
+
+fn full(d: u64) {
+    assert_index(1);
+    let bn: u256 = param::BN;
+    validate_collateral(1, d);
+    assert_in(0, bn, 1);
+    assert_burn(0, bn, 1);
+    vault_rules(d, d, 2, 1, 3, 2);
+}
+
+fn liquidate(d: u64) {
+    assert_index(0);
+    let ln: u256 = param::LN;
+    let e: u32 = param::E;
+    validate_collateral(0, d);
+    jet::check_lock_height(e);
+    assert_in(1, ln, 1);
+    assert_burn(0, ln, 1);
+}
+
+fn main() {
+    let sel: Either<Either<(), ()>, Either<Either<(u64, u64), u64>, u64>> = witness::SEL;
+    match sel {
+        Left(ac: Either<(), ()>) => match ac {
+            Left(a: ()) => accept(),
+            Right(c: ()) => cancel(),
+        },
+        Right(rest: Either<Either<(u64, u64), u64>, u64>) => match rest {
+            Left(rep: Either<(u64, u64), u64>) => match rep {
+                Left(pr: (u64, u64)) => {
+                    let (d, x): (u64, u64) = pr;
+                    partial(d, x);
+                },
+                Right(d: u64) => full(d),
+            },
+            Right(d: u64) => liquidate(d),
+        },
+    }
+}

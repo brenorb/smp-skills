@@ -1,0 +1,37 @@
+// Fixed key A signs a reduced current-input commitment.
+// Digest = H(P || BE32(current_sequence) || annex_encoding || outputs_hash || issuances_hash || output_surjection_proofs_hash)
+// where P = G || G || BE32(V) || BE32(L) || E, with G = genesis_block_hash,
+// V = version, L = raw lock_time, E = tap_env_hash.
+// annex_encoding = 00 when absent, or 01 || current_annex_hash when present.
+// No outpoint, UTXO hash, current index, or other-input identity is committed.
+
+// Absorb the annex encoding: one byte 00 when absent, or 01 || 32-byte hash when present.
+fn add_annex(ctx: Ctx8, annex: Option<u256>) -> Ctx8 {
+    match annex {
+        None => jet::sha_256_ctx_8_add_1(ctx, 0),
+        Some(hash: u256) => {
+            let ctx_tag: Ctx8 = jet::sha_256_ctx_8_add_1(ctx, 1);
+            jet::sha_256_ctx_8_add_32(ctx_tag, hash)
+        },
+    }
+}
+
+fn main() {
+    let key: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let sig: Signature = witness::SIGNATURE;
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::version());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::lock_time());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::tap_env_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_sequence());
+    let ctx: Ctx8 = add_annex(ctx, jet::current_annex_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::outputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::issuances_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::output_surjection_proofs_hash());
+    let msg: u256 = jet::sha_256_ctx_8_finalize(ctx);
+
+    jet::bip_0340_verify((key, msg), sig)
+}

@@ -1,0 +1,150 @@
+{
+  "seed": 877,
+  "cases": {
+    "C01-v0": {
+      "family": "C01",
+      "variant": 0,
+      "defect": null,
+      "difficulty": "clean",
+      "sha256": "eade2025e224a000f9d08b236636afbb70bde032124d963f944705ba1f186b2d",
+      "requirements": "One committed owner key may spend with a valid signature over the complete transaction digest. No output restrictions beyond that signature are intended."
+    },
+    "C01-v1": {
+      "family": "C01",
+      "variant": 1,
+      "defect": "missing-signature",
+      "difficulty": "obvious",
+      "sha256": "5556c45aece99dc88908db004ccb301ff5e4c408d05aec8a112278d86a22efbf",
+      "requirements": "One committed owner key may spend with a valid signature over the complete transaction digest. No output restrictions beyond that signature are intended."
+    },
+    "C01-v2": {
+      "family": "C01",
+      "variant": 2,
+      "defect": "constant-digest",
+      "difficulty": "subtle",
+      "sha256": "e6c7e7112068ed2e68067a05e8a00f766a50ec6e511e8b9249f92f1a90750045",
+      "requirements": "One committed owner key may spend with a valid signature over the complete transaction digest. No output restrictions beyond that signature are intended."
+    },
+    "C05-v0": {
+      "family": "C05",
+      "variant": 0,
+      "defect": null,
+      "difficulty": "clean",
+      "sha256": "db782161be1a55c5c3a58eb96e89fe15bf9d51151321b86d7343dfda6bce78c2",
+      "requirements": "Either any two of SENDER, RECIPIENT and ESCROW sign the full transaction, with exactly two present valid signatures, or SENDER alone signs after this UTXO has a 1000-block relative delay. Cooperation remains valid after the delay. Another input must not lend its delay. Offline predicates validate transaction lock fields; consensus enforces actual age."
+    },
+    "C05-v1": {
+      "family": "C05",
+      "variant": 1,
+      "defect": "refund-role",
+      "difficulty": "obvious",
+      "sha256": "b545451296048141013c12cc6605abf8bf89a04f40a041323a3896865f91650e",
+      "requirements": "Either any two of SENDER, RECIPIENT and ESCROW sign the full transaction, with exactly two present valid signatures, or SENDER alone signs after this UTXO has a 1000-block relative delay. Cooperation remains valid after the delay. Another input must not lend its delay. Offline predicates validate transaction lock fields; consensus enforces actual age."
+    },
+    "C05-v2": {
+      "family": "C05",
+      "variant": 2,
+      "defect": "other-input-delay",
+      "difficulty": "subtle",
+      "sha256": "d416d7888d200f43c00ad313d3b91f688b04baa9dc91e6e7080c9ff584bda278",
+      "requirements": "Either any two of SENDER, RECIPIENT and ESCROW sign the full transaction, with exactly two present valid signatures, or SENDER alone signs after this UTXO has a 1000-block relative delay. Cooperation remains valid after the delay. Another input must not lend its delay. Offline predicates validate transaction lock fields; consensus enforces actual age."
+    },
+    "C08-v0": {
+      "family": "C08",
+      "variant": 0,
+      "defect": null,
+      "difficulty": "clean",
+      "sha256": "adc62d5f08bfe9c19616643d0fde4b305879fbd7db0edfb1d54229607e8c3476",
+      "requirements": "OWNER signs the full transaction. ORACLE signs SHA256 of the ordered 4-byte big-endian height followed by 4-byte big-endian price. Report height >=1000, report price >=100000, effective transaction lock height equals the report height. No maximum report age, market identifier or oracle timestamp beyond these requirements is intended."
+    },
+    "C08-v1": {
+      "family": "C08",
+      "variant": 1,
+      "defect": "missing-owner",
+      "difficulty": "obvious",
+      "sha256": "120d2ef0b574fa658cb1c31b48a314298ddecd1749a886cd5f8987bd30368a4c",
+      "requirements": "OWNER signs the full transaction. ORACLE signs SHA256 of the ordered 4-byte big-endian height followed by 4-byte big-endian price. Report height >=1000, report price >=100000, effective transaction lock height equals the report height. No maximum report age, market identifier or oracle timestamp beyond these requirements is intended."
+    },
+    "C08-v2": {
+      "family": "C08",
+      "variant": 2,
+      "defect": "unsigned-price",
+      "difficulty": "subtle",
+      "sha256": "dab3cd4a90b7f2bef5a61dfa9f787128152fcef7ed955d6d2940684a9985e8cd",
+      "requirements": "OWNER signs the full transaction. ORACLE signs SHA256 of the ordered 4-byte big-endian height followed by 4-byte big-endian price. Report height >=1000, report price >=100000, effective transaction lock height equals the report height. No maximum report age, market identifier or oracle timestamp beyond these requirements is intended."
+    },
+    "C09-v0": {
+      "family": "C09",
+      "variant": 0,
+      "defect": null,
+      "difficulty": "clean",
+      "sha256": "5b5592c422ba74864f2ee8eb61a08e11809a2746b94c49f4f2cb111b839e0aec",
+      "requirements": "INHERITOR may spend after a 25920-block current-UTXO relative delay; COLD may exit at any time; HOT may refresh only with a full-transaction signature and exactly two outputs. Output 0 preserves current script, explicit asset and full current amount; output 1 is a fee. A separate input pays the fee. In this benchmark preserving value and asset is explicit policy, stronger than a script-only covenant."
+    },
+    "C09-v1": {
+      "family": "C09",
+      "variant": 1,
+      "defect": "refresh-script",
+      "difficulty": "obvious",
+      "sha256": "badbb65595a1922b56d4c2d1e60c2e4a74c8f2d8e3bea92a409a642af495adaa",
+      "requirements": "INHERITOR may spend after a 25920-block current-UTXO relative delay; COLD may exit at any time; HOT may refresh only with a full-transaction signature and exactly two outputs. Output 0 preserves current script, explicit asset and full current amount; output 1 is a fee. A separate input pays the fee. In this benchmark preserving value and asset is explicit policy, stronger than a script-only covenant."
+    },
+    "C09-v2": {
+      "family": "C09",
+      "variant": 2,
+      "defect": "refresh-value",
+      "difficulty": "subtle",
+      "sha256": "d47c15a81560b737128a9abd532928ec186a169bb2ad63cba014da1ebcec2781",
+      "requirements": "INHERITOR may spend after a 25920-block current-UTXO relative delay; COLD may exit at any time; HOT may refresh only with a full-transaction signature and exactly two outputs. Output 0 preserves current script, explicit asset and full current amount; output 1 is a fee. A separate input pays the fee. In this benchmark preserving value and asset is explicit policy, stronger than a script-only covenant."
+    },
+    "C19-v0": {
+      "family": "C19",
+      "variant": 0,
+      "defect": null,
+      "difficulty": "clean",
+      "sha256": "bb579bacf71bca9a595e82c287492159a04962bb319dfb9865766d910be437cb",
+      "requirements": "Reduced option exercise module, not the entire options protocol. Explicit inputs: collateral reserve at 0, option tokens at 1, settlement funding thereafter. The caller provides n>0 option tokens, collateral release and settlement payment. Release = 11*n, payment = 7*n exactly. Output 0 keeps reserve minus release in COLLATERAL with current script; output 1 burns n OPTION tokens in OP_RETURN; output 2 pays SETTLEMENT with current script; output 3 pays released COLLATERAL to any destination. This is permissionless exercise with no upper expiry. Check input 1 token asset and quantity. All amounts fit u64 and narrowing must reject overflow."
+    },
+    "C19-v1": {
+      "family": "C19",
+      "variant": 1,
+      "defect": "settlement-asset",
+      "difficulty": "obvious",
+      "sha256": "e0735e050f2bdf652cab3743ec31b0f09fefd88ad96f3ef137413a183605f912",
+      "requirements": "Reduced option exercise module, not the entire options protocol. Explicit inputs: collateral reserve at 0, option tokens at 1, settlement funding thereafter. The caller provides n>0 option tokens, collateral release and settlement payment. Release = 11*n, payment = 7*n exactly. Output 0 keeps reserve minus release in COLLATERAL with current script; output 1 burns n OPTION tokens in OP_RETURN; output 2 pays SETTLEMENT with current script; output 3 pays released COLLATERAL to any destination. This is permissionless exercise with no upper expiry. Check input 1 token asset and quantity. All amounts fit u64 and narrowing must reject overflow."
+    },
+    "C19-v2": {
+      "family": "C19",
+      "variant": 2,
+      "defect": "ratio-remainder",
+      "difficulty": "subtle",
+      "sha256": "9d5e296a70694ce8b37262895a0455de0335513f57153be4cf12ac13eccb0715",
+      "requirements": "Reduced option exercise module, not the entire options protocol. Explicit inputs: collateral reserve at 0, option tokens at 1, settlement funding thereafter. The caller provides n>0 option tokens, collateral release and settlement payment. Release = 11*n, payment = 7*n exactly. Output 0 keeps reserve minus release in COLLATERAL with current script; output 1 burns n OPTION tokens in OP_RETURN; output 2 pays SETTLEMENT with current script; output 3 pays released COLLATERAL to any destination. This is permissionless exercise with no upper expiry. Check input 1 token asset and quantity. All amounts fit u64 and narrowing must reject overflow."
+    },
+    "C22-v0": {
+      "family": "C22",
+      "variant": 0,
+      "defect": null,
+      "difficulty": "clean",
+      "sha256": "418b893fa6f0dcbea7eeff68385b7a7a0a786314ca912f6aef12ae6ed734d0c3",
+      "requirements": "Reduced resolved prediction-market redemption module, not the entire market protocol. Permissionless holder burns n>0 WINNING tokens in OP_RETURN output 1. Output 0 keeps the collateral reserve remainder under the same script and COLLATERAL asset. Output 2 pays exactly 2*CPT*n COLLATERAL to any destination. CPT=1000 for the deployment. Full-width multiplication, no overflow on narrowing, and no subtraction borrow. Output 1 burn asset and quantity are essential: arbitrary assets or a smaller burn cannot redeem collateral. No oracle/issuance/expiry branch is in this module."
+    },
+    "C22-v1": {
+      "family": "C22",
+      "variant": 1,
+      "defect": "burn-quantity",
+      "difficulty": "obvious",
+      "sha256": "79d4fd2ae2c9a94fec59944d054a7dbd93b681ea3798ff33c62f3038bb8497c7",
+      "requirements": "Reduced resolved prediction-market redemption module, not the entire market protocol. Permissionless holder burns n>0 WINNING tokens in OP_RETURN output 1. Output 0 keeps the collateral reserve remainder under the same script and COLLATERAL asset. Output 2 pays exactly 2*CPT*n COLLATERAL to any destination. CPT=1000 for the deployment. Full-width multiplication, no overflow on narrowing, and no subtraction borrow. Output 1 burn asset and quantity are essential: arbitrary assets or a smaller burn cannot redeem collateral. No oracle/issuance/expiry branch is in this module."
+    },
+    "C22-v2": {
+      "family": "C22",
+      "variant": 2,
+      "defect": "burn-asset",
+      "difficulty": "subtle",
+      "sha256": "2c0107905e180fa8ca0f8231064b885f89fb3e46072856ff0139f0f130140b85",
+      "requirements": "Reduced resolved prediction-market redemption module, not the entire market protocol. Permissionless holder burns n>0 WINNING tokens in OP_RETURN output 1. Output 0 keeps the collateral reserve remainder under the same script and COLLATERAL asset. Output 2 pays exactly 2*CPT*n COLLATERAL to any destination. CPT=1000 for the deployment. Full-width multiplication, no overflow on narrowing, and no subtraction borrow. Output 1 burn asset and quantity are essential: arbitrary assets or a smaller burn cannot redeem collateral. No oracle/issuance/expiry branch is in this module."
+    }
+  },
+  "scope": "offline predicate audit; node consensus not measured"
+}

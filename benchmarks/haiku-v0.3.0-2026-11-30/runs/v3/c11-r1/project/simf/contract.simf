@@ -1,0 +1,10 @@
+// SHA-256 challenge: spend is authorized exactly when SHA-256(raw 32-byte witness) equals the
+// deployment parameter CHALLENGE. No signature or other transaction field is inspected.
+fn main() {
+    let challenge: u256 = param::CHALLENGE;
+    let preimage: u256 = witness::PREIMAGE;
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, preimage);
+    let digest: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    assert!(jet::eq_256(digest, challenge));
+}

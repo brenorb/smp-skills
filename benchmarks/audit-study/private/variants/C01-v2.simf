@@ -1,0 +1,4 @@
+fn checksig(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, 0), sig);
+}
+fn main() { checksig(param::OWNER, witness::SIG); }

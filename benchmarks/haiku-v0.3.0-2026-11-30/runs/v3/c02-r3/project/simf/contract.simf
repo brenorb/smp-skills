@@ -1,0 +1,26 @@
+// Single-key authorization. Only the SHA256 of the x-only public key is fixed in the program.
+// The spender reveals the 32-byte x-only key and a BIP340 signature over the native
+// full-signature digest (jet::sig_all_hash).
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn verify_key_hash(public_key: Pubkey) {
+    let digest: u256 = sha256_32(public_key);
+    assert!(jet::eq_256(digest, 0x132f39a98c31baaddba6525f5d43f2954472097fa15265f45130bfdb70e51def));
+}
+
+fn verify_signature(public_key: Pubkey, signature: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((public_key, digest), signature);
+}
+
+fn main() {
+    let public_key: Pubkey = witness::PUBLIC_KEY;
+    let signature: Signature = witness::SIGNATURE;
+    verify_key_hash(public_key);
+    verify_signature(public_key, signature);
+}

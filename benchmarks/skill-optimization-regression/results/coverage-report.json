@@ -1,0 +1,515 @@
+{
+  "suite_id": "simplicity-skill-optimization-regression",
+  "role": "development-regression",
+  "evaluation_mode": "expert_policy_review; behavioral execution not measured",
+  "manifest_sha256": "256ee7a87f5f2edbd06b62a0a1a98187f223b80e21b23c45a79f224039ad2437",
+  "expected_tasks": 28,
+  "source_families": 22,
+  "results_received": 28,
+  "status_counts": {
+    "complete": 0,
+    "excluded": 0,
+    "incomplete": 28,
+    "missing": 0
+  },
+  "source_family_review_pass_rate": {
+    "passed": 0,
+    "total": 22,
+    "rate": 0.0
+  },
+  "task_review_pass_rate": {
+    "passed": 0,
+    "total": 28,
+    "rate": 0.0
+  },
+  "build_verified_review_pass_rate": {
+    "passed": 0,
+    "total": 28,
+    "rate": 0.0
+  },
+  "compile_correctness": {
+    "passed": 0,
+    "total": 0,
+    "rate": null
+  },
+  "failure_categories": {},
+  "excluded_source_cases": [
+    {
+      "id": "C10",
+      "reason": "No practical positive witness is known; negative-only execution cannot establish liveness or full correctness. Preserved in the raw source snapshot; excluded from the scored review set."
+    },
+    {
+      "id": "C11",
+      "reason": "No practical positive witness is known; negative-only execution cannot establish liveness or full correctness. Preserved in the raw source snapshot; excluded from the scored review set."
+    }
+  ],
+  "tasks": [
+    {
+      "case_id": "C01",
+      "family": "C01",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C02",
+      "family": "C02",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C03",
+      "family": "C03",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C04",
+      "family": "C04",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C05",
+      "family": "C05",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C06",
+      "family": "C06",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C07",
+      "family": "C07",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C08",
+      "family": "C08",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 9,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 9,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C09",
+      "family": "C09",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 12,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "case_id": "C12",
+      "family": "C12",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 11,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 11,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "No matching positive transaction fixture is established for the fixed digest."
+      ]
+    },
+    {
+      "case_id": "C13",
+      "family": "C13",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 12,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 12,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "case_id": "C14",
+      "family": "C14",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 11,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 11,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "case_id": "C15",
+      "family": "C15",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 11,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 11,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "case_id": "C16",
+      "family": "C16",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 11,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 11,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "case_id": "C17",
+      "family": "C17",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 11,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 11,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "case_id": "C18",
+      "family": "C18",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 11,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 11,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "case_id": "C19",
+      "family": "C19",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 21,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 21,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C20",
+      "family": "C20",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 15,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 15,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C21",
+      "family": "C21",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 26,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 26,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C22",
+      "family": "C22",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 37,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 37,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C23-01",
+      "family": "C23",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 17,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C23-02",
+      "family": "C23",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 17,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C23-03",
+      "family": "C23",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 17,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C23-04",
+      "family": "C23",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 17,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C23-05",
+      "family": "C23",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 17,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C23-06",
+      "family": "C23",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 17,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C23-07",
+      "family": "C23",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 17,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 17,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "case_id": "C24",
+      "family": "C24",
+      "status": "incomplete",
+      "review_pass": false,
+      "policy_checks": {
+        "passed": 0,
+        "total": 55,
+        "rate": 0.0
+      },
+      "unreviewed_checks": 55,
+      "compiled": null,
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Requires a cryptography-qualified reviewer; reference reconstruction fixtures are not execution of a recreated verifier."
+      ]
+    }
+  ]
+}

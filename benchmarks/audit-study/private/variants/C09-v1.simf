@@ -1,0 +1,45 @@
+fn checksig(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+fn delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    let lock: Option<Either<Distance, Duration>> = jet::parse_sequence(jet::current_sequence());
+    match lock {
+        None => panic!(),
+        Some(value: Either<Distance, Duration>) => match value {
+            Left(blocks: Distance) => assert!(jet::le_16(minimum, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+fn output(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    (unwrap_right::<(u1, u256)>(asset), unwrap_right::<(u1, u256)>(amount))
+}
+fn input(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    (unwrap_right::<(u1, u256)>(asset), unwrap_right::<(u1, u256)>(amount))
+}
+fn same_asset(a: u256, b: u256) { assert!(jet::eq_256(a, b)); }
+fn same_amount(a: u64, b: u64) { assert!(jet::eq_64(a, b)); }
+fn same_script(index: u32) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(index)), jet::current_script_hash()));
+}
+fn main() {
+    match witness::SPEND {
+        Left(sig: Signature) => { delay(25920); checksig(param::INHERITOR, sig); },
+        Right(exit: Either<Signature, Signature>) => match exit {
+            Left(sig: Signature) => checksig(param::COLD, sig),
+            Right(sig: Signature) => {
+                checksig(param::HOT, sig);
+                assert!(jet::eq_32(jet::num_outputs(), 2));
+                let index: u32 = 0; assert!(jet::eq_32(index, index));
+                let (ia, iv): (u256, u64) = input(jet::current_index());
+                let (oa, ov): (u256, u64) = output(0);
+                same_asset(ia, oa);
+                same_amount(iv, ov);
+                assert!(unwrap(jet::output_is_fee(1)));
+            },
+        },
+    }
+}

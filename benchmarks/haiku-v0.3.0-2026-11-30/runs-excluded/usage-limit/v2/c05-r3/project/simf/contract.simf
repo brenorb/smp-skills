@@ -1,0 +1,102 @@
+// Escrow with fixed keys: A = sender, B = recipient, C = escrow.
+//
+// witness::BRANCH selects one of two paths:
+//   Left((sigA, sigB, sigC))  Cooperation. Each present signature must verify
+//                             against its key over sig_all_hash; exactly two
+//                             slots must be present. No time restriction.
+//   Right(sig)                Recovery. sig must be a valid signature by A, and
+//                             aggregate relative block distance must be >= 1000.
+//                             The escrow key C has no unilateral path.
+
+fn key_a() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn key_b() -> Pubkey {
+    0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5
+}
+
+fn key_c() -> Pubkey {
+    0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9
+}
+
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+// Verifies a present signature and returns 1; an absent slot returns 0.
+fn count_optional(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+// Sum of three 0/1 values is at most 3, so the carries cannot be set.
+fn cooperate(sig_a: Option<Signature>, sig_b: Option<Signature>, sig_c: Option<Signature>) {
+    let count_a: u8 = count_optional(key_a(), sig_a);
+    let count_b: u8 = count_optional(key_b(), sig_b);
+    let count_c: u8 = count_optional(key_c(), sig_c);
+    let (_, partial): (bool, u8) = jet::add_8(count_a, count_b);
+    let (_, total): (bool, u8) = jet::add_8(partial, count_c);
+    assert!(jet::eq_8(total, 2));
+}
+
+// Body for for_while over input indices: Left stops, Right continues.
+// Contribution of one input: its block distance if its sequence is
+// enabled and height-based (bit 31 clear, bit 22 clear), else 0.
+fn max_distance_step(acc: u16, input_count: u32, i: u16) -> Either<u16, u16> {
+    let index: u32 = jet::left_pad_low_16_32(i);
+    match jet::lt_32(index, input_count) {
+        false => Left(acc),
+        true => {
+            let sequence: u32 = unwrap(jet::input_sequence(index));
+            let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(sequence);
+            let distance: u16 = match parsed {
+                None => 0,
+                Some(lock: Either<Distance, Duration>) => match lock {
+                    Left(blocks: Distance) => blocks,
+                    Right(_: Duration) => 0,
+                },
+            };
+            Right(jet::max_16(acc, distance))
+        },
+    }
+}
+
+// Aggregate relative block distance over all inputs (zero for version < 2).
+// Accepts at most 65535 inputs, so every input index fits the u16 counter.
+fn aggregate_distance() -> u16 {
+    match jet::le_32(2, jet::version()) {
+        false => 0,
+        true => {
+            let input_count: u32 = jet::num_inputs();
+            assert!(jet::lt_32(input_count, 65536));
+            let result: Either<u16, u16> = for_while::<max_distance_step>(0, input_count);
+            match result {
+                Left(d: u16) => d,
+                Right(d: u16) => d,
+            }
+        },
+    }
+}
+
+fn recover(sig_a: Signature) {
+    verify_transaction(key_a(), sig_a);
+    assert!(jet::le_16(1000, aggregate_distance()));
+}
+
+fn main() {
+    let branch: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::BRANCH;
+    match branch {
+        Left(slots: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sig_a, sig_b, sig_c): (Option<Signature>, Option<Signature>, Option<Signature>) = slots;
+            cooperate(sig_a, sig_b, sig_c);
+        },
+        Right(sig: Signature) => recover(sig),
+    }
+}

@@ -1,0 +1,27 @@
+// NOT COMPILED. Drafted execution cases for simf/contract.simf, intended for
+// tests/contract.rs once the offline harness (skill assets/contract_test_fixture.rs,
+// written against smplx-std 0.0.12 / simplicityhl 0.7.2) can be used. The cached
+// smplx-std 0.3.0 graph (simplicityhl 0.9.0) does not match the fixture API, and
+// the 0.0.12 graph requires crates missing from the offline cache.
+//
+// Deployment arguments (literals from the request):
+//   RECIPIENT = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798  (A = @PK1, secret 1)
+//   SENDER    = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5  (B = @PK2, secret 2)
+//   HASH      = 0x66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925
+// Witness PATH: Left((preimage, sig)) for completion, Right(sig) for cancellation.
+//
+// Fixture-data checks to run first:
+//   pubkey_hash(1) == sha256(A bytes); pubkey_hash(2) == sha256(B bytes);
+//   sha256(32 zero bytes) == HASH (expected, must be verified by the test);
+//   sha256(32 bytes of 0x01) != HASH.
+//
+// Completion (witness "Left((PREIMAGE, @SIG1))"):
+//   accept: PREIMAGE = zero32, default tx; accept with locktime 0, 999, and final sequences
+//   reject (execution): PREIMAGE = 0x01 x32; signer @SIG2; @INVALID; mutate_output_after_signing;
+//                       RECIPIENT param = key C (0xf9308a...) with @SIG1
+// Cancellation (witness "Right(@SIG2)"):
+//   accept: locktime 1000 and 1_000_000; locktime 1000 with sequence 0xffffffff and
+//           other_sequence Some(0xfffffffe)
+//   reject (execution): locktime 999; locktime 0; locktime 1000 with all sequences 0xffffffff;
+//                       locktime 500000000 (time lock); signer @SIG1; @INVALID; mutate_output
+// Shape: missing PATH witness -> stage "satisfaction".

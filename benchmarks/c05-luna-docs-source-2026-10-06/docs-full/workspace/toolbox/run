@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+import datetime,json,os,pathlib,subprocess,sys,time
+box=pathlib.Path(__file__).resolve().parent
+args=sys.argv[1:]
+if not args: raise SystemExit("Usage: toolbox/run COMMAND [ARGUMENT...]")
+if args[0] == "docs-curl":
+ command=["/usr/bin/sandbox-exec","-f",str(box/"docs-html.sb"),"/usr/bin/python3",str(box/"docs-curl.py"),*args[1:]]
+ policy="docs origin only; regular HTML response only"
+else:
+ if args[0] == "simplex": args[0]="simplex-offline"
+ if args[0] in ["simplex-offline","smplx-nextest","elementsd","electrs","simc","hal-simplicity"]:
+  args[0]=str(box/"bin"/args[0])
+ command=["/usr/bin/sandbox-exec","-f",str(box/"offline.sb"),*args]
+ policy="deny child network"
+ env=os.environ.copy()
+ env["PATH"]=str(box/"bin")+":/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+ env["CARGO_HOME"]='/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/.cache/runtime/cargo-home'
+ env["CARGO_NET_OFFLINE"]="true"
+ env["RUST_BACKTRACE"]="0"
+ started=time.monotonic()
+ result=subprocess.run(command,env=env)
+ entry={"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"cwd":os.getcwd(),"argv":sys.argv[1:],"network_policy":policy,"seconds":time.monotonic()-started,"exit_code":result.returncode}
+ with (box/"commands.jsonl").open("a") as file: file.write(json.dumps(entry)+"\n")
+ raise SystemExit(result.returncode)

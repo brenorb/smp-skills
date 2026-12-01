@@ -1,0 +1,12 @@
+hal-simplicity-keypair 0.2.0
+manipulate private and public keys
+
+USAGE:
+    hal-simplicity keypair [FLAGS] <SUBCOMMAND>
+
+FLAGS:
+    -h, --help       Prints help information
+    -v, --verbose    print verbose logging output to stderr
+
+SUBCOMMANDS:
+    generate    generate a random private/public keypair

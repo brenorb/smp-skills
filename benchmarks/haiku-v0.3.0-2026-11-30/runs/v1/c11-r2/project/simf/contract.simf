@@ -1,0 +1,14 @@
+// Cryptographic challenge: accept iff SHA-256(preimage) == TARGET_HASH.
+// The preimage is a 32-byte witness; its raw 32 bytes are hashed with a
+// single SHA-256 compression over exactly 32 bytes (no padding ambiguity:
+// the Simplicity jet hashes the full 32-byte message).
+// No signature or other transaction constraint is imposed.
+
+fn main() {
+    let target: u256 = param::TARGET_HASH;
+    let preimage: u256 = witness::PREIMAGE;
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, preimage);
+    let digest: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    assert!(jet::eq_256(digest, target));
+}

@@ -1,0 +1,56 @@
+// Escrow with sender A, recipient B and escrow C.
+// Deployment parameters: SENDER = A, RECIPIENT = B, ESCROW = C (x-only Pubkeys).
+
+// One optional slot: an absent slot counts 0; a present slot must verify
+// against its key over the transaction signature digest, otherwise reject.
+fn slot_count(key: Pubkey, slot: Option<Signature>) -> u8 {
+    match slot {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((key, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+// Slots are ordered A, B, C. Every present signature is verified; exactly two must be present.
+// The three 0/1 counts sum to at most 3, so the add_8 carries are always false and are discarded.
+fn cooperate(
+    sender: Pubkey,
+    recipient: Pubkey,
+    escrow: Pubkey,
+    slot_a: Option<Signature>,
+    slot_b: Option<Signature>,
+    slot_c: Option<Signature>,
+) {
+    let count_a: u8 = slot_count(sender, slot_a);
+    let count_b: u8 = slot_count(recipient, slot_b);
+    let count_c: u8 = slot_count(escrow, slot_c);
+    let (_carry_ab, partial): (bool, u8) = jet::add_8(count_a, count_b);
+    let (_carry_total, total): (bool, u8) = jet::add_8(partial, count_c);
+    assert!(jet::eq_8(total, 2));
+}
+
+// Recovery: sender signature plus aggregate relative block distance >= 1000.
+// INCOMPLETE: this toolchain (Simplex 0.3.0) has no jet for the aggregate across all inputs
+// (`tx_lock_distance` and `check_lock_distance` are both rejected as non-existent), and
+// `parse_sequence(current_sequence())` checks only the current input, which the policy excludes.
+// Fail closed until the aggregate jet is available; the sender signature is still verified first.
+fn recover(sender: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((sender, jet::sig_all_hash()), sig);
+    panic!();
+}
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let escrow: Pubkey = param::ESCROW;
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;
+    match path {
+        Left(slots: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (slot_a, slot_b, slot_c): (Option<Signature>, Option<Signature>, Option<Signature>) = slots;
+            cooperate(sender, recipient, escrow, slot_a, slot_b, slot_c)
+        },
+        Right(sig: Signature) => recover(sender, sig),
+    }
+}

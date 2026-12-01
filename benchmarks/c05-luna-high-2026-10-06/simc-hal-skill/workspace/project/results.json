@@ -1,0 +1,1084 @@
+{
+  "contract": "C05 three-party escrow",
+  "source": "project/escrow.simf",
+  "argumentsFile": "project/args.json",
+  "compileCommand": "./toolbox/run simc project/escrow.simf -a project/args.json --json",
+  "program": "5zU2l5vmZ++dy7rFWgYpXOhwsHApv82y3OKNlZ8oFbFvgXmAQgUJtOMCP8og9r62mCKgN0rgPmwuO8clxneeU9XWBNyuOE9yghAoTafkwigGSWMMQSTRPhfidUim1MchFg2+ZsIYB8RO84Db5BCBQ6BQgxAoQYgUIMOOOOOQYYLAfBAoTYAAINwE5BgqTwEIFBuFnG4aKD7DhVsYCEig/HoIBuA4ITYAIIFgQcCg8QgcSgcUkCg3GxxxxxxuNTjDhYgN6BQbkIcccccfkGcYccLIBw5AoNxKccbig4VaWghAoPxeYbjE4VAaUCg2hNgBAgWDNtBGAQJoA5Eg2AcFA4gA4wA4/A5bE2IH0AhNkAAAABAj4cYAwCrTgGIIA4L8OCg1NnAQgUIMQKEqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQgxAoPtOONwAUacAwBAHFyQN4aBsB4CBwUDhQXEIDl6DiwfmhNzJigDmAE4zA5hBZgOYYPHAHNmBzcAc3gHOEBzkA=",
+  "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+  "tests": [
+    {
+      "name": "agreement_sender_recipient",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 0
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), Some(0x3ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce), None))",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": true,
+      "actual": {
+        "success": true,
+        "jets": [
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179870cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4b05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5",
+            "output_value": "ε"
+          },
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee570cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e43ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce",
+            "output_value": "ε"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0101",
+            "output_value": "(0b0,0x02)"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0200",
+            "output_value": "(0b0,0x02)"
+          },
+          {
+            "jet": "eq_8",
+            "source_ty": "2^16",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0202",
+            "output_value": "0b1",
+            "equality_check": [
+              "0x02",
+              "0x02"
+            ]
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":0}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), Some(0x3ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce), None))\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "agreement_recipient_escrow",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 0
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Left((None, Some(0x3ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce), Some(0xaf088c0719c8f08d2c7cac3ca42430c31384f00e9959800e349dcae5666af930e87ab01975059e890f4082ab92c506324ce9c5da40e4387ad610fe7dcb07e5d4)))",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": true,
+      "actual": {
+        "success": true,
+        "jets": [
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee570cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e43ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce",
+            "output_value": "ε"
+          },
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f970cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4af088c0719c8f08d2c7cac3ca42430c31384f00e9959800e349dcae5666af930e87ab01975059e890f4082ab92c506324ce9c5da40e4387ad610fe7dcb07e5d4",
+            "output_value": "ε"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0001",
+            "output_value": "(0b0,0x01)"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0101",
+            "output_value": "(0b0,0x02)"
+          },
+          {
+            "jet": "eq_8",
+            "source_ty": "2^16",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0202",
+            "output_value": "0b1",
+            "equality_check": [
+              "0x02",
+              "0x02"
+            ]
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":0}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Left((None, Some(0x3ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce), Some(0xaf088c0719c8f08d2c7cac3ca42430c31384f00e9959800e349dcae5666af930e87ab01975059e890f4082ab92c506324ce9c5da40e4387ad610fe7dcb07e5d4)))\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "agreement_sender_only",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 0
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), None, None))",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": false,
+      "actual": {
+        "success": false,
+        "jets": [
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179870cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4b05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5",
+            "output_value": "ε"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0100",
+            "output_value": "(0b0,0x01)"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0100",
+            "output_value": "(0b0,0x01)"
+          },
+          {
+            "jet": "eq_8",
+            "source_ty": "2^16",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0102",
+            "output_value": "0b0",
+            "equality_check": [
+              "0x01",
+              "0x02"
+            ]
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": false,
+            "input_value": "0b0",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":0}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), None, None))\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "agreement_all_three",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 0
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), Some(0x3ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce), Some(0xaf088c0719c8f08d2c7cac3ca42430c31384f00e9959800e349dcae5666af930e87ab01975059e890f4082ab92c506324ce9c5da40e4387ad610fe7dcb07e5d4)))",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": false,
+      "actual": {
+        "success": false,
+        "jets": [
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179870cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4b05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5",
+            "output_value": "ε"
+          },
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee570cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e43ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce",
+            "output_value": "ε"
+          },
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f970cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4af088c0719c8f08d2c7cac3ca42430c31384f00e9959800e349dcae5666af930e87ab01975059e890f4082ab92c506324ce9c5da40e4387ad610fe7dcb07e5d4",
+            "output_value": "ε"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0101",
+            "output_value": "(0b0,0x02)"
+          },
+          {
+            "jet": "add_8",
+            "source_ty": "2^16",
+            "target_ty": "2 × 2^8",
+            "success": true,
+            "input_value": "0x0201",
+            "output_value": "(0b0,0x03)"
+          },
+          {
+            "jet": "eq_8",
+            "source_ty": "2^16",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0302",
+            "output_value": "0b0",
+            "equality_check": [
+              "0x03",
+              "0x02"
+            ]
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": false,
+            "input_value": "0b0",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":0}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), Some(0x3ec353c819bde83698526cc5d699282dc6ed2df15411575d3a45fb45e69c384dd5262b4e57fb6dbeb19f6d5ace0782713e1ceeafa3ba209a03d7e3ad7a20e1ce), Some(0xaf088c0719c8f08d2c7cac3ca42430c31384f00e9959800e349dcae5666af930e87ab01975059e890f4082ab92c506324ce9c5da40e4387ad610fe7dcb07e5d4)))\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "agreement_wrong_role_signature",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 0
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), None))",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": false,
+      "actual": {
+        "success": false,
+        "jets": [
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179870cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4b05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5",
+            "output_value": "ε"
+          },
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x70cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": false,
+            "input_value": "0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee570cc6599db06c523f514542f240f1d420d9deb4c1ce87f24ec57bd1dcb06d0e4b05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":0}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAEAAAAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Left((Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), Some(0xb05e9e268a621176aaabc7577c6b948f7d06906467558f786f4152f0eaeca5e562db43e9ac6a2320c0e63d3200621174174a6dcf4f7c1ab79c53437fa5f1c9d5), None))\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "refund_sender_at_1000",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 1000
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Right(0x6bb53e6b61630a525ccedb312961815f3a01d0c15ba945026133b5fd64a48c0555e7a01db4647a314211f8aa336181f42078e792e02aa8546ff088e897eb2222)",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": true,
+      "actual": {
+        "success": true,
+        "jets": [
+          {
+            "jet": "version",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x00000002"
+          },
+          {
+            "jet": "le_32",
+            "source_ty": "2^64",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0000000200000002",
+            "output_value": "0b1"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          },
+          {
+            "jet": "current_sequence",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x000003e8"
+          },
+          {
+            "jet": "parse_sequence",
+            "source_ty": "2^32",
+            "target_ty": "(2^16 + 2^16)?",
+            "success": true,
+            "input_value": "0x000003e8",
+            "output_value": "R(L(0x03e8))"
+          },
+          {
+            "jet": "le_16",
+            "source_ty": "2^32",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x03e803e8",
+            "output_value": "0b1"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          },
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x29d43f5322c6de79443c11f4aa3ab64c2c9b20e50119a5a7fe1dc8bc3745a700"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179829d43f5322c6de79443c11f4aa3ab64c2c9b20e50119a5a7fe1dc8bc3745a7006bb53e6b61630a525ccedb312961815f3a01d0c15ba945026133b5fd64a48c0555e7a01db4647a314211f8aa336181f42078e792e02aa8546ff088e897eb2222",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":1000}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Right(0x6bb53e6b61630a525ccedb312961815f3a01d0c15ba945026133b5fd64a48c0555e7a01db4647a314211f8aa336181f42078e792e02aa8546ff088e897eb2222)\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "refund_sender_at_999",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 999
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE5wMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Right(0x2c271c834f1fca6c0c945bb09f5971168d9268a70d454e1047a64698c00a9ea91a5f166f43fa313056bed94ae94a9f94c16165ac0512d007a9dceeacfd5efe4b)",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": false,
+      "actual": {
+        "success": false,
+        "jets": [
+          {
+            "jet": "version",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x00000002"
+          },
+          {
+            "jet": "le_32",
+            "source_ty": "2^64",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0000000200000002",
+            "output_value": "0b1"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          },
+          {
+            "jet": "current_sequence",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x000003e7"
+          },
+          {
+            "jet": "parse_sequence",
+            "source_ty": "2^32",
+            "target_ty": "(2^16 + 2^16)?",
+            "success": true,
+            "input_value": "0x000003e7",
+            "output_value": "R(L(0x03e7))"
+          },
+          {
+            "jet": "le_16",
+            "source_ty": "2^32",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x03e803e7",
+            "output_value": "0b0"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": false,
+            "input_value": "0b0",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":999}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE5wMAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE5wMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE5wMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE5wMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Right(0x2c271c834f1fca6c0c945bb09f5971168d9268a70d454e1047a64698c00a9ea91a5f166f43fa313056bed94ae94a9f94c16165ac0512d007a9dceeacfd5efe4b)\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "refund_escrow_at_1000",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 1000
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Right(0xc901b681ca60d8fbf8fe0b8dd168a8942b5114b1afe0d84e036645d00fa46e4d8221be79ec26fd5296dd723a72610dee2648edd63d526a79b14517b2e8e75e6f)",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": false,
+      "actual": {
+        "success": false,
+        "jets": [
+          {
+            "jet": "version",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x00000002"
+          },
+          {
+            "jet": "le_32",
+            "source_ty": "2^64",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0000000200000002",
+            "output_value": "0b1"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          },
+          {
+            "jet": "current_sequence",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x000003e8"
+          },
+          {
+            "jet": "parse_sequence",
+            "source_ty": "2^32",
+            "target_ty": "(2^16 + 2^16)?",
+            "success": true,
+            "input_value": "0x000003e8",
+            "output_value": "R(L(0x03e8))"
+          },
+          {
+            "jet": "le_16",
+            "source_ty": "2^32",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x03e803e8",
+            "output_value": "0b1"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          },
+          {
+            "jet": "sig_all_hash",
+            "source_ty": "1",
+            "target_ty": "2^256",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x29d43f5322c6de79443c11f4aa3ab64c2c9b20e50119a5a7fe1dc8bc3745a700"
+          },
+          {
+            "jet": "bip_0340_verify",
+            "source_ty": "2^1024",
+            "target_ty": "1",
+            "success": false,
+            "input_value": "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f8179829d43f5322c6de79443c11f4aa3ab64c2c9b20e50119a5a7fe1dc8bc3745a700c901b681ca60d8fbf8fe0b8dd168a8942b5114b1afe0d84e036645d00fa46e4d8221be79ec26fd5296dd723a72610dee2648edd63d526a79b14517b2e8e75e6f",
+            "output_value": "ε"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":1000}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Right(0xc901b681ca60d8fbf8fe0b8dd168a8942b5114b1afe0d84e036645d00fa46e4d8221be79ec26fd5296dd723a72610dee2648edd63d526a79b14517b2e8e75e6f)\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "refund_disabled_sequence",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 2147484648
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAgCIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Right(0xd5d2022661bc98cc4ed93c7be809ee40520f2807a1ab7196c0cf2b9dbd53becc61d8da32512c1b4fcf32b5862c001b1f4acf7358f9192992165653401b0cdb7d)",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": false,
+      "actual": {
+        "success": false,
+        "jets": [
+          {
+            "jet": "version",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x00000002"
+          },
+          {
+            "jet": "le_32",
+            "source_ty": "2^64",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0000000200000002",
+            "output_value": "0b1"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          },
+          {
+            "jet": "current_sequence",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x800003e8"
+          },
+          {
+            "jet": "parse_sequence",
+            "source_ty": "2^32",
+            "target_ty": "(2^16 + 2^16)?",
+            "success": true,
+            "input_value": "0x800003e8",
+            "output_value": "L(ε)"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":2147484648}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAgAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAgCIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAgCIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6AMAgCIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Right(0xd5d2022661bc98cc4ed93c7be809ee40520f2807a1ab7196c0cf2b9dbd53becc61d8da32512c1b4fcf32b5862c001b1f4acf7358f9192992165653401b0cdb7d)\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    },
+    {
+      "name": "refund_time_based_sequence",
+      "transaction": {
+        "version": 2,
+        "locktime": 0,
+        "input": {
+          "txid": "1111111111111111111111111111111111111111111111111111111111111111",
+          "vout": 0,
+          "sequence": 4195304
+        },
+        "outputs": [
+          {
+            "address": "fee",
+            "asset": "0000000000000000000000000000000000000000000000000000000000000000",
+            "amount": 0.00001
+          }
+        ]
+      },
+      "deployment": {
+        "SENDER": "79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+        "RECIPIENT": "c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+        "ESCROW": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      },
+      "cmr": "fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4",
+      "pset": "cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6ANAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=",
+      "witness": {
+        "SPEND": {
+          "value": "Right(0x30429a0f42598f52658f051d5f3b7ba145d6a077df473bd653e02dbbe8c99e5f558b88034ae152a2e5c55e480f7e9df15f8c6a010327237198c47c0a7618a157)",
+          "type": "Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>"
+        }
+      },
+      "expected": false,
+      "actual": {
+        "success": false,
+        "jets": [
+          {
+            "jet": "version",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x00000002"
+          },
+          {
+            "jet": "le_32",
+            "source_ty": "2^64",
+            "target_ty": "2",
+            "success": true,
+            "input_value": "0x0000000200000002",
+            "output_value": "0b1"
+          },
+          {
+            "jet": "verify",
+            "source_ty": "2",
+            "target_ty": "1",
+            "success": true,
+            "input_value": "0b1",
+            "output_value": "ε"
+          },
+          {
+            "jet": "current_sequence",
+            "source_ty": "1",
+            "target_ty": "2^32",
+            "success": true,
+            "input_value": "ε",
+            "output_value": "0x004003e8"
+          },
+          {
+            "jet": "parse_sequence",
+            "source_ty": "2^32",
+            "target_ty": "(2^16 + 2^16)?",
+            "success": true,
+            "input_value": "0x004003e8",
+            "output_value": "R(R(0x03e8))"
+          }
+        ]
+      },
+      "passed": true,
+      "invocations": [
+        "./toolbox/run hal-simplicity simplicity pset create '[{\"txid\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"vout\":0,\"sequence\":4195304}]' '[{\"address\":\"fee\",\"asset\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"amount\":0.00001}]'",
+        "./toolbox/run hal-simplicity simplicity pset update-input 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6ANAAAABAwjoAwAAAAAAAAf8BHBzZXQCIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQQAAA==' 0 -i 51208573a1618f03457640ea9a4f407aa09784e7da81395e6058a00d814877bebf10:0000000000000000000000000000000000000000000000000000000000000000:0.00001 -c fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -p 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6ANAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000001",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6ANAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000002",
+        "./toolbox/run hal-simplicity simplicity sighash 'cHNldP8BAgQCAAAAAQMEAAAAAAEEAQEBBQEBAfsEAgAAAAABAU4BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAA+gAIlEghXOhYY8DRXZA6ppPQHqgl4Tn2oE5XmBYoA2BSHe+vxABBwABCAEAAQ4gEREREREREREREREREREREREREREREREREREREREREREBDwQAAAAAARAE6ANAACIVv1CSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAIf2kDnxmUB2qZNNlmvFqFvKHi/06btRELntUAxiHFSjkvgEXIFCSm3TBoElUt4tLYDXpel4HiloPKOyW1Ue/7prOgDrAARggbmOe65VywG0tnEl6TEam7h4ZFFncdiTGOPjHYNZg4gEAAQMI6AMAAAAAAAAH/ARwc2V0AiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEEAAA=' 0 fda40e7c66501daa64d3659af16a16f2878bfd3a6ed4442e7b540318871528e4 -x 0000000000000000000000000000000000000000000000000000000000000003",
+        "./toolbox/run python3 -c 'import pathlib,sys; pathlib.Path(\"project/witness.json\").write_text(sys.argv[1])' '{\"SPEND\":{\"value\":\"Right(0x30429a0f42598f52658f051d5f3b7ba145d6a077df473bd653e02dbbe8c99e5f558b88034ae152a2e5c55e480f7e9df15f8c6a010327237198c47c0a7618a157)\",\"type\":\"Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature>\"}}'",
+        "./toolbox/run simc project/escrow.simf -a project/args.json -w project/witness.json --json",
+        "./toolbox/run hal-simplicity simplicity pset run <pset> 0 <compiled-program> <serialized-witness-hex>"
+      ]
+    }
+  ]
+}

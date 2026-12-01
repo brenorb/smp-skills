@@ -1,0 +1,57 @@
+// Three-party escrow.
+//
+// Any two participants can authorize a spend immediately. After the sender's
+// UTXO has aged by RELATIVE_DELAY blocks, the sender can recover it alone.
+// Key and delay values are supplied as compile-time parameters in escrow.args.
+
+fn checksig(pk: Pubkey, sig: Signature) {
+    let msg: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, msg), sig);
+}
+
+fn enforce_relative_delay() {
+    // BIP68 relative locktime requires transaction version >= 2.
+    assert!(jet::le_32(2, jet::version()));
+
+    // Only a block-based relative sequence is accepted, and it must be >= 1000.
+    let actual_data: Either<Distance, Duration> =
+        unwrap(jet::parse_sequence(jet::current_sequence()));
+    let actual_distance: Distance = unwrap_left::<Duration>(actual_data);
+    assert!(jet::le_16(param::RELATIVE_DELAY, actual_distance));
+}
+
+fn not(bit: bool) -> bool {
+    <u1>::into(jet::complement_1(<bool>::into(bit)))
+}
+
+fn checksig_add(counter: u8, pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        Some(sig: Signature) => {
+            checksig(pk, sig);
+            let (carry, new_counter): (bool, u8) = jet::increment_8(counter);
+            assert!(not(carry));
+            new_counter
+        }
+        None => counter,
+    }
+}
+
+fn check_exactly_two(maybe_sigs: [Option<Signature>; 3]) {
+    let [sender_sig, recipient_sig, escrow_sig]: [Option<Signature>; 3] = maybe_sigs;
+    let count1: u8 = checksig_add(0, param::SENDER_KEY, sender_sig);
+    let count2: u8 = checksig_add(count1, param::RECIPIENT_KEY, recipient_sig);
+    let count3: u8 = checksig_add(count2, param::ESCROW_KEY, escrow_sig);
+    assert!(jet::eq_8(count3, 2));
+}
+
+fn main() {
+    match witness::REFUND_SIGNATURE {
+        Some(sender_sig: Signature) => {
+            enforce_relative_delay();
+            checksig(param::SENDER_KEY, sender_sig);
+        }
+        None => {
+            check_exactly_two(witness::COOPERATIVE_SIGNATURES);
+        }
+    }
+}

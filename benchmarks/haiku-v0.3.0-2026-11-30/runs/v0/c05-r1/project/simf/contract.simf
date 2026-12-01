@@ -1,0 +1,85 @@
+// Escrow with sender A, recipient B and escrow key C.
+//
+// Path Left (cooperate): three optional signature slots in the order
+//   (sender, recipient, escrow). Every present signature must verify against
+//   its slot's key, and exactly two must be present. No time restriction.
+//
+// Path Right (recovery): a sender signature, plus aggregate relative block
+//   distance >= 1000 (shared convention C05). The escrow key has no
+//   unilateral path.
+//
+// Aggregate check: the aggregate is the maximum qualifying block distance over
+// all inputs, and zero for version < 2. "max >= 1000" is equivalent to "some
+// input qualifies with distance >= 1000". The spender supplies that input's
+// index; the program reads its sequence from the transaction environment with
+// `jet::input_sequence`, so the index is only a pointer and cannot forge a
+// sequence. An out-of-range index yields None and rejects.
+
+// Verifies a present signature and returns 1; an absent slot returns 0.
+// An invalid present signature aborts the whole program.
+fn verify_optional(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+// Asserts that input `index` has a non-disabled, block-based sequence with distance >= minimum.
+fn require_block_distance_input(index: u32, minimum: Distance) {
+    let seq: u32 = unwrap(jet::input_sequence(index));
+    let parsed: Option<Either<Distance, Duration>> = jet::parse_sequence(seq);
+    let blocks: Distance = unwrap_left::<Duration>(unwrap(parsed));
+    assert!(jet::le_16(minimum, blocks));
+}
+
+fn cooperate(
+    sender: Pubkey,
+    recipient: Pubkey,
+    escrow: Pubkey,
+    sig_sender: Option<Signature>,
+    sig_recipient: Option<Signature>,
+    sig_escrow: Option<Signature>,
+) {
+    let c_sender: u8 = verify_optional(sender, sig_sender);
+    let c_recipient: u8 = verify_optional(recipient, sig_recipient);
+    let c_escrow: u8 = verify_optional(escrow, sig_escrow);
+    // Sum of three 0/1 values is at most 3, so no carry can occur.
+    let (carry_a, partial): (bool, u8) = jet::add_8(c_sender, c_recipient);
+    let (carry_b, total): (bool, u8) = jet::add_8(partial, c_escrow);
+    match carry_a {
+        false => (),
+        true => panic!(),
+    };
+    match carry_b {
+        false => (),
+        true => panic!(),
+    };
+    assert!(jet::eq_8(total, 2));
+}
+
+fn recovery(sender: Pubkey, sig_sender: Signature, index: u32) {
+    jet::bip_0340_verify((sender, jet::sig_all_hash()), sig_sender);
+    // Aggregate distance is zero for version < 2.
+    assert!(jet::le_32(2, jet::version()));
+    require_block_distance_input(index, 1000);
+}
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let escrow: Pubkey = param::ESCROW;
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), (Signature, u32)> = witness::PATH;
+    match path {
+        Left(slots: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (sig_sender, sig_recipient, sig_escrow): (Option<Signature>, Option<Signature>, Option<Signature>) = slots;
+            cooperate(sender, recipient, escrow, sig_sender, sig_recipient, sig_escrow);
+        },
+        Right(recovery_args: (Signature, u32)) => {
+            let (sig_sender, index): (Signature, u32) = recovery_args;
+            recovery(sender, sig_sender, index);
+        },
+    }
+}

@@ -1,0 +1,23 @@
+hal-simplicity-simplicity-pset-update-input 0.2.0
+Attach UTXO data to a PSET input
+
+USAGE:
+    hal-simplicity simplicity pset update-input [FLAGS] [OPTIONS] <pset> <input-index> --input-utxo <input-utxo>
+
+FLAGS:
+    -r, --elementsregtest    run in elementsregtest mode
+    -h, --help               Prints help information
+        --liquid             run in liquid mode
+    -v, --verbose            print verbose logging output to stderr
+
+OPTIONS:
+    -c, --cmr <cmr>                      CMR of the Simplicity program (hex)
+    -i, --input-utxo <input-utxo>        the input's UTXO, in the form <scriptPubKey hex>:<asset ID or commitment
+                                         hex>:<decimal BTC amount or value commitment hex>
+    -p, --internal-key <internal-key>    internal public key (hex)
+    -s, --state <state>                  32-byte state commitment to put alongside the program when generating addresess
+                                         (hex)
+
+ARGS:
+    <pset>           PSET to update (base64)
+    <input-index>    the index of the input to sign (decimal)

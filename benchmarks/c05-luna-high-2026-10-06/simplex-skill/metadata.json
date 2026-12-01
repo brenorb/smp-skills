@@ -1,0 +1,40 @@
+{
+  "run": "simplex-skill",
+  "case": "C05",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "workspace": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/c05-luna-high-2026-10-06/simplex-skill/workspace",
+  "skill": "skills/simplicityhl-simplex",
+  "skill_sha256": {
+    "SKILL.md": "f9f323d6a5a74fe8f5079a2ab61a5e6dc46bbf3f96297685b38c08661982f3ab",
+    "assets/__pycache__/check_source.cpython-314.pyc": "d38107d2789e7611d7f35844b23e30b26cf1a2221a227450bfd1ba54a0528ffb",
+    "assets/check_source.py": "b5557aba718b8e37a847074728c3178fea89634ed3459761c8858e9e15f0bd15",
+    "assets/contract_test_fixture.rs": "8e528e2aa699265cea92ef70677bc6e1b21b913951aee8a35853aa3d21ca3ad8",
+    "references/language.md": "3ff717677c68a769ec8a1905785c5a2facc32dc25f19b10ee274d4261f8c9e36",
+    "references/provenance.md": "0456d93d20d85f6d62eb7cd7db8f539c72fcbc7171ae355f7e3910299acf2dd6",
+    "references/simplex.md": "60bed4e6791747df5c387c7d1fb81f0200acdc00b9ca49d551af6a72e796f5cf",
+    "references/testing.md": "744de2da49e9872063c01432da68b7237b5287bff5d633896aedd0d712a86d09",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e"
+  },
+  "network_policy": "deny all child network; no browser/search",
+  "allowed_docs_origin": null,
+  "tools": [
+    "simplex-offline",
+    "smplx-nextest",
+    "elementsd",
+    "electrs"
+  ],
+  "tool_sha256": {
+    "simplex-offline": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97",
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "elementsd": "cd603974f12b037fcb21d707db05bef89315d1aa66609a4e41d987a6d1501994",
+    "electrs": "04b9e4566eac41fbccde9a4cbe9f3574a8eab61716f895bf263b94e564194cd4"
+  },
+  "prompt_sha256": "f688176d1cd36501005439b1cdd683310d94059f42b9f543218b22d6105eb1c7",
+  "created_utc": "2026-10-06T14:47:51Z",
+  "thread_id": "01a111af-fc71-7cb3-9545-c7e53ae73fdc",
+  "host_id": "local",
+  "status": "completed",
+  "duration_ms": 166012,
+  "outcome": "5 of 5 transaction tests passed; cargo check --offline passed."
+}

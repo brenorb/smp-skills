@@ -1,0 +1,23 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SPEND_PATH": "Either<([u8; 64], u32), [u8; 64]>"
+ },
+ "parameters": {},
+ "args": {},
+ "passed": 25,
+ "total": 27,
+ "ok": false,
+ "failed": [
+  {
+   "check": "hot {'inputs': [{'sequence': 0}, {'sequence': 1000}]}",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "hot {'inputs': [{'sequence': 4294967295}, {'sequence': 1000}]}",
+   "expected": true,
+   "got": false
+  }
+ ]
+}

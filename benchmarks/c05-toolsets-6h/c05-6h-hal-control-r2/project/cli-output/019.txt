@@ -1,0 +1,28 @@
+hal-simplicity-simplicity-sighash 0.2.0
+Compute signature hashes or signatures for use with Simplicity
+
+USAGE:
+    hal-simplicity simplicity sighash [FLAGS] [OPTIONS] <tx> <input-index> <cmr> [--] [control-block]
+
+FLAGS:
+    -r, --elementsregtest    run in elementsregtest mode
+    -g, --genesis-hash       genesis hash of the blockchain the transaction belongs to (hex)
+    -h, --help               Prints help information
+        --liquid             run in liquid mode
+    -v, --verbose            print verbose logging output to stderr
+    -y, --yaml               print output in YAML instead of JSON
+
+OPTIONS:
+    -i, --input-utxo <input-utxo>...    an input UTXO, without witnesses, in the form <scriptPubKey>:<asset ID or
+                                        commitment>:<amount or value commitment> (should be used multiple times, one for
+                                        each transaction input) (hex:hex:BTC decimal or hex)
+    -p, --public-key <public-key>       public key which is checked against secret-key (if provided) and the signature
+                                        (if provided) (hex)
+    -x, --secret-key <secret-key>       secret key to sign the transaction with (hex)
+    -s, --signature <signature>         signature to validate (if provided, public-key must also be provided) (hex)
+
+ARGS:
+    <tx>               transaction to sign (hex)
+    <input-index>      the index of the input to sign (decimal)
+    <cmr>              CMR of the input program (hex)
+    <control-block>    Taproot control block of the input program (hex)

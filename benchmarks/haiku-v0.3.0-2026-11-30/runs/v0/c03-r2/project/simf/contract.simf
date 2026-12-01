@@ -1,0 +1,42 @@
+// Shared 2-of-3 account with fixed keys A, B and C.
+// Witness: three optional BIP340 signatures, one per key slot, in order A, B, C.
+// Every present signature must verify over the native full-transaction digest
+// (jet::sig_all_hash). Exactly two signatures must be present.
+
+fn verify_optional(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            // Rejects the whole spend if a present signature is invalid.
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+// Adds two 0/1 presence counts. The sum is at most 3, so a carry cannot occur;
+// the carry is still checked and rejects if it ever did.
+fn add_count(total: u8, flag: u8) -> u8 {
+    let (carry, sum): (bool, u8) = jet::add_8(total, flag);
+    match carry {
+        false => sum,
+        true => panic!(),
+    }
+}
+
+fn main() {
+    let key_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let key_b: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let key_c: Pubkey = 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9;
+
+    let sig_a: Option<Signature> = witness::SIG_A;
+    let sig_b: Option<Signature> = witness::SIG_B;
+    let sig_c: Option<Signature> = witness::SIG_C;
+
+    let count_a: u8 = verify_optional(key_a, sig_a);
+    let count_b: u8 = verify_optional(key_b, sig_b);
+    let count_c: u8 = verify_optional(key_c, sig_c);
+
+    let total: u8 = add_count(add_count(count_a, count_b), count_c);
+    assert!(jet::eq_8(total, 2));
+}

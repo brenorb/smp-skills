@@ -1,0 +1,143 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SIG": "[u8; 64]"
+ },
+ "parameters": {},
+ "args": null,
+ "passed": 0,
+ "total": 26,
+ "ok": false,
+ "failed": [
+  {
+   "check": "valid custom signature",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "reuse: version",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: locktime",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: genesis",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: internal key",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: outputs",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: output nonexistent",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: own sequence",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: annex added",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: outpoint",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "reuse: vout",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "reuse: spent amount",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: spent asset",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: spent script",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: issuance",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: other input sequence",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "reuse: other input amount",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "reuse: other input outpoint",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "reuse: input added (absence markers)",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "reuse: script sig",
+   "expected": true,
+   "got": null
+  },
+  {
+   "check": "signature @CUST2",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "signature @SIG1",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "signature @BAD",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "valid with annex",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "annex changed",
+   "expected": false,
+   "got": null
+  },
+  {
+   "check": "annex removed",
+   "expected": false,
+   "got": null
+  }
+ ]
+}

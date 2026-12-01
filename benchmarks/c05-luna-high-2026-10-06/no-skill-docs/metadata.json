@@ -1,0 +1,30 @@
+{
+  "run": "no-skill-docs",
+  "case": "C05",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "workspace": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/c05-luna-high-2026-10-06/no-skill-docs/workspace",
+  "skill": null,
+  "skill_sha256": {},
+  "network_policy": "deny all child network except official docs website via browser/search direct site URLs only",
+  "allowed_docs_origin": "https://docs.simplicity-lang.org/",
+  "tools": [
+    "simplex-offline",
+    "smplx-nextest",
+    "elementsd",
+    "electrs"
+  ],
+  "tool_sha256": {
+    "simplex-offline": "b41116adc2b0a471736c1f76d20ad543f7fc8b543b3f466beb4e809b7e9deb97",
+    "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+    "elementsd": "cd603974f12b037fcb21d707db05bef89315d1aa66609a4e41d987a6d1501994",
+    "electrs": "04b9e4566eac41fbccde9a4cbe9f3574a8eab61716f895bf263b94e564194cd4"
+  },
+  "prompt_sha256": "27139b0ab433a2020b68436515f91418983d7eedc559e0cd8bf6749e8c7ce526",
+  "created_utc": "2026-10-06T14:47:51Z",
+  "thread_id": "01a111b0-00bc-7fe0-8c12-66e41b8ebd73",
+  "host_id": "local",
+  "status": "completed",
+  "duration_ms": 1078152,
+  "outcome": "1 ABI/CMR smoke test passed; no signed spend transaction tests were executed."
+}

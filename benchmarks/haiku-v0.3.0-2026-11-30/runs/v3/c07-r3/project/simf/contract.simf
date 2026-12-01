@@ -1,0 +1,29 @@
+// Vault with hot key A and cold key B.
+//
+// Hot branch (Left): signature by A over sig_all_hash, and the aggregate relative
+//   block distance of the transaction is at least 1000.
+// Cold branch (Right): signature by B over sig_all_hash, no time check.
+//
+// The aggregate distance is the native tx_lock_distance behaviour (the C05 rule):
+// zero for version < 2, otherwise the maximum low-16-bit distance over all inputs whose
+// sequence has bit 31 and bit 22 clear, or zero if none qualify. Any input may satisfy it.
+
+fn hot_spend(sig: Signature) {
+    let hot_key: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let distance: Distance = jet::broken_do_not_use_tx_lock_distance();
+    assert!(jet::le_16(1000, distance));
+    jet::bip_0340_verify((hot_key, jet::sig_all_hash()), sig);
+}
+
+fn cold_spend(sig: Signature) {
+    let cold_key: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    jet::bip_0340_verify((cold_key, jet::sig_all_hash()), sig);
+}
+
+fn main() {
+    let spend: Either<Signature, Signature> = witness::SPEND;
+    match spend {
+        Left(hot_sig: Signature) => hot_spend(hot_sig),
+        Right(cold_sig: Signature) => cold_spend(cold_sig),
+    }
+}

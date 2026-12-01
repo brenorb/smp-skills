@@ -1,0 +1,22 @@
+// Transfer from SENDER to RECIPIENT.
+//
+// The sender signature is always required.
+//   - Cooperation: RECIPIENT_SIG = Some(sig). The recipient signature is also
+//     required. No timelock applies.
+//   - Recovery: RECIPIENT_SIG = None. The effective transaction lock height
+//     must be at least 1000 (consensus lower bound, not a chain-height check).
+
+fn main() {
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+    let digest: u256 = jet::sig_all_hash();
+
+    let sender_sig: Signature = witness::SENDER_SIG;
+    jet::bip_0340_verify((sender, digest), sender_sig);
+
+    let recipient_sig: Option<Signature> = witness::RECIPIENT_SIG;
+    match recipient_sig {
+        None => jet::check_lock_height(1000),
+        Some(sig: Signature) => jet::bip_0340_verify((recipient, digest), sig),
+    };
+}

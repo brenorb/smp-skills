@@ -1,0 +1,43 @@
+// Shared account with fixed keys A, B and C.
+// The witness has three optional signature slots, in the order A, B, C.
+// Every present signature must verify against its assigned key over the
+// native full-transaction digest (jet::sig_all_hash), and exactly two
+// signatures must be present. An invalid present signature rejects.
+
+// Verifies a present signature against its assigned key. Returns 1 when a
+// signature is present (it has already been verified), 0 when absent.
+fn check_slot(pk: Pubkey, digest: u256, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, digest), sig);
+            1
+        },
+    }
+}
+
+// Sums three 0/1 values. The sum is at most 3, so the carries cannot be set.
+fn count_three(a: u8, b: u8, c: u8) -> u8 {
+    let (_, ab): (bool, u8) = jet::add_8(a, b);
+    let (_, total): (bool, u8) = jet::add_8(ab, c);
+    total
+}
+
+fn main() {
+    let key_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let key_b: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let key_c: Pubkey = 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9;
+
+    let sig_a: Option<Signature> = witness::SIG_A;
+    let sig_b: Option<Signature> = witness::SIG_B;
+    let sig_c: Option<Signature> = witness::SIG_C;
+
+    let digest: u256 = jet::sig_all_hash();
+
+    // Every present signature is verified here, including an invalid third one.
+    let count_a: u8 = check_slot(key_a, digest, sig_a);
+    let count_b: u8 = check_slot(key_b, digest, sig_b);
+    let count_c: u8 = check_slot(key_c, digest, sig_c);
+
+    assert!(jet::eq_8(count_three(count_a, count_b, count_c), 2));
+}

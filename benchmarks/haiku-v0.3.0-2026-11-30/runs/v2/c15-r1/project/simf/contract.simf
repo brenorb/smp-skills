@@ -1,0 +1,42 @@
+// Fixed-key-A signature over a custom digest that omits the current outpoint.
+//
+// P      = G || G || BE32(V) || BE32(L) || E
+// annex  = 00                      when the current annex is absent
+//        = 01 || current_annex_hash when it is present
+// digest = H(P || BE32(current_sequence) || annex || input_utxo_hash(i)
+//            || outputs_hash || issuances_hash || output_surjection_proofs_hash)
+//
+// Verified: BIP340 signature by key A over `digest`.
+
+// Digest of the current input's execution environment, following the layout above.
+fn spend_digest() -> u256 {
+    let genesis: u256 = jet::genesis_block_hash();
+    let version: u32 = jet::version();
+    let lock: u32 = jet::lock_time();
+    let env: u256 = jet::tap_env_hash();
+    let sequence: u32 = jet::current_sequence();
+    let utxo: u256 = unwrap(jet::input_utxo_hash(jet::current_index()));
+    let outputs: u256 = jet::outputs_hash();
+    let issuances: u256 = jet::issuances_hash();
+    let proofs: u256 = jet::output_surjection_proofs_hash();
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, genesis);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, version);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, lock);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, env);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, sequence);
+    let ctx: Ctx8 = jet::annex_hash(ctx, jet::current_annex_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, utxo);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, outputs);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, issuances);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, proofs);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let sig: Signature = witness::SIG;
+    let key_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    jet::bip_0340_verify((key_a, spend_digest()), sig);
+}

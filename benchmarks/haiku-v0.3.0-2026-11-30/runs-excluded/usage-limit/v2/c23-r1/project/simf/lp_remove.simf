@@ -1,0 +1,56 @@
+// Predicate 7: LP reserve share removal (tokens returned to the reserve). The current input is
+// the LP reserve. Compile parameters: LP_ASSET, IN_USER_LP, OUT_LP.
+// Covenants only output OUT_LP's asset (LP_ASSET) and script to the current script.
+// No premint cap is applied in this predicate.
+
+fn cur_amt() -> u64 {
+    let (_, amount): (Asset1, Amount1) = jet::current_amount();
+    unwrap_right::<Point>(amount)
+}
+
+fn in_amt(index: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    unwrap_right::<Point>(amount)
+}
+
+fn sub_wrap(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn out_amt(index: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset_is(index: u32, expected: u256) {
+    let (asset, _): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(asset), expected));
+}
+
+fn in_asset_is(index: u32, expected: u256) {
+    let asset: Asset1 = unwrap(jet::input_asset(index));
+    assert!(jet::eq_256(unwrap_right::<Point>(asset), expected));
+}
+
+fn self_script(index: u32) {
+    let script: u256 = unwrap(jet::output_script_hash(index));
+    assert!(jet::eq_256(script, jet::current_script_hash()));
+}
+
+fn main() {
+    let lp_asset: u256 = param::LP_ASSET;
+    let in_user: u32 = param::IN_USER_LP;
+    let out_lp: u32 = param::OUT_LP;
+
+    let l: u64 = cur_amt();
+    let l_new: u64 = out_amt(out_lp);
+    out_asset_is(out_lp, lp_asset);
+    self_script(out_lp);
+    assert!(jet::lt_64(l, l_new));
+    let b: u64 = sub_wrap(l_new, l);
+
+    in_asset_is(in_user, lp_asset);
+    let u: u64 = in_amt(in_user);
+    assert!(jet::le_64(b, u));
+}

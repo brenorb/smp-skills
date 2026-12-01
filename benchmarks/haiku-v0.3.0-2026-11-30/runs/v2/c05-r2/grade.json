@@ -1,0 +1,12 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PATH": "Either<(Option<[u8; 64]>, Option<[u8; 64]>, Option<[u8; 64]>), [u8; 64]>"
+ },
+ "parameters": {},
+ "args": {},
+ "passed": 35,
+ "total": 35,
+ "ok": true,
+ "failed": []
+}

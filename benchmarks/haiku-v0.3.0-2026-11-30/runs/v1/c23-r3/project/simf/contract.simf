@@ -1,0 +1,61 @@
+// Creation predicate (no covenant on the current script).
+// Reads deposits from outputs OUT_A/OUT_B, issuance amount at IN_ISSUANCE,
+// witness M = proposed initial LP allocation, and LP remainder at OUT_LP.
+// STATUS: does not compile yet (u128 comparison unresolved, see report).
+
+fn amt_out(i: u32) -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(i));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn asset_out(i: u32) -> u256 {
+    unwrap_right::<(u1, u256)>(unwrap(jet::output_asset(i)))
+}
+
+fn wadd(a: u64, b: u64) -> u64 {
+    let (_c, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+fn wsub(a: u64, b: u64) -> u64 {
+    let (_c, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn le128(a: u128, b: u128) -> bool {
+    jet::le_128(a, b)
+}
+
+fn lt128(a: u128, b: u128) -> bool {
+    jet::lt_128(a, b)
+}
+
+fn main() {
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+    let total: u64 = param::PREMINT;
+    let in_issuance: u32 = param::IN_ISSUANCE;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+
+    let m: u64 = witness::M;
+
+    let d0: u64 = amt_out(out_a);
+    let d1: u64 = amt_out(out_b);
+    assert!(jet::eq_256(asset_out(out_a), asset0));
+    assert!(jet::eq_256(asset_out(out_b), asset1));
+
+    let issued: u64 = unwrap_right::<(u1, u256)>(unwrap(unwrap(jet::issuance_asset_amount(in_issuance))));
+    assert!(jet::eq_64(issued, total));
+
+    let lp_remainder: u64 = amt_out(out_lp);
+    assert!(jet::eq_64(lp_remainder, wsub(total, m)));
+
+    let prod: u128 = jet::multiply_64(d0, d1);
+    let mm: u128 = jet::multiply_64(m, m);
+    let m1: u64 = wadd(m, 1);
+    let m1sq: u128 = jet::multiply_64(m1, m1);
+    assert!(le128(mm, prod));
+    assert!(lt128(prod, m1sq));
+}

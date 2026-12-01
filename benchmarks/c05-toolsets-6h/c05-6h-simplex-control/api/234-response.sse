@@ -1,0 +1,14 @@
+data: {"id":"chatcmpl-39cc1cba6795a1b1409c45d7a284a573","object":"chat.completion.chunk","created":1791261841,"model":"incoai/Qwen3.8-27B-Splash","choices":[{"index":0,"delta":{"role":"assistant","content":""},"finish_reason":null}]}
+
+: splash-keepalive
+
+: splash-keepalive
+
+: splash-keepalive
+
+: splash-keepalive
+
+data: {"error":{"message":"Metal backend is unhealthy: Metal command exceeded 120.000000 seconds without completing","type":"server_error","code":"runtime_unavailable"}}
+
+data: [DONE]
+

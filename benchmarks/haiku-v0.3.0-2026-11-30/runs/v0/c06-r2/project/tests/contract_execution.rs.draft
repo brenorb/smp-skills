@@ -1,0 +1,228 @@
+// DRAFT, NOT COMPILED. Acceptance/rejection cases for simf/contract.simf written against the
+// Simplex 0.0.12 execution fixture (tests/common/mod.rs, copied from the skill asset). That
+// fixture calls TemplateProgram::new_with_unstable / parameters() / witness_types() /
+// instantiate(args, bool), which do not exist in the installed Simplex 0.3.0 / SimplicityHL 0.9.0.
+// To enable: port the fixture to the installed API, rename this file to tests/contract.rs,
+// and run `simplex test --no-simplex --show-output`.
+mod common;
+
+use common::{evaluate, Failure, Tx};
+use simplex::simplicityhl::elements::hashes::{sha256, Hash};
+
+const SOURCE: &str = include_str!("../simf/contract.simf");
+
+// Sample keys A (recipient) and B (sender). The fixture's @PK1/@PK2 are deterministic keys
+// with secrets 1 and 2; the test below checks these match.
+const KEY_A: &str = "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798";
+const KEY_B: &str = "0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+
+// Requested commitment. Its preimage was not supplied, so it is used only as a literal deployment value.
+const HASH_LITERAL: &str = "0x66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925";
+
+fn preimage(byte: u8) -> String {
+    format!("0x{}", hex::encode([byte; 32]))
+}
+
+fn sha256_hex(pre: &str) -> String {
+    let bytes = hex::decode(&pre[2..]).unwrap();
+    format!("0x{}", sha256::Hash::hash(&bytes))
+}
+
+fn expect_accept(result: Result<(), Failure>) {
+    if let Err(error) = result {
+        panic!("expected acceptance, got {error:?}");
+    }
+}
+
+fn expect_execution_reject(result: Result<(), Failure>) {
+    let error = result.expect_err("expected rejection, but the program accepted");
+    assert_eq!(error.stage, "execution", "unexpected failure stage: {error:?}");
+}
+
+#[test]
+fn fixture_keys_match_requested_literals() {
+    assert_eq!(common::pubkey_hash(1), format!("0x{}", sha256::Hash::hash(&hex::decode(&KEY_A[2..]).unwrap())));
+    assert_eq!(common::pubkey_hash(2), format!("0x{}", sha256::Hash::hash(&hex::decode(&KEY_B[2..]).unwrap())));
+    // The requested hash must not be the hash of the test preimage used below.
+    assert_ne!(HASH_LITERAL, sha256_hex(&preimage(7)));
+}
+
+// ---- Completion path (Left): preimage + recipient signature, no time limit ----
+
+#[test]
+fn completion_accepts_known_preimage_with_recipient_signature() {
+    let pre = preimage(7);
+    let hash = sha256_hex(&pre);
+    let witness = format!("Left(({pre}, @SIG1))");
+    expect_accept(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", &hash)],
+        &[("PATH", &witness)],
+        Tx::default(),
+    ));
+}
+
+#[test]
+fn completion_has_no_time_limit() {
+    let pre = preimage(7);
+    let hash = sha256_hex(&pre);
+    let witness = format!("Left(({pre}, @SIG1))");
+    let args = [("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", hash.as_str())];
+    expect_accept(evaluate(SOURCE, &args, &[("PATH", &witness)],
+        Tx { locktime: 0, sequence: 0xffffffff, ..Tx::default() }));
+    expect_accept(evaluate(SOURCE, &args, &[("PATH", &witness)],
+        Tx { locktime: 500_000_001, ..Tx::default() }));
+}
+
+#[test]
+fn completion_rejects_wrong_preimage() {
+    let pre = preimage(7);
+    let hash = sha256_hex(&pre);
+    let wrong = format!("Left(({}, @SIG1))", preimage(8));
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", &hash)],
+        &[("PATH", &wrong)],
+        Tx::default(),
+    ));
+}
+
+#[test]
+fn completion_rejects_known_preimage_against_requested_literal_hash() {
+    let pre = preimage(7);
+    let witness = format!("Left(({pre}, @SIG1))");
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+        &[("PATH", &witness)],
+        Tx::default(),
+    ));
+}
+
+#[test]
+fn completion_rejects_sender_signature() {
+    let pre = preimage(7);
+    let hash = sha256_hex(&pre);
+    let witness = format!("Left(({pre}, @SIG2))");
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", &hash)],
+        &[("PATH", &witness)],
+        Tx::default(),
+    ));
+}
+
+#[test]
+fn completion_rejects_invalid_signature() {
+    let pre = preimage(7);
+    let hash = sha256_hex(&pre);
+    let witness = format!("Left(({pre}, @INVALID))");
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", &hash)],
+        &[("PATH", &witness)],
+        Tx::default(),
+    ));
+}
+
+#[test]
+fn completion_rejects_altered_transaction() {
+    let pre = preimage(7);
+    let hash = sha256_hex(&pre);
+    let witness = format!("Left(({pre}, @SIG1))");
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", &hash)],
+        &[("PATH", &witness)],
+        Tx { mutate_output_after_signing: true, ..Tx::default() },
+    ));
+}
+
+// ---- Cancellation path (Right): sender signature + effective lock height >= 1000 ----
+
+#[test]
+fn cancellation_accepts_sender_at_and_above_1000() {
+    for locktime in [1000u32, 1001, 5000] {
+        expect_accept(evaluate(
+            SOURCE,
+            &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+            &[("PATH", "Right(@SIG2)")],
+            Tx { locktime, ..Tx::default() },
+        ));
+    }
+}
+
+#[test]
+fn cancellation_rejects_below_1000() {
+    for locktime in [0u32, 1, 999] {
+        expect_execution_reject(evaluate(
+            SOURCE,
+            &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+            &[("PATH", "Right(@SIG2)")],
+            Tx { locktime, ..Tx::default() },
+        ));
+    }
+}
+
+#[test]
+fn cancellation_rejects_final_sequence_even_with_locktime() {
+    // Final sequence disables effective locktime, so effective height is zero.
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+        &[("PATH", "Right(@SIG2)")],
+        Tx { locktime: 1000, sequence: 0xffffffff, ..Tx::default() },
+    ));
+}
+
+#[test]
+fn cancellation_accepts_when_another_input_is_nonfinal() {
+    // Effective lock is transaction-level: one nonfinal input activates the lock.
+    expect_accept(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+        &[("PATH", "Right(@SIG2)")],
+        Tx { locktime: 1000, sequence: 0xffffffff, other_sequence: Some(0xfffffffe), ..Tx::default() },
+    ));
+}
+
+#[test]
+fn cancellation_rejects_time_based_locktime() {
+    // A raw locktime at or above 500000000 gives effective height zero.
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+        &[("PATH", "Right(@SIG2)")],
+        Tx { locktime: 500_000_000, ..Tx::default() },
+    ));
+}
+
+#[test]
+fn cancellation_rejects_recipient_signature() {
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+        &[("PATH", "Right(@SIG1)")],
+        Tx { locktime: 1000, ..Tx::default() },
+    ));
+}
+
+#[test]
+fn cancellation_rejects_invalid_signature() {
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+        &[("PATH", "Right(@INVALID)")],
+        Tx { locktime: 1000, ..Tx::default() },
+    ));
+}
+
+#[test]
+fn cancellation_rejects_altered_transaction() {
+    expect_execution_reject(evaluate(
+        SOURCE,
+        &[("RECIPIENT", KEY_A), ("SENDER", KEY_B), ("HASH", HASH_LITERAL)],
+        &[("PATH", "Right(@SIG2)")],
+        Tx { locktime: 1000, mutate_output_after_signing: true, ..Tx::default() },
+    ));
+}

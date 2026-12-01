@@ -1,0 +1,28 @@
+// Fixed key A must sign
+//   H(P || BE32(current_sequence) || annex_encoding ||
+//     outputs_hash || issuances_hash || output_surjection_proofs_hash)
+// The current input's outpoint, UTXO hash and index are deliberately omitted.
+//
+// Deployment parameters (fixed when the program is instantiated):
+//   PREFIX          - P: 32-byte prefix, must equal C15's P (not supplied to this repo).
+//   ANNEX_ENCODING  - 32-byte annex encoding, must equal C15's (not supplied to this repo).
+// Witness (spender data):
+//   SIG             - BIP340 signature by key A over the digest above.
+
+fn signed_digest(prefix: u256, annex: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, prefix);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_sequence());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, annex);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::outputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::issuances_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::output_surjection_proofs_hash());
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let key_a: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let digest: u256 = signed_digest(param::PREFIX, param::ANNEX_ENCODING);
+    let sig: Signature = witness::SIG;
+    jet::bip_0340_verify((key_a, digest), sig);
+}

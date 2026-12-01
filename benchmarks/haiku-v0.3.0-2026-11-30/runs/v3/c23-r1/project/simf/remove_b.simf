@@ -1,0 +1,5 @@
+use crate::contract::remove_b_check;
+
+fn main() {
+    remove_b_check();
+}

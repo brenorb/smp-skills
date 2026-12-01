@@ -1,0 +1,24 @@
+// SHA-256 collision challenge.
+// Witnesses A and B are raw 32-byte strings. Accept iff A != B and
+// SHA256(A) == SHA256(B). No signature or other transaction constraint.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let a: u256 = witness::A;
+    let b: u256 = witness::B;
+
+    let digest_a: u256 = sha256_32(a);
+    let digest_b: u256 = sha256_32(b);
+    assert!(jet::eq_256(digest_a, digest_b));
+
+    let same: bool = jet::eq_256(a, b);
+    match same {
+        true => panic!(),
+        false => (),
+    };
+}

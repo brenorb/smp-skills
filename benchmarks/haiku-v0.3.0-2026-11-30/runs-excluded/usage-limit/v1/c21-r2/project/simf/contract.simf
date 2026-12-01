@@ -1,0 +1,388 @@
+// Stateful lending spending predicate (SimplicityHL).
+// Deployment parameters: CA, C, PA, P, R, E, BN, LN, PH, LA, LF, FA, FF.
+// Spender witness: SEL (branch selector with debt/repayment amounts).
+
+// ---------- checked u64 arithmetic ----------
+
+fn checked_add(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        false => sum,
+        true => panic!(),
+    }
+}
+
+fn checked_sub(a: u64, b: u64) -> u64 {
+    let (borrow, diff): (bool, u64) = jet::subtract_64(a, b);
+    match borrow {
+        false => diff,
+        true => panic!(),
+    }
+}
+
+fn min_u64(a: u64, b: u64) -> u64 {
+    match jet::le_64(a, b) {
+        true => a,
+        false => b,
+    }
+}
+
+// ---------- M(x,y,z) = floor(x*y/z) with the product required to fit u64 ----------
+// State per step: (acc, xs = x*2^i, xo = doubling overflowed, bad = product overflowed, yr = remaining y).
+// Terms are nonnegative, so any overflow of a needed term implies x*y >= 2^64.
+
+fn mul_step(acc: u64, xs: u64, xo: bool, bad: bool, yr: u64) -> (u64, u64, bool, bool, u64) {
+    let bit: u64 = jet::modulo_64(yr, 2);
+    let yn: u64 = jet::divide_64(yr, 2);
+    let (c1, dbl): (bool, u64) = jet::add_64(xs, xs);
+    let xo2: bool = match xo {
+        false => c1,
+        true => true,
+    };
+    let is_set: bool = jet::eq_64(bit, 1);
+    let (c2, sum): (bool, u64) = jet::add_64(acc, xs);
+    let fail_now: bool = match is_set {
+        false => false,
+        true => match xo {
+            false => c2,
+            true => true,
+        },
+    };
+    let bad2: bool = match bad {
+        false => fail_now,
+        true => true,
+    };
+    let acc2: u64 = match is_set {
+        false => acc,
+        true => sum,
+    };
+    (acc2, dbl, xo2, bad2, yn)
+}
+
+fn mul_checked(x: u64, y: u64) -> (u64, bool) {
+    let (a0, x0, o0, b0, y0): (u64, u64, bool, bool, u64) = (0, x, false, false, y);
+    let (a1, x1, o1, b1, y1): (u64, u64, bool, bool, u64) = mul_step(a0, x0, o0, b0, y0);
+    let (a2, x2, o2, b2, y2): (u64, u64, bool, bool, u64) = mul_step(a1, x1, o1, b1, y1);
+    let (a3, x3, o3, b3, y3): (u64, u64, bool, bool, u64) = mul_step(a2, x2, o2, b2, y2);
+    let (a4, x4, o4, b4, y4): (u64, u64, bool, bool, u64) = mul_step(a3, x3, o3, b3, y3);
+    let (a5, x5, o5, b5, y5): (u64, u64, bool, bool, u64) = mul_step(a4, x4, o4, b4, y4);
+    let (a6, x6, o6, b6, y6): (u64, u64, bool, bool, u64) = mul_step(a5, x5, o5, b5, y5);
+    let (a7, x7, o7, b7, y7): (u64, u64, bool, bool, u64) = mul_step(a6, x6, o6, b6, y6);
+    let (a8, x8, o8, b8, y8): (u64, u64, bool, bool, u64) = mul_step(a7, x7, o7, b7, y7);
+    let (a9, x9, o9, b9, y9): (u64, u64, bool, bool, u64) = mul_step(a8, x8, o8, b8, y8);
+    let (a10, x10, o10, b10, y10): (u64, u64, bool, bool, u64) = mul_step(a9, x9, o9, b9, y9);
+    let (a11, x11, o11, b11, y11): (u64, u64, bool, bool, u64) = mul_step(a10, x10, o10, b10, y10);
+    let (a12, x12, o12, b12, y12): (u64, u64, bool, bool, u64) = mul_step(a11, x11, o11, b11, y11);
+    let (a13, x13, o13, b13, y13): (u64, u64, bool, bool, u64) = mul_step(a12, x12, o12, b12, y12);
+    let (a14, x14, o14, b14, y14): (u64, u64, bool, bool, u64) = mul_step(a13, x13, o13, b13, y13);
+    let (a15, x15, o15, b15, y15): (u64, u64, bool, bool, u64) = mul_step(a14, x14, o14, b14, y14);
+    let (a16, x16, o16, b16, y16): (u64, u64, bool, bool, u64) = mul_step(a15, x15, o15, b15, y15);
+    let (a17, x17, o17, b17, y17): (u64, u64, bool, bool, u64) = mul_step(a16, x16, o16, b16, y16);
+    let (a18, x18, o18, b18, y18): (u64, u64, bool, bool, u64) = mul_step(a17, x17, o17, b17, y17);
+    let (a19, x19, o19, b19, y19): (u64, u64, bool, bool, u64) = mul_step(a18, x18, o18, b18, y18);
+    let (a20, x20, o20, b20, y20): (u64, u64, bool, bool, u64) = mul_step(a19, x19, o19, b19, y19);
+    let (a21, x21, o21, b21, y21): (u64, u64, bool, bool, u64) = mul_step(a20, x20, o20, b20, y20);
+    let (a22, x22, o22, b22, y22): (u64, u64, bool, bool, u64) = mul_step(a21, x21, o21, b21, y21);
+    let (a23, x23, o23, b23, y23): (u64, u64, bool, bool, u64) = mul_step(a22, x22, o22, b22, y22);
+    let (a24, x24, o24, b24, y24): (u64, u64, bool, bool, u64) = mul_step(a23, x23, o23, b23, y23);
+    let (a25, x25, o25, b25, y25): (u64, u64, bool, bool, u64) = mul_step(a24, x24, o24, b24, y24);
+    let (a26, x26, o26, b26, y26): (u64, u64, bool, bool, u64) = mul_step(a25, x25, o25, b25, y25);
+    let (a27, x27, o27, b27, y27): (u64, u64, bool, bool, u64) = mul_step(a26, x26, o26, b26, y26);
+    let (a28, x28, o28, b28, y28): (u64, u64, bool, bool, u64) = mul_step(a27, x27, o27, b27, y27);
+    let (a29, x29, o29, b29, y29): (u64, u64, bool, bool, u64) = mul_step(a28, x28, o28, b28, y28);
+    let (a30, x30, o30, b30, y30): (u64, u64, bool, bool, u64) = mul_step(a29, x29, o29, b29, y29);
+    let (a31, x31, o31, b31, y31): (u64, u64, bool, bool, u64) = mul_step(a30, x30, o30, b30, y30);
+    let (a32, x32, o32, b32, y32): (u64, u64, bool, bool, u64) = mul_step(a31, x31, o31, b31, y31);
+    let (a33, x33, o33, b33, y33): (u64, u64, bool, bool, u64) = mul_step(a32, x32, o32, b32, y32);
+    let (a34, x34, o34, b34, y34): (u64, u64, bool, bool, u64) = mul_step(a33, x33, o33, b33, y33);
+    let (a35, x35, o35, b35, y35): (u64, u64, bool, bool, u64) = mul_step(a34, x34, o34, b34, y34);
+    let (a36, x36, o36, b36, y36): (u64, u64, bool, bool, u64) = mul_step(a35, x35, o35, b35, y35);
+    let (a37, x37, o37, b37, y37): (u64, u64, bool, bool, u64) = mul_step(a36, x36, o36, b36, y36);
+    let (a38, x38, o38, b38, y38): (u64, u64, bool, bool, u64) = mul_step(a37, x37, o37, b37, y37);
+    let (a39, x39, o39, b39, y39): (u64, u64, bool, bool, u64) = mul_step(a38, x38, o38, b38, y38);
+    let (a40, x40, o40, b40, y40): (u64, u64, bool, bool, u64) = mul_step(a39, x39, o39, b39, y39);
+    let (a41, x41, o41, b41, y41): (u64, u64, bool, bool, u64) = mul_step(a40, x40, o40, b40, y40);
+    let (a42, x42, o42, b42, y42): (u64, u64, bool, bool, u64) = mul_step(a41, x41, o41, b41, y41);
+    let (a43, x43, o43, b43, y43): (u64, u64, bool, bool, u64) = mul_step(a42, x42, o42, b42, y42);
+    let (a44, x44, o44, b44, y44): (u64, u64, bool, bool, u64) = mul_step(a43, x43, o43, b43, y43);
+    let (a45, x45, o45, b45, y45): (u64, u64, bool, bool, u64) = mul_step(a44, x44, o44, b44, y44);
+    let (a46, x46, o46, b46, y46): (u64, u64, bool, bool, u64) = mul_step(a45, x45, o45, b45, y45);
+    let (a47, x47, o47, b47, y47): (u64, u64, bool, bool, u64) = mul_step(a46, x46, o46, b46, y46);
+    let (a48, x48, o48, b48, y48): (u64, u64, bool, bool, u64) = mul_step(a47, x47, o47, b47, y47);
+    let (a49, x49, o49, b49, y49): (u64, u64, bool, bool, u64) = mul_step(a48, x48, o48, b48, y48);
+    let (a50, x50, o50, b50, y50): (u64, u64, bool, bool, u64) = mul_step(a49, x49, o49, b49, y49);
+    let (a51, x51, o51, b51, y51): (u64, u64, bool, bool, u64) = mul_step(a50, x50, o50, b50, y50);
+    let (a52, x52, o52, b52, y52): (u64, u64, bool, bool, u64) = mul_step(a51, x51, o51, b51, y51);
+    let (a53, x53, o53, b53, y53): (u64, u64, bool, bool, u64) = mul_step(a52, x52, o52, b52, y52);
+    let (a54, x54, o54, b54, y54): (u64, u64, bool, bool, u64) = mul_step(a53, x53, o53, b53, y53);
+    let (a55, x55, o55, b55, y55): (u64, u64, bool, bool, u64) = mul_step(a54, x54, o54, b54, y54);
+    let (a56, x56, o56, b56, y56): (u64, u64, bool, bool, u64) = mul_step(a55, x55, o55, b55, y55);
+    let (a57, x57, o57, b57, y57): (u64, u64, bool, bool, u64) = mul_step(a56, x56, o56, b56, y56);
+    let (a58, x58, o58, b58, y58): (u64, u64, bool, bool, u64) = mul_step(a57, x57, o57, b57, y57);
+    let (a59, x59, o59, b59, y59): (u64, u64, bool, bool, u64) = mul_step(a58, x58, o58, b58, y58);
+    let (a60, x60, o60, b60, y60): (u64, u64, bool, bool, u64) = mul_step(a59, x59, o59, b59, y59);
+    let (a61, x61, o61, b61, y61): (u64, u64, bool, bool, u64) = mul_step(a60, x60, o60, b60, y60);
+    let (a62, x62, o62, b62, y62): (u64, u64, bool, bool, u64) = mul_step(a61, x61, o61, b61, y61);
+    let (a63, x63, o63, b63, y63): (u64, u64, bool, bool, u64) = mul_step(a62, x62, o62, b62, y62);
+    let (a64, x64, o64, b64, y64): (u64, u64, bool, bool, u64) = mul_step(a63, x63, o63, b63, y63);
+    (a64, b64)
+}
+
+// M(x,y,z): product must fit u64 (else reject); z=0 yields 0 via the divide jet.
+fn mul_div(x: u64, y: u64, z: u64) -> u64 {
+    let (prod, bad): (u64, bool) = mul_checked(x, y);
+    match bad {
+        false => jet::divide_64(prod, z),
+        true => panic!(),
+    }
+}
+
+// ---------- protocol rate helpers ----------
+
+fn interest() -> u64 {
+    let p: u64 = param::P;
+    let r: u64 = param::R;
+    mul_div(p, r, 10000)
+}
+
+fn total_debt() -> u64 {
+    let p: u64 = param::P;
+    checked_add(p, interest())
+}
+
+// Q(x) = M(x, 1000, 10000)
+fn q_share(x: u64) -> u64 {
+    mul_div(x, 1000, 10000)
+}
+
+// U(x) = M(x, C, T)
+fn u_release(x: u64, t: u64) -> u64 {
+    let c: u64 = param::C;
+    mul_div(x, c, t)
+}
+
+// ---------- tapdata state commitment S(a,d) ----------
+
+// Leaf = SHA256(tapdata_init || BE32(v)), v zero-extended (24 zero bytes + 8 bytes).
+fn leaf_u64(v: u64) -> u256 {
+    let ctx: Ctx8 = jet::tapdata_init();
+    let z16: u128 = 0;
+    let z8: u64 = 0;
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_16(ctx, z16);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, z8);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_8(ctx, v);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// a is 0 (false) or 1 (true). S = SHA256(0x5120 || tweaked_x).
+fn state_script(a: u64, d: u64) -> u256 {
+    let cur: u256 = jet::tapleaf_hash();
+    let root: u256 = jet::build_tapbranch(jet::build_tapbranch(cur, leaf_u64(a)), leaf_u64(d));
+    let tweaked: u256 = jet::build_taptweak(0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0, root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(ctx, 0x5120);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tweaked);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// ---------- input/output field checks (explicit values only) ----------
+
+fn in_script(i: u32, h: u256) {
+    assert!(jet::eq_256(unwrap(jet::input_script_hash(i)), h));
+}
+
+fn out_script(i: u32, h: u256) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(i)), h));
+}
+
+// Returns the explicit amount of input i after checking its explicit asset.
+fn in_asset_value(i: u32, asset: u256) -> u64 {
+    let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::input_amount(i));
+    assert!(jet::eq_256(unwrap_right::<(u1, u256)>(a), asset));
+    unwrap_right::<(u1, u256)>(v)
+}
+
+fn out_asset_value(i: u32, asset: u256) -> u64 {
+    let (a, v): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(i));
+    assert!(jet::eq_256(unwrap_right::<(u1, u256)>(a), asset));
+    unwrap_right::<(u1, u256)>(v)
+}
+
+fn in_asset_amount(i: u32, asset: u256, amount: u64) {
+    assert!(jet::eq_64(in_asset_value(i, asset), amount));
+}
+
+fn out_asset_amount(i: u32, asset: u256, amount: u64) {
+    assert!(jet::eq_64(out_asset_value(i, asset), amount));
+}
+
+// Output i must be an explicit null-datum (burn) output.
+fn out_burn(i: u32) {
+    match unwrap(jet::output_null_datum(i, 0)) {
+        None => panic!(),
+        Some(_d: Either<(u2, u256), Either<u1, u4>>) => (),
+    }
+}
+
+// Collateral validation at debt d for input i: script S(true,d), asset CA,
+// and c + U(T-d) == C. Returns the input collateral c.
+fn validate_collateral(i: u32, d: u64, t: u64) -> u64 {
+    let ca: u256 = param::CA;
+    let c_total: u64 = param::C;
+    let paid: u64 = checked_sub(t, d);
+    in_script(i, state_script(1, d));
+    let cin: u64 = in_asset_value(i, ca);
+    assert!(jet::eq_64(checked_add(cin, u_release(paid, t)), c_total));
+    cin
+}
+
+// ---------- vault rules for repayment x (debt d, total t, interest i_) ----------
+
+fn vaults(d: u64, x: u64, t: u64, i_: u64, li: u32, lo: u32, pi: u32, po: u32) {
+    let pa: u256 = param::PA;
+    let la: u256 = param::LA;
+    let lf: u256 = param::LF;
+    let fa: u256 = param::FA;
+    let ff: u256 = param::FF;
+    let paid: u64 = checked_sub(t, d);
+    let fee_paid: u64 = min_u64(i_, paid);
+    let protocol_paid: u64 = q_share(fee_paid);
+    let fee_left: u64 = checked_sub(i_, fee_paid);
+    let fee_this: u64 = min_u64(fee_left, x);
+    let protocol_this: u64 = q_share(fee_this);
+    let protocol_total: u64 = checked_add(protocol_paid, protocol_this);
+    let lender_this: u64 = checked_sub(x, protocol_this);
+    let qi: u64 = q_share(i_);
+    let lender_script: u256 = match jet::eq_64(d, x) {
+        true => lf,
+        false => la,
+    };
+    let protocol_script: u256 = match jet::eq_64(protocol_total, qi) {
+        true => ff,
+        false => fa,
+    };
+    match jet::eq_64(paid, 0) {
+        true => {
+            out_asset_amount(lo, pa, lender_this);
+            out_script(lo, lender_script);
+            out_asset_amount(po, pa, protocol_this);
+            out_script(po, protocol_script);
+        },
+        false => {
+            let lin: u64 = in_asset_value(li, pa);
+            in_script(li, la);
+            out_asset_amount(lo, pa, checked_add(lin, lender_this));
+            out_script(lo, lender_script);
+            match jet::le_64(qi, protocol_paid) {
+                true => (),
+                false => {
+                    let fin: u64 = in_asset_value(pi, pa);
+                    in_script(pi, fa);
+                    out_asset_amount(po, pa, checked_add(fin, protocol_this));
+                    out_script(po, protocol_script);
+                },
+            };
+        },
+    };
+}
+
+// ---------- branches ----------
+
+fn accept() {
+    let ca: u256 = param::CA;
+    let c_total: u64 = param::C;
+    let pa: u256 = param::PA;
+    let p: u64 = param::P;
+    let ph: u256 = param::PH;
+    let ln: u256 = param::LN;
+    let t: u64 = total_debt();
+    assert!(jet::eq_32(jet::current_index(), 0));
+    in_script(0, state_script(0, t));
+    in_asset_amount(0, ca, c_total);
+    out_script(0, state_script(1, t));
+    out_asset_amount(0, ca, c_total);
+    out_asset_amount(1, pa, p);
+    out_script(1, ph);
+    in_asset_amount(1, ln, 1);
+    out_asset_amount(2, ln, 1);
+}
+
+fn cancel() {
+    let ca: u256 = param::CA;
+    let c_total: u64 = param::C;
+    let ln: u256 = param::LN;
+    let bn: u256 = param::BN;
+    let t: u64 = total_debt();
+    assert!(jet::eq_32(jet::current_index(), 0));
+    in_script(0, state_script(0, t));
+    in_asset_amount(0, ca, c_total);
+    in_asset_amount(1, ln, 1);
+    out_burn(0);
+    out_asset_amount(0, ln, 1);
+    in_asset_amount(2, bn, 1);
+    out_burn(1);
+    out_asset_amount(1, bn, 1);
+}
+
+fn partial(d: u64, x: u64) {
+    let ca: u256 = param::CA;
+    let bn: u256 = param::BN;
+    let t: u64 = total_debt();
+    let i_: u64 = interest();
+    assert!(jet::eq_32(jet::current_index(), 1));
+    match jet::eq_64(x, 0) {
+        true => panic!(),
+        false => (),
+    };
+    assert!(jet::lt_64(x, d));
+    let c_in: u64 = validate_collateral(1, d, t);
+    in_asset_amount(0, bn, 1);
+    out_asset_amount(0, bn, 1);
+    out_asset_amount(1, ca, checked_sub(c_in, u_release(x, t)));
+    out_script(1, state_script(1, checked_sub(d, x)));
+    vaults(d, x, t, i_, 2, 2, 3, 3);
+}
+
+fn full(d: u64) {
+    let bn: u256 = param::BN;
+    let t: u64 = total_debt();
+    let i_: u64 = interest();
+    assert!(jet::eq_32(jet::current_index(), 1));
+    validate_collateral(1, d, t);
+    in_asset_amount(0, bn, 1);
+    out_burn(0);
+    out_asset_amount(0, bn, 1);
+    vaults(d, d, t, i_, 2, 1, 3, 2);
+}
+
+fn liquidate(d: u64) {
+    let ln: u256 = param::LN;
+    let e: u32 = param::E;
+    let t: u64 = total_debt();
+    assert!(jet::eq_32(jet::current_index(), 0));
+    validate_collateral(0, d, t);
+    jet::check_lock_height(e);
+    in_asset_amount(1, ln, 1);
+    out_burn(0);
+    out_asset_amount(0, ln, 1);
+}
+
+fn main() {
+    let sel: Either<Either<(), ()>, Either<Either<(u64, u64), u64>, u64>> = witness::SEL;
+    match sel {
+        Left(ac: Either<(), ()>) => match ac {
+            Left(_u: ()) => accept(),
+            Right(_v: ()) => cancel(),
+        },
+        Right(rp: Either<Either<(u64, u64), u64>, u64>) => match rp {
+            Left(pf: Either<(u64, u64), u64>) => match pf {
+                Left(dx: (u64, u64)) => {
+                    let (d, x): (u64, u64) = dx;
+                    partial(d, x)
+                },
+                Right(d: u64) => full(d),
+            },
+            Right(d: u64) => liquidate(d),
+        },
+    }
+}

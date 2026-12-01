@@ -1,0 +1,100 @@
+// Escrow with sender A, recipient B and escrow C.
+//
+// witness::PATH selects one of two paths:
+//   Left((sigA, sigB, sigC)): cooperation. Each present slot must be a valid
+//       BIP340 signature over sig_all_hash by its key; exactly two slots are present.
+//       No time restriction.
+//   Right(sig): recovery. sig must be a valid signature by sender A, and the aggregate
+//       relative block distance must be at least 1000. The qualifying sequence may
+//       belong to any input; the current input's age is not checked.
+// The escrow key C has no path on its own.
+
+fn sender_key() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn recipient_key() -> Pubkey {
+    0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5
+}
+
+fn escrow_key() -> Pubkey {
+    0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9
+}
+
+fn min_recovery_distance() -> Distance {
+    1000
+}
+
+// Verifies a present signature over the transaction digest; returns 1 if present, 0 if absent.
+fn verify_slot(pk: Pubkey, slot: Option<Signature>) -> u8 {
+    match slot {
+        None => 0,
+        Some(sig: Signature) => {
+            jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+            1
+        },
+    }
+}
+
+// Every present slot is verified; the number of present slots must be exactly two.
+fn cooperate(slots: (Option<Signature>, Option<Signature>, Option<Signature>)) {
+    let (sig_a, sig_b, sig_c): (Option<Signature>, Option<Signature>, Option<Signature>) = slots;
+    let count_a: u8 = verify_slot(sender_key(), sig_a);
+    let count_b: u8 = verify_slot(recipient_key(), sig_b);
+    let count_c: u8 = verify_slot(escrow_key(), sig_c);
+    // Three 0/1 values sum to at most 3, so neither addition can carry.
+    let (_c1, partial): (bool, u8) = jet::add_8(count_a, count_b);
+    let (_c2, total): (bool, u8) = jet::add_8(partial, count_c);
+    assert!(jet::eq_8(total, 2));
+}
+
+// Relative block distance of one sequence: low 16 bits when bit 31 and bit 22 are clear,
+// otherwise 0.
+fn qualifying_distance(sequence: u32) -> u16 {
+    let top: u32 = jet::right_shift_32(31, sequence);
+    let type_bit: u32 = jet::and_32(jet::right_shift_32(22, sequence), 1);
+    match jet::eq_32(top, 0) {
+        false => 0,
+        true => match jet::eq_32(type_bit, 0) {
+            false => 0,
+            true => jet::rightmost_32_16(sequence),
+        },
+    }
+}
+
+// Folds the maximum qualifying distance over inputs; stops at the first missing index.
+fn scan_input(best: u16, _context: (), index: u16) -> Either<u16, u16> {
+    let position: u32 = <(u16, u16)>::into((0, index));
+    match jet::input_sequence(position) {
+        None => Left(best),
+        Some(sequence: u32) => Right(jet::max_16(best, qualifying_distance(sequence))),
+    }
+}
+
+// Aggregate relative block distance over all inputs; zero for transaction version below 2.
+fn aggregate_distance() -> u16 {
+    match jet::le_32(2, jet::version()) {
+        false => 0,
+        true => {
+            let result: Either<u16, u16> = for_while::<scan_input>(0, ());
+            match result {
+                Left(best: u16) => best,
+                Right(best: u16) => best,
+            }
+        },
+    }
+}
+
+fn recover(sig: Signature) {
+    jet::bip_0340_verify((sender_key(), jet::sig_all_hash()), sig);
+    assert!(jet::le_16(min_recovery_distance(), aggregate_distance()));
+}
+
+fn main() {
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> =
+        witness::PATH;
+    match path {
+        Left(slots: (Option<Signature>, Option<Signature>, Option<Signature>)) => cooperate(slots),
+        Right(sig: Signature) => recover(sig),
+    }
+}

@@ -1,0 +1,458 @@
+{
+  "schema_version": 2,
+  "suite": {
+    "id": "simplicity-skill-optimization-regression",
+    "role": "development-regression",
+    "optimized_against": "Examples were reported as optimization material; exact historical prompt-version exposure is unverified.",
+    "expected_task_count": 28,
+    "source_family_count": 22,
+    "status": "ready-for-expert-review",
+    "execution_status": "not-run"
+  },
+  "provenance": {
+    "working_source": "BLOCKSTREAM/anonymized-contract-recreation-set.md",
+    "version": "Corrected root source, frozen 2026-10-28; byte-identical to the archived corrected set.",
+    "historical_comparability": "Do not rescore old runs against changed requirements or claim held-out generalization.",
+    "sources": [
+      {
+        "path": "private/sources/requests.md",
+        "sha256": "d4252b5e1a92519bde26686eadc54ee4c16459c015269d4adb0556f4e17eaaf2"
+      },
+      {
+        "path": "private/sources/implementations.md",
+        "sha256": "4c96c4f5e8a245b7b67f6dc7365405d5406bbb45ddf879ed9d8384fe5fbeabe6"
+      },
+      {
+        "path": "private/sources/source-review.json",
+        "sha256": "187b1c79e28b335ea3b79741da62d19e048c1d838c2899e1cd58dde9282110e2"
+      }
+    ]
+  },
+  "oracle": {
+    "path": "private/oracles.json",
+    "sha256": "4e471f1d37fb46cbf19bf4c07e9c76701ebcbfdc87015bf5c98edd82d9e5c37a"
+  },
+  "excluded_cases": [
+    {
+      "id": "C10",
+      "reason": "No practical positive witness is known; negative-only execution cannot establish liveness or full correctness. Preserved in the raw source snapshot; excluded from the scored review set."
+    },
+    {
+      "id": "C11",
+      "reason": "No practical positive witness is known; negative-only execution cannot establish liveness or full correctness. Preserved in the raw source snapshot; excluded from the scored review set."
+    }
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "family": "C01",
+      "title": "Single-key spend",
+      "prompt": "prompts/C01.md",
+      "prompt_sha256": "ee61cb4649ea94a021f91bf07e30bbbeb81f229df82b42a6c94ffd00ba8732eb",
+      "source_section_sha256": "77a2568f2e704f7bac382988b59983f542eb8a02c46541fb924aabec9523034b",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C02",
+      "family": "C02",
+      "title": "Public-key-hash spend",
+      "prompt": "prompts/C02.md",
+      "prompt_sha256": "3a3fd57efa7aa310a443bb4103c0399fce52554b2c42b9847e126433e0767485",
+      "source_section_sha256": "89005af3bc9708b1e81496c0cd3f8b5acedd0b9a51e081ce067f63758d6209cd",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C03",
+      "family": "C03",
+      "title": "Threshold multisignature",
+      "prompt": "prompts/C03.md",
+      "prompt_sha256": "2c145a497c1c9c8b64bfaca816ab9b028424398ea273fa1e4ccf8338ab9690df",
+      "source_section_sha256": "64698f8f74725aaf47690ad8b8b64141388ad558ba76aba72a4c8bae780c590a",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C04",
+      "family": "C04",
+      "title": "Transfer with timeout",
+      "prompt": "prompts/C04.md",
+      "prompt_sha256": "3ce94aaf50bdfea4b4cae577c83082cd92b60214044260fbf1971da627e5ec21",
+      "source_section_sha256": "b9f38812bbbfc0af25a0170caf2f47cc630234b5f966008e7302dd37091674e5",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C05",
+      "family": "C05",
+      "title": "Escrow with delay",
+      "prompt": "prompts/C05.md",
+      "prompt_sha256": "86249bf9b5f500a6184412b124b50d6ec36693833590335349f0c9b6dabd75d1",
+      "source_section_sha256": "ef8f66de7b9b215cb52938bffea865f4df63fcc89d53c081ac772d4fe98135f9",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C06",
+      "family": "C06",
+      "title": "Hash-time-locked transfer",
+      "prompt": "prompts/C06.md",
+      "prompt_sha256": "f72be5067fc98d4439ec7830c93d018a1155f3f31f324cc244d30565e786f04b",
+      "source_section_sha256": "49b5707d9cc4e9b6177250aa06f7b3e6159a2b2b5dc3eacf61c945d17cb46fc2",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C07",
+      "family": "C07",
+      "title": "Presigned vault",
+      "prompt": "prompts/C07.md",
+      "prompt_sha256": "19142183fef84b8719b6f022eacda1f07d0dea034e2efa6ba5a8f428af4e6ae9",
+      "source_section_sha256": "91130fa777d6ef5c74e07a6d7577f8f52e1d94e6f223e84a916f27d2712a3633",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C08",
+      "family": "C08",
+      "title": "Oracle-gated holding vault",
+      "prompt": "prompts/C08.md",
+      "prompt_sha256": "aadf71c750f6191bb3c4fc354adfddbf3d081627dbd4caacca03f4dcb4066be8",
+      "source_section_sha256": "36c4a7003f0f2bd7813cd0e7b2f7569365b3ab041ecc64e292dbb244fb7e883c",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C09",
+      "family": "C09",
+      "title": "Last-will vault",
+      "prompt": "prompts/C09.md",
+      "prompt_sha256": "ab9756277bdf02d4632f44b03ed7e66435e35799be9b49f5b330914f7b155b3f",
+      "source_section_sha256": "371fbe9ed0ecd46bd71b244ea9bf5f35754912d416cfb603fa63edbc1b88428c",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed."
+      ]
+    },
+    {
+      "id": "C12",
+      "family": "C12",
+      "title": "Transaction-commitment spend",
+      "prompt": "prompts/C12.md",
+      "prompt_sha256": "fde3313fe50b53202e789e4592f63dc928a30aa36f3a56ea3bd2638572e7d97b",
+      "source_section_sha256": "73a7098b005a1ef6fca7d3f452b8c6e3271e11564b1e8d47815a6da7327c4cfc",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "No matching positive transaction fixture is established for the fixed digest."
+      ]
+    },
+    {
+      "id": "C13",
+      "family": "C13",
+      "title": "Non-interactive fee bump",
+      "prompt": "prompts/C13.md",
+      "prompt_sha256": "b7f6c7851677987221c63f50f78c8f8bf81a6d6d53989d9755926a735128db31",
+      "source_section_sha256": "a8580060d3bbce335b25cd968a4f89c9d3cceffd9ca5bb1e76d86080ed78b59f",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "id": "C14",
+      "family": "C14",
+      "title": "All-outputs plus anyone-can-pay signature",
+      "prompt": "prompts/C14.md",
+      "prompt_sha256": "c3ea9acc624a478aaa95fbdc82da5bda662309ff6fa94a482a939455a4a3b6ed",
+      "source_section_sha256": "ed7b0e777c637f932f6572fabe6b0bd973f35a7a4c2d2e1c941704e60652941b",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "id": "C15",
+      "family": "C15",
+      "title": "All-outputs plus any-previous-output signature",
+      "prompt": "prompts/C15.md",
+      "prompt_sha256": "a04d7c2cfd8a9e5399d7634a61e03d2ec74a4b93b979e18f582359c88ffb3be9",
+      "source_section_sha256": "fb5c4373013f7f95307cb7000a78fffa4c61f9a70805fac4ddeb8fd17005cd8f",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "id": "C16",
+      "family": "C16",
+      "title": "All-outputs plus any-previous-output-and-script signature",
+      "prompt": "prompts/C16.md",
+      "prompt_sha256": "e9dc95aa969ba923c654cd4b7b9e949cd5f4b5c01a10e070c12e9f4d2adbdf2d",
+      "source_section_sha256": "f315a03cd555cd4d045d0d6f7361234e50355e94fbce476b3b0f2cfe866c81a8",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "id": "C17",
+      "family": "C17",
+      "title": "No-output signature",
+      "prompt": "prompts/C17.md",
+      "prompt_sha256": "47e3283bfea24d2c7f846ba4fabe391e96b0ac620437b1f17e642151704d8e2d",
+      "source_section_sha256": "d236b863dd4bc60fe6f116d94a773e2bd8d936bb6f78a25d1770e038d0a4ff4c",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "id": "C18",
+      "family": "C18",
+      "title": "Current-index-output signature",
+      "prompt": "prompts/C18.md",
+      "prompt_sha256": "14f331cd5bc6e3f4cd0d783373b12696fdbdf1460d2ed47e30696c3df67a61d2",
+      "source_section_sha256": "bdc1e8c88e2749236914a3ee4334bc20bca0c5fa8b62803f3fd31be393ea4b2b",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Historical audit does not establish valid signed-spend positives for every scheme."
+      ]
+    },
+    {
+      "id": "C19",
+      "family": "C19",
+      "title": "Collateral-backed options contract",
+      "prompt": "prompts/C19.md",
+      "prompt_sha256": "60e8571d0b423495ec676f08aa3cfd9d31b11a15d06513f52311b73052510c9c",
+      "source_section_sha256": "377c4fb998b2b04a74b2bb6a774e345213c0df64f829f244e3db7d7ff6a24a34",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C20",
+      "family": "C20",
+      "title": "Collateral offer with counterparty swap",
+      "prompt": "prompts/C20.md",
+      "prompt_sha256": "28948e4267ac660330a5870e022bfb48012eaebb05ae3ea7917bab040c32fc03",
+      "source_section_sha256": "6e1474a7d9fb25c4cc5c7549c32ce0bfcabdcac41dc46f08d8ffd6976a09cb1f",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C21",
+      "family": "C21",
+      "title": "Peer-to-peer lending",
+      "prompt": "prompts/C21.md",
+      "prompt_sha256": "359f17598647ad792c1a736f9ac886f44c62e59cdc9fc7cc33dd27964b4570ed",
+      "source_section_sha256": "ee68232ec2c46493f1e238bd052e1d624ee695e55a1d1e1440e93a50fc4bbad3",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C22",
+      "family": "C22",
+      "title": "Two-outcome prediction market",
+      "prompt": "prompts/C22.md",
+      "prompt_sha256": "fb9ad81eabd201119dc84931c15fb9d4cfd5f88791fb06c6b1e8bc6ae89e66bf",
+      "source_section_sha256": "4d57e79566a8e17518585d7f74d9ff751ffbe1f8c9f2d06e803d3fbd0bb87e51",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C23-01",
+      "family": "C23",
+      "title": "Creation",
+      "prompt": "prompts/C23-01.md",
+      "prompt_sha256": "1c21983b5ea77b4b5d603b1e41790c840a70750dbc44edb575ebbb5f61c54470",
+      "source_section_sha256": "4659882c5798f67544a1d88b1620e4b82262670c66ae6178241d73c2496b7f69",
+      "derivation": "shared prefix plus explicitly scoped exact C23 shared prefix/suffix and one selected numbered predicate",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C23-02",
+      "family": "C23",
+      "title": "Pool A swap/add",
+      "prompt": "prompts/C23-02.md",
+      "prompt_sha256": "5611237ec7fae7d72662d74ff6e94da5a79d1287a169615737bd5b9862816b48",
+      "source_section_sha256": "4659882c5798f67544a1d88b1620e4b82262670c66ae6178241d73c2496b7f69",
+      "derivation": "shared prefix plus explicitly scoped exact C23 shared prefix/suffix and one selected numbered predicate",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C23-03",
+      "family": "C23",
+      "title": "Pool B swap/add",
+      "prompt": "prompts/C23-03.md",
+      "prompt_sha256": "f51fec2df0b1300377b19760aa151045162ed4131e250dc2ab9712f4b3e4589e",
+      "source_section_sha256": "4659882c5798f67544a1d88b1620e4b82262670c66ae6178241d73c2496b7f69",
+      "derivation": "shared prefix plus explicitly scoped exact C23 shared prefix/suffix and one selected numbered predicate",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C23-04",
+      "family": "C23",
+      "title": "Pool A remove",
+      "prompt": "prompts/C23-04.md",
+      "prompt_sha256": "a15d41d25fb84539981ad052c850b1c79c46caae770c96aed2717a98c6c1f030",
+      "source_section_sha256": "4659882c5798f67544a1d88b1620e4b82262670c66ae6178241d73c2496b7f69",
+      "derivation": "shared prefix plus explicitly scoped exact C23 shared prefix/suffix and one selected numbered predicate",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C23-05",
+      "family": "C23",
+      "title": "Pool B remove",
+      "prompt": "prompts/C23-05.md",
+      "prompt_sha256": "fccf71ee6561996d32f0039ed2ed6dfd6b308b736ccde7825bb627bb32be53e7",
+      "source_section_sha256": "4659882c5798f67544a1d88b1620e4b82262670c66ae6178241d73c2496b7f69",
+      "derivation": "shared prefix plus explicitly scoped exact C23 shared prefix/suffix and one selected numbered predicate",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C23-06",
+      "family": "C23",
+      "title": "LP reserve add",
+      "prompt": "prompts/C23-06.md",
+      "prompt_sha256": "180ccf9ea6ebcf6a7a3b176d75e3153b6402a0e43e07782b4af57627b8867324",
+      "source_section_sha256": "4659882c5798f67544a1d88b1620e4b82262670c66ae6178241d73c2496b7f69",
+      "derivation": "shared prefix plus explicitly scoped exact C23 shared prefix/suffix and one selected numbered predicate",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C23-07",
+      "family": "C23",
+      "title": "LP reserve remove",
+      "prompt": "prompts/C23-07.md",
+      "prompt_sha256": "777cad8741301c76bc831237e8595c3d35cd597edfd7db4c3ca88a09f9c884e0",
+      "source_section_sha256": "4659882c5798f67544a1d88b1620e4b82262670c66ae6178241d73c2496b7f69",
+      "derivation": "shared prefix plus explicitly scoped exact C23 shared prefix/suffix and one selected numbered predicate",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Standalone predicates do not establish complete, conserved multi-input transaction lifecycles or host correctness."
+      ]
+    },
+    {
+      "id": "C24",
+      "family": "C24",
+      "title": "Hash-based post-quantum signature verifier",
+      "prompt": "prompts/C24.md",
+      "prompt_sha256": "07288f20add2dc5f5e56305a1a4f7970e6e92e7e77bdb012b7ee4b02ec5403d1",
+      "source_section_sha256": "b2e10df483a8198961b72b29ac4f769f19b0da4a8b54fa66f20c7ef452331839",
+      "derivation": "shared prefix plus exact source section",
+      "compile_expected": true,
+      "evaluation_mode": "expert_policy_review",
+      "limitations": [
+        "Expert predicate-equivalence review only; no executable oracle is bundled or claimed.",
+        "Requires a cryptography-qualified reviewer; reference reconstruction fixtures are not execution of a recreated verifier."
+      ]
+    }
+  ]
+}

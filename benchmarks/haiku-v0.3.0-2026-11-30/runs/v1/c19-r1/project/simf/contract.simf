@@ -1,0 +1,228 @@
+// Five-branch collateral-backed option covenant.
+// Deployment parameters are fixed at instantiation; witnesses are spender data.
+
+// Explicit output: checks asset is explicit and equal to `asset`; returns explicit amount.
+fn explicit_output_amount(index: u32, asset: u256) -> u64 {
+    let out: (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(index));
+    let (out_asset, out_amount): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = out;
+    assert!(jet::eq_256(unwrap_right::<(u1, u256)>(out_asset), asset));
+    unwrap_right::<(u1, u256)>(out_amount)
+}
+
+fn expect_output(index: u32, asset: u256, amount: u64) {
+    assert!(jet::eq_64(explicit_output_amount(index, asset), amount));
+}
+
+// Burn output: explicit asset/amount and a null (OP_RETURN) datum entry.
+fn burn(index: u32, asset: u256, amount: u64) {
+    expect_output(index, asset, amount);
+    let datum: Option<Either<(u2, u256), Either<u1, u4>>> = unwrap(jet::output_null_datum(index, 0));
+}
+
+fn input_script(index: u32) -> u256 {
+    unwrap(jet::input_script_hash(index))
+}
+
+fn output_script(index: u32) -> u256 {
+    unwrap(jet::output_script_hash(index))
+}
+
+// Explicit issuance asset amount at an input position.
+fn explicit_issuance_amount(index: u32) -> u64 {
+    let maybe: Option<Either<(u1, u256), u64>> = unwrap(jet::issuance_asset_amount(index));
+    unwrap_right::<(u1, u256)>(unwrap(maybe))
+}
+
+// exact_ratio(a, b, n): a / b == n with zero remainder.
+fn exact_ratio(a: u64, b: u64, n: u64) {
+    let (quotient, remainder): (u64, u64) = jet::div_mod_64(a, b);
+    assert!(jet::eq_64(quotient, n));
+    assert!(jet::eq_64(remainder, 0));
+}
+
+// Withdrawal helper: explicit input 0 amount, current index must be 0.
+fn withdraw(change: bool, withdrawn: u64, nominal_asset: u256) {
+    assert!(jet::eq_32(0, jet::current_index()));
+    let in_pair: (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::input_amount(0));
+    let (in_asset, in_amount): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = in_pair;
+    let in_asset_id: u256 = unwrap_right::<(u1, u256)>(in_asset);
+    let in_value: u64 = unwrap_right::<(u1, u256)>(in_amount);
+    match change {
+        true => {
+            assert!(jet::eq_256(output_script(0), input_script(0)));
+            let (borrow, remaining): (bool, u64) = jet::subtract_64(in_value, withdrawn);
+            match borrow {
+                true => panic!(),
+                false => (),
+            };
+            expect_output(0, nominal_asset, remaining);
+        },
+        false => assert!(jet::eq_64(withdrawn, in_value)),
+    };
+}
+
+// Sign-insensitive comparison of a decompressed commitment against a constructed point.
+fn point_matches(commit: (u1, u256), built: ((u256, u256), u256)) {
+    let (ax, ay): (u256, u256) = unwrap(jet::decompress(commit));
+    let (bx, by): (u256, u256) = unwrap(jet::gej_normalize(built));
+    assert!(jet::eq_256(ax, bx));
+    match jet::eq_256(ay, by) {
+        true => (),
+        false => assert!(jet::eq_256(ay, jet::fe_negate(by))),
+    };
+}
+
+// Reissuance position: explicit (token id, amount 1) or confidential asset + value commitments.
+fn check_reissuance(pair: (Either<(u1, u256), u256>, Either<(u1, u256), u64>), token_id: u256, abf: u256, vbf: u256) {
+    let (asset, amount): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = pair;
+    match asset {
+        Right(explicit_asset: u256) => {
+            assert!(jet::eq_256(explicit_asset, token_id));
+            match amount {
+                Right(v: u64) => assert!(jet::eq_64(v, 1)),
+                Left(_c: (u1, u256)) => panic!(),
+            };
+        },
+        Left(asset_commit: (u1, u256)) => match amount {
+            Right(_v: u64) => panic!(),
+            Left(value_commit: (u1, u256)) => {
+                let asset_point: ((u256, u256), u256) =
+                    jet::gej_add((jet::hash_to_curve(token_id), 1), jet::generate(abf));
+                point_matches(asset_commit, asset_point);
+                let value_point: ((u256, u256), u256) =
+                    jet::gej_add(jet::scale(1, asset_point), jet::generate(vbf));
+                point_matches(value_commit, value_point);
+            },
+        },
+    };
+}
+
+fn funding(w: (u64, u256, u256, u256, u256, u256, u256, u256, u256)) {
+    let (expected_settlement, in_opt_abf, in_opt_vbf, in_gr_abf, in_gr_vbf, out_opt_abf, out_opt_vbf, out_gr_abf, out_gr_vbf): (u64, u256, u256, u256, u256, u256, u256, u256, u256) = w;
+    let option_token: u256 = param::OPTION_REISSUANCE_TOKEN_ID;
+    let grantor_token: u256 = param::GRANTOR_REISSUANCE_TOKEN_ID;
+    let option_asset: u256 = param::OPTION_ASSET_ID;
+    let grantor_asset: u256 = param::GRANTOR_ASSET_ID;
+    let collateral_asset: u256 = param::COLLATERAL_ASSET_ID;
+    let collateral_per: u64 = param::COLLATERAL_PER_CONTRACT;
+    let settlement_per: u64 = param::SETTLEMENT_PER_CONTRACT;
+
+    let index: u32 = jet::current_index();
+    assert!(jet::le_32(index, 1));
+
+    let n: u64 = explicit_issuance_amount(0);
+    assert!(jet::eq_64(explicit_issuance_amount(1), n));
+
+    check_reissuance(unwrap(jet::input_amount(0)), option_token, in_opt_abf, in_opt_vbf);
+    check_reissuance(unwrap(jet::input_amount(1)), grantor_token, in_gr_abf, in_gr_vbf);
+    check_reissuance(unwrap(jet::output_amount(0)), option_token, out_opt_abf, out_opt_vbf);
+    check_reissuance(unwrap(jet::output_amount(1)), grantor_token, out_gr_abf, out_gr_vbf);
+
+    assert!(jet::eq_256(input_script(0), output_script(0)));
+    assert!(jet::eq_256(input_script(1), output_script(1)));
+    assert!(jet::eq_256(output_script(0), output_script(1)));
+    assert!(jet::eq_256(output_script(2), output_script(0)));
+
+    let c: u64 = explicit_output_amount(2, collateral_asset);
+    exact_ratio(c, collateral_per, n);
+    exact_ratio(expected_settlement, settlement_per, n);
+    expect_output(3, option_asset, n);
+    expect_output(4, grantor_asset, n);
+}
+
+fn exercise(w: (bool, u64, u64, u64)) {
+    let (change, n, c, s): (bool, u64, u64, u64) = w;
+    let start_time: u32 = param::START_TIME;
+    let option_asset: u256 = param::OPTION_ASSET_ID;
+    let collateral_asset: u256 = param::COLLATERAL_ASSET_ID;
+    let settlement_asset: u256 = param::SETTLEMENT_ASSET_ID;
+    let collateral_per: u64 = param::COLLATERAL_PER_CONTRACT;
+    let settlement_per: u64 = param::SETTLEMENT_PER_CONTRACT;
+
+    jet::check_lock_time(start_time);
+    withdraw(change, c, collateral_asset);
+    exact_ratio(c, collateral_per, n);
+    exact_ratio(s, settlement_per, n);
+    match change {
+        true => {
+            burn(1, option_asset, n);
+            expect_output(2, settlement_asset, s);
+            assert!(jet::eq_256(output_script(2), input_script(0)));
+        },
+        false => {
+            burn(0, option_asset, n);
+            expect_output(1, settlement_asset, s);
+            assert!(jet::eq_256(output_script(1), input_script(0)));
+        },
+    };
+}
+
+fn settlement(w: (bool, u64, u64)) {
+    let (change, n, s): (bool, u64, u64) = w;
+    let start_time: u32 = param::START_TIME;
+    let grantor_asset: u256 = param::GRANTOR_ASSET_ID;
+    let settlement_asset: u256 = param::SETTLEMENT_ASSET_ID;
+    let settlement_per: u64 = param::SETTLEMENT_PER_CONTRACT;
+
+    jet::check_lock_time(start_time);
+    withdraw(change, s, settlement_asset);
+    exact_ratio(s, settlement_per, n);
+    match change {
+        true => burn(1, grantor_asset, n),
+        false => burn(0, grantor_asset, n),
+    };
+}
+
+fn expiry(w: (bool, u64, u64)) {
+    let (change, n, c): (bool, u64, u64) = w;
+    let expiry_time: u32 = param::EXPIRY_TIME;
+    let grantor_asset: u256 = param::GRANTOR_ASSET_ID;
+    let collateral_asset: u256 = param::COLLATERAL_ASSET_ID;
+    let collateral_per: u64 = param::COLLATERAL_PER_CONTRACT;
+
+    jet::check_lock_time(expiry_time);
+    withdraw(change, c, collateral_asset);
+    exact_ratio(c, collateral_per, n);
+    match change {
+        true => burn(1, grantor_asset, n),
+        false => burn(0, grantor_asset, n),
+    };
+}
+
+fn cancellation(w: (bool, u64, u64)) {
+    let (change, n, c): (bool, u64, u64) = w;
+    let option_asset: u256 = param::OPTION_ASSET_ID;
+    let grantor_asset: u256 = param::GRANTOR_ASSET_ID;
+    let collateral_asset: u256 = param::COLLATERAL_ASSET_ID;
+    let collateral_per: u64 = param::COLLATERAL_PER_CONTRACT;
+
+    withdraw(change, c, collateral_asset);
+    exact_ratio(c, collateral_per, n);
+    match change {
+        true => {
+            burn(1, option_asset, n);
+            burn(2, grantor_asset, n);
+        },
+        false => {
+            burn(0, option_asset, n);
+            burn(1, grantor_asset, n);
+        },
+    };
+}
+
+fn main() {
+    let branch: Either<Either<(u64, u256, u256, u256, u256, u256, u256, u256, u256), Either<(bool, u64, u64, u64), (bool, u64, u64)>>, Either<(bool, u64, u64), (bool, u64, u64)>> = witness::BRANCH;
+    match branch {
+        Left(l: Either<(u64, u256, u256, u256, u256, u256, u256, u256, u256), Either<(bool, u64, u64, u64), (bool, u64, u64)>>) => match l {
+            Left(f: (u64, u256, u256, u256, u256, u256, u256, u256, u256)) => funding(f),
+            Right(r: Either<(bool, u64, u64, u64), (bool, u64, u64)>) => match r {
+                Left(e: (bool, u64, u64, u64)) => exercise(e),
+                Right(s: (bool, u64, u64)) => settlement(s),
+            },
+        },
+        Right(r: Either<(bool, u64, u64), (bool, u64, u64)>) => match r {
+            Left(x: (bool, u64, u64)) => expiry(x),
+            Right(c: (bool, u64, u64)) => cancellation(c),
+        },
+    };
+}

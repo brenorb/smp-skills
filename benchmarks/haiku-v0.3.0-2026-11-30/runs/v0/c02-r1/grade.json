@@ -1,0 +1,13 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PUBKEY": "u256",
+  "SIG": "[u8; 64]"
+ },
+ "parameters": {},
+ "args": {},
+ "passed": 7,
+ "total": 7,
+ "ok": true,
+ "failed": []
+}

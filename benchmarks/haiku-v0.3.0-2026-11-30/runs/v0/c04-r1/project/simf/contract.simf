@@ -1,0 +1,34 @@
+// Transfer from sender A to recipient B.
+//
+// Deployment parameters (fixed at instantiation):
+//   SENDER    : Pubkey  (sender A, x-only)
+//   RECIPIENT : Pubkey  (recipient B, x-only)
+//
+// Spend-time witnesses (spender data):
+//   SENDER_SIG    : Signature        always required
+//   RECIPIENT_SIG : Option<Signature>
+//     Some(sig) -> cooperation: recipient signature required, no time restriction
+//     None      -> recovery: effective transaction lock height must be >= 1000
+//
+// Both signatures are BIP340 signatures over the native jet::sig_all_hash().
+
+fn main() {
+    let sender_sig: Signature = witness::SENDER_SIG;
+    let recipient_sig: Option<Signature> = witness::RECIPIENT_SIG;
+    let sender: Pubkey = param::SENDER;
+    let recipient: Pubkey = param::RECIPIENT;
+
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((sender, digest), sender_sig);
+
+    match recipient_sig {
+        None => {
+            // Recovery: sender alone, after effective absolute lock height >= 1000.
+            jet::check_lock_height(1000);
+        },
+        Some(sig: Signature) => {
+            // Cooperation: recipient must also sign; no height/time restriction.
+            jet::bip_0340_verify((recipient, digest), sig);
+        },
+    }
+}

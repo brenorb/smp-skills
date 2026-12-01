@@ -1,0 +1,18 @@
+hal-simplicity 0.2.0
+hal-simplicity -- a Simplicity-enabled fork of hal
+
+USAGE:
+    hal-simplicity [FLAGS] <SUBCOMMAND>
+
+FLAGS:
+    -h, --help       Prints help information
+    -V, --version    Prints version information
+    -v, --verbose    print verbose logging output to stderr
+
+SUBCOMMANDS:
+    address       work with addresses
+    block         manipulate blocks
+    help          Prints this message or the help of the given subcommand(s)
+    keypair       manipulate private and public keys
+    simplicity    manipulate Simplicity programs
+    tx            manipulate transactions

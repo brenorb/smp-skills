@@ -1,0 +1,45 @@
+// Oracle-gated holding vault.
+//
+// Deployment parameters (fixed at instantiation):
+//   ORACLE: x-only oracle public key (oracle A)
+//   OWNER:  x-only owner public key (owner B)
+//
+// Spend witnesses:
+//   REPORT_HEIGHT, REPORT_PRICE: unsigned 32-bit oracle report values
+//   ORACLE_SIG: BIP340 signature by ORACLE over H(BE32(height) || BE32(price))
+//   OWNER_SIG:  BIP340 signature by OWNER over the native sig_all_hash()
+
+// Message digest signed by the oracle: SHA256 over exactly 8 bytes,
+// BE32(height) followed by BE32(price).
+fn oracle_message(height: u32, price: u32) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, price);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let oracle: Pubkey = param::ORACLE;
+    let owner: Pubkey = param::OWNER;
+
+    let report_height: u32 = witness::REPORT_HEIGHT;
+    let report_price: u32 = witness::REPORT_PRICE;
+    let oracle_sig: Signature = witness::ORACLE_SIG;
+    let owner_sig: Signature = witness::OWNER_SIG;
+
+    // Report height must be at least 1000.
+    assert!(jet::le_32(1000, report_height));
+
+    // Effective transaction lock height must be at least the report height.
+    jet::check_lock_height(report_height);
+
+    // Report price must be at least 100000.
+    assert!(jet::le_32(100000, report_price));
+
+    // Oracle authorizes exactly this (height, price) report.
+    let msg: u256 = oracle_message(report_height, report_price);
+    jet::bip_0340_verify((oracle, msg), oracle_sig);
+
+    // Owner authorizes the spending transaction.
+    jet::bip_0340_verify((owner, jet::sig_all_hash()), owner_sig);
+}

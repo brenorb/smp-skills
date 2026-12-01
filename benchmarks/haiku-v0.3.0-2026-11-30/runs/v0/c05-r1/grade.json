@@ -1,0 +1,31 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PATH": "Either<(Option<[u8; 64]>, Option<[u8; 64]>, Option<[u8; 64]>), ([u8; 64], u32)>"
+ },
+ "parameters": {
+  "ESCROW": "u256",
+  "RECIPIENT": "u256",
+  "SENDER": "u256"
+ },
+ "args": {
+  "ESCROW": "@PK2",
+  "RECIPIENT": "@PK3",
+  "SENDER": "@PK1"
+ },
+ "passed": 33,
+ "total": 35,
+ "ok": false,
+ "failed": [
+  {
+   "check": "recovery {'inputs': [{'sequence': 0}, {'sequence': 1000}]}",
+   "expected": true,
+   "got": false
+  },
+  {
+   "check": "recovery {'inputs': [{'sequence': 4294967295}, {'sequence': 1000}]}",
+   "expected": true,
+   "got": false
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "request": 118,
+  "model": "incoai/Qwen3.8-27B-Splash",
+  "reasoning_effort": "low",
+  "tools": [
+    "read",
+    "edit",
+    "write",
+    "grep",
+    "glob",
+    "cli",
+    "files"
+  ],
+  "message_count": 259,
+  "restored_tool_history": 0,
+  "usage": null,
+  "complete": true,
+  "seconds": 1800.0038912079763
+}

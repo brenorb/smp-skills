@@ -1,0 +1,18 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PATH": "Either<(u256, [u8; 64]), [u8; 64]>"
+ },
+ "parameters": {
+  "RECIPIENT": "u256",
+  "SENDER": "u256"
+ },
+ "args": {
+  "RECIPIENT": "@PK1",
+  "SENDER": "@PK2"
+ },
+ "passed": 20,
+ "total": 20,
+ "ok": true,
+ "failed": []
+}

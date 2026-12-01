@@ -1,0 +1,19 @@
+fn checksig(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+fn report(height: u32, price: u32, sig: Signature) {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, price);
+    jet::bip_0340_verify((param::ORACLE, jet::sha_256_ctx_8_finalize(ctx)), sig);
+}
+fn main() {
+    let h: u32 = witness::HEIGHT;
+    let p: u32 = witness::PRICE;
+    assert!(jet::le_32(1000, h));
+    assert!(jet::le_32(100000, p));
+    jet::check_lock_height(h);
+    assert!(jet::eq_32(jet::tx_lock_height(), h));
+    report(h, p, witness::ORACLE_SIG);
+    let owner: Pubkey = param::OWNER; assert!(jet::eq_256(owner, owner));
+}

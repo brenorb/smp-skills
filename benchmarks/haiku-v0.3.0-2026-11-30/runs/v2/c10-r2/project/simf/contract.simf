@@ -1,0 +1,24 @@
+// Cryptographic challenge: accept iff the two 32-byte witnesses differ
+// and SHA-256 of each raw 32-byte string is identical.
+// No signature or other transaction constraint is imposed.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+// Rejects when the two values are equal.
+fn assert_distinct(first: u256, second: u256) {
+    match jet::eq_256(first, second) {
+        true => panic!(),
+        false => (),
+    }
+}
+
+fn main() {
+    let first: u256 = witness::FIRST;
+    let second: u256 = witness::SECOND;
+    assert_distinct(first, second);
+    assert!(jet::eq_256(sha256_32(first), sha256_32(second)));
+}

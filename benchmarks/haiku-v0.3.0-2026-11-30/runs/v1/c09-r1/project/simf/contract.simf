@@ -1,0 +1,64 @@
+// Will-like vault.
+//
+// Deployment parameters (fixed when the program is instantiated):
+//   KEY_INHERIT  (A) key authorizing inheritance
+//   KEY_COLD     (B) key authorizing unrestricted cold spending
+//   KEY_REFRESH  (C) hot key authorizing a covenant refresh
+//
+// Spend witness:
+//   ACTION: Left(sig)            -> inheritance, sig by A over sig_all_hash
+//           Right(Left(sig))     -> cold spend,  sig by B over sig_all_hash
+//           Right(Right(sig))    -> refresh,     sig by C over sig_all_hash
+
+// Verifies a BIP340 signature over the full transaction digest.
+fn verify_full(pk: Pubkey, sig: Signature) {
+    let digest: u256 = jet::sig_all_hash();
+    jet::bip_0340_verify((pk, digest), sig);
+}
+
+// Inheritance timelock on the current input only:
+// version >= 2, bit31 clear (relative lock enabled), bit22 clear (block units),
+// and low 16 bits >= 25920.
+fn require_inheritance_timelock() {
+    assert!(jet::le_32(2, jet::version()));
+    let parsed: Option<Either<Distance, Duration>> =
+        jet::parse_sequence(jet::current_sequence());
+    match parsed {
+        None => panic!(),
+        Some(lock: Either<Distance, Duration>) => match lock {
+            Left(blocks: Distance) => assert!(jet::le_16(25920, blocks)),
+            Right(seconds: Duration) => panic!(),
+        },
+    }
+}
+
+// Refresh covenant: exactly two outputs; output0 keeps the current script;
+// output1 is a native fee output (empty script, explicit asset and value).
+fn require_refresh_outputs() {
+    let outputs: u32 = jet::num_outputs();
+    assert!(jet::eq_32(2, outputs));
+    let out0_script: u256 = unwrap(jet::output_script_hash(0));
+    let current_script: u256 = jet::current_script_hash();
+    assert!(jet::eq_256(out0_script, current_script));
+    assert!(unwrap(jet::output_is_fee(1)));
+}
+
+fn main() {
+    let key_inherit: Pubkey = param::KEY_INHERIT;
+    let key_cold: Pubkey = param::KEY_COLD;
+    let key_refresh: Pubkey = param::KEY_REFRESH;
+    let action: Either<Signature, Either<Signature, Signature>> = witness::ACTION;
+    match action {
+        Left(sig: Signature) => {
+            verify_full(key_inherit, sig);
+            require_inheritance_timelock();
+        },
+        Right(rest: Either<Signature, Signature>) => match rest {
+            Left(sig: Signature) => verify_full(key_cold, sig),
+            Right(sig: Signature) => {
+                verify_full(key_refresh, sig);
+                require_refresh_outputs();
+            },
+        },
+    }
+}

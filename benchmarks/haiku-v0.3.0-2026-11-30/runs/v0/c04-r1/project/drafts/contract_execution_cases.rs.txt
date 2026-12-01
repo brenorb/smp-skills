@@ -1,0 +1,167 @@
+mod common;
+use common::{evaluate, Failure, Tx};
+
+const SOURCE: &str = include_str!("../simf/contract.simf");
+
+// Sender A and recipient B (sample literals). The fixture's @PK1 / @PK2 are
+// the x-only keys of secrets 1 and 2; the positive tests below confirm that
+// @SIG1 verifies against A and @SIG2 against B.
+const A: &str = "0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798";
+const B: &str = "0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5";
+
+/// Runs the contract with sender A and recipient B.
+fn run(recipient_witness: &str, sender_sig: &str, tx: Tx) -> Result<(), Failure> {
+    evaluate(
+        SOURCE,
+        &[("SENDER", A), ("RECIPIENT", B)],
+        &[("SENDER_SIG", sender_sig), ("RECIPIENT_SIG", recipient_witness)],
+        tx,
+    )
+}
+
+fn tx_with(locktime: u32, sequence: u32) -> Tx {
+    Tx { locktime, sequence, ..Tx::default() }
+}
+
+fn expect_execution_failure(result: Result<(), Failure>, case: &str) {
+    match result {
+        Ok(()) => panic!("{case}: expected rejection, but the spend was accepted"),
+        Err(error) => assert_eq!(
+            error.stage, "execution",
+            "{case}: unexpected non-execution failure: {error:?}"
+        ),
+    }
+}
+
+// ---------- Cooperation: sender + recipient signatures, no time restriction ----------
+
+#[test]
+fn cooperation_accepts_both_signatures_with_no_lock() {
+    // locktime 0 (no lock at all)
+    run("Some(@SIG2)", "@SIG1", tx_with(0, 0xfffffffe)).expect("cooperation, locktime 0");
+}
+
+#[test]
+fn cooperation_accepts_below_and_above_height_threshold() {
+    run("Some(@SIG2)", "@SIG1", tx_with(999, 0xfffffffe)).expect("cooperation at 999");
+    run("Some(@SIG2)", "@SIG1", tx_with(1000, 0xfffffffe)).expect("cooperation at 1000");
+    run("Some(@SIG2)", "@SIG1", tx_with(5_000_000, 0xfffffffe)).expect("cooperation at 5000000");
+}
+
+#[test]
+fn cooperation_accepts_final_sequence_and_time_locktime() {
+    // No restriction is imposed on cooperation, so these lock shapes are also accepted.
+    run("Some(@SIG2)", "@SIG1", tx_with(1000, 0xffffffff)).expect("cooperation, final sequence");
+    run("Some(@SIG2)", "@SIG1", tx_with(500_000_000, 0xfffffffe)).expect("cooperation, time locktime");
+}
+
+#[test]
+fn cooperation_rejects_invalid_recipient_signature() {
+    expect_execution_failure(
+        run("Some(@INVALID)", "@SIG1", tx_with(0, 0xfffffffe)),
+        "invalid recipient signature",
+    );
+    expect_execution_failure(
+        run("Some(@INVALID)", "@SIG1", tx_with(1000, 0xfffffffe)),
+        "invalid recipient signature at height 1000",
+    );
+}
+
+#[test]
+fn cooperation_rejects_recipient_slot_signed_by_sender_key() {
+    // Signature by A placed where B's signature is required.
+    expect_execution_failure(
+        run("Some(@SIG1)", "@SIG1", tx_with(0, 0xfffffffe)),
+        "sender key in recipient slot",
+    );
+}
+
+#[test]
+fn cooperation_rejects_invalid_sender_signature() {
+    expect_execution_failure(
+        run("Some(@SIG2)", "@INVALID", tx_with(0, 0xfffffffe)),
+        "invalid sender signature with recipient present",
+    );
+}
+
+#[test]
+fn cooperation_rejects_sender_slot_signed_by_recipient_key() {
+    // Sender slot holds B's signature; A's signature is required.
+    expect_execution_failure(
+        run("Some(@SIG2)", "@SIG2", tx_with(0, 0xfffffffe)),
+        "recipient key in sender slot",
+    );
+}
+
+#[test]
+fn cooperation_rejects_altered_transaction() {
+    let tx = Tx { mutate_output_after_signing: true, ..Tx::default() };
+    expect_execution_failure(run("Some(@SIG2)", "@SIG1", tx), "altered transaction, cooperation");
+}
+
+// ---------- Recovery: sender only, effective absolute lock height >= 1000 ----------
+
+#[test]
+fn recovery_accepts_at_and_above_height_threshold() {
+    run("None", "@SIG1", tx_with(1000, 0xfffffffe)).expect("recovery at height 1000");
+    run("None", "@SIG1", tx_with(1001, 0xfffffffe)).expect("recovery at height 1001");
+    run("None", "@SIG1", tx_with(499_999_999, 0xfffffffe)).expect("recovery at max height");
+}
+
+#[test]
+fn recovery_rejects_below_height_threshold() {
+    expect_execution_failure(run("None", "@SIG1", tx_with(999, 0xfffffffe)), "recovery at 999");
+    expect_execution_failure(run("None", "@SIG1", tx_with(0, 0xfffffffe)), "recovery at locktime 0");
+}
+
+#[test]
+fn recovery_rejects_final_sequence_even_with_high_locktime() {
+    // All inputs final => effective lock height is zero.
+    expect_execution_failure(
+        run("None", "@SIG1", tx_with(1000, 0xffffffff)),
+        "recovery with final sequence",
+    );
+}
+
+#[test]
+fn recovery_rejects_time_based_locktime() {
+    // lock_time >= 500000000 is a time lock; effective height is zero.
+    expect_execution_failure(
+        run("None", "@SIG1", tx_with(500_000_000, 0xfffffffe)),
+        "recovery with time-based locktime",
+    );
+}
+
+#[test]
+fn recovery_rejects_invalid_sender_signature() {
+    expect_execution_failure(
+        run("None", "@INVALID", tx_with(1000, 0xfffffffe)),
+        "recovery with invalid sender signature",
+    );
+}
+
+#[test]
+fn recovery_rejects_sender_signature_from_other_key() {
+    expect_execution_failure(
+        run("None", "@SIG2", tx_with(1000, 0xfffffffe)),
+        "recovery signed by recipient key in sender slot",
+    );
+}
+
+#[test]
+fn recovery_rejects_altered_transaction() {
+    let tx = Tx { locktime: 1000, mutate_output_after_signing: true, ..Tx::default() };
+    expect_execution_failure(run("None", "@SIG1", tx), "altered transaction, recovery");
+}
+
+// ---------- Sender signature is always required ----------
+
+#[test]
+fn sender_signature_required_in_both_branches() {
+    // Cooperation with a valid recipient signature but an invalid sender signature is rejected
+    // (covered above); here confirm recovery requires a valid sender signature at the boundary.
+    expect_execution_failure(
+        run("None", "@INVALID", tx_with(1000, 0xfffffffe)),
+        "boundary recovery without valid sender",
+    );
+}

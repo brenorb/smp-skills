@@ -1,0 +1,190 @@
+// Three-branch collateral-plus-premium offer covenant.
+// Left: swap. Right/Left: settlement withdrawal. Right/Right: expiry reclaim.
+// Parameters are fixed at deployment; the branch selector and user signature are spender witnesses.
+
+fn require(b: bool) {
+    match b {
+        false => panic!(),
+        true => (),
+    };
+}
+
+fn check_user(sig: Signature) {
+    let user_key: Pubkey = param::USER_PUBKEY;
+    jet::bip_0340_verify((user_key, jet::sig_all_hash()), sig);
+}
+
+fn require_index_0_or_1(idx: u32) {
+    require(jet::le_32(idx, 1));
+}
+
+// Explicit asset: the confidential Left arm rejects.
+fn explicit_asset(a: Either<(u1, u256), u256>) -> u256 {
+    match a {
+        Left(conf: (u1, u256)) => panic!(),
+        Right(id: u256) => id,
+    }
+}
+
+// Explicit amount: the confidential Left arm rejects.
+fn explicit_value(v: Either<(u1, u256), u64>) -> u64 {
+    match v {
+        Left(conf: (u1, u256)) => panic!(),
+        Right(amount: u64) => amount,
+    }
+}
+
+fn input_script(i: u32) -> u256 {
+    unwrap(jet::input_script_hash(i))
+}
+
+fn input_asset(i: u32) -> u256 {
+    explicit_asset(unwrap(jet::input_asset(i)))
+}
+
+// Explicit amount of input i; its asset ID is returned by the jet but not compared here.
+fn input_amount(i: u32) -> u64 {
+    let (asset, value): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::input_amount(i));
+    explicit_value(value)
+}
+
+fn output_asset(i: u32) -> u256 {
+    explicit_asset(unwrap(jet::output_asset(i)))
+}
+
+fn output_amount(i: u32) -> u64 {
+    let (asset, value): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) =
+        unwrap(jet::output_amount(i));
+    explicit_value(value)
+}
+
+fn output_script(i: u32) -> u256 {
+    unwrap(jet::output_script_hash(i))
+}
+
+// Explicit output asset/amount check; a missing or confidential position rejects.
+fn check_output(i: u32, asset: u256, amount: u64) {
+    require(jet::eq_256(output_asset(i), asset));
+    require(jet::eq_64(output_amount(i), amount));
+}
+
+// Explicit output script/asset/amount check.
+fn check_output_with_script(i: u32, script: u256, asset: u256, amount: u64) {
+    require(jet::eq_256(output_script(i), script));
+    check_output(i, asset, amount);
+}
+
+// Subtraction that rejects borrow.
+fn sub_no_borrow(a: u64, b: u64) -> u64 {
+    let (borrow, diff): (bool, u64) = jet::subtract_64(a, b);
+    match borrow {
+        false => diff,
+        true => panic!(),
+    }
+}
+
+// Requires p == c * m exactly, i.e. the 128-bit product c * m fits in 64 bits and equals p
+// (its high limb is zero). Uses div_mod_64 because no 128-bit comparison jet is available.
+// For m == 0 the product is 0, so p must be 0 and c is unconstrained.
+fn require_product(c: u64, m: u64, p: u64) {
+    match jet::eq_64(m, 0) {
+        true => require(jet::eq_64(p, 0)),
+        false => {
+            let (q, r): (u64, u64) = jet::div_mod_64(p, m);
+            require(jet::eq_64(q, c));
+            require(jet::eq_64(r, 0));
+        },
+    };
+}
+
+// Settlement UTXO: script of input 0, settlement asset, amount s with div_mod_64(s, M) == (c, 0).
+fn check_settlement(i: u32, script: u256, settlement_asset: u256, c: u64, m: u64) {
+    require(jet::eq_256(output_script(i), script));
+    require(jet::eq_256(output_asset(i), settlement_asset));
+    let s: u64 = output_amount(i);
+    let (q, r): (u64, u64) = jet::div_mod_64(s, m);
+    require(jet::eq_64(q, c));
+    require(jet::eq_64(r, 0));
+}
+
+fn swap(c: u64, change: bool) {
+    let collateral_asset: u256 = param::COLLATERAL_ASSET;
+    let premium_asset: u256 = param::PREMIUM_ASSET;
+    let settlement_asset: u256 = param::SETTLEMENT_ASSET;
+    let collateral_per_contract: u64 = param::COLLATERAL_PER_CONTRACT;
+    let premium_per_collateral: u64 = param::PREMIUM_PER_COLLATERAL;
+
+    require_index_0_or_1(jet::current_index());
+    let script0: u256 = input_script(0);
+    let script1: u256 = input_script(1);
+    require(jet::eq_256(script1, script0));
+
+    let c_available: u64 = input_amount(0);
+    let p_available: u64 = input_amount(1);
+
+    match change {
+        false => {
+            // Premium recipient is output 2 when there is no change.
+            let p: u64 = output_amount(2);
+            require_product(c, premium_per_collateral, p);
+            require(jet::eq_64(c, c_available));
+            require(jet::eq_64(p, p_available));
+            check_settlement(0, script0, settlement_asset, c, collateral_per_contract);
+            check_output(1, collateral_asset, c);
+            check_output(2, premium_asset, p);
+        },
+        true => {
+            // Premium recipient is output 4 when there is change.
+            let p: u64 = output_amount(4);
+            require_product(c, premium_per_collateral, p);
+            let c_change: u64 = sub_no_borrow(c_available, c);
+            let p_change: u64 = sub_no_borrow(p_available, p);
+            check_output_with_script(0, script0, collateral_asset, c_change);
+            check_output_with_script(1, script1, premium_asset, p_change);
+            check_settlement(2, script0, settlement_asset, c, collateral_per_contract);
+            check_output(3, collateral_asset, c);
+            check_output(4, premium_asset, p);
+        },
+    };
+}
+
+fn withdraw(sig: Signature) {
+    let settlement_asset: u256 = param::SETTLEMENT_ASSET;
+    require(jet::eq_32(jet::current_index(), 0));
+    require(jet::eq_256(input_asset(0), settlement_asset));
+    let s: u64 = input_amount(0);
+    check_user(sig);
+    check_output(0, settlement_asset, s);
+}
+
+fn reclaim(sig: Signature) {
+    let collateral_asset: u256 = param::COLLATERAL_ASSET;
+    let premium_asset: u256 = param::PREMIUM_ASSET;
+    let expiry: Time = param::EXPIRY_TIME;
+    jet::check_lock_time(expiry);
+    require_index_0_or_1(jet::current_index());
+    require(jet::eq_256(input_script(1), input_script(0)));
+    require(jet::eq_256(input_asset(0), collateral_asset));
+    let c: u64 = input_amount(0);
+    require(jet::eq_256(input_asset(1), premium_asset));
+    let p: u64 = input_amount(1);
+    check_user(sig);
+    check_output(0, collateral_asset, c);
+    check_output(1, premium_asset, p);
+}
+
+fn main() {
+    let branch: Either<(u64, bool), Either<(), ()>> = witness::BRANCH;
+    let user_sig: Signature = witness::USER_SIGHASH_ALL;
+    match branch {
+        Left(swap_args: (u64, bool)) => {
+            let (c, change): (u64, bool) = swap_args;
+            swap(c, change)
+        },
+        Right(rest: Either<(), ()>) => match rest {
+            Left(u: ()) => withdraw(user_sig),
+            Right(u: ()) => reclaim(user_sig),
+        },
+    }
+}

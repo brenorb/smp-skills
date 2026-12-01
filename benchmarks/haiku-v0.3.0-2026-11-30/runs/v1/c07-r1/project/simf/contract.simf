@@ -1,0 +1,23 @@
+// Two-key vault.
+// Hot key A: spend with a hot signature when the aggregate relative block
+//            distance is at least 1000 (C05 aggregate behavior).
+// Cold key B: spend with a cold signature, no time check.
+//
+// The witness selects the path: Left(hot signature) or Right(cold signature).
+// No output, destination, amount or fee constraints are applied beyond the
+// signature commitment (jet::sig_all_hash covers the whole transaction).
+
+fn main() {
+    let hot_key: Pubkey = 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798;
+    let cold_key: Pubkey = 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5;
+    let path: Either<Signature, Signature> = witness::SPEND_PATH;
+    match path {
+        Left(hot_sig: Signature) => {
+            jet::bip_0340_verify((hot_key, jet::sig_all_hash()), hot_sig);
+            jet::broken_do_not_use_check_lock_distance(1000);
+        },
+        Right(cold_sig: Signature) => {
+            jet::bip_0340_verify((cold_key, jet::sig_all_hash()), cold_sig);
+        },
+    }
+}

@@ -1,0 +1,12 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "PROOF": "(u256, (u128, u128), Either<((u256, u32, [u128; 64]), List<u128, 512>, u32), ((u256, ([(u128, [u128; 22]); 4], [(u128, [u128; 22]); 1])), [((u256, u32, [u128; 64]), [u128; 12]); 2])>, u128)"
+ },
+ "parameters": {},
+ "args": null,
+ "passed": 42,
+ "total": 42,
+ "ok": true,
+ "failed": []
+}

@@ -1,0 +1,32 @@
+{
+  "run": "simc-hal-skill",
+  "case": "C05",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "high",
+  "workspace": "/Users/brenorb/code/PROJECTS/BLOCKSTREAM/smp-skills/benchmarks/c05-luna-high-2026-10-06/simc-hal-skill/workspace",
+  "skill": "skills/simplicityhl-simc-hal",
+  "skill_sha256": {
+    "SKILL.md": "cfc1dfc61cec78a515b910d23201a435d8ef668e644cfd707a5e9801df220514",
+    "references/cli.md": "0f376bd353e34ab38adc95fe34e23bc9fa54d7faaf6e88d13c988e512b471c29",
+    "references/language.md": "3ff717677c68a769ec8a1905785c5a2facc32dc25f19b10ee274d4261f8c9e36",
+    "references/provenance.md": "72e2279d39f65677dde30351498a1665dc854f146b5e5b04011535b2e2127406",
+    "references/timelocks.md": "399a6e4898f8f69c86a02ce463a82e34da62777faf2102188534d8de3368ff7e"
+  },
+  "network_policy": "deny all child network; no browser/search",
+  "allowed_docs_origin": null,
+  "tools": [
+    "simc",
+    "hal-simplicity"
+  ],
+  "tool_sha256": {
+    "simc": "220c312f1ed660ad447a009485dc8e2b838090cb3109b497427dfa8bb19e1fb2",
+    "hal-simplicity": "e6a64ab0975bc38aedb568057c799980c5371cabafe8a0ddf9683b017ffe5793"
+  },
+  "prompt_sha256": "ec4f0f9fc6b2e03da4533a1777d71d43a9791f2567b94c7159cad786a4b3184a",
+  "created_utc": "2026-10-06T14:47:51Z",
+  "thread_id": "01a111af-fea1-7803-91cf-f2c4c5fccb9f",
+  "host_id": "local",
+  "status": "completed",
+  "duration_ms": 312335,
+  "outcome": "10 of 10 offline PSET execution cases passed."
+}

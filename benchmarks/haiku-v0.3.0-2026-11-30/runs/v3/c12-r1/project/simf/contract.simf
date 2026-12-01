@@ -1,0 +1,36 @@
+// Fixed transaction-structure commitment.
+//
+// Requires, with every component read from the spending transaction environment:
+//   H(BE32(V) || BE32(L) || input_script_sigs_hash || BE32(num_inputs)
+//     || input_sequences_hash || BE32(num_outputs) || outputs_hash || BE32(i))
+//   == ae3d019b30529c6044d2b3d7ee2e0ee5db51a7f05ed5db8f089cd5d455f1fc5d
+//
+// No parameters and no witnesses: the commitment is fixed in the program and
+// the spender supplies no data.
+
+fn main() {
+    let version: u32 = jet::version();
+    let lock_time: u32 = jet::lock_time();
+    let script_sigs_hash: u256 = jet::input_script_sigs_hash();
+    let num_inputs: u32 = jet::num_inputs();
+    let sequences_hash: u256 = jet::input_sequences_hash();
+    let num_outputs: u32 = jet::num_outputs();
+    let outputs_hash: u256 = jet::outputs_hash();
+    let index: u32 = jet::current_index();
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, version);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, lock_time);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, script_sigs_hash);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, num_inputs);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, sequences_hash);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, num_outputs);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, outputs_hash);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, index);
+    let digest: u256 = jet::sha_256_ctx_8_finalize(ctx);
+
+    assert!(jet::eq_256(
+        digest,
+        0xae3d019b30529c6044d2b3d7ee2e0ee5db51a7f05ed5db8f089cd5d455f1fc5d
+    ));
+}

@@ -1,0 +1,16 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SIGNATURE": "[u8; 64]"
+ },
+ "parameters": {
+  "PUBLIC_KEY": "u256"
+ },
+ "args": {
+  "PUBLIC_KEY": "@PK1"
+ },
+ "passed": 23,
+ "total": 23,
+ "ok": true,
+ "failed": []
+}

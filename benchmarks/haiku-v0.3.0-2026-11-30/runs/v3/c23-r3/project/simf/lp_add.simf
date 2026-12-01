@@ -1,0 +1,80 @@
+// LP reserve add predicate (current input = LP reserve).
+
+fn le_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn lt_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::lt_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn wrap_sub(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn wrap_inc(a: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::increment_64(a);
+    s
+}
+
+fn out_amount(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(amount)
+}
+
+fn in_amount(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    unwrap_right::<Point>(amount)
+}
+
+fn cur_amount() -> u64 {
+    let (_, amount): (Asset1, Amount1) = jet::current_amount();
+    unwrap_right::<Point>(amount)
+}
+
+fn out_asset(i: u32) -> u256 {
+    unwrap_right::<Point>(unwrap(jet::output_asset(i)))
+}
+
+fn main() {
+    let premint: u64 = param::PREMINT;
+    let lp_asset: u256 = param::LP_ASSET;
+    let in_a: u32 = param::IN_A;
+    let in_b: u32 = param::IN_B;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+
+    let l: u64 = cur_amount();
+    let l_out: u64 = out_amount(out_lp);
+    assert!(jet::eq_256(out_asset(out_lp), lp_asset));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(out_lp)), jet::current_script_hash()));
+    assert!(jet::lt_64(l_out, l));
+    let m: u64 = wrap_sub(l, l_out);
+    let s: u64 = wrap_sub(premint, l);
+
+    let r0: u64 = in_amount(in_a);
+    let r1: u64 = in_amount(in_b);
+    let n0: u64 = out_amount(out_a);
+    let n1: u64 = out_amount(out_b);
+    let d0: u64 = wrap_sub(n0, r0);
+    let d1: u64 = wrap_sub(n1, r1);
+
+    // d1*r0 <= d0*r1 < ((d1+1) mod 2^64)*r0
+    assert!(le_128(jet::multiply_64(d1, r0), jet::multiply_64(d0, r1)));
+    assert!(lt_128(jet::multiply_64(d0, r1), jet::multiply_64(wrap_inc(d1), r0)));
+    // m*r0 <= d0*s <= ((m+1) mod 2^64)*r0
+    assert!(le_128(jet::multiply_64(m, r0), jet::multiply_64(d0, s)));
+    assert!(le_128(jet::multiply_64(d0, s), jet::multiply_64(wrap_inc(m), r0)));
+}

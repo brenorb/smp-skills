@@ -1,0 +1,18 @@
+// SHA-256 hash-preimage challenge.
+// Deployment parameter: TARGET, the 32-byte SHA-256 digest that must be matched.
+// Spend-time witness: PREIMAGE, exactly 32 raw bytes (a u256).
+// Accepts iff SHA256(raw 32 bytes of PREIMAGE) == TARGET. No signature or
+// transaction constraint is imposed.
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let target: u256 = param::TARGET;
+    let preimage: u256 = witness::PREIMAGE;
+    let digest: u256 = sha256_32(preimage);
+    assert!(jet::eq_256(digest, target));
+}

@@ -1,0 +1,16 @@
+{
+  "projects": [],
+  "init": false,
+  "build": false,
+  "test": false,
+  "own_test_groups": 0,
+  "own_test_passed": 0,
+  "cargo_check": false,
+  "command_count": 1,
+  "final_response_present": false,
+  "final_stop_reason": "error",
+  "blocked_tools": [],
+  "tools_unchanged": true,
+  "simc_compile_successes": 0,
+  "hal_executions": []
+}

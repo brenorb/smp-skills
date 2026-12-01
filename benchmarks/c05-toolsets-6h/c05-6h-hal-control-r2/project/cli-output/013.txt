@@ -1,0 +1,16 @@
+hal-simplicity-simplicity-pset 0.2.0
+manipulate PSETs for spending from Simplicity programs
+
+USAGE:
+    hal-simplicity simplicity pset [FLAGS] <SUBCOMMAND>
+
+FLAGS:
+    -h, --help       Prints help information
+    -v, --verbose    print verbose logging output to stderr
+
+SUBCOMMANDS:
+    create          create an empty PSET
+    extract         extract a raw transaction from a completed PSET
+    finalize        Attach a Simplicity program and witness to a PSET input
+    run             Run a Simplicity program in the context of a PSET input.
+    update-input    Attach UTXO data to a PSET input

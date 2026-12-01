@@ -1,0 +1,20 @@
+{
+ "compiled": true,
+ "witnesses": {
+  "SIGNATURE": "[u8; 64]"
+ },
+ "parameters": {
+  "PUBLIC_KEY": "u256"
+ },
+ "args": null,
+ "passed": 0,
+ "total": 1,
+ "ok": false,
+ "failed": [
+  {
+   "check": "single PROOF witness, no parameters",
+   "expected": true,
+   "got": false
+  }
+ ]
+}

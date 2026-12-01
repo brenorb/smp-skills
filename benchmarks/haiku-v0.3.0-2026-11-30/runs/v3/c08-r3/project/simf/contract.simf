@@ -1,0 +1,35 @@
+// Oracle-gated holding vault.
+// Oracle A signs H(BE32(report_height) || BE32(report_price)).
+// Owner B signs the native full-transaction digest (sig_all_hash).
+
+fn oracle_message(height: u32, price: u32) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, height);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, price);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn verify_oracle_report(oracle: Pubkey, height: u32, price: u32, sig: Signature) {
+    jet::bip_0340_verify((oracle, oracle_message(height, price)), sig);
+}
+
+fn verify_owner(owner: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((owner, jet::sig_all_hash()), sig);
+}
+
+fn main() {
+    let height: u32 = witness::REPORT_HEIGHT;
+    let price: u32 = witness::REPORT_PRICE;
+    let oracle_sig: Signature = witness::ORACLE_SIG;
+    let owner_sig: Signature = witness::OWNER_SIG;
+
+    // Report height at least 1000.
+    assert!(jet::le_32(1000, height));
+    // Effective transaction lock height at least the report height.
+    jet::check_lock_height(height);
+    // Report price at least 100000.
+    assert!(jet::le_32(100000, price));
+
+    verify_oracle_report(0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798, height, price, oracle_sig);
+    verify_owner(0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5, owner_sig);
+}

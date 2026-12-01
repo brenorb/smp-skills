@@ -1,0 +1,6 @@
+use crate::contract::create_check;
+
+fn main() {
+    let m: u64 = witness::M;
+    create_check(m);
+}

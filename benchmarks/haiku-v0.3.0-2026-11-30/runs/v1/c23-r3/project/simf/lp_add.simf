@@ -1,0 +1,72 @@
+// Share-reserve addition predicate. Covenants output OUT_LP to the current script.
+// Requires l' < l, m = l-l' and the deposit-ratio bounds on (n0-r0, n1-r1).
+// STATUS: does not compile yet (u128 comparison unresolved, see report).
+
+fn amt_in(i: u32) -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::input_amount(i));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn amt_out(i: u32) -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(i));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn amt_cur() -> u64 {
+    let (_a, amt): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = jet::current_amount();
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+fn asset_out(i: u32) -> u256 {
+    unwrap_right::<(u1, u256)>(unwrap(jet::output_asset(i)))
+}
+
+fn wadd(a: u64, b: u64) -> u64 {
+    let (_c, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+fn wsub(a: u64, b: u64) -> u64 {
+    let (_c, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn le128(a: u128, b: u128) -> bool {
+    jet::le_128(a, b)
+}
+
+fn lt128(a: u128, b: u128) -> bool {
+    jet::lt_128(a, b)
+}
+
+fn main() {
+    let lp_asset: u256 = param::LP_ASSET;
+    let total: u64 = param::PREMINT;
+    let in_a: u32 = param::IN_A;
+    let in_b: u32 = param::IN_B;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+
+    let l: u64 = amt_cur();
+    let l2: u64 = amt_out(out_lp);
+    assert!(jet::eq_256(asset_out(out_lp), lp_asset));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(out_lp)), jet::current_script_hash()));
+    assert!(jet::lt_64(l2, l));
+    let m: u64 = wsub(l, l2);
+    let s: u64 = wsub(total, l);
+
+    let r0: u64 = amt_in(in_a);
+    let r1: u64 = amt_in(in_b);
+    let n0: u64 = amt_out(out_a);
+    let n1: u64 = amt_out(out_b);
+    let d0: u64 = wsub(n0, r0);
+    let d1: u64 = wsub(n1, r1);
+
+    // d1*r0 <= d0*r1 < ((d1+1) mod 2^64)*r0
+    assert!(le128(jet::multiply_64(d1, r0), jet::multiply_64(d0, r1)));
+    assert!(lt128(jet::multiply_64(d0, r1), jet::multiply_64(wadd(d1, 1), r0)));
+    // m*r0 <= d0*s <= ((m+1) mod 2^64)*r0
+    assert!(le128(jet::multiply_64(m, r0), jet::multiply_64(d0, s)));
+    assert!(le128(jet::multiply_64(d0, s), jet::multiply_64(wadd(m, 1), r0)));
+}

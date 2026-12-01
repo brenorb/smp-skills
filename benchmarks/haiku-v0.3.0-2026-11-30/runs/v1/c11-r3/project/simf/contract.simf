@@ -1,0 +1,10 @@
+// Hash challenge: accept iff SHA-256 of the 32-byte witness preimage equals the
+// deployment parameter TARGET_HASH. No signature or transaction constraint.
+fn main() {
+    let preimage: u256 = witness::PREIMAGE;
+    let target: u256 = param::TARGET_HASH;
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, preimage);
+    let digest: u256 = jet::sha_256_ctx_8_finalize(ctx);
+    assert!(jet::eq_256(digest, target));
+}

@@ -1,0 +1,42 @@
+// Secret-based transfer between a recipient (A) and a sender (B).
+//
+// Left  (completion): witness preimage (32 bytes) with SHA256(preimage) == HASH
+//                     and a BIP340 signature by the recipient over sig_all_hash.
+// Right (cancellation): BIP340 signature by the sender over sig_all_hash, and
+//                     effective transaction lock height >= 1000.
+//
+// Deployment parameters: RECIPIENT, SENDER (x-only public keys).
+// Spend witness: PATH.
+
+fn verify_authorization(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+fn sha256_32(bytes: u256) -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, bytes);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn require_min_tx_lock_height(minimum: Height) {
+    assert!(jet::le_32(minimum, jet::tx_lock_height()));
+}
+
+fn main() {
+    let recipient: Pubkey = param::RECIPIENT;
+    let sender: Pubkey = param::SENDER;
+    let expected_hash: u256 = 0x66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925;
+    let path: Either<(u256, Signature), Signature> = witness::PATH;
+    match path {
+        Left(completion: (u256, Signature)) => {
+            let (preimage, sig): (u256, Signature) = completion;
+            let digest: u256 = sha256_32(preimage);
+            assert!(jet::eq_256(digest, expected_hash));
+            verify_authorization(recipient, sig);
+        },
+        Right(sig: Signature) => {
+            verify_authorization(sender, sig);
+            require_min_tx_lock_height(1000);
+        },
+    }
+}

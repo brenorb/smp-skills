@@ -1,0 +1,13 @@
+hal-simplicity-tx 0.2.0
+manipulate transactions
+
+USAGE:
+    hal-simplicity tx [FLAGS] <SUBCOMMAND>
+
+FLAGS:
+    -h, --help       Prints help information
+    -v, --verbose    print verbose logging output to stderr
+
+SUBCOMMANDS:
+    create    create a raw transaction from JSON
+    decode    decode a raw transaction to JSON
