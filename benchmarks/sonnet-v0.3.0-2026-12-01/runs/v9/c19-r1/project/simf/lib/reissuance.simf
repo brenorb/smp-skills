@@ -1,0 +1,49 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+
+/// Actual commitment `actual` must decompress; the constructed Jacobian point must normalize.
+/// Requires equal x and actual y equal to constructed y or its native field negation.
+fn assert_commitment_matches(actual: (u1, u256), constructed: ((u256, u256), u256)) {
+    let (ax, ay): (u256, u256) = unwrap(jet::decompress(actual));
+    let (cx, cy): (u256, u256) = unwrap(jet::gej_normalize(constructed));
+    assert!(jet::eq_256(ax, cx));
+    let same: bool = jet::eq_256(ay, cy);
+    let negated: bool = jet::eq_256(ay, jet::fe_negate(cy));
+    assert!(match same { true => true, false => negated, });
+}
+
+/// A = (hash_to_curve(token_id), 1) + abf*G
+fn asset_generator(token_id: u256, abf: u256) -> ((u256, u256), u256) {
+    jet::gej_add((jet::hash_to_curve(token_id), 1), jet::generate(abf))
+}
+
+/// V = 1*A + vbf*G
+fn value_commitment(a: ((u256, u256), u256), vbf: u256) -> ((u256, u256), u256) {
+    jet::gej_add(jet::scale(1, a), jet::generate(vbf))
+}
+
+/// Accept explicit (token_id, 1), or confidential asset and value commitments that match the
+/// blinding factors. Mixed explicit/confidential forms reject.
+fn assert_token(asset: Either<(u1, u256), u256>, amount: Either<(u1, u256), u64>, token_id: u256, abf: u256, vbf: u256) {
+    match asset {
+        Right(id: u256) => {
+            assert_eq_256(id, token_id);
+            assert_eq_64(unwrap_right::<(u1, u256)>(amount), 1);
+        },
+        Left(asset_point: (u1, u256)) => {
+            let value_point: (u1, u256) = unwrap_left::<u64>(amount);
+            let a: ((u256, u256), u256) = asset_generator(token_id, abf);
+            assert_commitment_matches(asset_point, a);
+            assert_commitment_matches(value_point, value_commitment(a, vbf));
+        },
+    }
+}
+
+pub fn assert_input_token(index: u32, token_id: u256, abf: u256, vbf: u256) {
+    let (asset, amount): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::input_amount(index));
+    assert_token(asset, amount, token_id, abf, vbf);
+}
+
+pub fn assert_output_token(index: u32, token_id: u256, abf: u256, vbf: u256) {
+    let (asset, amount): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = unwrap(jet::output_amount(index));
+    assert_token(asset, amount, token_id, abf, vbf);
+}

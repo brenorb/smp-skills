@@ -1,0 +1,16 @@
+// Predicate 1: pool creation (single-leaf host script).
+// Params: ASSET0, ASSET1 (u256); OUT_A, OUT_B, OUT_LP (u32). Witness: M (u64) initial LP allocation.
+use crate::lib::amm::{premint, mul, wadd, wsub, assert_le_128, assert_lt_128, output_amount, output_amount_of, issuance_amount};
+use std::lib::asserts::assert_eq_64;
+
+fn main() {
+    let m: u64 = witness::M;
+    let d0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let d1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    assert_eq_64(issuance_amount(0), premint());
+    assert_eq_64(output_amount(param::OUT_LP), wsub(premint(), m));
+    let product: u128 = mul(d0, d1);
+    let m1: u64 = wadd(m, 1);
+    assert_le_128(mul(m, m), product);
+    assert_lt_128(product, mul(m1, m1))
+}

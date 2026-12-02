@@ -1,0 +1,15 @@
+use crate::branches::inherit::inherit;
+use crate::branches::cold::cold;
+use crate::branches::refresh::refresh;
+
+// ACTION: Left(sig) = inheritance (A), Right(Left(sig)) = cold (B),
+// Right(Right(sig)) = refresh (C).
+fn main() {
+    match witness::ACTION {
+        Left(sig: Signature) => inherit(sig),
+        Right(rest: Either<Signature, Signature>) => match rest {
+            Left(sig: Signature) => cold(sig),
+            Right(sig: Signature) => refresh(sig),
+        },
+    }
+}

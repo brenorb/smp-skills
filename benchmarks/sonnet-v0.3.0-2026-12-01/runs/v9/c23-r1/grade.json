@@ -1,0 +1,52 @@
+{
+ "correct": true,
+ "checks": "4139/4139",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 8,
+  "module_files": 1,
+  "function_lines": 122,
+  "separated": 0.467,
+  "largest": 0.467,
+  "duplicated": 0.0,
+  "helpers": 17,
+  "helpers_tested": 0.059,
+  "std_used": [
+   "lib::asserts::assert_eq_256",
+   "lib::asserts::assert_eq_64",
+   "lib::binary::not",
+   "lib::u128::comparison::le_128",
+   "lib::u128::comparison::lt_128",
+   "lib::utxo::getters::amount::get_explicit_current_amount",
+   "lib::utxo::getters::amount::get_explicit_input_amount",
+   "lib::utxo::getters::amount::get_explicit_output_amount",
+   "lib::utxo::getters::asset_id::get_explicit_input_asset_id",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount",
+   "lib::utxo::getters::script_hash::get_output_script_hash"
+  ],
+  "reinvented": [
+   [
+    "lib/amm.simf",
+    "input_amount",
+    "std::lib::utxo::getters::amount::get_explicit_input_amount"
+   ],
+   [
+    "lib/amm.simf",
+    "output_amount",
+    "std::lib::utxo::getters::amount::get_explicit_output_amount"
+   ],
+   [
+    "lib/amm.simf",
+    "assert_input_asset",
+    "std::lib::utxo::asserts::asset_id::assert_explicit_input_asset_id"
+   ],
+   [
+    "lib/amm.simf",
+    "low64_checked",
+    "std::lib::u128::convert::safe_u128_to_u64"
+   ]
+  ]
+ }
+}

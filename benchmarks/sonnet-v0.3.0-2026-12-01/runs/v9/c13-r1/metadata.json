@@ -1,0 +1,31 @@
+{
+ "case": "C13",
+ "rep": 1,
+ "arm": "v9",
+ "run": "c13-r1",
+ "workspace": "/private/tmp/claude-501/-Users-brenorb-code-PROJECTS-BLOCKSTREAM-smp-skills/63e87847-b175-4ea0-ab77-53f4a0cce17b/scratchpad/bench/runs/v9/c13-r1",
+ "model": "claude-sonnet-5-5",
+ "allowed_cli": [
+  "simplex"
+ ],
+ "cargo_home": "/private/tmp/claude-501/-Users-brenorb-code-PROJECTS-BLOCKSTREAM-smp-skills/63e87847-b175-4ea0-ab77-53f4a0cce17b/scratchpad/bench/cargo-home",
+ "time_limit_seconds": 1800,
+ "prompt_sha256": "70166e4fd20f8a63fd7c033c7dcef6e9a8c3910101a1bb9069b20a7ac5af118c",
+ "skill_hashes": {
+  "SKILL.md": "181578e03244bec7f6933338a427215b2d55e6df89288333e330f3e71d5512da",
+  "assets/contract_test_fixture.rs": "8ee795d5ab0b2b42223960f06c0d32eff8f60efcb86fb9206ee4fc746a64d4ab",
+  "references/audit.md": "35458cf54acb998ac8ac62d46fc34f35e88cd6a1a6c2b0a2e858bd7a50513b6f",
+  "references/fuzz.md": "291c1cdb2db35d98b1ed3a3daaa673ccd8ae9e7f9ddcabbca52fdbbb602d8d54",
+  "references/jets.md": "6066c22080523b0a39667ded6b81342e1b3d8824d6cf336a6959a67342fa5652",
+  "references/language.md": "730de935f4c3ceaf71a588beb1757d556a53c4c1c3d02c2a26f29cd8b2b7321e",
+  "references/project.md": "ad46b3fe258000f5908355b8fab1de0dfd4408b0ed4f80ea8b2a18b153875b83",
+  "references/provenance.md": "6278694d0d7ef0536ca064398c142e0d63f6bfb1cb6a819e8a33e32c6f451b04",
+  "references/regtest.md": "aea7a08fade62f24415a726948c05765a9685a25fdb3d1da8c5e931ca1b7b356",
+  "references/testing.md": "1d7bbcc2d13b4e1b42d2bf4eefd2bcec5652e70d2376b07a124e5458d748d943",
+  "references/timelocks.md": "397cc024d08cbd92a937a198170a9ca1678e36353186f92fc5c8e84900d773b3"
+ },
+ "tool_hashes": {
+  "smplx-nextest": "297bc9b3be802c06b179bc4410de38f21138417bed5796ba0b281dd8fe75e387",
+  "simplex": "6b44e9a6570550b33136b6d2f2a57cd9daeb6a38a6d799295e50835353fe88e6"
+ }
+}

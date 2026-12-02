@@ -1,0 +1,38 @@
+{
+ "correct": true,
+ "checks": "4139/4139",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 12,
+  "module_files": 5,
+  "function_lines": 119,
+  "separated": 0.882,
+  "largest": 0.261,
+  "duplicated": 0.0,
+  "helpers": 16,
+  "helpers_tested": 0.5,
+  "std_used": [
+   "lib::asserts::assert_eq_256",
+   "lib::asserts::assert_eq_64",
+   "lib::asserts::assert_eq_bool",
+   "lib::u128::comparison::ge_128",
+   "lib::u128::comparison::le_128",
+   "lib::u128::comparison::lt_128",
+   "lib::utxo::getters::amount::get_explicit_current_amount",
+   "lib::utxo::getters::amount::get_explicit_input_amount",
+   "lib::utxo::getters::amount::get_explicit_output_amount",
+   "lib::utxo::getters::asset_id::get_explicit_input_asset_id",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount",
+   "lib::utxo::getters::script_hash::get_output_script_hash"
+  ],
+  "reinvented": [
+   [
+    "lib/amm.simf",
+    "checked_low",
+    "std::lib::u128::convert::safe_u128_to_u64"
+   ]
+  ]
+ }
+}

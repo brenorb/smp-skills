@@ -1,0 +1,2 @@
+[dependencies]
+std = { git = "https://github.com/BlockstreamResearch/simplicityhl-std.git" }

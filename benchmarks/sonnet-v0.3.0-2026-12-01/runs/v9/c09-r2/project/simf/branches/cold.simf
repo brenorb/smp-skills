@@ -1,0 +1,6 @@
+use crate::lib::keys::{cold_key, require_sig};
+
+// Cold spending: key B, no further constraint.
+pub fn cold(sig: Signature) {
+    require_sig(cold_key(), sig);
+}

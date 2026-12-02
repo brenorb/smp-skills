@@ -1,0 +1,29 @@
+// Fixed key A signs
+//   H(G || G || BE32(V) || BE32(L) || E || inputs_hash || input_utxos_hash || output_hash(i) || BE32(i))
+// The output at the current input index must exist.
+
+fn key_a() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn digest() -> u256 {
+    let i: u32 = jet::current_index();
+    let out: u256 = unwrap(jet::output_hash(i));
+    let g: u256 = jet::genesis_block_hash();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, g);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, g);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::version());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::lock_time());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::tap_env_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::inputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::input_utxos_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, out);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, i);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let sig: Signature = witness::SIGNATURE;
+    jet::bip_0340_verify((key_a(), digest()), sig)
+}

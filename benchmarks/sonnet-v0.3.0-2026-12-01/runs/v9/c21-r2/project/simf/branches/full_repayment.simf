@@ -1,0 +1,9 @@
+use crate::lib::checks::{assert_current_index, assert_burn, validate_collateral};
+use crate::lib::vault::apply_vaults;
+
+pub fn full_repayment(d: u64) {
+    assert_current_index(1);
+    let _: u64 = validate_collateral(1, d);
+    assert_burn(0, 0, param::BN);
+    apply_vaults(d, d, 2, 1, 3, 2)
+}

@@ -1,0 +1,12 @@
+// Predicate 3: reserve-B swap/add leaf.
+// Params: ASSET0, ASSET1 (u256); FEE_NUM, FEE_DEN, FEE_DIFF (u64); IN_A, OUT_A, OUT_B (u32).
+use crate::lib::amm::{current_amount, input_amount, output_amount_of, assert_self_successor, swap_invariant};
+
+fn main() {
+    let r1: u64 = current_amount();
+    let r0: u64 = input_amount(param::IN_A);
+    let n0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let n1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    assert_self_successor(param::OUT_B);
+    swap_invariant((param::FEE_NUM, param::FEE_DEN, param::FEE_DIFF), r1, r0, n1, n0)
+}

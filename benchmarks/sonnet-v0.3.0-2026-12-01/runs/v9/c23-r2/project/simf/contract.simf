@@ -1,0 +1,6 @@
+// Predicate 1: pool creation (single-leaf script).
+use crate::predicates::creation::creation;
+
+fn main() {
+    creation(witness::M)
+}

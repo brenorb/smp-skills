@@ -1,0 +1,45 @@
+// Repayment vault algorithm.
+use std::lib::u64::math::{add_64, sub_64};
+use crate::lib::params::{principal_asset, lender_vault_active, lender_vault_final, fee_vault_active, fee_vault_final};
+use crate::lib::math::{interest, total_debt, protocol_share};
+use crate::lib::tx::{assert_output, input_amount_of};
+
+fn select(flag: bool, yes: u256, no: u256) -> u256 {
+    match flag {
+        true => yes,
+        false => no,
+    }
+}
+
+// x: repayment, d: debt before repayment.
+pub fn check_vaults(x: u64, debt: u64, lender_in: u32, lender_out: u32, fee_in: u32, fee_out: u32) {
+    let i: u64 = interest();
+    let q_i: u64 = protocol_share(i);
+    let paid: u64 = sub_64(total_debt(), debt);
+    let fee_paid: u64 = jet::min_64(i, paid);
+    let protocol_paid: u64 = protocol_share(fee_paid);
+    let fee_left: u64 = sub_64(i, fee_paid);
+    let fee_this: u64 = jet::min_64(fee_left, x);
+    let protocol_this: u64 = protocol_share(fee_this);
+    let protocol_total: u64 = add_64(protocol_paid, protocol_this);
+    let lender_this: u64 = sub_64(x, protocol_this);
+    let lender_script: u256 = select(jet::eq_64(debt, x), lender_vault_final(), lender_vault_active());
+    let fee_script: u256 = select(jet::eq_64(protocol_total, q_i), fee_vault_final(), fee_vault_active());
+    match jet::is_zero_64(paid) {
+        true => {
+            assert_output(lender_out, principal_asset(), lender_this, lender_script);
+            assert_output(fee_out, principal_asset(), protocol_this, fee_script);
+        },
+        false => {
+            let lender_prev: u64 = input_amount_of(lender_in, principal_asset(), lender_vault_active());
+            assert_output(lender_out, principal_asset(), add_64(lender_prev, lender_this), lender_script);
+            match jet::lt_64(protocol_paid, q_i) {
+                true => {
+                    let fee_prev: u64 = input_amount_of(fee_in, principal_asset(), fee_vault_active());
+                    assert_output(fee_out, principal_asset(), add_64(fee_prev, protocol_this), fee_script);
+                },
+                false => {},
+            };
+        },
+    };
+}

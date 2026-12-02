@@ -1,0 +1,6 @@
+use crate::lib::auth::{cold_key, check_sig_all};
+
+// Cold spending: key B only, no further constraint.
+pub fn cold(sig: Signature) {
+    check_sig_all(cold_key(), sig)
+}

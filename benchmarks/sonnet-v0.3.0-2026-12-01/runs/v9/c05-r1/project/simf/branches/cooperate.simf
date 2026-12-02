@@ -1,0 +1,14 @@
+use crate::lib::keys::{sender_key, recipient_key, escrow_key};
+use crate::lib::auth::count_optional;
+use std::lib::u8::math::add_8;
+
+// Slots in order (sender A, recipient B, escrow C). Every supplied signature is
+// verified; exactly two must be supplied. No time restriction.
+pub fn cooperate(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) {
+    let (sig_a, sig_b, sig_c): (Option<Signature>, Option<Signature>, Option<Signature>) = sigs;
+    let n_a: u8 = count_optional(sender_key(), sig_a);
+    let n_b: u8 = count_optional(recipient_key(), sig_b);
+    let n_c: u8 = count_optional(escrow_key(), sig_c);
+    let total: u8 = add_8(add_8(n_a, n_b), n_c);
+    assert!(jet::eq_8(total, 2));
+}

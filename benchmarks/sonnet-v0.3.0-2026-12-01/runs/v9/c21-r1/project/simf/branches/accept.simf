@@ -1,0 +1,14 @@
+use crate::lib::params::{collateral_asset, collateral_amount, principal_asset, principal_amount, lender_nft, principal_script};
+use crate::lib::math::total_debt;
+use crate::lib::state::state_script_hash;
+use crate::lib::tx::{assert_current_index, assert_input_asset_amount, assert_input_script, assert_output, assert_preserved};
+
+pub fn accept() {
+    assert_current_index(0);
+    let t: u64 = total_debt();
+    assert_input_asset_amount(0, collateral_asset(), collateral_amount());
+    assert_input_script(0, state_script_hash(false, t));
+    assert_output(0, collateral_asset(), collateral_amount(), state_script_hash(true, t));
+    assert_preserved(1, 2, lender_nft(), 1);
+    assert_output(1, principal_asset(), principal_amount(), principal_script())
+}

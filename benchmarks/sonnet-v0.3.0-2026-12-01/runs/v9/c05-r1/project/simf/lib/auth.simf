@@ -1,0 +1,12 @@
+// Verify a signature over the native sig_all_hash; fails on an invalid signature.
+pub fn verify(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig)
+}
+
+// 0 when absent; 1 when present and valid; rejects when present and invalid.
+pub fn count_optional(pk: Pubkey, signature: Option<Signature>) -> u8 {
+    match signature {
+        None => 0,
+        Some(sig: Signature) => { verify(pk, sig); 1 },
+    }
+}

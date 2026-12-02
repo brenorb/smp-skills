@@ -1,0 +1,10 @@
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::{assert_burn, slot, withdraw};
+
+/// Settlement claim: lock time >= START_TIME; release settlement s, burn n grantor tokens.
+pub fn settlement(change: bool, n: u64, s: u64) {
+    jet::check_lock_time(param::START_TIME);
+    withdraw(param::SETTLEMENT_ASSET_ID, s, change);
+    exact_ratio(s, param::SETTLEMENT_PER_CONTRACT, n);
+    assert_burn(slot(change, 0), param::GRANTOR_ASSET_ID, n);
+}

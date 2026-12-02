@@ -1,0 +1,6 @@
+// Predicate 6: LP (share) reserve addition leaf.
+use crate::predicates::lp_reserve::lp_add;
+
+fn main() {
+    lp_add()
+}

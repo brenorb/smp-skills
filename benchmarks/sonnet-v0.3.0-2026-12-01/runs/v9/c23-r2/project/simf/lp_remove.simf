@@ -1,0 +1,6 @@
+// Predicate 7: LP (share) reserve removal leaf.
+use crate::predicates::lp_reserve::lp_remove;
+
+fn main() {
+    lp_remove()
+}

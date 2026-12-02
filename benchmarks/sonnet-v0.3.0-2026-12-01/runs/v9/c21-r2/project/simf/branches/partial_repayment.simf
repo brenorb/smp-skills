@@ -1,0 +1,16 @@
+use std::lib::u64::math::sub_64;
+use crate::lib::math::u;
+use crate::lib::state::state_script_hash;
+use crate::lib::checks::{assert_current_index, assert_output, assert_input_asset_amount, assert_output_asset_amount, validate_collateral};
+use crate::lib::vault::apply_vaults;
+
+pub fn partial_repayment(d: u64, x: u64) {
+    assert_current_index(1);
+    let c: u64 = validate_collateral(1, d);
+    assert!(jet::lt_64(0, x));
+    assert!(jet::lt_64(x, d));
+    assert_output(1, param::CA, sub_64(c, u(x)), state_script_hash(true, sub_64(d, x)));
+    assert_input_asset_amount(0, param::BN, 1);
+    assert_output_asset_amount(0, param::BN, 1);
+    apply_vaults(d, x, 2, 2, 3, 3)
+}

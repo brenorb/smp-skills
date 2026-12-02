@@ -1,0 +1,8 @@
+use crate::lib::checks::{assert_current_index, assert_burn, validate_collateral};
+
+pub fn liquidation(d: u64) {
+    assert_current_index(0);
+    let _: u64 = validate_collateral(0, d);
+    jet::check_lock_height(param::E);
+    assert_burn(1, 0, param::LN)
+}

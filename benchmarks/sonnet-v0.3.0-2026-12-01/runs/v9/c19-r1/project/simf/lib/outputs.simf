@@ -1,0 +1,49 @@
+use std::lib::asserts::{assert_eq_32, assert_eq_64, assert_eq_256};
+use std::lib::binary::not;
+use std::lib::op_return::assert_output_is_op_return;
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_input_asset_id_with_amount, get_explicit_output_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+
+/// Output `index` exists and holds explicit `asset` with explicit `amount`.
+pub fn assert_explicit_output(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+}
+
+/// Burn: output_null_datum(index, 0) is Some (any entry, including Some(None)),
+/// and the output carries explicit `asset` with explicit `amount`.
+pub fn assert_burn(index: u32, asset: u256, amount: u64) {
+    assert_output_is_op_return(index);
+    assert_explicit_output(index, asset, amount);
+}
+
+/// Shared withdrawal helper. Executes at input 0 only, reads explicit input 0 asset/amount
+/// (the input asset ID is deliberately not compared with `nominal_asset`).
+/// change = true:  output 0 has input 0's script and explicit `nominal_asset`
+///                 with amount input_amount - withdrawn (borrow rejected, zero allowed).
+/// change = false: withdrawn == input_amount.
+pub fn withdraw(nominal_asset: u256, withdrawn: u64, change: bool) {
+    assert_eq_32(jet::current_index(), 0);
+    let (_, input_amount): (u256, u64) = get_explicit_input_asset_id_with_amount(0);
+    match change {
+        true => {
+            let (borrow, remaining): (bool, u64) = jet::subtract_64(input_amount, withdrawn);
+            assert!(not(borrow));
+            assert_eq_256(get_output_script_hash(0), get_input_script_hash(0));
+            assert_explicit_output(0, nominal_asset, remaining);
+        },
+        false => assert_eq_64(withdrawn, input_amount),
+    };
+}
+
+/// Index of the first output after the optional change output.
+pub fn slot(change: bool, offset: u32) -> u32 {
+    match change {
+        true => {
+            let (_, index): (bool, u32) = jet::add_32(offset, 1);
+            index
+        },
+        false => offset,
+    }
+}

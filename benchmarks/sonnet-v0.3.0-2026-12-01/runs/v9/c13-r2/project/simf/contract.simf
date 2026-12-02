@@ -1,0 +1,10 @@
+use crate::lib::digest::signed_message;
+use crate::lib::fee::check_fee_ceiling;
+
+fn signer() -> Pubkey { 0x9bef8d556d80e43ae7e0becb3a7e6838b95defe45896ed6075bb9035d06c9964 }
+
+fn main() {
+    let sig: Signature = witness::SIGNATURE;
+    jet::bip_0340_verify((signer(), signed_message()), sig);
+    check_fee_ceiling();
+}

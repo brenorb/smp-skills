@@ -1,0 +1,13 @@
+use crate::lib::math::total_debt;
+use crate::lib::state::state_script_hash;
+use crate::lib::checks::{assert_current_index, assert_input, assert_output, assert_input_asset_amount, assert_output_asset_amount};
+
+pub fn acceptance() {
+    assert_current_index(0);
+    let t: u64 = total_debt();
+    assert_input(0, param::CA, param::C, state_script_hash(false, t));
+    assert_output(0, param::CA, param::C, state_script_hash(true, t));
+    assert_input_asset_amount(1, param::LN, 1);
+    assert_output_asset_amount(2, param::LN, 1);
+    assert_output(1, param::PA, param::P, param::PH)
+}

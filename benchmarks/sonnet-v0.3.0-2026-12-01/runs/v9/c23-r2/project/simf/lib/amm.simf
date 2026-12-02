@@ -1,0 +1,59 @@
+// Shared arithmetic and transaction-read helpers for the seven AMM predicates.
+use std::lib::u128::comparison::{le_128, lt_128};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+use std::lib::asserts::{assert_eq_256, assert_eq_bool};
+
+/// Premint L = 2,000,000,000,000,000 (fixed literal).
+pub fn premint() -> u64 { 2000000000000000 }
+
+/// Full 128-bit unsigned product.
+pub fn mul(a: u64, b: u64) -> u128 { jet::multiply_64(a, b) }
+
+/// Ordinary u64 addition, discarding carry (mod 2^64).
+pub fn wadd(a: u64, b: u64) -> u64 { let (_, s): (bool, u64) = jet::add_64(a, b); s }
+
+/// Ordinary u64 subtraction, discarding borrow (mod 2^64).
+pub fn wsub(a: u64, b: u64) -> u64 { let (_, d): (bool, u64) = jet::subtract_64(a, b); d }
+
+/// Requires lo <= mid <= hi over all 128 bits.
+pub fn assert_between_incl(lo: u128, mid: u128, hi: u128) {
+    assert!(le_128(lo, mid));
+    assert!(le_128(mid, hi));
+}
+
+/// Requires lo <= mid < hi over all 128 bits.
+pub fn assert_between_strict_upper(lo: u128, mid: u128, hi: u128) {
+    assert!(le_128(lo, mid));
+    assert!(lt_128(mid, hi));
+}
+
+/// Low 64-bit limb of a product whose high limb must be zero; rejects otherwise.
+fn checked_low(product: u128) -> u64 {
+    let (high, low): (u64, u64) = <u128>::into(product);
+    assert!(jet::is_zero_64(high));
+    low
+}
+
+/// Fee helper: returns (adjusted, low64(r*D)) where adjusted = low64(r*F) + low64(n*N).
+/// Rejects if any of r*F, n*N, r*D has a nonzero high limb or if the addition carries.
+pub fn fee_adjusted(r: u64, n: u64, fee_num: u64, fee_den: u64, fee_diff: u64) -> (u64, u64) {
+    let t1: u64 = checked_low(mul(r, fee_diff));
+    let t2: u64 = checked_low(mul(n, fee_num));
+    let t3: u64 = checked_low(mul(r, fee_den));
+    let (carry, adjusted): (bool, u64) = jet::add_64(t1, t2);
+    assert_eq_bool(carry, false);
+    (adjusted, t3)
+}
+
+/// Explicit output asset/amount; asserts the asset equals `asset` and returns the amount.
+pub fn output_amount_of(index: u32, asset: u256) -> u64 {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    v
+}
+
+/// Successor covenant: output `index` has the current input's script.
+pub fn assert_output_is_self(index: u32) {
+    assert_eq_256(get_output_script_hash(index), jet::current_script_hash())
+}

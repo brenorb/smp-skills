@@ -1,0 +1,47 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::u64::math::{mul_64, sub_64};
+use std::lib::utxo::getters::amount::get_explicit_input_amount;
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use std::lib::utxo::asserts::asset_id_with_amount::assert_explicit_output_asset_id_with_amount;
+use crate::lib::checks::{assert_index_0_or_1, shared_reserve_script};
+
+/// Swap `c` collateral (plus `c * PREMIUM_PER_COLLATERAL` premium) for settlement asset.
+pub fn swap(c: u64, change: bool) {
+    assert_index_0_or_1();
+    let script0: u256 = shared_reserve_script();
+    let c_available: u64 = get_explicit_input_amount(0);
+    let p_available: u64 = get_explicit_input_amount(1);
+    // 128-bit product, reject unless the high limb is zero.
+    let p: u64 = mul_64(c, param::PREMIUM_PER_COLLATERAL);
+
+    let settlement_index: u32 = match change {
+        true => {
+            // Reserve change outputs 0 (collateral) and 1 (premium); borrow rejects.
+            assert_eq_256(get_output_script_hash(0), script0);
+            assert_explicit_output_asset_id_with_amount(0, param::COLLATERAL_ASSET_ID, sub_64(c_available, c));
+            assert_eq_256(get_output_script_hash(1), get_input_script_hash(1));
+            assert_explicit_output_asset_id_with_amount(1, param::PREMIUM_ASSET_ID, sub_64(p_available, p));
+            2
+        },
+        false => {
+            assert_eq_64(c, c_available);
+            assert_eq_64(p, p_available);
+            0
+        },
+    };
+    let (_, collateral_index): (bool, u32) = jet::add_32(settlement_index, 1);
+    let (_, premium_index): (bool, u32) = jet::add_32(settlement_index, 2);
+
+    // Settlement output: input 0's script, settlement asset, s with s / MULT = c, s % MULT = 0.
+    assert_eq_256(get_output_script_hash(settlement_index), script0);
+    let (s_asset, s): (u256, u64) = get_explicit_output_asset_id_with_amount(settlement_index);
+    assert_eq_256(s_asset, param::SETTLEMENT_ASSET_ID);
+    let (quotient, remainder): (u64, u64) = jet::div_mod_64(s, param::COLLATERAL_PER_CONTRACT);
+    assert_eq_64(quotient, c);
+    assert_eq_64(remainder, 0);
+
+    // Recipient outputs, scripts unconstrained.
+    assert_explicit_output_asset_id_with_amount(collateral_index, param::COLLATERAL_ASSET_ID, c);
+    assert_explicit_output_asset_id_with_amount(premium_index, param::PREMIUM_ASSET_ID, p);
+}

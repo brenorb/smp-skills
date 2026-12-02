@@ -1,0 +1,44 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_input_asset_id_with_amount, get_explicit_output_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use std::lib::op_return::assert_output_is_op_return;
+use std::lib::binary::not;
+
+// Output `index` carries the explicit asset `asset` with explicit amount `amount`.
+pub fn assert_explicit_output(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+}
+
+// Burn: output_null_datum(index, 0) is Some (including Some(None)), with explicit asset/amount.
+pub fn assert_burn(index: u32, asset: u256, amount: u64) {
+    assert_output_is_op_return(index);
+    assert_explicit_output(index, asset, amount);
+}
+
+// Index 0 without change, `with_change` when change is present.
+pub fn position(change: bool, with_change: u32, without_change: u32) -> u32 {
+    match change {
+        true => with_change,
+        false => without_change,
+    }
+}
+
+// Shared withdrawal helper. Runs only at input 0, reads input 0's explicit asset and amount
+// (the input asset is deliberately not compared with `asset`).
+// change = true:  output 0 pays `asset` with input_amount - amount (no borrow) to input 0's script.
+// change = false: amount must equal input_amount.
+pub fn withdraw(asset: u256, amount: u64, change: bool) {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    let (_, input_amount): (u256, u64) = get_explicit_input_asset_id_with_amount(0);
+    match change {
+        true => {
+            let (borrow, rest): (bool, u64) = jet::subtract_64(input_amount, amount);
+            assert!(not(borrow));
+            assert_eq_256(get_output_script_hash(0), get_input_script_hash(0));
+            assert_explicit_output(0, asset, rest);
+        },
+        false => assert_eq_64(amount, input_amount),
+    }
+}

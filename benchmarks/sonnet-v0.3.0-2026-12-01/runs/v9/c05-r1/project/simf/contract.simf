@@ -1,0 +1,10 @@
+use crate::branches::cooperate::cooperate;
+use crate::branches::recover::recover;
+
+// PATH: Left((sig_A, sig_B, sig_C)) = cooperation, Right(sig_A) = recovery.
+fn main() {
+    match witness::PATH {
+        Left(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) => cooperate(sigs),
+        Right(sig: Signature) => recover(sig),
+    }
+}

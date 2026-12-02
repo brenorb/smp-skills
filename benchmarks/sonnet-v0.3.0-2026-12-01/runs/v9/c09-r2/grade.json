@@ -1,0 +1,22 @@
+{
+ "correct": true,
+ "checks": "46/46",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 5,
+  "module_files": 4,
+  "function_lines": 32,
+  "separated": 0.719,
+  "largest": 0.281,
+  "duplicated": 0.0,
+  "helpers": 7,
+  "helpers_tested": 0.429,
+  "std_used": [
+   "lib::asserts::assert_eq_256",
+   "lib::u16::math::ge_16",
+   "lib::utxo::getters::script_hash::get_output_script_hash"
+  ],
+  "reinvented": []
+ }
+}

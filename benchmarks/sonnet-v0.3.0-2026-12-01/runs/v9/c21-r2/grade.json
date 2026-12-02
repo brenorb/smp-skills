@@ -1,0 +1,27 @@
+{
+ "structure": {
+  "files": 10,
+  "module_files": 9,
+  "function_lines": 134,
+  "separated": 0.896,
+  "largest": 0.261,
+  "duplicated": 0.0,
+  "helpers": 22,
+  "helpers_tested": 0.227,
+  "std_used": [
+   "lib::asserts::assert_eq_256",
+   "lib::asserts::assert_eq_32",
+   "lib::asserts::assert_eq_64",
+   "lib::op_return::assert_output_is_op_return",
+   "lib::u64::convert::u64_to_u256",
+   "lib::u64::math::add_64",
+   "lib::u64::math::mul_64",
+   "lib::u64::math::sub_64",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount",
+   "lib::utxo::getters::script_hash::get_input_script_hash",
+   "lib::utxo::getters::script_hash::get_output_script_hash"
+  ],
+  "reinvented": []
+ }
+}

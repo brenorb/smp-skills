@@ -1,0 +1,13 @@
+// Predicate 7: LP-reserve removal (return) leaf.
+// Params: LP_ASSET (u256); IN_USER_LP, OUT_LP (u32).
+use crate::lib::amm::{wsub, current_amount, input_amount_of, output_amount_of, assert_self_successor};
+
+fn main() {
+    let l: u64 = current_amount();
+    let l_new: u64 = output_amount_of(param::OUT_LP, param::LP_ASSET);
+    assert_self_successor(param::OUT_LP);
+    assert!(jet::lt_64(l, l_new));
+    let b: u64 = wsub(l_new, l);
+    let u: u64 = input_amount_of(param::IN_USER_LP, param::LP_ASSET);
+    assert!(jet::le_64(b, u))
+}

@@ -1,0 +1,10 @@
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::{assert_burn, slot, withdraw};
+
+/// Expiry reclaim: lock time >= EXPIRY_TIME; release collateral c, burn n grantor tokens.
+pub fn expiry(change: bool, n: u64, c: u64) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    withdraw(param::COLLATERAL_ASSET_ID, c, change);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    assert_burn(slot(change, 0), param::GRANTOR_ASSET_ID, n);
+}

@@ -1,0 +1,15 @@
+use crate::lib::keys::{heir_key, require_sig};
+use std::lib::u16::math::ge_16;
+
+fn min_distance() -> Distance { 25920 }
+
+// Inheritance: key A, version >= 2, and the CURRENT input's own sequence
+// encodes a block-based relative lock (bit31 clear, bit22 clear) of at least 25920.
+pub fn inherit(sig: Signature) {
+    require_sig(heir_key(), sig);
+    assert!(jet::le_32(2, jet::version()));
+    // None when bit31 (disable) is set; Right when bit22 (time unit) is set.
+    let lock: Either<Distance, Duration> = unwrap(jet::parse_sequence(jet::current_sequence()));
+    let distance: Distance = unwrap_left::<Duration>(lock);
+    assert!(ge_16(distance, min_distance()));
+}

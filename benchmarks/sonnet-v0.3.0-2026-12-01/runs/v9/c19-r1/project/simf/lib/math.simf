@@ -1,0 +1,9 @@
+use std::lib::asserts::assert_eq_64;
+
+/// exact_ratio(a, b, n): native div_mod_64(a, b) must give quotient n and remainder 0.
+/// For b = 0 the jet returns (0, a), so this passes exactly when a = 0 and n = 0.
+pub fn exact_ratio(a: u64, b: u64, n: u64) {
+    let (quotient, remainder): (u64, u64) = jet::div_mod_64(a, b);
+    assert_eq_64(quotient, n);
+    assert_eq_64(remainder, 0);
+}

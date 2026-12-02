@@ -1,0 +1,20 @@
+{
+ "correct": true,
+ "checks": "35/35",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 5,
+  "module_files": 4,
+  "function_lines": 31,
+  "separated": 0.839,
+  "largest": 0.258,
+  "duplicated": 0.0,
+  "helpers": 6,
+  "helpers_tested": 0.167,
+  "std_used": [
+   "lib::u8::math::add_8"
+  ],
+  "reinvented": []
+ }
+}

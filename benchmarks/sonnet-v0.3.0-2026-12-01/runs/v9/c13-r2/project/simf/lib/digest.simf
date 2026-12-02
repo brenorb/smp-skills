@@ -1,0 +1,23 @@
+/// T = H(BE32(version) || inputs_hash || output_hash(0) || output_scripts_hash || input_utxos_hash)
+/// Rejects when output 0 does not exist.
+pub fn tx_commitment() -> u256 {
+    let out0: u256 = unwrap(jet::output_hash(0));
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::version());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::inputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, out0);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::output_scripts_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::input_utxos_hash());
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+/// M = H(genesis_block_hash || T || tap_env_hash || BE32(current_index))
+pub fn signed_message() -> u256 {
+    let t: u256 = tx_commitment();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, t);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::tap_env_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_index());
+    jet::sha_256_ctx_8_finalize(ctx)
+}

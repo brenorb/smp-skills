@@ -1,0 +1,16 @@
+use std::lib::asserts::assert_eq_256;
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::{assert_burn, assert_explicit_output, position, withdraw};
+
+// After START_TIME: withdraw collateral c, burn n option assets, pay settlement s to input 0's script.
+pub fn exercise(change: bool, n: u64, c: u64, s: u64) {
+    jet::check_lock_time(param::START_TIME);
+    withdraw(param::COLLATERAL_ASSET, c, change);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    exact_ratio(s, param::SETTLEMENT_PER_CONTRACT, n);
+    assert_burn(position(change, 1, 0), param::OPTION_ASSET, n);
+    let settlement_index: u32 = position(change, 2, 1);
+    assert_explicit_output(settlement_index, param::SETTLEMENT_ASSET, s);
+    assert_eq_256(get_output_script_hash(settlement_index), get_input_script_hash(0));
+}

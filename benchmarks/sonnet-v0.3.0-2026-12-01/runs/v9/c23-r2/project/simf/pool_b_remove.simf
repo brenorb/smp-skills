@@ -1,0 +1,6 @@
+// Predicate 5: reserve-B removal leaf.
+use crate::predicates::pool_remove::pool_b_remove;
+
+fn main() {
+    pool_b_remove()
+}

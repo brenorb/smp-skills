@@ -1,0 +1,6 @@
+// Predicate 3: reserve-B swap/add leaf.
+use crate::predicates::pool_swap::pool_b_swap;
+
+fn main() {
+    pool_b_swap()
+}

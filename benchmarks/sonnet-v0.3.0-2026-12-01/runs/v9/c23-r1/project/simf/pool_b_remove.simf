@@ -1,0 +1,13 @@
+// Predicate 5: reserve-B removal leaf.
+// Params: ASSET0, ASSET1, LP_ASSET (u256); IN_A, IN_LP, IN_USER_LP, OUT_A, OUT_B, OUT_LP (u32).
+use crate::lib::amm::{current_amount, input_amount, output_amount_of, assert_self_successor, removal_check};
+
+fn main() {
+    let r1: u64 = current_amount();
+    // Sibling reserve is read (must exist and be explicit) but imposes no further constraint.
+    let _r0: u64 = input_amount(param::IN_A);
+    let _n0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let n1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    assert_self_successor(param::OUT_B);
+    removal_check((param::IN_LP, param::IN_USER_LP, param::OUT_LP), param::LP_ASSET, r1, n1)
+}

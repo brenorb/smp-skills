@@ -1,0 +1,16 @@
+use crate::lib::auth::{heir_key, check_sig_all};
+use std::lib::u16::math::ge_16;
+use std::lib::u32::math::ge_32;
+
+pub fn min_block_delay() -> u16 { 25920 }
+
+// Inheritance: key A, version >= 2, and the CURRENT input's own sequence
+// has bit31 clear, bit22 clear and low16 >= 25920 (no aggregate check).
+pub fn inherit(sig: Signature) {
+    assert!(ge_32(jet::version(), 2));
+    // parse_sequence: None if bit31 set; Left(low16) if bit22 clear; Right if bit22 set.
+    let lock: Either<u16, u16> = unwrap(jet::parse_sequence(jet::current_sequence()));
+    let distance: u16 = unwrap_left::<u16>(lock);
+    assert!(ge_16(distance, min_block_delay()));
+    check_sig_all(heir_key(), sig)
+}

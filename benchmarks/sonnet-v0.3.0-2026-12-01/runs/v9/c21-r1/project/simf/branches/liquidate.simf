@@ -1,0 +1,9 @@
+use crate::lib::params::{lender_nft, expiration_height};
+use crate::lib::tx::{assert_current_index, validate_collateral, assert_burn};
+
+pub fn liquidate(debt: u64) {
+    assert_current_index(0);
+    let _: u64 = validate_collateral(0, debt);
+    jet::check_lock_height(expiration_height());
+    assert_burn(1, 0, lender_nft(), 1)
+}

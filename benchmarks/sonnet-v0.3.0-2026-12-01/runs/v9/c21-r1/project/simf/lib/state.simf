@@ -1,0 +1,26 @@
+// State commitment S(a, d) = SHA256(0x5120 || tweaked_x).
+use std::lib::u64::convert::u64_to_u256;
+
+fn internal_key() -> Pubkey {
+    0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0
+}
+
+fn tapdata_leaf(value: u256) -> u256 {
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(jet::tapdata_init(), value))
+}
+
+fn bool_to_u256(a: bool) -> u256 {
+    match a {
+        true => u64_to_u256(1),
+        false => u64_to_u256(0),
+    }
+}
+
+pub fn state_script_hash(active: bool, debt: u64) -> u256 {
+    let leaf_a: u256 = tapdata_leaf(bool_to_u256(active));
+    let leaf_d: u256 = tapdata_leaf(u64_to_u256(debt));
+    let root: u256 = jet::build_tapbranch(jet::build_tapbranch(jet::tapleaf_hash(), leaf_a), leaf_d);
+    let tweaked: u256 = jet::build_taptweak(internal_key(), root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(jet::sha_256_ctx_8_init(), 0x5120);
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(ctx, tweaked))
+}

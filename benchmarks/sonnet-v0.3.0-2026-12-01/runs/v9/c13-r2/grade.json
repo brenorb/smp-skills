@@ -1,0 +1,22 @@
+{
+ "correct": true,
+ "checks": "25/25",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 3,
+  "module_files": 2,
+  "function_lines": 34,
+  "separated": 0.824,
+  "largest": 0.5,
+  "duplicated": 0.0,
+  "helpers": 4,
+  "helpers_tested": 0.0,
+  "std_used": [
+   "lib::u32::convert::u32_to_u64",
+   "lib::u32::math::sub_32",
+   "lib::u64::math::add_64"
+  ],
+  "reinvented": []
+ }
+}

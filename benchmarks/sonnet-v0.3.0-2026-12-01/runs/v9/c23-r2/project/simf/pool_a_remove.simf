@@ -1,0 +1,6 @@
+// Predicate 4: reserve-A removal leaf.
+use crate::predicates::pool_remove::pool_a_remove;
+
+fn main() {
+    pool_a_remove()
+}

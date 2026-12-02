@@ -1,0 +1,10 @@
+use crate::lib::math::total_debt;
+use crate::lib::state::state_script_hash;
+use crate::lib::checks::{assert_current_index, assert_input, assert_burn};
+
+pub fn cancellation() {
+    assert_current_index(0);
+    assert_input(0, param::CA, param::C, state_script_hash(false, total_debt()));
+    assert_burn(1, 0, param::LN);
+    assert_burn(2, 1, param::BN)
+}

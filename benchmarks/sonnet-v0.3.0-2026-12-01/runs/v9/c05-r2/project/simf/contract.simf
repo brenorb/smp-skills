@@ -1,0 +1,11 @@
+use crate::branches::cooperate::cooperate;
+use crate::branches::recover::recover;
+
+// PATH = Left((sig_A?, sig_B?, sig_C?))  -> cooperation (exactly two valid signatures)
+// PATH = Right(sig_A)                    -> recovery (sender + aggregate relative distance >= 1000)
+fn main() {
+    match witness::PATH {
+        Left(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) => cooperate(sigs),
+        Right(sig: Signature) => recover(sig),
+    }
+}

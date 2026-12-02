@@ -1,0 +1,12 @@
+use crate::lib::keys::{hot_key, require_sig};
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+use std::lib::asserts::assert_eq_256;
+
+// Refresh: key C, exactly two outputs, output0 keeps the current spent
+// output's script, output1 is a native fee output.
+pub fn refresh(sig: Signature) {
+    require_sig(hot_key(), sig);
+    assert!(jet::eq_32(jet::num_outputs(), 2));
+    assert_eq_256(get_output_script_hash(0), jet::current_script_hash());
+    assert!(unwrap(jet::output_is_fee(1)));
+}

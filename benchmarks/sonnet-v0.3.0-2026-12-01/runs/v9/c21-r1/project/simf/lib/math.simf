@@ -1,0 +1,29 @@
+// Loan arithmetic: M, I, T, Q, U exactly as specified.
+use std::lib::u64::math::{add_64, mul_64};
+use crate::lib::params::{collateral_amount, principal_amount, interest_bps};
+
+// M(x,y,z): x*y must fit in u64 (high 64 bits zero), then native divide_64.
+// divide_64 by zero yields zero and does not reject.
+pub fn m(x: u64, y: u64, z: u64) -> u64 {
+    jet::divide_64(mul_64(x, y), z)
+}
+
+// I = M(P, R, 10000)
+pub fn interest() -> u64 {
+    m(principal_amount(), interest_bps(), 10000)
+}
+
+// T = checked_add(P, I)
+pub fn total_debt() -> u64 {
+    add_64(principal_amount(), interest())
+}
+
+// Q(x) = M(x, 1000, 10000)
+pub fn protocol_share(x: u64) -> u64 {
+    m(x, 1000, 10000)
+}
+
+// U(x) = M(x, C, T)
+pub fn collateral_for(x: u64) -> u64 {
+    m(x, collateral_amount(), total_debt())
+}

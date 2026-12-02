@@ -1,0 +1,21 @@
+use crate::branches::accept::accept;
+use crate::branches::cancel::cancel;
+use crate::branches::partial_repay::partial_repay;
+use crate::branches::full_repay::full_repay;
+use crate::branches::liquidate::liquidate;
+
+fn main() {
+    match witness::SELECTOR {
+        Left(open: Either<(), ()>) => match open {
+            Left(_: ()) => accept(),
+            Right(_: ()) => cancel(),
+        },
+        Right(active: Either<Either<(u64, u64), u64>, u64>) => match active {
+            Left(repay: Either<(u64, u64), u64>) => match repay {
+                Left((d, x): (u64, u64)) => partial_repay(d, x),
+                Right(d: u64) => full_repay(d),
+            },
+            Right(d: u64) => liquidate(d),
+        },
+    }
+}

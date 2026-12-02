@@ -1,0 +1,23 @@
+use std::lib::u64::convert::u64_to_u256;
+
+// Tapdata leaf of a zero-extended 32-byte big-endian value.
+pub fn tapdata_leaf(value: u256) -> u256 {
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(jet::tapdata_init(), value))
+}
+
+pub fn bool_to_u256(a: bool) -> u256 {
+    match a {
+        true => 1,
+        false => 0,
+    }
+}
+
+// S(a, d) = SHA256(0x5120 || build_taptweak(K, root)),
+// root = build_tapbranch(build_tapbranch(current_tapleaf_hash, leaf(a)), leaf(d)).
+pub fn state_script_hash(a: bool, d: u64) -> u256 {
+    let inner: u256 = jet::build_tapbranch(jet::tapleaf_hash(), tapdata_leaf(bool_to_u256(a)));
+    let root: u256 = jet::build_tapbranch(inner, tapdata_leaf(u64_to_u256(d)));
+    let tweaked: u256 = jet::build_taptweak(0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0, root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(jet::sha_256_ctx_8_init(), 0x5120);
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(ctx, tweaked))
+}

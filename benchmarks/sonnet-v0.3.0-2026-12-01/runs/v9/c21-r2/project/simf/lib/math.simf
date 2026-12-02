@@ -1,0 +1,27 @@
+use std::lib::u64::math::{add_64, mul_64};
+
+// M(x,y,z): the 128-bit product must fit in u64 (high64 zero), then unsigned divide_64.
+// divide_64 with z = 0 returns 0 and does not reject.
+pub fn m(x: u64, y: u64, z: u64) -> u64 {
+    jet::divide_64(mul_64(x, y), z)
+}
+
+// I = M(P, R, 10000)
+pub fn interest() -> u64 {
+    m(param::P, param::R, 10000)
+}
+
+// T = checked_add(P, I)
+pub fn total_debt() -> u64 {
+    add_64(param::P, interest())
+}
+
+// Q(x) = M(x, 1000, 10000)
+pub fn q(x: u64) -> u64 {
+    m(x, 1000, 10000)
+}
+
+// U(x) = M(x, C, T)
+pub fn u(x: u64) -> u64 {
+    m(x, param::C, total_debt())
+}

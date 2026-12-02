@@ -1,0 +1,18 @@
+// Creation predicate (single-leaf script).
+use crate::lib::amm::{premint, mul, wadd, wsub, assert_between_strict_upper, output_amount_of};
+use std::lib::utxo::getters::amount::get_explicit_output_amount;
+use std::lib::asserts::assert_eq_64;
+
+pub fn creation(m: u64) {
+    let d0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let d1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    // Explicit new-issuance asset amount at input 0 must equal the premint L.
+    let issued: Option<Amount1> = unwrap(jet::issuance_asset_amount(0));
+    let issued: u64 = unwrap_right::<(u1, u256)>(unwrap(issued));
+    assert_eq_64(issued, premint());
+    // Output 2 explicit amount (asset not checked) = (L - m) mod 2^64.
+    assert_eq_64(get_explicit_output_amount(param::OUT_LP), wsub(premint(), m));
+    // m*m <= d0*d1 < ((m+1) mod 2^64)^2, full 128 bits.
+    let m1: u64 = wadd(m, 1);
+    assert_between_strict_upper(mul(m, m), mul(d0, d1), mul(m1, m1))
+}

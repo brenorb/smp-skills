@@ -1,0 +1,23 @@
+use crate::branches::funding::funding;
+use crate::branches::exercise::exercise;
+use crate::branches::settlement::settlement;
+use crate::branches::expiry::expiry;
+use crate::branches::cancellation::cancellation;
+
+fn main() {
+    let path: Either<Either<(u64, u256, u256, u256, u256, u256, u256, u256, u256), Either<(bool, u64, u64, u64), (bool, u64, u64)>>, Either<(bool, u64, u64), (bool, u64, u64)>> = witness::PATH;
+    match path {
+        Left(left: Either<(u64, u256, u256, u256, u256, u256, u256, u256, u256), Either<(bool, u64, u64, u64), (bool, u64, u64)>>) => match left {
+            Left((s, ioa, iov, iga, igv, ooa, oov, oga, ogv): (u64, u256, u256, u256, u256, u256, u256, u256, u256)) =>
+                funding(s, ioa, iov, iga, igv, ooa, oov, oga, ogv),
+            Right(inner: Either<(bool, u64, u64, u64), (bool, u64, u64)>) => match inner {
+                Left((change, n, c, s): (bool, u64, u64, u64)) => exercise(change, n, c, s),
+                Right((change, n, s): (bool, u64, u64)) => settlement(change, n, s),
+            },
+        },
+        Right(right: Either<(bool, u64, u64), (bool, u64, u64)>) => match right {
+            Left((change, n, c): (bool, u64, u64)) => expiry(change, n, c),
+            Right((change, n, c): (bool, u64, u64)) => cancellation(change, n, c),
+        },
+    }
+}

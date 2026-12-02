@@ -1,0 +1,15 @@
+// Deployment parameters, exposed as typed constants.
+
+pub fn collateral_asset() -> u256 { param::CA }
+pub fn collateral_amount() -> u64 { param::C }
+pub fn principal_asset() -> u256 { param::PA }
+pub fn principal_amount() -> u64 { param::P }
+pub fn interest_bps() -> u64 { param::R }
+pub fn expiration_height() -> u32 { param::E }
+pub fn borrower_nft() -> u256 { param::BN }
+pub fn lender_nft() -> u256 { param::LN }
+pub fn principal_script() -> u256 { param::PH }
+pub fn lender_vault_active() -> u256 { param::LA }
+pub fn lender_vault_final() -> u256 { param::LF }
+pub fn fee_vault_active() -> u256 { param::FA }
+pub fn fee_vault_final() -> u256 { param::FF }

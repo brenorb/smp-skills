@@ -1,0 +1,60 @@
+use std::lib::asserts::{assert_eq_32, assert_eq_64, assert_eq_256};
+use std::lib::u64::math::{add_64, sub_64};
+use std::lib::op_return::assert_output_is_op_return;
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_input_asset_id_with_amount, get_explicit_output_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use crate::lib::math::{total_debt, u};
+use crate::lib::state::state_script_hash;
+
+pub fn assert_current_index(index: u32) {
+    assert_eq_32(jet::current_index(), index)
+}
+
+// Explicit input asset/amount; script unconstrained.
+pub fn assert_input_asset_amount(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount)
+}
+
+// Explicit output asset/amount; script unconstrained.
+pub fn assert_output_asset_amount(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount)
+}
+
+pub fn assert_input(index: u32, asset: u256, amount: u64, script_hash: u256) {
+    assert_input_asset_amount(index, asset, amount);
+    assert_eq_256(get_input_script_hash(index), script_hash)
+}
+
+pub fn assert_output(index: u32, asset: u256, amount: u64, script_hash: u256) {
+    assert_output_asset_amount(index, asset, amount);
+    assert_eq_256(get_output_script_hash(index), script_hash)
+}
+
+// Reads an explicit input of the given asset at the given script; returns its amount.
+pub fn read_input_amount(index: u32, asset: u256, script_hash: u256) -> u64 {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_256(get_input_script_hash(index), script_hash);
+    v
+}
+
+// Input `input_index` holds one unit of `asset`; output `output_index` is a null-data
+// output (output_null_datum(index, 0) = Some) carrying explicitly that same asset and amount one.
+pub fn assert_burn(input_index: u32, output_index: u32, asset: u256) {
+    assert_input_asset_amount(input_index, asset, 1);
+    assert_output_is_op_return(output_index);
+    assert_output_asset_amount(output_index, asset, 1)
+}
+
+// Collateral at state (true, d): asset CA, script S(true, d),
+// checked_add(c, U(checked_sub(T, d))) == C. Returns c.
+pub fn validate_collateral(index: u32, d: u64) -> u64 {
+    let c: u64 = read_input_amount(index, param::CA, state_script_hash(true, d));
+    let already_paid: u64 = sub_64(total_debt(), d);
+    assert_eq_64(add_64(c, u(already_paid)), param::C);
+    c
+}

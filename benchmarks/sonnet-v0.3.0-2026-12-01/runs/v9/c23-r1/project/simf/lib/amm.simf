@@ -1,0 +1,93 @@
+// Shared helpers for the seven exchange predicates.
+// Ordinary u64 +/- deliberately WRAP modulo 2^64 (as the specification requires).
+use std::lib::u128::comparison::{le_128, lt_128};
+use std::lib::binary::not;
+use std::lib::utxo::getters::amount::{get_explicit_input_amount, get_explicit_output_amount, get_explicit_current_amount};
+use std::lib::utxo::getters::asset_id::get_explicit_input_asset_id;
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_output_asset_id_with_amount, get_explicit_input_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+use std::lib::asserts::assert_eq_256;
+
+/// LP premint L = 2,000,000,000,000,000.
+pub fn premint() -> u64 { 2000000000000000 }
+
+/// Full 128-bit product of two u64.
+pub fn mul(a: u64, b: u64) -> u128 { jet::multiply_64(a, b) }
+
+/// Wrapping u64 addition.
+pub fn wadd(a: u64, b: u64) -> u64 { let (_, s): (bool, u64) = jet::add_64(a, b); s }
+
+/// Wrapping u64 subtraction.
+pub fn wsub(a: u64, b: u64) -> u64 { let (_, d): (bool, u64) = jet::subtract_64(a, b); d }
+
+pub fn assert_le_128(a: u128, b: u128) { assert!(le_128(a, b)) }
+pub fn assert_lt_128(a: u128, b: u128) { assert!(lt_128(a, b)) }
+
+/// Explicit amount of the current input (asset not inspected).
+pub fn current_amount() -> u64 { get_explicit_current_amount() }
+/// Explicit amount of input i (asset not inspected).
+pub fn input_amount(i: u32) -> u64 { get_explicit_input_amount(i) }
+/// Explicit amount of output i (asset not inspected).
+pub fn output_amount(i: u32) -> u64 { get_explicit_output_amount(i) }
+
+/// Explicit amount of output i whose explicit asset must equal `asset`.
+pub fn output_amount_of(i: u32, asset: u256) -> u64 {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(i);
+    assert_eq_256(a, asset);
+    v
+}
+
+/// Input i must have explicit asset `asset`.
+pub fn assert_input_asset(i: u32, asset: u256) { assert_eq_256(get_explicit_input_asset_id(i), asset) }
+
+/// Explicit amount of input i whose explicit asset must equal `asset`.
+pub fn input_amount_of(i: u32, asset: u256) -> u64 {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(i);
+    assert_eq_256(a, asset);
+    v
+}
+
+/// Output i's script hash must equal the current input's script hash.
+pub fn assert_self_successor(i: u32) { assert_eq_256(get_output_script_hash(i), jet::current_script_hash()) }
+
+/// Explicit new-issuance asset amount at input i; rejects missing input, no issuance or confidential amount.
+pub fn issuance_amount(i: u32) -> u64 {
+    let amt: Amount1 = unwrap(unwrap(jet::issuance_asset_amount(i)));
+    unwrap_right::<(u1, u256)>(amt)
+}
+
+/// Low limb of x; rejects a nonzero high limb.
+pub fn low64_checked(x: u128) -> u64 {
+    let (h, l): (u64, u64) = <u128>::into(x);
+    assert!(jet::is_zero_64(h));
+    l
+}
+
+/// Checked fee-swap invariant for the reserve being spent:
+/// (r_self*F + n_self*N) * n_other >= (r_self*D) * r_other  (full 128-bit final products),
+/// rejecting nonzero high limbs of r_self*F, n_self*N, r_self*D and the carry of the sum.
+pub fn swap_invariant(fees: (u64, u64, u64), r_self: u64, r_other: u64, n_self: u64, n_other: u64) {
+    let (num, den, diff): (u64, u64, u64) = fees;
+    let t1: u64 = low64_checked(mul(r_self, diff));
+    let t2: u64 = low64_checked(mul(n_self, num));
+    let t3: u64 = low64_checked(mul(r_self, den));
+    let (carry, adjusted): (bool, u64) = jet::add_64(t1, t2);
+    assert!(not(carry));
+    assert_le_128(mul(t3, r_other), mul(adjusted, n_other))
+}
+
+/// Pool removal check shared by the A and B removal predicates.
+/// r_self = current reserve, n_self = its new reserve; positions = (in_lp, in_user_lp, out_lp).
+pub fn removal_check(positions: (u32, u32, u32), lp_asset: u256, r_self: u64, n_self: u64) {
+    let (in_lp, in_user_lp, out_lp): (u32, u32, u32) = positions;
+    assert!(jet::lt_64(n_self, r_self));
+    let l: u64 = input_amount(in_lp);
+    let l_new: u64 = output_amount(out_lp);
+    let s: u64 = wsub(premint(), l);
+    let b: u64 = wsub(l_new, l);
+    assert_input_asset(in_user_lp, lp_asset);
+    let p: u64 = wsub(r_self, n_self);
+    let br: u128 = mul(b, r_self);
+    assert_le_128(mul(p, s), br);
+    assert_le_128(br, mul(wadd(p, 1), s))
+}

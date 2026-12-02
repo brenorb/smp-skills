@@ -1,0 +1,26 @@
+// Predicate 6: LP-reserve addition (mint) leaf.
+// Params: LP_ASSET (u256); IN_A, IN_B, OUT_A, OUT_B, OUT_LP (u32).
+use crate::lib::amm::{premint, mul, wadd, wsub, assert_le_128, assert_lt_128, current_amount, input_amount, output_amount, output_amount_of, assert_self_successor};
+
+fn main() {
+    let l: u64 = current_amount();
+    let l_new: u64 = output_amount_of(param::OUT_LP, param::LP_ASSET);
+    assert_self_successor(param::OUT_LP);
+    assert!(jet::lt_64(l_new, l));
+    let m: u64 = wsub(l, l_new);
+    let s: u64 = wsub(premint(), l);
+    let r0: u64 = input_amount(param::IN_A);
+    let r1: u64 = input_amount(param::IN_B);
+    let n0: u64 = output_amount(param::OUT_A);
+    let n1: u64 = output_amount(param::OUT_B);
+    let d0: u64 = wsub(n0, r0);
+    let d1: u64 = wsub(n1, r1);
+    // Deposit ratio: d1*r0 <= d0*r1 < (d1+1)*r0
+    let d0r1: u128 = mul(d0, r1);
+    assert_le_128(mul(d1, r0), d0r1);
+    assert_lt_128(d0r1, mul(wadd(d1, 1), r0));
+    // Mint amount: m*r0 <= d0*s <= (m+1)*r0
+    let d0s: u128 = mul(d0, s);
+    assert_le_128(mul(m, r0), d0s);
+    assert_le_128(d0s, mul(wadd(m, 1), r0))
+}

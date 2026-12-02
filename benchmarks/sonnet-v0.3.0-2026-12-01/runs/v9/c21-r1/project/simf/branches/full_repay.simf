@@ -1,0 +1,10 @@
+use crate::lib::params::borrower_nft;
+use crate::lib::tx::{assert_current_index, validate_collateral, assert_burn};
+use crate::lib::vault::check_vaults;
+
+pub fn full_repay(debt: u64) {
+    assert_current_index(1);
+    let _: u64 = validate_collateral(1, debt);
+    assert_burn(0, 0, borrower_nft(), 1);
+    check_vaults(debt, debt, 2, 1, 3, 2)
+}

@@ -1,0 +1,26 @@
+// Pool A / Pool B swap-add predicates.
+use crate::lib::amm::{mul, fee_adjusted, output_amount_of, assert_output_is_self};
+use std::lib::u128::comparison::ge_128;
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_input_amount};
+
+pub fn pool_a_swap() {
+    let r0: u64 = get_explicit_current_amount();
+    let r1: u64 = get_explicit_input_amount(param::IN_B);
+    let n0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let n1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    assert_output_is_self(param::OUT_A);
+    let (adjusted, r_den): (u64, u64) = fee_adjusted(r0, n0, param::FEE_NUM, param::FEE_DEN, param::FEE_DIFF);
+    // (r0*F + n0*N) * n1 >= (r0*D) * r1
+    assert!(ge_128(mul(adjusted, n1), mul(r_den, r1)))
+}
+
+pub fn pool_b_swap() {
+    let r1: u64 = get_explicit_current_amount();
+    let r0: u64 = get_explicit_input_amount(param::IN_A);
+    let n0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let n1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    assert_output_is_self(param::OUT_B);
+    let (adjusted, r_den): (u64, u64) = fee_adjusted(r1, n1, param::FEE_NUM, param::FEE_DEN, param::FEE_DIFF);
+    // (r1*F + n1*N) * n0 >= (r1*D) * r0
+    assert!(ge_128(mul(adjusted, n0), mul(r_den, r0)))
+}

@@ -1,0 +1,9 @@
+// Fixed keys of this deployment (x-only BIP340).
+pub fn heir_key() -> Pubkey { 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798 }
+pub fn cold_key() -> Pubkey { 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5 }
+pub fn hot_key() -> Pubkey { 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9 }
+
+// BIP340 signature over the native full-transaction digest; fails if invalid.
+pub fn check_sig_all(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig)
+}

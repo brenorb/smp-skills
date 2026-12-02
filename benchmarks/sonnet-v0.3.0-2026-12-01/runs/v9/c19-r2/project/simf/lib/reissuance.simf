@@ -1,0 +1,41 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::secp256k1::operations::fe_eq;
+use std::lib::binary::or;
+
+// Actual commitment equals constructed point up to the sign of y:
+// x equal, and y equal to the constructed y or its native field negation.
+fn assert_commitment_matches(actual: Point, constructed: Gej) {
+    let (cx, cy): (Fe, Fe) = unwrap(jet::gej_normalize(constructed));
+    let (ax, ay): (Fe, Fe) = unwrap(jet::decompress(actual));
+    assert!(fe_eq(ax, cx));
+    assert!(or(fe_eq(ay, cy), fe_eq(ay, jet::fe_negate(cy))));
+}
+
+// One reissuance token of `token_id` at a position given by its (asset, amount) pair.
+// Explicit: asset ID = token_id and amount = 1.
+// Confidential: A = hash_to_curve(token_id) + abf*G, V = 1*A + vbf*G, checked against the commitments.
+pub fn assert_reissuance_token(position: (Asset1, Amount1), token_id: u256, abf: u256, vbf: u256) {
+    let (asset, amount): (Asset1, Amount1) = position;
+    match asset {
+        Right(id: u256) => {
+            assert_eq_256(id, token_id);
+            let value: u64 = unwrap_right::<Point>(amount);
+            assert_eq_64(value, 1);
+        },
+        Left(asset_commitment: Point) => {
+            let value_commitment: Point = unwrap_left::<u64>(amount);
+            let a: Gej = jet::gej_add((jet::hash_to_curve(token_id), 1), jet::generate(abf));
+            let v: Gej = jet::gej_add(jet::scale(1, a), jet::generate(vbf));
+            assert_commitment_matches(asset_commitment, a);
+            assert_commitment_matches(value_commitment, v);
+        },
+    }
+}
+
+pub fn assert_input_reissuance_token(index: u32, token_id: u256, abf: u256, vbf: u256) {
+    assert_reissuance_token(unwrap(jet::input_amount(index)), token_id, abf, vbf)
+}
+
+pub fn assert_output_reissuance_token(index: u32, token_id: u256, abf: u256, vbf: u256) {
+    assert_reissuance_token(unwrap(jet::output_amount(index)), token_id, abf, vbf)
+}

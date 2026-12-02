@@ -1,0 +1,41 @@
+// Pool A / Pool B removal predicates.
+use crate::lib::amm::{premint, mul, wadd, wsub, assert_between_incl, output_amount_of, assert_output_is_self};
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_input_amount, get_explicit_output_amount};
+use std::lib::utxo::getters::asset_id::get_explicit_input_asset_id;
+use std::lib::asserts::assert_eq_256;
+
+/// Shared LP part: returns (s, b) = ((L - l) mod 2^64, (l' - l) mod 2^64) and checks
+/// that the user LP input carries the explicit LP asset (amount not inspected).
+fn lp_burn_terms() -> (u64, u64) {
+    let l: u64 = get_explicit_input_amount(param::IN_LP);
+    let l_new: u64 = get_explicit_output_amount(param::OUT_LP);
+    assert_eq_256(get_explicit_input_asset_id(param::IN_USER_LP), param::LP_ASSET);
+    (wsub(premint(), l), wsub(l_new, l))
+}
+
+/// p*s <= b*r <= ((p+1) mod 2^64)*s
+fn assert_share(r: u64, n: u64, s: u64, b: u64) {
+    assert!(jet::lt_64(n, r));
+    let p: u64 = wsub(r, n);
+    assert_between_incl(mul(p, s), mul(b, r), mul(wadd(p, 1), s))
+}
+
+pub fn pool_a_remove() {
+    let r0: u64 = get_explicit_current_amount();
+    let _r1: u64 = get_explicit_input_amount(param::IN_B);
+    let n0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let _n1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    assert_output_is_self(param::OUT_A);
+    let (s, b): (u64, u64) = lp_burn_terms();
+    assert_share(r0, n0, s, b)
+}
+
+pub fn pool_b_remove() {
+    let r1: u64 = get_explicit_current_amount();
+    let _r0: u64 = get_explicit_input_amount(param::IN_A);
+    let _n0: u64 = output_amount_of(param::OUT_A, param::ASSET0);
+    let n1: u64 = output_amount_of(param::OUT_B, param::ASSET1);
+    assert_output_is_self(param::OUT_B);
+    let (s, b): (u64, u64) = lp_burn_terms();
+    assert_share(r1, n1, s, b)
+}

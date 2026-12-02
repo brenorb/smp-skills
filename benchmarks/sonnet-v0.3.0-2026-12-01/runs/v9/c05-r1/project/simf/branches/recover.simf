@@ -1,0 +1,13 @@
+use crate::lib::keys::sender_key;
+use crate::lib::auth::verify;
+
+fn min_distance() -> Distance { 1000 }
+
+// Sender signature plus aggregate relative block distance >= 1000.
+// The aggregate jet is 0 for version < 2, otherwise the max low-16-bit distance
+// over all inputs whose sequence has bit31 and bit22 clear; any input may satisfy it.
+// No current-input age check is imposed.
+pub fn recover(sig: Signature) {
+    verify(sender_key(), sig);
+    jet::broken_do_not_use_check_lock_distance(min_distance());
+}

@@ -1,0 +1,68 @@
+// Transaction field checks.
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_input_asset_id_with_amount, get_explicit_output_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use std::lib::asserts::{assert_eq_32, assert_eq_64, assert_eq_256};
+use std::lib::op_return::assert_output_is_op_return;
+use std::lib::u64::math::{add_64, sub_64};
+use crate::lib::params::{collateral_asset, collateral_amount};
+use crate::lib::math::{total_debt, collateral_for};
+use crate::lib::state::state_script_hash;
+
+pub fn assert_current_index(index: u32) {
+    assert_eq_32(jet::current_index(), index)
+}
+
+// Explicit asset/amount at an input; returns nothing.
+pub fn assert_input_asset_amount(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount)
+}
+
+pub fn assert_output_asset_amount(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount)
+}
+
+pub fn assert_input_script(index: u32, script_hash: u256) {
+    assert_eq_256(get_input_script_hash(index), script_hash)
+}
+
+pub fn assert_output_script(index: u32, script_hash: u256) {
+    assert_eq_256(get_output_script_hash(index), script_hash)
+}
+
+pub fn assert_output(index: u32, asset: u256, amount: u64, script_hash: u256) {
+    assert_output_asset_amount(index, asset, amount);
+    assert_output_script(index, script_hash)
+}
+
+// Input of the given asset (explicit) at the given script; returns its amount.
+pub fn input_amount_of(index: u32, asset: u256, script_hash: u256) -> u64 {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_input_script(index, script_hash);
+    v
+}
+
+// Input holds `amount` of `asset`; output is null-data and preserves asset and amount.
+pub fn assert_burn(input: u32, output: u32, asset: u256, amount: u64) {
+    assert_input_asset_amount(input, asset, amount);
+    assert_output_is_op_return(output);
+    assert_output_asset_amount(output, asset, amount)
+}
+
+// Input preserved into output with the same asset/amount; scripts unrestricted.
+pub fn assert_preserved(input: u32, output: u32, asset: u256, amount: u64) {
+    assert_input_asset_amount(input, asset, amount);
+    assert_output_asset_amount(output, asset, amount)
+}
+
+// Collateral validation at debt d for the active state; returns the input collateral c.
+pub fn validate_collateral(index: u32, debt: u64) -> u64 {
+    let c: u64 = input_amount_of(index, collateral_asset(), state_script_hash(true, debt));
+    let already_paid: u64 = sub_64(total_debt(), debt);
+    assert_eq_64(add_64(c, collateral_for(already_paid)), collateral_amount());
+    c
+}

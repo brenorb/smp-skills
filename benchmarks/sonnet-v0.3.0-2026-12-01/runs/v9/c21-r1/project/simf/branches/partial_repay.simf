@@ -1,0 +1,16 @@
+use std::lib::u64::math::{sub_64, gt_64};
+use crate::lib::params::{collateral_asset, borrower_nft};
+use crate::lib::math::collateral_for;
+use crate::lib::state::state_script_hash;
+use crate::lib::tx::{assert_current_index, validate_collateral, assert_output, assert_preserved};
+use crate::lib::vault::check_vaults;
+
+pub fn partial_repay(debt: u64, x: u64) {
+    assert_current_index(1);
+    let c: u64 = validate_collateral(1, debt);
+    assert!(gt_64(x, 0));
+    assert!(jet::lt_64(x, debt));
+    assert_output(1, collateral_asset(), sub_64(c, collateral_for(x)), state_script_hash(true, sub_64(debt, x)));
+    assert_preserved(0, 0, borrower_nft(), 1);
+    check_vaults(x, debt, 2, 2, 3, 3)
+}

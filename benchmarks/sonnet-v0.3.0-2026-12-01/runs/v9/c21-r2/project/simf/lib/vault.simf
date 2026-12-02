@@ -1,0 +1,43 @@
+use std::lib::u64::math::{add_64, sub_64};
+use crate::lib::math::{interest, total_debt, q};
+use crate::lib::checks::{assert_output, read_input_amount};
+
+fn select(flag: bool, yes: u256, no: u256) -> u256 {
+    match flag {
+        true => yes,
+        false => no,
+    }
+}
+
+// Vault rules for a repayment of x at outstanding debt d.
+pub fn apply_vaults(d: u64, x: u64, lender_in: u32, lender_out: u32, protocol_in: u32, protocol_out: u32) {
+    let i: u64 = interest();
+    let paid: u64 = sub_64(total_debt(), d);
+    let fee_paid: u64 = jet::min_64(i, paid);
+    let protocol_paid: u64 = q(fee_paid);
+    let fee_left: u64 = sub_64(i, fee_paid);
+    let fee_this: u64 = jet::min_64(fee_left, x);
+    let protocol_this: u64 = q(fee_this);
+    let protocol_total: u64 = add_64(protocol_paid, protocol_this);
+    let lender_this: u64 = sub_64(x, protocol_this);
+    let protocol_full: u64 = q(i);
+    let lender_script: u256 = select(jet::eq_64(d, x), param::LF, param::LA);
+    let protocol_script: u256 = select(jet::eq_64(protocol_total, protocol_full), param::FF, param::FA);
+    match jet::is_zero_64(paid) {
+        true => {
+            assert_output(lender_out, param::PA, lender_this, lender_script);
+            assert_output(protocol_out, param::PA, protocol_this, protocol_script);
+        },
+        false => {
+            let lender_prev: u64 = read_input_amount(lender_in, param::PA, param::LA);
+            assert_output(lender_out, param::PA, add_64(lender_prev, lender_this), lender_script);
+            match jet::lt_64(protocol_paid, protocol_full) {
+                true => {
+                    let protocol_prev: u64 = read_input_amount(protocol_in, param::PA, param::FA);
+                    assert_output(protocol_out, param::PA, add_64(protocol_prev, protocol_this), protocol_script);
+                },
+                false => (),
+            };
+        },
+    };
+}

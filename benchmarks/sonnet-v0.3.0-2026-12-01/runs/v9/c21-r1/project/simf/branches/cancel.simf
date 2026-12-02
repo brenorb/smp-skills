@@ -1,0 +1,12 @@
+use crate::lib::params::{collateral_asset, collateral_amount, borrower_nft, lender_nft};
+use crate::lib::math::total_debt;
+use crate::lib::state::state_script_hash;
+use crate::lib::tx::{assert_current_index, assert_input_asset_amount, assert_input_script, assert_burn};
+
+pub fn cancel() {
+    assert_current_index(0);
+    assert_input_asset_amount(0, collateral_asset(), collateral_amount());
+    assert_input_script(0, state_script_hash(false, total_debt()));
+    assert_burn(1, 0, lender_nft(), 1);
+    assert_burn(2, 1, borrower_nft(), 1)
+}

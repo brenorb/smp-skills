@@ -1,0 +1,25 @@
+use crate::branches::acceptance::acceptance;
+use crate::branches::cancellation::cancellation;
+use crate::branches::partial_repayment::partial_repayment;
+use crate::branches::full_repayment::full_repayment;
+use crate::branches::liquidation::liquidation;
+
+// ACTION: Left(Left(()))  acceptance       Left(Right(())) cancellation
+//         Right(Left(Left((d, x))))  partial repayment
+//         Right(Left(Right(d)))      full repayment
+//         Right(Right(d))            liquidation
+fn main() {
+    match witness::ACTION {
+        Left(setup: Either<(), ()>) => match setup {
+            Left(_: ()) => acceptance(),
+            Right(_: ()) => cancellation(),
+        },
+        Right(active: Either<Either<(u64, u64), u64>, u64>) => match active {
+            Left(repay: Either<(u64, u64), u64>) => match repay {
+                Left((d, x): (u64, u64)) => partial_repayment(d, x),
+                Right(d: u64) => full_repayment(d),
+            },
+            Right(d: u64) => liquidation(d),
+        },
+    }
+}

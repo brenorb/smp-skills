@@ -1,0 +1,10 @@
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::{assert_burn, position, withdraw};
+
+// After START_TIME: withdraw settlement s, burning n grantor assets.
+pub fn settlement(change: bool, n: u64, s: u64) {
+    jet::check_lock_time(param::START_TIME);
+    withdraw(param::SETTLEMENT_ASSET, s, change);
+    exact_ratio(s, param::SETTLEMENT_PER_CONTRACT, n);
+    assert_burn(position(change, 1, 0), param::GRANTOR_ASSET, n);
+}

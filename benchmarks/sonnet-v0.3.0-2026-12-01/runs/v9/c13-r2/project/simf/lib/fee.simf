@@ -1,0 +1,19 @@
+use std::lib::u32::math::sub_32;
+use std::lib::u32::convert::u32_to_u64;
+use std::lib::u64::math::add_64;
+
+fn epoch() -> u32 { 1734967235 }
+fn base_fee() -> u64 { 1000 }
+
+/// ceiling = 1000 + (effective lock time - 1734967235); rejects on borrow or overflow.
+pub fn fee_ceiling() -> u64 {
+    let t: u32 = jet::tx_lock_time();
+    let elapsed: u32 = sub_32(t, epoch());
+    add_64(base_fee(), u32_to_u64(elapsed))
+}
+
+/// Native total_fee for the all-zero asset id must be strictly below the ceiling.
+pub fn check_fee_ceiling() {
+    let fee: u64 = jet::total_fee(0x0000000000000000000000000000000000000000000000000000000000000000);
+    assert!(jet::lt_64(fee, fee_ceiling()));
+}

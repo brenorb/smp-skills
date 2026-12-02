@@ -1,0 +1,35 @@
+// LP (share) reserve add / remove predicates.
+use crate::lib::amm::{premint, mul, wadd, wsub, assert_between_incl, assert_between_strict_upper, output_amount_of, assert_output_is_self};
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_input_amount, get_explicit_output_amount};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use std::lib::asserts::assert_eq_256;
+
+pub fn lp_add() {
+    let l: u64 = get_explicit_current_amount();
+    let l_new: u64 = output_amount_of(param::OUT_LP, param::LP_ASSET);
+    assert_output_is_self(param::OUT_LP);
+    assert!(jet::lt_64(l_new, l));
+    let m: u64 = wsub(l, l_new);
+    let s: u64 = wsub(premint(), l);
+    let r0: u64 = get_explicit_input_amount(param::IN_A);
+    let r1: u64 = get_explicit_input_amount(param::IN_B);
+    let n0: u64 = get_explicit_output_amount(param::OUT_A);
+    let n1: u64 = get_explicit_output_amount(param::OUT_B);
+    let d0: u64 = wsub(n0, r0);
+    let d1: u64 = wsub(n1, r1);
+    // d1*r0 <= d0*r1 < ((d1+1) mod 2^64)*r0
+    assert_between_strict_upper(mul(d1, r0), mul(d0, r1), mul(wadd(d1, 1), r0));
+    // m*r0 <= d0*s <= ((m+1) mod 2^64)*r0
+    assert_between_incl(mul(m, r0), mul(d0, s), mul(wadd(m, 1), r0))
+}
+
+pub fn lp_remove() {
+    let l: u64 = get_explicit_current_amount();
+    let l_new: u64 = output_amount_of(param::OUT_LP, param::LP_ASSET);
+    assert_output_is_self(param::OUT_LP);
+    assert!(jet::lt_64(l, l_new));
+    let b: u64 = wsub(l_new, l);
+    let (user_asset, u): (u256, u64) = get_explicit_input_asset_id_with_amount(param::IN_USER_LP);
+    assert_eq_256(user_asset, param::LP_ASSET);
+    assert!(jet::le_64(b, u))
+}
