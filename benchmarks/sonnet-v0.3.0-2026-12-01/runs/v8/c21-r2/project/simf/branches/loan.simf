@@ -1,0 +1,47 @@
+use std::lib::u64::math::sub_64;
+use std::lib::utxo::asserts::asset_id_with_amount::{assert_explicit_input_asset_id_with_amount, assert_explicit_output_asset_id_with_amount};
+use crate::lib::checks::{assert_burn, assert_current_index, assert_input, assert_output, assert_preserve_nft, validate_collateral};
+use crate::lib::math::{total_debt, unlocked};
+use crate::lib::state::state_script;
+use crate::lib::vault::apply_vault_rules;
+
+pub fn accept() {
+    assert_current_index(0);
+    let t: u64 = total_debt();
+    assert_input(0, param::CA, param::C, state_script(false, t));
+    assert_output(0, param::CA, param::C, state_script(true, t));
+    assert_explicit_input_asset_id_with_amount(1, param::LN, 1);
+    assert_explicit_output_asset_id_with_amount(2, param::LN, 1);
+    assert_output(1, param::PA, param::P, param::PH);
+}
+
+pub fn cancel() {
+    assert_current_index(0);
+    assert_input(0, param::CA, param::C, state_script(false, total_debt()));
+    assert_burn(1, 0, param::LN);
+    assert_burn(2, 1, param::BN);
+}
+
+pub fn partial(d: u64, x: u64) {
+    assert_current_index(1);
+    let c: u64 = validate_collateral(1, d);
+    assert!(jet::lt_64(0, x));
+    assert!(jet::lt_64(x, d));
+    assert_output(1, param::CA, sub_64(c, unlocked(x)), state_script(true, sub_64(d, x)));
+    assert_preserve_nft(0, 0, param::BN);
+    apply_vault_rules(d, x, 2, 2, 3, 3);
+}
+
+pub fn full(d: u64) {
+    assert_current_index(1);
+    let _: u64 = validate_collateral(1, d);
+    assert_burn(0, 0, param::BN);
+    apply_vault_rules(d, d, 2, 1, 3, 2);
+}
+
+pub fn liquidate(d: u64) {
+    assert_current_index(0);
+    let _: u64 = validate_collateral(0, d);
+    jet::check_lock_height(param::E);
+    assert_burn(1, 0, param::LN);
+}

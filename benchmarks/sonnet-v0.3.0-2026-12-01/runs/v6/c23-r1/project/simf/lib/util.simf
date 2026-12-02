@@ -1,0 +1,80 @@
+// Shared helpers. Ordinary u64 + and - wrap (carry/borrow discarded) on purpose.
+
+pub fn add_wrap(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+pub fn sub_wrap(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+pub fn mul(a: u64, b: u64) -> u128 { jet::multiply_64(a, b) }
+
+pub fn le_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) { true => jet::le_64(al, bl), false => jet::lt_64(ah, bh), }
+}
+
+pub fn lt_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) { true => jet::lt_64(al, bl), false => jet::lt_64(ah, bh), }
+}
+
+pub fn explicit_amount(a: Amount1) -> u64 { unwrap_right::<Point>(a) }
+pub fn explicit_asset(a: Asset1) -> u256 { unwrap_right::<Point>(a) }
+
+// (asset, amount) of an input / output, both required explicit
+pub fn input_aa(i: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    (explicit_asset(asset), explicit_amount(amount))
+}
+pub fn output_aa(i: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    (explicit_asset(asset), explicit_amount(amount))
+}
+
+// amount only: asset is not inspected
+pub fn input_amt(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    explicit_amount(amount)
+}
+pub fn output_amt(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    explicit_amount(amount)
+}
+pub fn current_amt() -> u64 {
+    let (_, amount): (Asset1, Amount1) = jet::current_amount();
+    explicit_amount(amount)
+}
+
+pub fn input_asset_id(i: u32) -> u256 { explicit_asset(unwrap(jet::input_asset(i))) }
+
+pub fn assert_output_asset(i: u32, asset: u256) {
+    assert!(jet::eq_256(explicit_asset(unwrap(jet::output_asset(i))), asset));
+}
+
+pub fn assert_output_is_current_script(i: u32) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(i)), jet::current_script_hash()));
+}
+
+// 128-bit product with nonzero high limb rejected; returns low limb
+pub fn low_only(p: u128) -> u64 {
+    let (h, l): (u64, u64) = <u128>::into(p);
+    assert!(jet::eq_64(h, 0));
+    l
+}
+
+// (r_fee_side*F + n_fee_side*N) with all rejections; then caller multiplies.
+// returns (adjusted, low64(r*D))
+pub fn fee_adjust(r: u64, n: u64, nn: u64, dd: u64, ff: u64) -> (u64, u64) {
+    let t1: u64 = low_only(mul(r, ff));
+    let t2: u64 = low_only(mul(n, nn));
+    let t3: u64 = low_only(mul(r, dd));
+    let (carry, adjusted): (bool, u64) = jet::add_64(t1, t2);
+    match carry { true => panic!(), false => (), };
+    (adjusted, t3)
+}

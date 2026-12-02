@@ -1,0 +1,5 @@
+use crate::lib::auth::{check_sig, key_b};
+
+pub fn cold(sig: Signature) {
+    check_sig(key_b(), sig)
+}

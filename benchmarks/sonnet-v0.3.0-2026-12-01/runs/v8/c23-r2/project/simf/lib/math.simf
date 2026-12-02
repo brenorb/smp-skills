@@ -1,0 +1,68 @@
+use std::lib::u128::comparison::{le_128, lt_128, ge_128};
+use std::lib::binary::not;
+
+/// u64 addition modulo 2^64 (carry discarded).
+pub fn wadd(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+/// u64 subtraction modulo 2^64 (borrow discarded).
+pub fn wsub(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+/// Full 128-bit product.
+pub fn mul(a: u64, b: u64) -> u128 {
+    jet::multiply_64(a, b)
+}
+
+/// Total supply of the LP asset minted at creation: 2_000_000_000_000_000.
+pub fn premint() -> u64 {
+    2000000000000000
+}
+
+/// Product that must fit in 64 bits (high limb zero); returns the low limb.
+pub fn mul_low_checked(a: u64, b: u64) -> u64 {
+    let (high, low): (u64, u64) = <u128>::into(mul(a, b));
+    assert!(jet::eq_64(high, 0));
+    low
+}
+
+/// Fee-adjusted input side: low64(r*F) + low64(n*N), all high limbs zero and no carry.
+pub fn fee_adjusted(r: u64, n: u64, fee_diff: u64, fee_num: u64) -> u64 {
+    let t1: u64 = mul_low_checked(r, fee_diff);
+    let t2: u64 = mul_low_checked(n, fee_num);
+    let (carry, sum): (bool, u64) = jet::add_64(t1, t2);
+    assert!(not(carry));
+    sum
+}
+
+/// Swap invariant: (r*F + n*N) * n_other >= (r*D) * r_other, in full 128 bits.
+pub fn swap_invariant(r: u64, n: u64, r_other: u64, n_other: u64, fee_diff: u64, fee_num: u64, fee_den: u64) {
+    let adjusted: u64 = fee_adjusted(r, n, fee_diff, fee_num);
+    let t3: u64 = mul_low_checked(r, fee_den);
+    assert!(ge_128(mul(adjusted, n_other), mul(t3, r_other)));
+}
+
+/// q*den <= a*b <= (q+1 mod 2^64)*den, all full 128-bit products (inclusive upper bound).
+pub fn bounded(q: u64, den: u64, a: u64, b: u64) {
+    let num: u128 = mul(a, b);
+    assert!(le_128(mul(q, den), num));
+    assert!(le_128(num, mul(wadd(q, 1), den)));
+}
+
+/// q*q <= p < (q+1 mod 2^64)^2, full 128-bit.
+pub fn sqrt_bounds(q: u64, p: u128) {
+    assert!(le_128(mul(q, q), p));
+    let q1: u64 = wadd(q, 1);
+    assert!(lt_128(p, mul(q1, q1)));
+}
+
+/// d1*r0 <= d0*r1 < (d1+1 mod 2^64)*r0, full 128-bit (strict upper bound).
+pub fn deposit_ratio(d0: u64, d1: u64, r0: u64, r1: u64) {
+    let num: u128 = mul(d0, r1);
+    assert!(le_128(mul(d1, r0), num));
+    assert!(lt_128(num, mul(wadd(d1, 1), r0)));
+}

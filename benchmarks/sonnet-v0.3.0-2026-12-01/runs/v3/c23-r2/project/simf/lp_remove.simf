@@ -1,0 +1,29 @@
+// Predicate 7: LP reserve remove (LP returns to the reserve).
+fn out_amt(i: u32) -> u64 {
+    let (_, a): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(a)
+}
+
+fn out_asset(i: u32) -> u256 {
+    let (a, _): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(a)
+}
+
+fn main() {
+    let lp_asset: u256 = param::LP_ASSET;
+    let in_user: u32 = param::INPUT_USER_LP;
+    let pos_lp: u32 = param::OUTPUT_LP;
+
+    let (_, cur): (Asset1, Amount1) = jet::current_amount();
+    let l: u64 = unwrap_right::<Point>(cur);
+    let l2: u64 = out_amt(pos_lp);
+    assert!(jet::eq_256(out_asset(pos_lp), lp_asset));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(pos_lp)), jet::current_script_hash()));
+    assert!(jet::lt_64(l, l2));
+
+    let (_, b): (bool, u64) = jet::subtract_64(l2, l);
+    let (ua, uamt): (Asset1, Amount1) = unwrap(jet::input_amount(in_user));
+    assert!(jet::eq_256(unwrap_right::<Point>(ua), lp_asset));
+    let u: u64 = unwrap_right::<Point>(uamt);
+    assert!(jet::le_64(b, u));
+}

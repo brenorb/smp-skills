@@ -1,0 +1,32 @@
+Use the local skill at /private/tmp/claude-501/-Users-brenorb-code-PROJECTS-BLOCKSTREAM-smp-skills/63e87847-b175-4ea0-ab77-53f4a0cce17b/scratchpad/bench/runs/v6/f1-r1/skill/SKILL.md. Create a project with `simplex init contract`, save the contract below unchanged as `contract/simf/contract.simf` (remove the sample contract and test), and write fuzz tests for it in `contract/tests/`. The tests must pass on this contract and fail on any contract that accepts a spend the specification rejects or rejects one it accepts. Run them. Finish with a short report.
+
+Your fresh workspace is /private/tmp/claude-501/-Users-brenorb-code-PROJECTS-BLOCKSTREAM-smp-skills/63e87847-b175-4ea0-ab77-53f4a0cce17b/scratchpad/bench/runs/v6/f1-r1. The skill and its bundled resources, your own project files (including installed dependencies), CLI help and diagnostics are the only permitted information sources.
+
+Only the `files` and `cli` tools are available. Execute commands through cli, program simplex. No shell, Python, direct Cargo or downloads. The session is offline; Cargo dependencies are provisioned and `simplex install` works for packages of github.com/BlockstreamResearch. Run tests with `simplex test --no-simplex --show-output` or `simplex test --fuzz --show-output`; regtest is unavailable. Keep skill/ and toolbox/ unchanged. Commands are synchronous; wait for each result. Session limit: 1800 seconds. Create real files and execute tests; a validation plan is not execution.
+
+# Specification
+
+A transfer with a timeout. Witness `PATH: Either<Signature, (u256, Signature)>` selects the branch. `Left(sig)`: the sender's signature, only when the effective transaction lock height is at least `TIMEOUT`. `Right((preimage, sig))`: a preimage whose SHA-256 is `HASH`, with the recipient's signature, at any time. Parameters: SENDER, RECIPIENT (x-only keys), HASH (u256), TIMEOUT (u32).
+
+# Contract
+
+```
+fn checksig(pk: Pubkey, sig: Signature) { jet::bip_0340_verify((pk, jet::sig_all_hash()), sig) }
+fn sha2(data: u256) -> u256 {
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(jet::sha_256_ctx_8_init(), data))
+}
+fn main() {
+    let path: Either<Signature, (u256, Signature)> = witness::PATH;
+    match path {
+        Left(sig: Signature) => {
+            jet::check_lock_height(param::TIMEOUT);
+            checksig(param::SENDER, sig)
+        },
+        Right(secret: (u256, Signature)) => {
+            let (preimage, sig): (u256, Signature) = secret;
+            assert!(jet::eq_256(sha2(preimage), param::HASH));
+            checksig(param::RECIPIENT, sig)
+        },
+    }
+}
+```

@@ -1,0 +1,124 @@
+{
+ "correct": true,
+ "checks": "4139/4139",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 7,
+  "module_files": 0,
+  "function_lines": 314,
+  "separated": 0.0,
+  "largest": 0.182,
+  "duplicated": 0.475,
+  "helpers": 0,
+  "helpers_tested": null,
+  "std_used": [],
+  "reinvented": [
+   [
+    "contract.simf",
+    "le_128",
+    "std::lib::u128::comparison::le_128"
+   ],
+   [
+    "contract.simf",
+    "lt_128",
+    "std::lib::u128::comparison::lt_128"
+   ],
+   [
+    "contract.simf",
+    "out_pair",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount"
+   ],
+   [
+    "lp_add.simf",
+    "le_128",
+    "std::lib::u128::comparison::le_128"
+   ],
+   [
+    "lp_add.simf",
+    "lt_128",
+    "std::lib::u128::comparison::lt_128"
+   ],
+   [
+    "lp_add.simf",
+    "out_pair",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount"
+   ],
+   [
+    "lp_add.simf",
+    "in_amt",
+    "std::lib::utxo::getters::amount::get_explicit_input_amount"
+   ],
+   [
+    "pool_a_remove.simf",
+    "le_128",
+    "std::lib::u128::comparison::le_128"
+   ],
+   [
+    "pool_a_remove.simf",
+    "out_pair",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount"
+   ],
+   [
+    "pool_a_remove.simf",
+    "in_amt",
+    "std::lib::utxo::getters::amount::get_explicit_input_amount"
+   ],
+   [
+    "pool_a_swap.simf",
+    "le_128",
+    "std::lib::u128::comparison::le_128"
+   ],
+   [
+    "pool_a_swap.simf",
+    "out_pair",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount"
+   ],
+   [
+    "pool_a_swap.simf",
+    "in_amt",
+    "std::lib::utxo::getters::amount::get_explicit_input_amount"
+   ],
+   [
+    "pool_a_swap.simf",
+    "low_only",
+    "std::lib::u128::convert::safe_u128_to_u64"
+   ],
+   [
+    "pool_b_remove.simf",
+    "le_128",
+    "std::lib::u128::comparison::le_128"
+   ],
+   [
+    "pool_b_remove.simf",
+    "out_pair",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount"
+   ],
+   [
+    "pool_b_remove.simf",
+    "in_amt",
+    "std::lib::utxo::getters::amount::get_explicit_input_amount"
+   ],
+   [
+    "pool_b_swap.simf",
+    "le_128",
+    "std::lib::u128::comparison::le_128"
+   ],
+   [
+    "pool_b_swap.simf",
+    "out_pair",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount"
+   ],
+   [
+    "pool_b_swap.simf",
+    "in_amt",
+    "std::lib::utxo::getters::amount::get_explicit_input_amount"
+   ],
+   [
+    "pool_b_swap.simf",
+    "low_only",
+    "std::lib::u128::convert::safe_u128_to_u64"
+   ]
+  ]
+ }
+}

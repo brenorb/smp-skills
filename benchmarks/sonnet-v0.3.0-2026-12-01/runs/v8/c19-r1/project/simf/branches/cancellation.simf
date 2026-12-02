@@ -1,0 +1,12 @@
+use crate::lib::math::{exact_ratio, change_offset};
+use crate::lib::outputs::assert_burn;
+use crate::lib::withdraw::withdraw;
+
+pub fn cancellation(change: bool, n: u64, withdrawal: u64) {
+    withdraw(change, param::COLLATERAL_ASSET, withdrawal);
+    exact_ratio(withdrawal, param::COLLATERAL_PER_CONTRACT, n);
+    let (_, first): (bool, u32) = jet::add_32(change_offset(change), 0);
+    let (_, second): (bool, u32) = jet::add_32(change_offset(change), 1);
+    assert_burn(first, param::OPTION_ASSET, n);
+    assert_burn(second, param::GRANTOR_ASSET, n);
+}

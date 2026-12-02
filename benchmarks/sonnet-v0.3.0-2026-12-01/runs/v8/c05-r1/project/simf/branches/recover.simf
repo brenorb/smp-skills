@@ -1,0 +1,11 @@
+use crate::lib::auth::require_sig;
+use crate::lib::keys::sender;
+
+pub fn min_distance() -> Distance { 1000 }
+
+// Sender-only recovery; aggregate (max over all inputs) relative block distance >= 1000.
+// The jet returns zero for version < 2 and ignores inputs with disable/time-type bits.
+pub fn recover(sig: Signature) {
+    require_sig(sender(), sig);
+    jet::broken_do_not_use_check_lock_distance(min_distance())
+}

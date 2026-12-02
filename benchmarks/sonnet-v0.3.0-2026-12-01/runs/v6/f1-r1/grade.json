@@ -1,0 +1,59 @@
+{
+ "fuzz": {
+  "task": "F1",
+  "bugs": 9,
+  "correct": "pass",
+  "fuzz_tests": 14,
+  "results": [
+   {
+    "bug": "jet::check_lock_height(param::TIMEOUT); -> { let _: u32 = param::TIMEOUT; };",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "jet::check_lock_height(param::TIMEOUT); -> jet::check_lock_height(jet::right_shift_32(1, param::TIMEOUT",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "jet::check_lock_height(param::TIMEOUT); -> jet::check_lock_time(param::TIMEOUT);",
+    "result": "fail",
+    "finding": "liveness: "
+   },
+   {
+    "bug": "assert!(jet::eq_256(sha2(preimage), param::HASH)); -> { let _: u256 = preimage; let _: u256 = param::HASH; };",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_256(sha2(preimage), param::HASH)); -> assert!({ let (_, x): (u128, u128) = <u256>::into(sha2(preim",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "checksig(param::RECIPIENT, sig) -> { let _: u256 = param::RECIPIENT; let _: Signature = sig; }",
+    "result": "fail",
+    "finding": "authorization bypass"
+   },
+   {
+    "bug": "checksig(param::SENDER, sig) -> { let _: u256 = param::SENDER; let _: Signature = sig; }",
+    "result": "fail",
+    "finding": "authorization bypass"
+   },
+   {
+    "bug": "checksig(param::RECIPIENT, sig) -> checksig(param::SENDER, sig); let _: u256 = param::RECIPIENT",
+    "result": "fail",
+    "finding": "liveness: "
+   },
+   {
+    "bug": "checksig(param::RECIPIENT, sig) -> jet::bip_0340_verify((param::RECIPIENT, jet::outputs_hash())",
+    "result": "fail",
+    "finding": "liveness: "
+   }
+  ],
+  "killed_by_any_test": 9,
+  "killed": 9,
+  "invalid": 0,
+  "score": 1.0
+ }
+}

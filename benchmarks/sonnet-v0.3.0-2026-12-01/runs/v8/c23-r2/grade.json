@@ -1,0 +1,39 @@
+{
+ "correct": true,
+ "checks": "4139/4139",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 9,
+  "module_files": 2,
+  "function_lines": 123,
+  "separated": 0.423,
+  "largest": 0.293,
+  "duplicated": 0.0,
+  "helpers": 14,
+  "helpers_tested": 1.0,
+  "std_used": [
+   "lib::asserts::assert_eq_256",
+   "lib::asserts::assert_eq_64",
+   "lib::binary::not",
+   "lib::u128::comparison::ge_128",
+   "lib::u128::comparison::le_128",
+   "lib::u128::comparison::lt_128",
+   "lib::utxo::getters::amount::get_explicit_current_amount",
+   "lib::utxo::getters::amount::get_explicit_input_amount",
+   "lib::utxo::getters::amount::get_explicit_output_amount",
+   "lib::utxo::getters::asset_id::get_explicit_input_asset_id",
+   "lib::utxo::getters::asset_id::get_explicit_output_asset_id",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount",
+   "lib::utxo::getters::script_hash::get_output_script_hash"
+  ],
+  "reinvented": [
+   [
+    "lib/math.simf",
+    "mul_low_checked",
+    "std::lib::u64::math::mul_64"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+// Predicate 7: LP reserve remove (LP returned to the reserve).
+use crate::lib::math::sub_w;
+use crate::lib::tx::{out_amt, in_amt, in_asset, cur_amt, require_out_asset, require_out_self};
+
+fn main() {
+    let l: u64 = cur_amt();
+    let l2: u64 = out_amt(param::OUT_LP);
+    require_out_asset(param::OUT_LP, param::LP_ASSET);
+    require_out_self(param::OUT_LP);
+    assert!(jet::lt_64(l, l2));
+    let b: u64 = sub_w(l2, l);
+    assert!(jet::eq_256(in_asset(param::IN_USER_LP), param::LP_ASSET));
+    let u: u64 = in_amt(param::IN_USER_LP);
+    assert!(jet::le_64(b, u));
+}

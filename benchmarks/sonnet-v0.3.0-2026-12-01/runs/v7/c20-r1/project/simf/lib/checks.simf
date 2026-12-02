@@ -1,0 +1,48 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::binary::or;
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_input_asset_id_with_amount, get_explicit_output_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+
+pub fn require_index_0_or_1() {
+    let i: u32 = jet::current_index();
+    assert!(or(jet::eq_32(i, 0), jet::eq_32(i, 1)));
+}
+
+pub fn require_index_0() {
+    assert!(jet::eq_32(jet::current_index(), 0));
+}
+
+pub fn require_same_reserve_script() {
+    assert_eq_256(get_input_script_hash(1), get_input_script_hash(0));
+}
+
+pub fn require_input(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+}
+
+pub fn require_output(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+}
+
+pub fn require_output_with_script(index: u32, asset: u256, amount: u64, script: u256) {
+    require_output(index, asset, amount);
+    assert_eq_256(get_output_script_hash(index), script);
+}
+
+// Settlement output: input 0's script, settlement asset, explicit quantity s with s / ratio == c, s % ratio == 0.
+pub fn require_settlement(index: u32, asset: u256, ratio: u64, c: u64) {
+    let (a, s): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_256(get_output_script_hash(index), get_input_script_hash(0));
+    let (q, r): (u64, u64) = jet::div_mod_64(s, ratio);
+    assert_eq_64(q, c);
+    assert_eq_64(r, 0);
+}
+
+pub fn verify_user(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig)
+}

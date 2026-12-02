@@ -1,0 +1,12 @@
+fn explicit(pair: (Asset1, Amount1)) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = pair;
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+fn main() {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    let (asset_in, amount_in): (u256, u64) = explicit(unwrap(jet::input_amount(0)));
+    let (asset_out, amount_out): (u256, u64) = explicit(unwrap(jet::output_amount(0)));
+    assert!(jet::eq_256(asset_in, asset_out));
+    assert!(jet::eq_64(amount_in, amount_out));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(0)), param::DEST));
+}

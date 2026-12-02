@@ -1,0 +1,22 @@
+// Predicate 6: LP reserve add (mints LP out of the reserve).
+use crate::lib::tx::{cur_amount, in_amount, out_amount, assert_out_asset, assert_out_is_current};
+use crate::lib::math::{wsub, winc, mul, between, between_strict_hi};
+
+fn main() {
+    let out_lp: u32 = param::OUT_LP;
+    let l: u64 = cur_amount();
+    let l_new: u64 = out_amount(out_lp);
+    assert_out_asset(out_lp, param::LP_ASSET);
+    assert_out_is_current(out_lp);
+    assert!(jet::lt_64(l_new, l));
+    let m: u64 = wsub(l, l_new);
+    let s: u64 = wsub(param::PREMINT, l);
+    let r0: u64 = in_amount(param::IN_A);
+    let r1: u64 = in_amount(param::IN_B);
+    let n0: u64 = out_amount(param::OUT_A);
+    let n1: u64 = out_amount(param::OUT_B);
+    let d0: u64 = wsub(n0, r0);
+    let d1: u64 = wsub(n1, r1);
+    assert!(between_strict_hi(mul(d1, r0), mul(d0, r1), mul(winc(d1), r0)));
+    assert!(between(mul(m, r0), mul(d0, s), mul(winc(m), r0)));
+}

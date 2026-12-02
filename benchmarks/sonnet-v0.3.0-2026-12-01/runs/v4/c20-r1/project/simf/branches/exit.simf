@@ -1,0 +1,22 @@
+use crate::lib::tx::{require, explicit_input, check_output, index_is_0, index_is_0_or_1, same_reserve_script, check_user_sig};
+
+pub fn withdraw(sig: Signature) {
+    index_is_0();
+    let (asset, s): (u256, u64) = explicit_input(0);
+    require(jet::eq_256(asset, param::SETTLEMENT_ASSET));
+    check_user_sig(sig);
+    check_output(0, param::SETTLEMENT_ASSET, s);
+}
+
+pub fn reclaim(sig: Signature) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    index_is_0_or_1();
+    same_reserve_script();
+    let (ca, c): (u256, u64) = explicit_input(0);
+    require(jet::eq_256(ca, param::COLLATERAL_ASSET));
+    let (pa, p): (u256, u64) = explicit_input(1);
+    require(jet::eq_256(pa, param::PREMIUM_ASSET));
+    check_user_sig(sig);
+    check_output(0, param::COLLATERAL_ASSET, c);
+    check_output(1, param::PREMIUM_ASSET, p);
+}

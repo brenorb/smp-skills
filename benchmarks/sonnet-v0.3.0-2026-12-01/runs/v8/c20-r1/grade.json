@@ -1,0 +1,41 @@
+{
+ "correct": true,
+ "checks": "63/63",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 6,
+  "module_files": 5,
+  "function_lines": 84,
+  "separated": 0.845,
+  "largest": 0.405,
+  "duplicated": 0.0,
+  "helpers": 10,
+  "helpers_tested": 1.0,
+  "std_used": [
+   "lib::asserts::assert_eq_256",
+   "lib::asserts::assert_eq_32",
+   "lib::asserts::assert_eq_64",
+   "lib::asserts::assert_eq_bool",
+   "lib::binary::or",
+   "lib::utxo::asserts::asset_id_with_amount::assert_explicit_output_asset_id_with_amount",
+   "lib::utxo::getters::amount::get_explicit_input_amount",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount",
+   "lib::utxo::getters::script_hash::get_input_script_hash",
+   "lib::utxo::getters::script_hash::get_output_script_hash"
+  ],
+  "reinvented": [
+   [
+    "lib/math.simf",
+    "premium_for",
+    "std::lib::u64::math::mul_64"
+   ],
+   [
+    "lib/math.simf",
+    "sub_no_borrow",
+    "std::lib::u64::math::sub_64"
+   ]
+  ]
+ }
+}

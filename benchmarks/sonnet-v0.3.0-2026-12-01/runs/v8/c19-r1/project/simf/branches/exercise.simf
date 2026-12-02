@@ -1,0 +1,15 @@
+use crate::lib::math::{exact_ratio, change_offset};
+use crate::lib::outputs::{assert_burn, assert_explicit_output, assert_output_script_is_input_script};
+use crate::lib::withdraw::withdraw;
+
+pub fn exercise(change: bool, n: u64, collateral: u64, settlement: u64) {
+    jet::check_lock_time(param::START_TIME);
+    withdraw(change, param::COLLATERAL_ASSET, collateral);
+    exact_ratio(collateral, param::COLLATERAL_PER_CONTRACT, n);
+    exact_ratio(settlement, param::SETTLEMENT_PER_CONTRACT, n);
+    let (_, burn_index): (bool, u32) = jet::add_32(change_offset(change), 0);
+    let (_, pay_index): (bool, u32) = jet::add_32(change_offset(change), 1);
+    assert_burn(burn_index, param::OPTION_ASSET, n);
+    assert_explicit_output(pay_index, param::SETTLEMENT_ASSET, settlement);
+    assert_output_script_is_input_script(pay_index, 0);
+}

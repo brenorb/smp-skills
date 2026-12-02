@@ -1,0 +1,20 @@
+// Predicate 1: pool creation (single-leaf script).
+use crate::lib::util::{sub_wrap, add_wrap, mul, le_128, lt_128, output_aa, explicit_amount, assert_output_asset};
+
+fn main() {
+    let m: u64 = witness::M;
+    let (a0, d0): (u256, u64) = output_aa(param::OUT_A);
+    let (a1, d1): (u256, u64) = output_aa(param::OUT_B);
+    assert!(jet::eq_256(a0, param::ASSET0));
+    assert!(jet::eq_256(a1, param::ASSET1));
+    // explicit issuance asset amount at the issuance input must equal L
+    let iss: Amount1 = unwrap(unwrap(jet::issuance_asset_amount(param::IN_ISSUANCE)));
+    assert!(jet::eq_64(explicit_amount(iss), param::PREMINT));
+    // output2 amount (asset not checked) = (L - m) mod 2^64
+    let (_, o2): (Asset1, Amount1) = unwrap(jet::output_amount(param::OUT_LP));
+    assert!(jet::eq_64(explicit_amount(o2), sub_wrap(param::PREMINT, m)));
+    let prod: u128 = mul(d0, d1);
+    assert!(le_128(mul(m, m), prod));
+    let m1: u64 = add_wrap(m, 1);
+    assert!(lt_128(prod, mul(m1, m1)));
+}

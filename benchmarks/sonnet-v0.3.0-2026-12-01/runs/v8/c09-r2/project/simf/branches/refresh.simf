@@ -1,0 +1,10 @@
+use crate::lib::auth::check_sig;
+use std::lib::asserts::assert_eq_256;
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+
+pub fn refresh(sig: Signature) {
+    check_sig(0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9, sig);
+    assert!(jet::eq_32(jet::num_outputs(), 2));
+    assert_eq_256(get_output_script_hash(0), jet::current_script_hash());
+    assert!(unwrap(jet::output_is_fee(1)));
+}

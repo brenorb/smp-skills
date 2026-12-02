@@ -1,0 +1,46 @@
+use crate::lib::secp::assert_commitment_matches;
+
+// Build the expected asset and value commitments for one reissuance token with amount 1.
+// A = hash_to_curve(token) + abf*G ;  V = 1*A + vbf*G.
+pub fn expected_asset_commitment(token: u256, abf: u256) -> Gej {
+    jet::gej_add((jet::hash_to_curve(token), 1), jet::generate(abf))
+}
+
+pub fn expected_value_commitment(asset_commitment: Gej, vbf: u256) -> Gej {
+    jet::gej_add(jet::scale(1, asset_commitment), jet::generate(vbf))
+}
+
+// Confidential case: both commitments must match the constructed ones (y sign-insensitive).
+pub fn verify_confidential(token: u256, abf: u256, vbf: u256, asset_point: Point, value_point: Point) {
+    let a: Gej = expected_asset_commitment(token, abf);
+    let v: Gej = expected_value_commitment(a, vbf);
+    assert_commitment_matches(asset_point, a);
+    assert_commitment_matches(value_point, v);
+}
+
+// One reissuance-token position (input or output): either explicit (token id, amount 1)
+// or confidential (asset and value commitments checked against the witness blinding factors).
+pub fn verify_reissuance(token: u256, abf: u256, vbf: u256, position: (Asset1, Amount1)) {
+    let (asset, amount): (Asset1, Amount1) = position;
+    match asset {
+        Right(id: u256) => {
+            assert!(jet::eq_256(id, token));
+            match amount {
+                Right(v: u64) => assert!(jet::eq_64(v, 1)),
+                Left(p: Point) => panic!(),
+            }
+        },
+        Left(ap: Point) => match amount {
+            Left(vp: Point) => verify_confidential(token, abf, vbf, ap, vp),
+            Right(v: u64) => panic!(),
+        },
+    }
+}
+
+pub fn verify_input_reissuance(index: u32, token: u256, abf: u256, vbf: u256) {
+    verify_reissuance(token, abf, vbf, unwrap(jet::input_amount(index)))
+}
+
+pub fn verify_output_reissuance(index: u32, token: u256, abf: u256, vbf: u256) {
+    verify_reissuance(token, abf, vbf, unwrap(jet::output_amount(index)))
+}

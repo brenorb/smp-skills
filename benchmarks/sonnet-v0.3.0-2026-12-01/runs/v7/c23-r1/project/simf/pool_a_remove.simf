@@ -1,0 +1,26 @@
+// Predicate 4: reserve-A removal leaf.
+use std::lib::asserts::assert_eq_256;
+use std::lib::u64::math::gt_64;
+use std::lib::utxo::getters::asset_id::{get_explicit_output_asset_id, get_explicit_input_asset_id};
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_input_amount, get_explicit_output_amount};
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+use crate::lib::math::{premint, wsub, removal_bounds};
+
+fn main() {
+    let r0: u64 = get_explicit_current_amount();
+    let _r1: u64 = get_explicit_input_amount(param::INPUT_B);
+    let n0: u64 = get_explicit_output_amount(param::OUTPUT_A);
+    let _n1: u64 = get_explicit_output_amount(param::OUTPUT_B);
+    assert_eq_256(get_explicit_output_asset_id(param::OUTPUT_A), param::ASSET0);
+    assert_eq_256(get_explicit_output_asset_id(param::OUTPUT_B), param::ASSET1);
+    assert_eq_256(get_output_script_hash(param::OUTPUT_A), jet::current_script_hash());
+    assert!(gt_64(r0, n0));
+
+    let l: u64 = get_explicit_input_amount(param::INPUT_LP);
+    let l2: u64 = get_explicit_output_amount(param::OUTPUT_LP);
+    let s: u64 = wsub(premint(), l);
+    let b: u64 = wsub(l2, l);
+    assert_eq_256(get_explicit_input_asset_id(param::INPUT_USER_LP), param::LP_ASSET);
+    let p0: u64 = wsub(r0, n0);
+    removal_bounds(p0, s, b, r0);
+}

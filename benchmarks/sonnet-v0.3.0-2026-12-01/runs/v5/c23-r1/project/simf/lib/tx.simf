@@ -1,0 +1,36 @@
+// Explicit-value readers over the native transaction environment.
+
+fn amount_of(pair: (Asset1, Amount1)) -> u64 {
+    let (_, amount): (Asset1, Amount1) = pair;
+    unwrap_right::<Point>(amount)
+}
+
+fn asset_of(pair: (Asset1, Amount1)) -> u256 {
+    let (asset, _): (Asset1, Amount1) = pair;
+    unwrap_right::<Point>(asset)
+}
+
+/// Explicit amount of input `i` (asset is not inspected).
+pub fn in_amount(i: u32) -> u64 { amount_of(unwrap(jet::input_amount(i))) }
+/// Explicit asset of input `i`.
+pub fn in_asset(i: u32) -> u256 { asset_of(unwrap(jet::input_amount(i))) }
+/// Explicit amount of output `i` (asset is not inspected).
+pub fn out_amount(i: u32) -> u64 { amount_of(unwrap(jet::output_amount(i))) }
+/// Explicit asset of output `i`.
+pub fn out_asset(i: u32) -> u256 { asset_of(unwrap(jet::output_amount(i))) }
+/// Explicit amount of the current input.
+pub fn cur_amount() -> u64 { amount_of(jet::current_amount()) }
+
+/// Output `i` must pay to the executing script.
+pub fn assert_out_is_current(i: u32) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(i)), jet::current_script_hash()));
+}
+
+pub fn assert_out_asset(i: u32, asset: u256) {
+    assert!(jet::eq_256(out_asset(i), asset));
+}
+
+/// Explicit issuance asset amount at input `i`; absence or confidential values reject.
+pub fn issuance_amount(i: u32) -> u64 {
+    unwrap_right::<Point>(unwrap(unwrap(jet::issuance_asset_amount(i))))
+}

@@ -1,0 +1,7 @@
+use crate::lib::auth::sender;
+
+// Aggregate relative block distance over all inputs (another input may satisfy it); no current-input check.
+pub fn recover(sig: Signature) {
+    jet::bip_0340_verify((sender(), jet::sig_all_hash()), sig);
+    jet::broken_do_not_use_check_lock_distance(1000)
+}

@@ -1,0 +1,25 @@
+// Tapdata leaf of a 32-byte big-endian value.
+pub fn leaf(value: u256) -> u256 {
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(jet::tapdata_init(), value))
+}
+
+pub fn bool_to_256(b: bool) -> u256 {
+    match b {
+        true => 1,
+        false => 0,
+    }
+}
+
+pub fn u64_to_256(x: u64) -> u256 {
+    let wide: u128 = <(u64, u64)>::into((0, x));
+    <(u128, u128)>::into((0, wide))
+}
+
+// S(a, d) = SHA256(0x5120 || tweaked_x)
+pub fn state_script(active: bool, debt: u64) -> u256 {
+    let inner: u256 = jet::build_tapbranch(jet::tapleaf_hash(), leaf(bool_to_256(active)));
+    let root: u256 = jet::build_tapbranch(inner, leaf(u64_to_256(debt)));
+    let tweaked: u256 = jet::build_taptweak(0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0, root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(jet::sha_256_ctx_8_init(), 0x5120);
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(ctx, tweaked))
+}

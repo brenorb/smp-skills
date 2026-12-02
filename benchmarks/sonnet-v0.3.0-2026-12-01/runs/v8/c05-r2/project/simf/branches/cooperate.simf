@@ -1,0 +1,6 @@
+use crate::lib::auth::count_all;
+use std::lib::asserts::assert_eq_8;
+
+pub fn cooperate(sa: Option<Signature>, sb: Option<Signature>, sc: Option<Signature>) {
+    assert_eq_8(count_all(sa, sb, sc), 2)
+}

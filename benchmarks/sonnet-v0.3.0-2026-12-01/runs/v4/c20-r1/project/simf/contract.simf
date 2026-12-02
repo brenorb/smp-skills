@@ -1,0 +1,14 @@
+use crate::branches::swap::swap;
+use crate::branches::exit::{withdraw, reclaim};
+
+fn main() {
+    let selector: Either<(u64, bool), Either<(), ()>> = witness::SELECTOR;
+    let sig: Signature = witness::USER_SIGHASH_ALL;
+    match selector {
+        Left((c, change): (u64, bool)) => swap(c, change),
+        Right(rest: Either<(), ()>) => match rest {
+            Left(_: ()) => withdraw(sig),
+            Right(_: ()) => reclaim(sig),
+        },
+    }
+}

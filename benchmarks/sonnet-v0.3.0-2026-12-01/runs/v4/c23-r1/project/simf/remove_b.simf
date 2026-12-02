@@ -1,0 +1,20 @@
+// Predicate 5: reserve-B removal.
+use crate::lib::math::{premint, sub_w, removal_bounds};
+use crate::lib::tx::{out_amt, in_amt, in_asset, cur_amt, require_out_asset, require_out_self};
+
+fn main() {
+    let r1: u64 = cur_amt();
+    let _r0: u64 = in_amt(param::IN_A);
+    let _n0: u64 = out_amt(param::OUT_A);
+    let n1: u64 = out_amt(param::OUT_B);
+    require_out_asset(param::OUT_A, param::ASSET0);
+    require_out_asset(param::OUT_B, param::ASSET1);
+    require_out_self(param::OUT_B);
+    assert!(jet::lt_64(n1, r1));
+    let l: u64 = in_amt(param::IN_LP);
+    let l2: u64 = out_amt(param::OUT_LP);
+    let s: u64 = sub_w(premint(), l);
+    let b: u64 = sub_w(l2, l);
+    assert!(jet::eq_256(in_asset(param::IN_USER_LP), param::LP_ASSET));
+    removal_bounds(sub_w(r1, n1), s, b, r1);
+}

@@ -1,0 +1,18 @@
+fn checksig(pk: Pubkey, sig: Signature) { jet::bip_0340_verify((pk, jet::sig_all_hash()), sig) }
+fn sha2(data: u256) -> u256 {
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(jet::sha_256_ctx_8_init(), data))
+}
+fn main() {
+    let path: Either<Signature, (u256, Signature)> = witness::PATH;
+    match path {
+        Left(sig: Signature) => {
+            jet::check_lock_height(param::TIMEOUT);
+            checksig(param::SENDER, sig)
+        },
+        Right(secret: (u256, Signature)) => {
+            let (preimage, sig): (u256, Signature) = secret;
+            assert!(jet::eq_256(sha2(preimage), param::HASH));
+            checksig(param::RECIPIENT, sig)
+        },
+    }
+}

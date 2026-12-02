@@ -1,0 +1,24 @@
+// Predicate 6: LP-reserve add leaf (LP minted out of the reserve).
+use crate::lib::util::{sub_wrap, add_wrap, mul, le_128, lt_128, input_amt, output_amt, current_amt, assert_output_asset, assert_output_is_current_script};
+
+fn main() {
+    let l: u64 = current_amt();
+    let l2: u64 = output_amt(param::OUT_LP);
+    assert_output_asset(param::OUT_LP, param::LP_ASSET);
+    assert_output_is_current_script(param::OUT_LP);
+    assert!(jet::lt_64(l2, l));
+    let m: u64 = sub_wrap(l, l2);
+    let s: u64 = sub_wrap(param::PREMINT, l);
+    let r0: u64 = input_amt(param::IN_A);
+    let r1: u64 = input_amt(param::IN_B);
+    let n0: u64 = output_amt(param::OUT_A);
+    let n1: u64 = output_amt(param::OUT_B);
+    let d0: u64 = sub_wrap(n0, r0);
+    let d1: u64 = sub_wrap(n1, r1);
+    let mid: u128 = mul(d0, r1);
+    assert!(le_128(mul(d1, r0), mid));
+    assert!(lt_128(mid, mul(add_wrap(d1, 1), r0)));
+    let mid2: u128 = mul(d0, s);
+    assert!(le_128(mul(m, r0), mid2));
+    assert!(le_128(mid2, mul(add_wrap(m, 1), r0)));
+}

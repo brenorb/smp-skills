@@ -1,0 +1,110 @@
+fn verify_user(sig: Signature) {
+    let pk: Pubkey = param::USER_PUBKEY;
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+fn explicit_pair(p: Option<(Asset1, Amount1)>) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(p);
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+
+fn input_pair(i: u32) -> (u256, u64) { explicit_pair(jet::input_amount(i)) }
+fn output_pair(i: u32) -> (u256, u64) { explicit_pair(jet::output_amount(i)) }
+
+fn in_script(i: u32) -> u256 { unwrap(jet::input_script_hash(i)) }
+fn out_script(i: u32) -> u256 { unwrap(jet::output_script_hash(i)) }
+
+fn index_is_0_or_1() {
+    let i: u32 = jet::current_index();
+    assert!(match jet::eq_32(i, 0) { true => true, false => jet::eq_32(i, 1), });
+}
+
+fn same_scripts() {
+    assert!(jet::eq_256(in_script(0), in_script(1)));
+}
+
+fn sub_no_borrow(a: u64, b: u64) -> u64 {
+    let (borrow, d): (bool, u64) = jet::subtract_64(a, b);
+    match borrow { false => (), true => panic!(), };
+    d
+}
+
+fn expect_asset_amount(i: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = output_pair(i);
+    assert!(jet::eq_256(a, asset));
+    assert!(jet::eq_64(v, amount));
+}
+
+fn expect_output(i: u32, script: u256, asset: u256, amount: u64) {
+    assert!(jet::eq_256(out_script(i), script));
+    expect_asset_amount(i, asset, amount);
+}
+
+fn swap(c: u64, change: bool) {
+    index_is_0_or_1();
+    same_scripts();
+    let (_, c_available): (u256, u64) = input_pair(0);
+    let (_, p_available): (u256, u64) = input_pair(1);
+    let (high, p): (u64, u64) = <u128>::into(jet::multiply_64(c, param::PREMIUM_PER_COLLATERAL));
+    assert!(jet::eq_64(high, 0));
+    let script: u256 = in_script(0);
+    let coll: u256 = param::COLLATERAL_ASSET;
+    let prem: u256 = param::PREMIUM_ASSET;
+    let base: u32 = match change {
+        true => {
+            expect_output(0, in_script(0), coll, sub_no_borrow(c_available, c));
+            expect_output(1, in_script(1), prem, sub_no_borrow(p_available, p));
+            2
+        },
+        false => {
+            assert!(jet::eq_64(c, c_available));
+            assert!(jet::eq_64(p, p_available));
+            0
+        },
+    };
+    let (_, s): (u256, u64) = output_pair(base);
+    expect_output(base, script, param::SETTLEMENT_ASSET, s);
+    let (q, r): (u64, u64) = jet::div_mod_64(s, param::COLLATERAL_PER_CONTRACT);
+    assert!(jet::eq_64(q, c));
+    assert!(jet::eq_64(r, 0));
+    let (_, b1): (bool, u32) = jet::add_32(base, 1);
+    let (_, b2): (bool, u32) = jet::add_32(base, 2);
+    expect_asset_amount(b1, coll, c);
+    expect_asset_amount(b2, prem, p);
+}
+
+fn withdraw(sig: Signature) {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    let (asset, s): (u256, u64) = input_pair(0);
+    assert!(jet::eq_256(asset, param::SETTLEMENT_ASSET));
+    verify_user(sig);
+    expect_asset_amount(0, param::SETTLEMENT_ASSET, s);
+}
+
+fn reclaim(sig: Signature) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    index_is_0_or_1();
+    same_scripts();
+    let (ca, c): (u256, u64) = input_pair(0);
+    let (pa, p): (u256, u64) = input_pair(1);
+    assert!(jet::eq_256(ca, param::COLLATERAL_ASSET));
+    assert!(jet::eq_256(pa, param::PREMIUM_ASSET));
+    verify_user(sig);
+    expect_asset_amount(0, param::COLLATERAL_ASSET, c);
+    expect_asset_amount(1, param::PREMIUM_ASSET, p);
+}
+
+fn main() {
+    let selector: Either<(u64, bool), Either<(), ()>> = witness::SELECTOR;
+    let sig: Signature = witness::USER_SIGHASH_ALL;
+    match selector {
+        Left(args: (u64, bool)) => {
+            let (c, change): (u64, bool) = args;
+            swap(c, change)
+        },
+        Right(rest: Either<(), ()>) => match rest {
+            Left(u: ()) => withdraw(sig),
+            Right(u: ()) => reclaim(sig),
+        },
+    }
+}

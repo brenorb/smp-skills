@@ -1,0 +1,44 @@
+{
+ "correct": true,
+ "checks": "63/63",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 2,
+  "module_files": 1,
+  "function_lines": 99,
+  "separated": 0.283,
+  "largest": 0.717,
+  "duplicated": 0.0,
+  "helpers": 9,
+  "helpers_tested": 0.111,
+  "std_used": [],
+  "reinvented": [
+   [
+    "lib/tx.simf",
+    "input_explicit",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount"
+   ],
+   [
+    "lib/tx.simf",
+    "output_explicit",
+    "std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount"
+   ],
+   [
+    "lib/tx.simf",
+    "input_script",
+    "std::lib::utxo::getters::script_hash::get_input_script_hash"
+   ],
+   [
+    "lib/tx.simf",
+    "output_script",
+    "std::lib::utxo::getters::script_hash::get_output_script_hash"
+   ],
+   [
+    "lib/tx.simf",
+    "sub_checked",
+    "std::lib::u64::math::sub_64"
+   ]
+  ]
+ }
+}

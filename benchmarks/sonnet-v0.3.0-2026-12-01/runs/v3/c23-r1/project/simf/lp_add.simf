@@ -1,0 +1,62 @@
+// Predicate 6: LP reserve add
+fn le_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+fn lt_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::lt_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+fn wadd(a: u64, b: u64) -> u64 { let (_, s): (bool, u64) = jet::add_64(a, b); s }
+fn wsub(a: u64, b: u64) -> u64 { let (_, d): (bool, u64) = jet::subtract_64(a, b); d }
+fn premint() -> u64 { 2000000000000000 }
+fn expl_amount(a: Amount1) -> u64 { unwrap_right::<Point>(a) }
+fn expl_asset(a: Asset1) -> u256 { unwrap_right::<Point>(a) }
+fn out_pair(i: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    (expl_asset(asset), expl_amount(amount))
+}
+fn in_amt(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    expl_amount(amount)
+}
+fn main() {
+    let in_a: u32 = param::IN_A;
+    let in_b: u32 = param::IN_B;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+    let lp_asset: u256 = param::LP_ASSET;
+
+    let (_, cur): (Asset1, Amount1) = jet::current_amount();
+    let l: u64 = expl_amount(cur);
+    let (lp_a, l2): (u256, u64) = out_pair(out_lp);
+    assert!(jet::eq_256(lp_a, lp_asset));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(out_lp)), jet::current_script_hash()));
+    assert!(jet::lt_64(l2, l));
+    let m: u64 = wsub(l, l2);
+    let s: u64 = wsub(premint(), l);
+
+    let r0: u64 = in_amt(in_a);
+    let r1: u64 = in_amt(in_b);
+    let (_, n0): (u256, u64) = out_pair(out_a);
+    let (_, n1): (u256, u64) = out_pair(out_b);
+    let d0: u64 = wsub(n0, r0);
+    let d1: u64 = wsub(n1, r1);
+
+    let mid: u128 = jet::multiply_64(d0, r1);
+    assert!(le_128(jet::multiply_64(d1, r0), mid));
+    assert!(lt_128(mid, jet::multiply_64(wadd(d1, 1), r0)));
+
+    let mid2: u128 = jet::multiply_64(d0, s);
+    assert!(le_128(jet::multiply_64(m, r0), mid2));
+    assert!(le_128(mid2, jet::multiply_64(wadd(m, 1), r0)));
+}

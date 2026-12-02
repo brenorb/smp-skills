@@ -1,0 +1,8 @@
+use crate::lib::auth::check_sig;
+use crate::lib::sequence::sequence_ok;
+
+pub fn inherit(sig: Signature) {
+    check_sig(0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798, sig);
+    assert!(jet::le_32(2, jet::version()));
+    sequence_ok(jet::current_sequence(), 25920);
+}

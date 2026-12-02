@@ -1,0 +1,43 @@
+use std::lib::asserts::assert_eq_64;
+use std::lib::u64::math::{sub_64, mul_64};
+use std::lib::utxo::getters::amount::get_explicit_input_amount;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use std::lib::utxo::getters::script_hash::get_input_script_hash;
+use crate::lib::checks::{assert_index_is_0_or_1, assert_inputs_share_script, assert_output_full, assert_output_asset};
+
+fn settle(base: u32, c: u64, p: u64, script0: u256) {
+    let (_, s): (u256, u64) = get_explicit_output_asset_id_with_amount(base);
+    assert_output_full(base, script0, param::SETTLEMENT_ASSET_ID, s);
+    let (q, r): (u64, u64) = jet::div_mod_64(s, param::COLLATERAL_PER_CONTRACT);
+    assert_eq_64(q, c);
+    assert_eq_64(r, 0);
+    let (_, one): (bool, u32) = jet::add_32(base, 1);
+    assert_output_asset(one, param::COLLATERAL_ASSET_ID, c);
+    let (_, two): (bool, u32) = jet::add_32(base, 2);
+    assert_output_asset(two, param::PREMIUM_ASSET_ID, p);
+}
+
+/// Swap `c` collateral for `c * PREMIUM_PER_COLLATERAL` premium, paying settlement.
+pub fn swap(c: u64, change: bool) {
+    assert_index_is_0_or_1();
+    assert_inputs_share_script();
+    let c_available: u64 = get_explicit_input_amount(0);
+    let p_available: u64 = get_explicit_input_amount(1);
+    // mul_64 panics unless the 128-bit product fits in 64 bits (high limb zero)
+    let p: u64 = mul_64(c, param::PREMIUM_PER_COLLATERAL);
+    let script0: u256 = get_input_script_hash(0);
+    let script1: u256 = get_input_script_hash(1);
+    let base: u32 = match change {
+        true => {
+            assert_output_full(0, script0, param::COLLATERAL_ASSET_ID, sub_64(c_available, c));
+            assert_output_full(1, script1, param::PREMIUM_ASSET_ID, sub_64(p_available, p));
+            2
+        },
+        false => {
+            assert_eq_64(c, c_available);
+            assert_eq_64(p, p_available);
+            0
+        },
+    };
+    settle(base, c, p, script0)
+}

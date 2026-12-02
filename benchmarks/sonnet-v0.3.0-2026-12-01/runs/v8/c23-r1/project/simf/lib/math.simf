@@ -1,0 +1,52 @@
+use std::lib::u128::comparison::{le_128, lt_128};
+use std::lib::binary::not;
+
+// Wrapping u64 subtraction (borrow discarded).
+pub fn wsub(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+// Wrapping u64 addition (carry discarded).
+pub fn wadd(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+// Full 128-bit product.
+pub fn mul(a: u64, b: u64) -> u128 {
+    jet::multiply_64(a, b)
+}
+
+// Rejects a nonzero high limb; returns the low limb.
+pub fn low_only(x: u128) -> u64 {
+    let (high, low): (u64, u64) = <u128>::into(x);
+    assert!(jet::eq_64(high, 0));
+    low
+}
+
+// q*den <= a*b <= ((q+1) mod 2^64)*den, full 128-bit comparisons.
+pub fn bounded(q: u64, den: u64, a: u64, b: u64) {
+    assert!(le_128(mul(q, den), mul(a, b)));
+    assert!(le_128(mul(a, b), mul(wadd(q, 1), den)));
+}
+
+// Checked fee helper: adjusted = r_self*f + n_self*n (all products must fit in 64 bits,
+// the sum must not carry); requires adjusted*n_other >= (r_self*d)*r_other in 128 bits.
+pub fn fee_check(r_self: u64, n_self: u64, r_other: u64, n_other: u64, f: u64, n: u64, d: u64) {
+    let t1: u64 = low_only(mul(r_self, f));
+    let t2: u64 = low_only(mul(n_self, n));
+    let t3: u64 = low_only(mul(r_self, d));
+    let (carry, adjusted): (bool, u64) = jet::add_64(t1, t2);
+    assert!(not(carry));
+    assert!(le_128(mul(t3, r_other), mul(adjusted, n_other)));
+}
+
+// Strict 128-bit less-than of two products a*b < c*d.
+pub fn lt_mul(a: u64, b: u64, c: u64, d: u64) -> bool {
+    lt_128(mul(a, b), mul(c, d))
+}
+
+pub fn le_mul(a: u64, b: u64, c: u64, d: u64) -> bool {
+    le_128(mul(a, b), mul(c, d))
+}

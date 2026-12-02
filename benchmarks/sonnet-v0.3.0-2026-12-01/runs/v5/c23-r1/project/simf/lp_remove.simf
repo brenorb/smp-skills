@@ -1,0 +1,16 @@
+// Predicate 7: LP reserve remove (returns LP tokens to the reserve).
+use crate::lib::tx::{cur_amount, in_amount, in_asset, out_amount, assert_out_asset, assert_out_is_current};
+use crate::lib::math::wsub;
+
+fn main() {
+    let out_lp: u32 = param::OUT_LP;
+    let l: u64 = cur_amount();
+    let l_new: u64 = out_amount(out_lp);
+    assert_out_asset(out_lp, param::LP_ASSET);
+    assert_out_is_current(out_lp);
+    assert!(jet::lt_64(l, l_new));
+    let b: u64 = wsub(l_new, l);
+    assert!(jet::eq_256(in_asset(param::IN_USER_LP), param::LP_ASSET));
+    let u: u64 = in_amount(param::IN_USER_LP);
+    assert!(jet::le_64(b, u));
+}

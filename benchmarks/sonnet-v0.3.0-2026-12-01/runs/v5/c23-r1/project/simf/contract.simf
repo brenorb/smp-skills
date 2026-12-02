@@ -1,0 +1,21 @@
+// Predicate 1: creation. Single-leaf script.
+use crate::lib::tx::{out_amount, assert_out_asset, issuance_amount};
+use crate::lib::math::{wsub, winc, mul, between_strict_hi};
+use std::lib::u128::comparison::le_128;
+
+fn main() {
+    let m: u64 = witness::INITIAL_LP;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let out_lp: u32 = param::OUT_LP;
+    assert_out_asset(out_a, param::ASSET0);
+    assert_out_asset(out_b, param::ASSET1);
+    let d0: u64 = out_amount(out_a);
+    let d1: u64 = out_amount(out_b);
+    let premint: u64 = param::PREMINT;
+    assert!(jet::eq_64(issuance_amount(0), premint));
+    assert!(jet::eq_64(out_amount(out_lp), wsub(premint, m)));
+    let d: u128 = mul(d0, d1);
+    let m1: u64 = winc(m);
+    assert!(between_strict_hi(mul(m, m), d, mul(m1, m1)));
+}

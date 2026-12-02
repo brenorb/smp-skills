@@ -1,0 +1,50 @@
+// Predicate 2: reserve A swap/add
+fn le_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+fn expl_amount(a: Amount1) -> u64 { unwrap_right::<Point>(a) }
+fn expl_asset(a: Asset1) -> u256 { unwrap_right::<Point>(a) }
+fn out_pair(i: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    (expl_asset(asset), expl_amount(amount))
+}
+fn in_amt(i: u32) -> u64 {
+    let (_, amount): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    expl_amount(amount)
+}
+fn low_only(x: u128) -> u64 {
+    let (h, l): (u64, u64) = <u128>::into(x);
+    assert!(jet::eq_64(h, 0));
+    l
+}
+fn main() {
+    let n: u64 = param::FEE_N;
+    let d: u64 = param::FEE_D;
+    let f: u64 = param::FEE_F;
+    let in_b: u32 = param::IN_B;
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let asset0: u256 = param::ASSET0;
+    let asset1: u256 = param::ASSET1;
+
+    let (_, cur): (Asset1, Amount1) = jet::current_amount();
+    let r0: u64 = expl_amount(cur);
+    let r1: u64 = in_amt(in_b);
+    let (a0, n0): (u256, u64) = out_pair(out_a);
+    let (a1, n1): (u256, u64) = out_pair(out_b);
+    assert!(jet::eq_256(a0, asset0));
+    assert!(jet::eq_256(a1, asset1));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(out_a)), jet::current_script_hash()));
+
+    let t1: u64 = low_only(jet::multiply_64(r0, f));
+    let t2: u64 = low_only(jet::multiply_64(n0, n));
+    let t3: u64 = low_only(jet::multiply_64(r0, d));
+    let (carry, adjusted): (bool, u64) = jet::add_64(t1, t2);
+    match carry { false => (), true => panic!(), };
+    assert!(le_128(jet::multiply_64(t3, r1), jet::multiply_64(adjusted, n1)));
+}

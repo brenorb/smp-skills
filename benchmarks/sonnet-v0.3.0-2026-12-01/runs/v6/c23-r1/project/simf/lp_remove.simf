@@ -1,0 +1,14 @@
+// Predicate 7: LP-reserve remove leaf (LP returned to the reserve).
+use crate::lib::util::{sub_wrap, output_amt, current_amt, input_aa, assert_output_asset, assert_output_is_current_script};
+
+fn main() {
+    let l: u64 = current_amt();
+    let l2: u64 = output_amt(param::OUT_LP);
+    assert_output_asset(param::OUT_LP, param::LP_ASSET);
+    assert_output_is_current_script(param::OUT_LP);
+    assert!(jet::lt_64(l, l2));
+    let b: u64 = sub_wrap(l2, l);
+    let (asset, u): (u256, u64) = input_aa(param::IN_USER_LP);
+    assert!(jet::eq_256(asset, param::LP_ASSET));
+    assert!(jet::le_64(b, u));
+}

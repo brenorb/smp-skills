@@ -1,0 +1,42 @@
+// Helpers for reading explicit transaction fields. All reject when a field is missing or confidential.
+
+pub fn input_explicit(i: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+
+pub fn output_explicit(i: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+
+pub fn input_script(i: u32) -> u256 { unwrap(jet::input_script_hash(i)) }
+
+pub fn output_script(i: u32) -> u256 { unwrap(jet::output_script_hash(i)) }
+
+// Current input index must be 0 or 1.
+pub fn assert_index_0_or_1() {
+    let i: u32 = jet::current_index();
+    match jet::eq_32(i, 0) {
+        true => (),
+        false => assert!(jet::eq_32(i, 1)),
+    }
+}
+
+pub fn assert_index_0() { assert!(jet::eq_32(jet::current_index(), 0)); }
+
+pub fn assert_same_script_0_1() { assert!(jet::eq_256(input_script(1), input_script(0))); }
+
+// Output i must carry exactly (asset, amount), explicit.
+pub fn assert_output_pair(i: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = output_explicit(i);
+    assert!(jet::eq_256(a, asset));
+    assert!(jet::eq_64(v, amount));
+}
+
+// a - b, rejecting on borrow.
+pub fn sub_checked(a: u64, b: u64) -> u64 {
+    let (borrow, d): (bool, u64) = jet::subtract_64(a, b);
+    assert!(match borrow { true => false, false => true, });
+    d
+}

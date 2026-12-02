@@ -1,0 +1,40 @@
+fn sender() -> Pubkey { 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798 }
+fn recipient() -> Pubkey { 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5 }
+fn escrow() -> Pubkey { 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9 }
+
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig)
+}
+
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+fn cooperate(sigs: [Option<Signature>; 3]) {
+    let [a, b, c]: [Option<Signature>; 3] = sigs;
+    let na: u8 = optional_count(sender(), a);
+    let nb: u8 = optional_count(recipient(), b);
+    let nc: u8 = optional_count(escrow(), c);
+    let (_, ab): (bool, u8) = jet::add_8(na, nb);
+    let (_, total): (bool, u8) = jet::add_8(ab, nc);
+    assert!(jet::eq_8(total, 2));
+}
+
+fn recover(sig: Signature) {
+    jet::broken_do_not_use_check_lock_distance(1000);
+    verify_transaction(sender(), sig);
+}
+
+fn main() {
+    let path: Either<[Option<Signature>; 3], Signature> = witness::PATH;
+    match path {
+        Left(sigs: [Option<Signature>; 3]) => cooperate(sigs),
+        Right(sig: Signature) => recover(sig),
+    }
+}

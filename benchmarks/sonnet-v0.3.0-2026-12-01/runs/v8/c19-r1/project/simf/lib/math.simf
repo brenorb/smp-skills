@@ -1,0 +1,15 @@
+// exact_ratio(a, b, n): native div_mod_64(a, b) must yield quotient n and remainder zero.
+// For b = 0 the jet returns (0, a): passes only when a = 0 and n = 0.
+pub fn exact_ratio(a: u64, b: u64, n: u64) {
+    let (q, r): (u64, u64) = jet::div_mod_64(a, b);
+    assert!(jet::eq_64(q, n));
+    assert!(jet::is_zero_64(r));
+}
+
+// Index of the second/third burn/payout slot: 1 when a change output exists, else 0.
+pub fn change_offset(change: bool) -> u32 {
+    match change {
+        true => 1,
+        false => 0,
+    }
+}

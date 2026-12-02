@@ -1,0 +1,19 @@
+// Predicate 4: reserve A removal.
+use crate::lib::tx::{cur_amount, in_amount, in_asset, out_amount, assert_out_asset, assert_out_is_current};
+use crate::lib::remove::removal_ratio;
+
+fn main() {
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let r0: u64 = cur_amount();
+    let _r1: u64 = in_amount(param::IN_B); // read only; no constraint
+    let n0: u64 = out_amount(out_a);
+    let _n1: u64 = out_amount(out_b);
+    assert_out_asset(out_a, param::ASSET0);
+    assert_out_asset(out_b, param::ASSET1);
+    assert_out_is_current(out_a);
+    let l: u64 = in_amount(param::IN_LP);
+    let l_new: u64 = out_amount(param::OUT_LP);
+    assert!(jet::eq_256(in_asset(param::IN_USER_LP), param::LP_ASSET));
+    removal_ratio(r0, n0, l, l_new, param::PREMINT);
+}

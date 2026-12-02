@@ -1,0 +1,48 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::utxo::getters::amount::get_explicit_input_amount;
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use std::lib::utxo::asserts::asset_id_with_amount::assert_explicit_output_asset_id_with_amount;
+use crate::lib::common::{assert_current_index_0_or_1, assert_inputs_share_script};
+use crate::lib::math::{premium_for, sub_no_borrow, assert_div_exact};
+
+fn assert_output_script(index: u32, script: u256) {
+    assert_eq_256(get_output_script_hash(index), script);
+}
+
+/// Outputs from `base`: settlement, collateral recipient, premium recipient.
+fn settle_outputs(base: u32, c: u64, p: u64) {
+    let o_settle: u32 = base;
+    assert_output_script(o_settle, get_input_script_hash(0));
+    let (asset, s): (u256, u64) = get_explicit_output_asset_id_with_amount(o_settle);
+    assert_eq_256(asset, param::SETTLEMENT_ASSET);
+    assert_div_exact(s, param::COLLATERAL_PER_CONTRACT, c);
+    let (_, o_c): (bool, u32) = jet::add_32(base, 1);
+    let (_, o_p): (bool, u32) = jet::add_32(base, 2);
+    assert_explicit_output_asset_id_with_amount(o_c, param::COLLATERAL_ASSET, c);
+    assert_explicit_output_asset_id_with_amount(o_p, param::PREMIUM_ASSET, p);
+}
+
+pub fn swap(c: u64, change: bool) {
+    assert_current_index_0_or_1();
+    assert_inputs_share_script();
+    let c_available: u64 = get_explicit_input_amount(0);
+    let p_available: u64 = get_explicit_input_amount(1);
+    let p: u64 = premium_for(c, param::PREMIUM_PER_COLLATERAL);
+    match change {
+        true => {
+            let c_change: u64 = sub_no_borrow(c_available, c);
+            let p_change: u64 = sub_no_borrow(p_available, p);
+            assert_output_script(0, get_input_script_hash(0));
+            assert_explicit_output_asset_id_with_amount(0, param::COLLATERAL_ASSET, c_change);
+            assert_output_script(1, get_input_script_hash(1));
+            assert_explicit_output_asset_id_with_amount(1, param::PREMIUM_ASSET, p_change);
+            settle_outputs(2, c, p)
+        },
+        false => {
+            assert_eq_64(c, c_available);
+            assert_eq_64(p, p_available);
+            settle_outputs(0, c, p)
+        },
+    }
+}

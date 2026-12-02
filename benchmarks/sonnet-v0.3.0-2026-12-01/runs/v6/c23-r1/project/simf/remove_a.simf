@@ -1,0 +1,22 @@
+// Predicate 4: reserve-A removal leaf.
+use crate::lib::util::{sub_wrap, add_wrap, mul, le_128, input_amt, output_amt, current_amt, input_asset_id, assert_output_asset, assert_output_is_current_script};
+
+fn main() {
+    let r0: u64 = current_amt();
+    let _r1: u64 = input_amt(param::IN_B);
+    let n0: u64 = output_amt(param::OUT_A);
+    let _n1: u64 = output_amt(param::OUT_B);
+    assert_output_asset(param::OUT_A, param::ASSET0);
+    assert_output_asset(param::OUT_B, param::ASSET1);
+    assert_output_is_current_script(param::OUT_A);
+    assert!(jet::lt_64(n0, r0));
+    let l: u64 = input_amt(param::IN_LP);
+    let l2: u64 = output_amt(param::OUT_LP);
+    let s: u64 = sub_wrap(param::PREMINT, l);
+    let b: u64 = sub_wrap(l2, l);
+    assert!(jet::eq_256(input_asset_id(param::IN_USER_LP), param::LP_ASSET));
+    let p0: u64 = sub_wrap(r0, n0);
+    let mid: u128 = mul(b, r0);
+    assert!(le_128(mul(p0, s), mid));
+    assert!(le_128(mid, mul(add_wrap(p0, 1), s)));
+}

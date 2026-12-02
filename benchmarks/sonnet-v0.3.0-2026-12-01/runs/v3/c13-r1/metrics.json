@@ -1,0 +1,65 @@
+{
+ "run": "c13-r1",
+ "arm": "v3",
+ "case": "C13",
+ "rep": 1,
+ "exit": 0,
+ "timed_out": false,
+ "seconds": 90.5,
+ "skill_unchanged": true,
+ "session": {
+  "tools": [
+   "mcp__bench__cli",
+   "mcp__bench__files"
+  ],
+  "model": "claude-sonnet-5-5",
+  "skills": [],
+  "mcp": [
+   {
+    "name": "bench",
+    "status": "connected",
+    "source": "dynamic"
+   }
+  ]
+ },
+ "project": true,
+ "subtype": "success",
+ "is_error": false,
+ "num_turns": 33,
+ "duration_ms": 89719,
+ "total_cost_usd": 0.3350745,
+ "usage": {
+  "input_tokens": 32,
+  "cache_creation_input_tokens": 42095,
+  "cache_read_input_tokens": 440152,
+  "output_tokens": 12225,
+  "output_tokens_details": {
+   "thinking_tokens": 1698
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 42095,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 960,
+    "cache_read_input_tokens": 43482,
+    "cache_creation_input_tokens": 1082,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1082
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ }
+}

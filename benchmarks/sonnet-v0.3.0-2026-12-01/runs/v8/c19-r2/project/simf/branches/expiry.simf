@@ -1,0 +1,10 @@
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::{assert_burn, base_index};
+use crate::lib::withdraw::withdraw;
+
+pub fn expiry(change: bool, n: u64, c: u64) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    withdraw(change, param::COLLATERAL_ASSET_ID, c);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    assert_burn(base_index(change), param::GRANTOR_ASSET_ID, n);
+}

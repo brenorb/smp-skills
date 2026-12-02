@@ -1,0 +1,15 @@
+// Predicate 2: reserve-A swap/add.
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_input_amount, get_explicit_output_amount};
+use crate::lib::math::fee_check;
+use crate::lib::tx::{assert_output_asset, assert_output_is_current_script};
+
+fn main() {
+    let r0: u64 = get_explicit_current_amount();
+    let r1: u64 = get_explicit_input_amount(param::IN_B);
+    let n0: u64 = get_explicit_output_amount(param::OUT_A);
+    let n1: u64 = get_explicit_output_amount(param::OUT_B);
+    assert_output_asset(param::OUT_A, param::ASSET0);
+    assert_output_asset(param::OUT_B, param::ASSET1);
+    assert_output_is_current_script(param::OUT_A);
+    fee_check(r0, n0, r1, n1, param::F, param::N, param::D);
+}

@@ -1,0 +1,23 @@
+// Predicate 6: LP reserve add (liquidity deposit mints LP out of the reserve).
+use crate::lib::math::{premint, mul, add_w, sub_w, le128, lt128};
+use crate::lib::tx::{out_amt, in_amt, cur_amt, require_out_asset, require_out_self};
+
+fn main() {
+    let l: u64 = cur_amt();
+    let l2: u64 = out_amt(param::OUT_LP);
+    require_out_asset(param::OUT_LP, param::LP_ASSET);
+    require_out_self(param::OUT_LP);
+    assert!(jet::lt_64(l2, l));
+    let m: u64 = sub_w(l, l2);
+    let s: u64 = sub_w(premint(), l);
+    let r0: u64 = in_amt(param::IN_A);
+    let r1: u64 = in_amt(param::IN_B);
+    let n0: u64 = out_amt(param::OUT_A);
+    let n1: u64 = out_amt(param::OUT_B);
+    let d0: u64 = sub_w(n0, r0);
+    let d1: u64 = sub_w(n1, r1);
+    assert!(le128(mul(d1, r0), mul(d0, r1)));
+    assert!(lt128(mul(d0, r1), mul(add_w(d1, 1), r0)));
+    assert!(le128(mul(m, r0), mul(d0, s)));
+    assert!(le128(mul(d0, s), mul(add_w(m, 1), r0)));
+}

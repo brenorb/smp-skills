@@ -1,0 +1,31 @@
+{
+ "structure": {
+  "files": 6,
+  "module_files": 5,
+  "function_lines": 156,
+  "separated": 0.885,
+  "largest": 0.282,
+  "duplicated": 0.0,
+  "helpers": 28,
+  "helpers_tested": 1.0,
+  "std_used": [
+   "lib::asserts::assert_eq_256",
+   "lib::asserts::assert_eq_32",
+   "lib::asserts::assert_eq_64",
+   "lib::u64::math::add_64",
+   "lib::u64::math::sub_64",
+   "lib::utxo::asserts::asset_id_with_amount::assert_explicit_input_asset_id_with_amount",
+   "lib::utxo::asserts::asset_id_with_amount::assert_explicit_output_asset_id_with_amount",
+   "lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount",
+   "lib::utxo::getters::script_hash::get_input_script_hash",
+   "lib::utxo::getters::script_hash::get_output_script_hash"
+  ],
+  "reinvented": [
+   [
+    "lib/state.simf",
+    "u64_to_256",
+    "std::lib::u64::convert::u64_to_u256"
+   ]
+  ]
+ }
+}

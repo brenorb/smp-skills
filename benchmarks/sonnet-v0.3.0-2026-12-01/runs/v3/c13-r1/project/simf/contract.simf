@@ -1,0 +1,37 @@
+fn no_flag(flag: bool) {
+    match flag {
+        false => (),
+        true => panic!(),
+    }
+}
+
+fn digest() -> u256 {
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::version());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::inputs_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, unwrap(jet::output_hash(0)));
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::output_scripts_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::input_utxos_hash());
+    let t: u256 = jet::sha_256_ctx_8_finalize(ctx);
+
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::genesis_block_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, t);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, jet::tap_env_hash());
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_4(ctx, jet::current_index());
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+fn main() {
+    let sig: Signature = witness::SIG;
+    let pk: Pubkey = 0x9bef8d556d80e43ae7e0becb3a7e6838b95defe45896ed6075bb9035d06c9964;
+    jet::bip_0340_verify((pk, digest()), sig);
+
+    let t: u32 = jet::tx_lock_time();
+    let (borrow, elapsed): (bool, u32) = jet::subtract_32(t, 1734967235);
+    no_flag(borrow);
+    let (carry, ceiling): (bool, u64) = jet::add_64(1000, jet::left_pad_low_32_64(elapsed));
+    no_flag(carry);
+    let fee: u64 = jet::total_fee(0x0000000000000000000000000000000000000000000000000000000000000000);
+    assert!(jet::lt_64(fee, ceiling));
+}

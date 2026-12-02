@@ -1,0 +1,39 @@
+use std::lib::u128::comparison::{le_128, lt_128};
+
+/// Wrapping u64 subtraction.
+pub fn wsub(a: u64, b: u64) -> u64 { let (_, d): (bool, u64) = jet::subtract_64(a, b); d }
+/// Wrapping u64 addition.
+pub fn wadd(a: u64, b: u64) -> u64 { let (_, s): (bool, u64) = jet::add_64(a, b); s }
+/// (x + 1) mod 2^64.
+pub fn winc(x: u64) -> u64 { wadd(x, 1) }
+
+/// Full 128-bit product.
+pub fn mul(a: u64, b: u64) -> u128 { jet::multiply_64(a, b) }
+
+/// lo <= x <= hi on full 128-bit values.
+pub fn between(lo: u128, x: u128, hi: u128) -> bool {
+    match le_128(lo, x) { true => le_128(x, hi), false => false, }
+}
+
+/// lo <= x < hi on full 128-bit values.
+pub fn between_strict_hi(lo: u128, x: u128, hi: u128) -> bool {
+    match le_128(lo, x) { true => lt_128(x, hi), false => false, }
+}
+
+/// Low limb of a product, rejecting a nonzero high limb.
+pub fn low_checked(p: u128) -> u64 {
+    let (high, low): (u64, u64) = <u128>::into(p);
+    assert!(jet::is_zero_64(high));
+    low
+}
+
+/// Checked fee helper: (r_cur*F + n_cur*N) * n_other >= (r_cur*D) * r_other.
+/// Rejects nonzero high limbs of the three products and carry of the sum.
+pub fn fee_check(r_cur: u64, n_cur: u64, n_other: u64, r_other: u64, num: u64, den: u64, diff: u64) {
+    let t1: u64 = low_checked(mul(r_cur, diff));
+    let t2: u64 = low_checked(mul(n_cur, num));
+    let t3: u64 = low_checked(mul(r_cur, den));
+    let (carry, adjusted): (bool, u64) = jet::add_64(t1, t2);
+    assert!(jet::eq_1(<bool>::into(carry), 0));
+    assert!(le_128(mul(t3, r_other), mul(adjusted, n_other)));
+}

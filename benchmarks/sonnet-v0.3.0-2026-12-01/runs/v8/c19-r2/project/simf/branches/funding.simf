@@ -1,0 +1,45 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use crate::lib::confidential::assert_token;
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::assert_explicit_output;
+
+// Explicit issuance asset amount at input `index` must equal n.
+pub fn assert_issuance_amount(index: u32, n: u64) {
+    let amount: Either<(u1, u256), u64> = unwrap(unwrap(jet::issuance_asset_amount(index)));
+    assert_eq_64(unwrap_right::<(u1, u256)>(amount), n);
+}
+
+pub fn funding(
+    expected_settlement_amount: u64,
+    input_option_abf: u256,
+    input_option_vbf: u256,
+    input_grantor_abf: u256,
+    input_grantor_vbf: u256,
+    output_option_abf: u256,
+    output_option_vbf: u256,
+    output_grantor_abf: u256,
+    output_grantor_vbf: u256
+) {
+    let i: u32 = jet::current_index();
+    assert!(jet::le_32(i, 1));
+    assert_token(true, 0, param::OPTION_REISSUANCE_TOKEN_ID, input_option_abf, input_option_vbf);
+    assert_token(false, 0, param::OPTION_REISSUANCE_TOKEN_ID, output_option_abf, output_option_vbf);
+    assert_token(true, 1, param::GRANTOR_REISSUANCE_TOKEN_ID, input_grantor_abf, input_grantor_vbf);
+    assert_token(false, 1, param::GRANTOR_REISSUANCE_TOKEN_ID, output_grantor_abf, output_grantor_vbf);
+    assert_eq_256(get_input_script_hash(0), get_output_script_hash(0));
+    assert_eq_256(get_input_script_hash(1), get_output_script_hash(1));
+    assert_eq_256(get_output_script_hash(0), get_output_script_hash(1));
+    assert_eq_256(get_output_script_hash(2), get_output_script_hash(0));
+    // n comes from the explicit issuance amount at input 0; input 1 must match it
+    let n_amount: Either<(u1, u256), u64> = unwrap(unwrap(jet::issuance_asset_amount(0)));
+    let n: u64 = unwrap_right::<(u1, u256)>(n_amount);
+    assert_issuance_amount(1, n);
+    let (c_asset, c): (u256, u64) = get_explicit_output_asset_id_with_amount(2);
+    assert_eq_256(c_asset, param::COLLATERAL_ASSET_ID);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    exact_ratio(expected_settlement_amount, param::SETTLEMENT_PER_CONTRACT, n);
+    assert_explicit_output(3, param::OPTION_ASSET_ID, n);
+    assert_explicit_output(4, param::GRANTOR_ASSET_ID, n);
+}

@@ -1,0 +1,44 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+
+// Actual compressed commitment equals the constructed point: same x, y equal or negated.
+pub fn assert_commitment_matches(actual: (u1, u256), built: ((u256, u256), u256)) {
+    let (ax, ay): (u256, u256) = unwrap(jet::decompress(actual));
+    let (bx, by): (u256, u256) = unwrap(jet::gej_normalize(built));
+    assert_eq_256(jet::fe_normalize(ax), jet::fe_normalize(bx));
+    let by: u256 = jet::fe_normalize(by);
+    let ay: u256 = jet::fe_normalize(ay);
+    match jet::eq_256(ay, by) {
+        true => (),
+        false => assert_eq_256(ay, jet::fe_normalize(jet::fe_negate(by))),
+    }
+}
+
+// A = hash_to_curve(token) + abf*G   (hash_to_curve point embedded with z = 1)
+pub fn asset_commitment(token: u256, abf: u256) -> ((u256, u256), u256) {
+    jet::gej_add((jet::hash_to_curve(token), 1), jet::generate(abf))
+}
+
+// V = 1*A + vbf*G
+pub fn value_commitment(token: u256, abf: u256, vbf: u256) -> ((u256, u256), u256) {
+    jet::gej_add(jet::scale(1, asset_commitment(token, abf)), jet::generate(vbf))
+}
+
+// One reissuance token at a position: explicit asset == token and explicit amount 1, or
+// confidential asset and value commitments verified with the blinding factors.
+pub fn assert_token(is_input: bool, index: u32, token: u256, abf: u256, vbf: u256) {
+    let (asset, amount): (Either<(u1, u256), u256>, Either<(u1, u256), u64>) = match is_input {
+        true => unwrap(jet::input_amount(index)),
+        false => unwrap(jet::output_amount(index)),
+    };
+    match asset {
+        Right(id: u256) => {
+            assert_eq_256(id, token);
+            assert_eq_64(unwrap_right::<(u1, u256)>(amount), 1);
+        },
+        Left(actual_asset: (u1, u256)) => {
+            let actual_value: (u1, u256) = unwrap_left::<u64>(amount);
+            assert_commitment_matches(actual_asset, asset_commitment(token, abf));
+            assert_commitment_matches(actual_value, value_commitment(token, abf, vbf));
+        },
+    }
+}

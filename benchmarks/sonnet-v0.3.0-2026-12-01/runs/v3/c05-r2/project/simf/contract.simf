@@ -1,0 +1,52 @@
+fn verify_transaction(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig);
+}
+
+fn sender() -> Pubkey {
+    0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798
+}
+
+fn recipient() -> Pubkey {
+    0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5
+}
+
+fn escrow() -> Pubkey {
+    0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9
+}
+
+fn optional_count(pk: Pubkey, maybe_sig: Option<Signature>) -> u8 {
+    match maybe_sig {
+        None => 0,
+        Some(sig: Signature) => {
+            verify_transaction(pk, sig);
+            1
+        },
+    }
+}
+
+fn cooperate(sig_a: Option<Signature>, sig_b: Option<Signature>, sig_c: Option<Signature>) {
+    let ca: u8 = optional_count(sender(), sig_a);
+    let cb: u8 = optional_count(recipient(), sig_b);
+    let cc: u8 = optional_count(escrow(), sig_c);
+    // at most three 0/1 values: no carry possible
+    let (_, ab): (bool, u8) = jet::add_8(ca, cb);
+    let (_, total): (bool, u8) = jet::add_8(ab, cc);
+    assert!(jet::eq_8(total, 2));
+}
+
+fn recover(sig: Signature) {
+    // aggregate relative block distance (maximum over all inputs) >= 1000
+    jet::broken_do_not_use_check_lock_distance(1000);
+    verify_transaction(sender(), sig);
+}
+
+fn main() {
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;
+    match path {
+        Left(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (a, b, c): (Option<Signature>, Option<Signature>, Option<Signature>) = sigs;
+            cooperate(a, b, c)
+        },
+        Right(sig: Signature) => recover(sig),
+    }
+}

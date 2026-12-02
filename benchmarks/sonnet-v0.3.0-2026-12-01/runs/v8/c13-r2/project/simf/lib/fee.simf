@@ -1,0 +1,17 @@
+// ceiling = 1000 + (t - 1734967235); rejects on borrow or overflow.
+pub fn fee_ceiling(t: u32) -> u64 {
+    let (borrow, elapsed): (bool, u32) = jet::subtract_32(t, 1734967235);
+    assert!(jet::eq_1(<bool>::into(borrow), 0));
+    let wide: u64 = <(u32, u32)>::into((0, elapsed));
+    let (carry, ceiling): (bool, u64) = jet::add_64(1000, wide);
+    assert!(jet::eq_1(<bool>::into(carry), 0));
+    ceiling
+}
+
+pub fn lbtc_fee() -> u64 {
+    jet::total_fee(0x0000000000000000000000000000000000000000000000000000000000000000)
+}
+
+pub fn check_fee(t: u32) {
+    assert!(jet::lt_64(lbtc_fee(), fee_ceiling(t)));
+}

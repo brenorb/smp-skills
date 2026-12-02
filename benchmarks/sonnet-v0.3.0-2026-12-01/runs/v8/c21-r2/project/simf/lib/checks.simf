@@ -1,0 +1,56 @@
+use std::lib::asserts::{assert_eq_32, assert_eq_64, assert_eq_256};
+use std::lib::u64::math::add_64;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use std::lib::utxo::asserts::asset_id_with_amount::{assert_explicit_input_asset_id_with_amount, assert_explicit_output_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use crate::lib::math::{paid_so_far, unlocked};
+use crate::lib::state::state_script;
+
+pub fn assert_current_index(i: u32) {
+    assert_eq_32(jet::current_index(), i);
+}
+
+pub fn assert_input_script(i: u32, script: u256) {
+    assert_eq_256(get_input_script_hash(i), script);
+}
+
+pub fn assert_output_script(i: u32, script: u256) {
+    assert_eq_256(get_output_script_hash(i), script);
+}
+
+// Output `i` must carry exactly `amount` of `asset` at `script`.
+pub fn assert_output(i: u32, asset: u256, amount: u64, script: u256) {
+    assert_explicit_output_asset_id_with_amount(i, asset, amount);
+    assert_output_script(i, script);
+}
+
+// Input `i` must carry exactly `amount` of `asset` at `script`.
+pub fn assert_input(i: u32, asset: u256, amount: u64, script: u256) {
+    assert_explicit_input_asset_id_with_amount(i, asset, amount);
+    assert_input_script(i, script);
+}
+
+// Input `i` holds one NFT of `asset`; output `o` is a null-datum output preserving it.
+pub fn assert_burn(i: u32, o: u32, asset: u256) {
+    assert_explicit_input_asset_id_with_amount(i, asset, 1);
+    let _: Either<(u2, u256), Either<u1, u4>> = unwrap(unwrap(jet::output_null_datum(o, 0)));
+    let (_, amount): (u256, u64) = get_explicit_input_asset_id_with_amount(i);
+    assert_explicit_output_asset_id_with_amount(o, asset, amount);
+}
+
+// Input `i` holds one NFT of `asset` and output `o` preserves it.
+pub fn assert_preserve_nft(i: u32, o: u32, asset: u256) {
+    assert_explicit_input_asset_id_with_amount(i, asset, 1);
+    assert_explicit_output_asset_id_with_amount(o, asset, 1);
+}
+
+// Validates input `i` as collateral at S(true, d); returns its amount c.
+// Requires c + U(T - d) == C.
+pub fn validate_collateral(i: u32, d: u64) -> u64 {
+    assert_input_script(i, state_script(true, d));
+    let (asset, c): (u256, u64) = get_explicit_input_asset_id_with_amount(i);
+    assert_eq_256(asset, param::CA);
+    let already_paid: u64 = paid_so_far(d);
+    assert_eq_64(add_64(c, unlocked(already_paid)), param::C);
+    c
+}

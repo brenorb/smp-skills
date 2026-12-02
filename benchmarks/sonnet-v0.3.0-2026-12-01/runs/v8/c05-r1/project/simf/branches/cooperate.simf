@@ -1,0 +1,14 @@
+use crate::lib::auth::count_sig;
+use crate::lib::keys::{sender, recipient, escrow};
+
+// Three optional signatures in order sender, recipient, escrow; every supplied one is
+// verified and exactly two must be present. No time restriction.
+pub fn cooperate(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) {
+    let (a, b, c): (Option<Signature>, Option<Signature>, Option<Signature>) = sigs;
+    let na: u8 = count_sig(sender(), a);
+    let nb: u8 = count_sig(recipient(), b);
+    let nc: u8 = count_sig(escrow(), c);
+    let (_, ab): (bool, u8) = jet::add_8(na, nb);
+    let (_, total): (bool, u8) = jet::add_8(ab, nc);
+    assert!(jet::eq_8(total, 2));
+}

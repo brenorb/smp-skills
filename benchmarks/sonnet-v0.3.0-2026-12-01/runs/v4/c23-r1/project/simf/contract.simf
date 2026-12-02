@@ -1,0 +1,17 @@
+// Predicate 1: pool creation.
+use crate::lib::math::{premint, mul, add_w, sub_w, le128, lt128};
+use crate::lib::tx::{out_amt, require_out_asset, issued_amount};
+
+fn main() {
+    let m: u64 = witness::M;
+    require_out_asset(param::OUT_A, param::ASSET0);
+    require_out_asset(param::OUT_B, param::ASSET1);
+    let d0: u64 = out_amt(param::OUT_A);
+    let d1: u64 = out_amt(param::OUT_B);
+    assert!(jet::eq_64(issued_amount(param::IN_ISSUANCE), premint()));
+    assert!(jet::eq_64(out_amt(param::OUT_LP), sub_w(premint(), m)));
+    let prod: u128 = mul(d0, d1);
+    assert!(le128(mul(m, m), prod));
+    let m1: u64 = add_w(m, 1);
+    assert!(lt128(prod, mul(m1, m1)));
+}

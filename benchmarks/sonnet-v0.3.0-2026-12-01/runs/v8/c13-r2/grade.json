@@ -1,0 +1,18 @@
+{
+ "correct": true,
+ "checks": "25/25",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 3,
+  "module_files": 2,
+  "function_lines": 31,
+  "separated": 0.839,
+  "largest": 0.484,
+  "duplicated": 0.0,
+  "helpers": 5,
+  "helpers_tested": 1.0,
+  "std_used": [],
+  "reinvented": []
+ }
+}

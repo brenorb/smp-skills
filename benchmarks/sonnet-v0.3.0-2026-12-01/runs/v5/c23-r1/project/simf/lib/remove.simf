@@ -1,0 +1,11 @@
+use crate::lib::math::{wsub, winc, mul, between};
+
+/// Shared removal ratio: with p = r - n, s = (L-l) mod 2^64, b = (l'-l) mod 2^64,
+/// require p*s <= b*r <= ((p+1) mod 2^64)*s (full 128-bit), and n < r.
+pub fn removal_ratio(r: u64, n: u64, l: u64, l_new: u64, premint: u64) {
+    assert!(jet::lt_64(n, r));
+    let s: u64 = wsub(premint, l);
+    let b: u64 = wsub(l_new, l);
+    let p: u64 = wsub(r, n);
+    assert!(between(mul(p, s), mul(b, r), mul(winc(p), s)));
+}

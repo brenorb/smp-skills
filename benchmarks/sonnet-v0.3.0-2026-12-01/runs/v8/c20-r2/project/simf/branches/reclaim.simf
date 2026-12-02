@@ -1,0 +1,16 @@
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use crate::lib::checks::{assert_index_is_0_or_1, assert_inputs_share_script, assert_input_asset, assert_output_asset, verify_user};
+
+/// Expiry reclaim: input 0 collateral c, input 1 premium p returned in outputs 0 and 1.
+pub fn reclaim(sig: Signature) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    assert_index_is_0_or_1();
+    assert_inputs_share_script();
+    let (_, c): (u256, u64) = get_explicit_input_asset_id_with_amount(0);
+    let (_, p): (u256, u64) = get_explicit_input_asset_id_with_amount(1);
+    assert_input_asset(0, param::COLLATERAL_ASSET_ID, c);
+    assert_input_asset(1, param::PREMIUM_ASSET_ID, p);
+    verify_user(sig);
+    assert_output_asset(0, param::COLLATERAL_ASSET_ID, c);
+    assert_output_asset(1, param::PREMIUM_ASSET_ID, p);
+}

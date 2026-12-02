@@ -1,0 +1,11 @@
+use std::lib::binary::or;
+use std::lib::secp256k1::operations::fe_eq;
+
+// `actual` is a compressed on-chain commitment; `built` a constructed Jacobian point.
+// Requires decompress and gej_normalize to succeed, equal x, and y equal or negated.
+pub fn assert_commitment_matches(actual: Point, built: Gej) {
+    let (ax, ay): (Fe, Fe) = unwrap(jet::decompress(actual));
+    let (bx, by): (Fe, Fe) = unwrap(jet::gej_normalize(built));
+    assert!(fe_eq(ax, bx));
+    assert!(or(fe_eq(ay, by), fe_eq(ay, jet::fe_negate(by))));
+}

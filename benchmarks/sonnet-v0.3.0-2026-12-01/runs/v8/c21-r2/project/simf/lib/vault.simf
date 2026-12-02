@@ -1,0 +1,59 @@
+use std::lib::asserts::assert_eq_256;
+use std::lib::u64::math::{add_64, sub_64};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use crate::lib::checks::{assert_input_script, assert_output};
+use crate::lib::math::{interest, min_64, paid_so_far, protocol_share};
+
+pub fn lender_script(d: u64, x: u64) -> u256 {
+    match jet::eq_64(d, x) {
+        true => param::LF,
+        false => param::LA,
+    }
+}
+
+pub fn protocol_script(protocol_total: u64) -> u256 {
+    match jet::eq_64(protocol_total, protocol_share(interest())) {
+        true => param::FF,
+        false => param::FA,
+    }
+}
+
+// Input `i` must be PA at `script`; returns its amount.
+pub fn vault_input_amount(i: u32, script: u256) -> u64 {
+    assert_input_script(i, script);
+    let (asset, amount): (u256, u64) = get_explicit_input_asset_id_with_amount(i);
+    assert_eq_256(asset, param::PA);
+    amount
+}
+
+// Vault rules for a repayment of x against debt d.
+pub fn apply_vault_rules(d: u64, x: u64, lender_in: u32, lender_out: u32, fee_in: u32, fee_out: u32) {
+    let big_i: u64 = interest();
+    let paid: u64 = paid_so_far(d);
+    let fee_paid: u64 = min_64(big_i, paid);
+    let protocol_paid: u64 = protocol_share(fee_paid);
+    let fee_left: u64 = sub_64(big_i, fee_paid);
+    let fee_this: u64 = min_64(fee_left, x);
+    let protocol_this: u64 = protocol_share(fee_this);
+    let protocol_total: u64 = add_64(protocol_paid, protocol_this);
+    let lender_this: u64 = sub_64(x, protocol_this);
+    let l_script: u256 = lender_script(d, x);
+    let p_script: u256 = protocol_script(protocol_total);
+    match jet::eq_64(paid, 0) {
+        true => {
+            assert_output(lender_out, param::PA, lender_this, l_script);
+            assert_output(fee_out, param::PA, protocol_this, p_script);
+        },
+        false => {
+            let lender_amount: u64 = vault_input_amount(lender_in, param::LA);
+            assert_output(lender_out, param::PA, add_64(lender_amount, lender_this), l_script);
+            match jet::lt_64(protocol_paid, protocol_share(big_i)) {
+                true => {
+                    let fee_amount: u64 = vault_input_amount(fee_in, param::FA);
+                    assert_output(fee_out, param::PA, add_64(fee_amount, protocol_this), p_script);
+                },
+                false => {},
+            }
+        },
+    }
+}

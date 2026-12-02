@@ -1,0 +1,31 @@
+use std::lib::u64::math::{checked_add_64, checked_sub_64};
+
+pub fn add(a: u64, b: u64) -> u64 { unwrap(checked_add_64(a, b)) }
+
+pub fn sub(a: u64, b: u64) -> u64 { unwrap(checked_sub_64(a, b)) }
+
+pub fn min64(a: u64, b: u64) -> u64 {
+    match jet::lt_64(a, b) {
+        true => a,
+        false => b,
+    }
+}
+
+// M(x, y, z): the u128 product must fit u64, then native divide_64 (z == 0 gives 0).
+pub fn m(x: u64, y: u64, z: u64) -> u64 {
+    let (high, low): (u64, u64) = <u128>::into(jet::multiply_64(x, y));
+    assert!(jet::eq_64(high, 0));
+    jet::divide_64(low, z)
+}
+
+// I = M(P, R, 10000)
+pub fn interest() -> u64 { m(param::PRINCIPAL, param::RATE_BPS, 10000) }
+
+// T = P + I
+pub fn total() -> u64 { add(param::PRINCIPAL, interest()) }
+
+// Q(x) = M(x, 1000, 10000)
+pub fn q(x: u64) -> u64 { m(x, 1000, 10000) }
+
+// U(x) = M(x, C, T)
+pub fn u(x: u64) -> u64 { m(x, param::COLLATERAL, total()) }

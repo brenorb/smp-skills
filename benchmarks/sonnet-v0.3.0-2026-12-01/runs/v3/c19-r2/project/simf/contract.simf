@@ -1,0 +1,209 @@
+// Five-branch collateral-backed option covenant.
+//
+// Witness PATH : Either<Either<Funding, Either<Exercise, Settlement>>, Either<Expiry, Cancellation>>
+//   Funding      = (expected_settlement_amount: u64,
+//                   input_option_abf, input_option_vbf, input_grantor_abf, input_grantor_vbf,
+//                   output_option_abf, output_option_vbf, output_grantor_abf, output_grantor_vbf: u256)
+//   Exercise     = (change: bool, n: u64, collateral: u64, settlement: u64)
+//   Settlement   = (change: bool, n: u64, settlement: u64)
+//   Expiry       = (change: bool, n: u64, collateral: u64)
+//   Cancellation = (change: bool, n: u64, collateral: u64)
+
+// exact_ratio(a, b, n): div_mod_64(a, b) == (n, 0). For b = 0 the jet yields (0, a).
+fn exact_ratio(a: u64, b: u64, n: u64) {
+    let (q, r): (u64, u64) = jet::div_mod_64(a, b);
+    assert!(jet::eq_64(q, n));
+    assert!(jet::is_zero_64(r));
+}
+
+fn explicit_input(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+
+fn explicit_output(index: u32) -> (u256, u64) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    (unwrap_right::<Point>(asset), unwrap_right::<Point>(amount))
+}
+
+fn input_script(index: u32) -> u256 {
+    unwrap(jet::input_script_hash(index))
+}
+
+fn output_script(index: u32) -> u256 {
+    unwrap(jet::output_script_hash(index))
+}
+
+fn explicit_issuance_amount(index: u32) -> u64 {
+    let amount: Amount1 = unwrap(unwrap(jet::issuance_asset_amount(index)));
+    unwrap_right::<Point>(amount)
+}
+
+// Output `index` is explicit `asset` with explicit quantity `amount`.
+fn require_explicit_output(index: u32, asset: u256, amount: u64) {
+    let (actual_asset, actual_amount): (u256, u64) = explicit_output(index);
+    assert!(jet::eq_256(actual_asset, asset));
+    assert!(jet::eq_64(actual_amount, amount));
+}
+
+// Burn: output_null_datum(index, 0) is Some (Some(None) included), explicit asset/amount.
+fn require_burn(index: u32, asset: u256, amount: u64) {
+    let _: Option<Either<(u2, u256), Either<u1, u4>>> = unwrap(jet::output_null_datum(index, 0));
+    require_explicit_output(index, asset, amount);
+}
+
+// Actual point equals constructed point: equal x, y equal or negated.
+fn require_point_matches(actual: Point, constructed: Gej) {
+    let (ax, ay): (u256, u256) = unwrap(jet::decompress(actual));
+    let (cx, cy): (u256, u256) = unwrap(jet::gej_normalize(constructed));
+    assert!(jet::eq_256(ax, cx));
+    let same: bool = jet::eq_256(ay, cy);
+    let negated: bool = jet::eq_256(ay, jet::fe_negate(cy));
+    match same {
+        true => (),
+        false => assert!(negated),
+    };
+}
+
+// Reissuance-token position: explicit (token_id, 1), or confidential asset + value commitments
+// opened with the witness blinding factors.
+fn verify_token(asset: Asset1, amount: Amount1, token_id: u256, abf: u256, vbf: u256) {
+    match asset {
+        Right(id: u256) => {
+            assert!(jet::eq_256(id, token_id));
+            let value: u64 = unwrap_right::<Point>(amount);
+            assert!(jet::eq_64(value, 1));
+        },
+        Left(asset_point: Point) => {
+            let value_point: Point = unwrap_left::<u64>(amount);
+            let h: (u256, u256) = jet::hash_to_curve(token_id);
+            let a: Gej = jet::gej_add((h, 1), jet::generate(abf));
+            let v: Gej = jet::gej_add(jet::scale(1, a), jet::generate(vbf));
+            require_point_matches(asset_point, a);
+            require_point_matches(value_point, v);
+        },
+    };
+}
+
+fn verify_input_token(index: u32, token_id: u256, abf: u256, vbf: u256) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::input_amount(index));
+    verify_token(asset, amount, token_id, abf, vbf);
+}
+
+fn verify_output_token(index: u32, token_id: u256, abf: u256, vbf: u256) {
+    let (asset, amount): (Asset1, Amount1) = unwrap(jet::output_amount(index));
+    verify_token(asset, amount, token_id, abf, vbf);
+}
+
+// Shared withdrawal helper.
+fn withdraw(change: bool, nominal_asset: u256, withdrawn: u64) {
+    assert!(jet::eq_32(jet::current_index(), 0));
+    let (_, input_amount): (u256, u64) = explicit_input(0);
+    match change {
+        true => {
+            assert!(jet::eq_256(output_script(0), input_script(0)));
+            let (borrow, remainder): (bool, u64) = jet::subtract_64(input_amount, withdrawn);
+            match borrow {
+                false => (),
+                true => panic!(),
+            };
+            require_explicit_output(0, nominal_asset, remainder);
+        },
+        false => assert!(jet::eq_64(withdrawn, input_amount)),
+    };
+}
+
+fn pick(change: bool, with_change: u32, without_change: u32) -> u32 {
+    match change {
+        true => with_change,
+        false => without_change,
+    }
+}
+
+fn funding(w: (u64, u256, u256, u256, u256, u256, u256, u256, u256)) {
+    let (expected_settlement, in_opt_abf, in_opt_vbf, in_gr_abf, in_gr_vbf, out_opt_abf, out_opt_vbf, out_gr_abf, out_gr_vbf): (u64, u256, u256, u256, u256, u256, u256, u256, u256) = w;
+    let index: u32 = jet::current_index();
+    let is_zero: bool = jet::eq_32(index, 0);
+    match is_zero {
+        true => (),
+        false => assert!(jet::eq_32(index, 1)),
+    };
+    let option_token: u256 = param::OPTION_REISSUANCE_TOKEN_ID;
+    let grantor_token: u256 = param::GRANTOR_REISSUANCE_TOKEN_ID;
+    verify_input_token(0, option_token, in_opt_abf, in_opt_vbf);
+    verify_output_token(0, option_token, out_opt_abf, out_opt_vbf);
+    verify_input_token(1, grantor_token, in_gr_abf, in_gr_vbf);
+    verify_output_token(1, grantor_token, out_gr_abf, out_gr_vbf);
+    let out0: u256 = output_script(0);
+    assert!(jet::eq_256(input_script(0), out0));
+    assert!(jet::eq_256(input_script(1), output_script(1)));
+    assert!(jet::eq_256(out0, output_script(1)));
+    assert!(jet::eq_256(output_script(2), out0));
+    let n: u64 = explicit_issuance_amount(0);
+    assert!(jet::eq_64(explicit_issuance_amount(1), n));
+    let (collateral_asset, c): (u256, u64) = explicit_output(2);
+    assert!(jet::eq_256(collateral_asset, param::COLLATERAL_ASSET_ID));
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    exact_ratio(expected_settlement, param::SETTLEMENT_PER_CONTRACT, n);
+    require_explicit_output(3, param::OPTION_ASSET_ID, n);
+    require_explicit_output(4, param::GRANTOR_ASSET_ID, n);
+}
+
+fn exercise(w: (bool, u64, u64, u64)) {
+    let (change, n, c, s): (bool, u64, u64, u64) = w;
+    jet::check_lock_time(param::START_TIME);
+    withdraw(change, param::COLLATERAL_ASSET_ID, c);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    exact_ratio(s, param::SETTLEMENT_PER_CONTRACT, n);
+    require_burn(pick(change, 1, 0), param::OPTION_ASSET_ID, n);
+    let pay: u32 = pick(change, 2, 1);
+    require_explicit_output(pay, param::SETTLEMENT_ASSET_ID, s);
+    assert!(jet::eq_256(output_script(pay), input_script(0)));
+}
+
+fn settlement(w: (bool, u64, u64)) {
+    let (change, n, s): (bool, u64, u64) = w;
+    jet::check_lock_time(param::START_TIME);
+    withdraw(change, param::SETTLEMENT_ASSET_ID, s);
+    exact_ratio(s, param::SETTLEMENT_PER_CONTRACT, n);
+    require_burn(pick(change, 1, 0), param::GRANTOR_ASSET_ID, n);
+}
+
+fn expiry(w: (bool, u64, u64)) {
+    let (change, n, c): (bool, u64, u64) = w;
+    jet::check_lock_time(param::EXPIRY_TIME);
+    withdraw(change, param::COLLATERAL_ASSET_ID, c);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    require_burn(pick(change, 1, 0), param::GRANTOR_ASSET_ID, n);
+}
+
+fn cancellation(w: (bool, u64, u64)) {
+    let (change, n, c): (bool, u64, u64) = w;
+    withdraw(change, param::COLLATERAL_ASSET_ID, c);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    require_burn(pick(change, 1, 0), param::OPTION_ASSET_ID, n);
+    require_burn(pick(change, 2, 1), param::GRANTOR_ASSET_ID, n);
+}
+
+fn main() {
+    let path: Either<Either<(u64, u256, u256, u256, u256, u256, u256, u256, u256), Either<(bool, u64, u64, u64), (bool, u64, u64)>>, Either<(bool, u64, u64), (bool, u64, u64)>> = witness::PATH;
+    match path {
+        Left(left: Either<(u64, u256, u256, u256, u256, u256, u256, u256, u256), Either<(bool, u64, u64, u64), (bool, u64, u64)>>) => {
+            match left {
+                Left(f: (u64, u256, u256, u256, u256, u256, u256, u256, u256)) => funding(f),
+                Right(rest: Either<(bool, u64, u64, u64), (bool, u64, u64)>) => {
+                    match rest {
+                        Left(e: (bool, u64, u64, u64)) => exercise(e),
+                        Right(s: (bool, u64, u64)) => settlement(s),
+                    }
+                },
+            }
+        },
+        Right(right: Either<(bool, u64, u64), (bool, u64, u64)>) => {
+            match right {
+                Left(x: (bool, u64, u64)) => expiry(x),
+                Right(c: (bool, u64, u64)) => cancellation(c),
+            }
+        },
+    }
+}

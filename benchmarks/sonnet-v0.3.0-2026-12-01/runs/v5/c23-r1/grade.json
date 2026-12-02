@@ -1,0 +1,47 @@
+{
+ "correct": true,
+ "checks": "4139/4139",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 10,
+  "module_files": 3,
+  "function_lines": 144,
+  "separated": 0.354,
+  "largest": 0.16,
+  "duplicated": 0.0,
+  "helpers": 17,
+  "helpers_tested": 0.176,
+  "std_used": [
+   "lib::u128::comparison::le_128",
+   "lib::u128::comparison::lt_128"
+  ],
+  "reinvented": [
+   [
+    "lib/math.simf",
+    "low_checked",
+    "std::lib::u128::convert::safe_u128_to_u64"
+   ],
+   [
+    "lib/tx.simf",
+    "in_amount",
+    "std::lib::utxo::getters::amount::get_explicit_input_amount"
+   ],
+   [
+    "lib/tx.simf",
+    "in_asset",
+    "std::lib::utxo::getters::asset_id::get_explicit_input_asset_id"
+   ],
+   [
+    "lib/tx.simf",
+    "out_amount",
+    "std::lib::utxo::getters::amount::get_explicit_output_amount"
+   ],
+   [
+    "lib/tx.simf",
+    "out_asset",
+    "std::lib::utxo::getters::asset_id::get_explicit_output_asset_id"
+   ]
+  ]
+ }
+}

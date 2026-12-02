@@ -1,0 +1,82 @@
+use crate::lib::tx::{input_explicit, output_explicit, output_script, input_script, assert_index_0_or_1, assert_index_0, assert_same_script_0_1, assert_output_pair, sub_checked};
+
+fn collateral_asset() -> u256 { param::COLLATERAL_ASSET_ID }
+fn premium_asset() -> u256 { param::PREMIUM_ASSET_ID }
+fn settlement_asset() -> u256 { param::SETTLEMENT_ASSET_ID }
+
+fn check_user_sig(sig: Signature) {
+    jet::bip_0340_verify((param::USER_PUBKEY, jet::sig_all_hash()), sig);
+}
+
+fn swap(c: u64, change: bool) {
+    assert_index_0_or_1();
+    assert_same_script_0_1();
+    // Amounts must be explicit; asset ids are read but intentionally not compared.
+    let (_ca, c_available): (u256, u64) = input_explicit(0);
+    let (_pa, p_available): (u256, u64) = input_explicit(1);
+    let wide: u128 = jet::multiply_64(c, param::PREMIUM_PER_COLLATERAL);
+    let (high, p): (u64, u64) = <u128>::into(wide);
+    assert!(jet::eq_64(high, 0));
+    let base: u32 = match change {
+        true => {
+            assert_output_pair(0, collateral_asset(), sub_checked(c_available, c));
+            assert!(jet::eq_256(output_script(0), input_script(0)));
+            assert_output_pair(1, premium_asset(), sub_checked(p_available, p));
+            assert!(jet::eq_256(output_script(1), input_script(1)));
+            2
+        },
+        false => {
+            assert!(jet::eq_64(c, c_available));
+            assert!(jet::eq_64(p, p_available));
+            0
+        },
+    };
+    let (_, i_settle): (bool, u32) = jet::add_32(base, 0);
+    let (_, i_coll): (bool, u32) = jet::add_32(base, 1);
+    let (_, i_prem): (bool, u32) = jet::add_32(base, 2);
+    // Settlement output: input 0's script, settlement asset, quantity s with s / COLLATERAL_PER_CONTRACT == (c, 0).
+    let (s_asset, s): (u256, u64) = output_explicit(i_settle);
+    assert!(jet::eq_256(s_asset, settlement_asset()));
+    assert!(jet::eq_256(output_script(i_settle), input_script(0)));
+    let (q, r): (u64, u64) = jet::div_mod_64(s, param::COLLATERAL_PER_CONTRACT);
+    assert!(jet::eq_64(q, c));
+    assert!(jet::eq_64(r, 0));
+    assert_output_pair(i_coll, collateral_asset(), c);
+    assert_output_pair(i_prem, premium_asset(), p);
+}
+
+fn withdraw(sig: Signature) {
+    assert_index_0();
+    let (a, s): (u256, u64) = input_explicit(0);
+    assert!(jet::eq_256(a, settlement_asset()));
+    check_user_sig(sig);
+    assert_output_pair(0, settlement_asset(), s);
+}
+
+fn reclaim(sig: Signature) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    assert_index_0_or_1();
+    assert_same_script_0_1();
+    let (a0, c): (u256, u64) = input_explicit(0);
+    assert!(jet::eq_256(a0, collateral_asset()));
+    let (a1, p): (u256, u64) = input_explicit(1);
+    assert!(jet::eq_256(a1, premium_asset()));
+    check_user_sig(sig);
+    assert_output_pair(0, collateral_asset(), c);
+    assert_output_pair(1, premium_asset(), p);
+}
+
+fn main() {
+    let selector: Either<(u64, bool), Either<(), ()>> = witness::PATH;
+    let sig: Signature = witness::USER_SIGHASH_ALL;
+    match selector {
+        Left(args: (u64, bool)) => {
+            let (c, change): (u64, bool) = args;
+            swap(c, change)
+        },
+        Right(rest: Either<(), ()>) => match rest {
+            Left(_u: ()) => withdraw(sig),
+            Right(_u: ()) => reclaim(sig),
+        },
+    }
+}

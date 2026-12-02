@@ -1,0 +1,18 @@
+// Predicate 1: pool CREATION (single-leaf script).
+use std::lib::asserts::assert_eq_64;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use std::lib::utxo::getters::amount::get_explicit_output_amount;
+use crate::lib::math::{wsub, premint, mul, sqrt_bounds};
+use crate::lib::io::{output_has_asset, issuance_amount_input0};
+
+fn main() {
+    let m: u64 = witness::M;
+    let (a0, d0): (u256, u64) = get_explicit_output_asset_id_with_amount(param::OUT_A);
+    let (a1, d1): (u256, u64) = get_explicit_output_asset_id_with_amount(param::OUT_B);
+    assert!(jet::eq_256(a0, param::ASSET0));
+    assert!(jet::eq_256(a1, param::ASSET1));
+    assert_eq_64(issuance_amount_input0(), premint());
+    // Output2 amount only (asset deliberately unchecked).
+    assert_eq_64(get_explicit_output_amount(param::OUT_LP), wsub(premint(), m));
+    sqrt_bounds(m, mul(d0, d1))
+}

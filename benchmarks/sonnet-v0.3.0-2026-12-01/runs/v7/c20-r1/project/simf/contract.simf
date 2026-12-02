@@ -1,0 +1,72 @@
+use std::lib::asserts::assert_eq_64;
+use std::lib::u64::math::checked_sub_64;
+use std::lib::utxo::getters::amount::get_explicit_input_amount;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use std::lib::utxo::getters::script_hash::get_input_script_hash;
+use crate::lib::checks::{require_index_0_or_1, require_index_0, require_same_reserve_script, require_input, require_output, require_output_with_script, require_settlement, verify_user};
+
+// Settlement at index `si`, collateral recipient at si+1, premium recipient at si+2.
+fn pay_out(si: u32, ci: u32, pi: u32, c: u64, p: u64) {
+    require_settlement(si, param::SETTLEMENT_ASSET, param::COLLATERAL_PER_CONTRACT, c);
+    require_output(ci, param::COLLATERAL_ASSET, c);
+    require_output(pi, param::PREMIUM_ASSET, p);
+}
+
+fn swap(c: u64, change: bool) {
+    require_index_0_or_1();
+    require_same_reserve_script();
+    let c_available: u64 = get_explicit_input_amount(0);
+    let p_available: u64 = get_explicit_input_amount(1);
+    let (hi, p): (u64, u64) = <u128>::into(jet::multiply_64(c, param::PREMIUM_PER_COLLATERAL));
+    assert_eq_64(hi, 0);
+    match change {
+        true => {
+            let c_change: u64 = unwrap(checked_sub_64(c_available, c));
+            let p_change: u64 = unwrap(checked_sub_64(p_available, p));
+            require_output_with_script(0, param::COLLATERAL_ASSET, c_change, get_input_script_hash(0));
+            require_output_with_script(1, param::PREMIUM_ASSET, p_change, get_input_script_hash(1));
+            pay_out(2, 3, 4, c, p)
+        },
+        false => {
+            assert_eq_64(c, c_available);
+            assert_eq_64(p, p_available);
+            pay_out(0, 1, 2, c, p)
+        },
+    }
+}
+
+fn withdraw(sig: Signature) {
+    require_index_0();
+    let (_, s): (u256, u64) = get_explicit_input_asset_id_with_amount(0);
+    require_input(0, param::SETTLEMENT_ASSET, s);
+    verify_user(param::USER_PUBKEY, sig);
+    require_output(0, param::SETTLEMENT_ASSET, s)
+}
+
+fn reclaim(sig: Signature) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    require_index_0_or_1();
+    require_same_reserve_script();
+    let c: u64 = get_explicit_input_amount(0);
+    let p: u64 = get_explicit_input_amount(1);
+    require_input(0, param::COLLATERAL_ASSET, c);
+    require_input(1, param::PREMIUM_ASSET, p);
+    verify_user(param::USER_PUBKEY, sig);
+    require_output(0, param::COLLATERAL_ASSET, c);
+    require_output(1, param::PREMIUM_ASSET, p)
+}
+
+fn main() {
+    let selector: Either<(u64, bool), Either<(), ()>> = witness::SELECTOR;
+    let sig: Signature = witness::USER_SIGHASH_ALL;
+    match selector {
+        Left(args: (u64, bool)) => {
+            let (c, change): (u64, bool) = args;
+            swap(c, change)
+        },
+        Right(rest: Either<(), ()>) => match rest {
+            Left(_u: ()) => withdraw(sig),
+            Right(_u: ()) => reclaim(sig),
+        },
+    }
+}

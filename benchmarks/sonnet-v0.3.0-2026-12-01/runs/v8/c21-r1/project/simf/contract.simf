@@ -1,0 +1,21 @@
+use crate::branches::loan::{accept, cancel, partial_repay, full_repay, liquidate};
+
+fn main() {
+    let selector: Either<Either<(), ()>, Either<Either<(u64, u64), u64>, u64>> = witness::SELECTOR;
+    match selector {
+        Left(first: Either<(), ()>) => match first {
+            Left(_: ()) => accept(),
+            Right(_: ()) => cancel(),
+        },
+        Right(rest: Either<Either<(u64, u64), u64>, u64>) => match rest {
+            Left(repay: Either<(u64, u64), u64>) => match repay {
+                Left(pair: (u64, u64)) => {
+                    let (d, x): (u64, u64) = pair;
+                    partial_repay(d, x)
+                },
+                Right(d: u64) => full_repay(d),
+            },
+            Right(d: u64) => liquidate(d),
+        },
+    }
+}

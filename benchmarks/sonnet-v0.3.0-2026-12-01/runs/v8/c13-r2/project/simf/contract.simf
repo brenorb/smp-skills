@@ -1,0 +1,9 @@
+use crate::lib::digest::signed_message;
+use crate::lib::fee::check_fee;
+
+fn main() {
+    let sig: Signature = witness::SIGNATURE;
+    let _: u256 = unwrap(jet::output_hash(0));
+    jet::bip_0340_verify((0x9bef8d556d80e43ae7e0becb3a7e6838b95defe45896ed6075bb9035d06c9964, signed_message()), sig);
+    check_fee(jet::tx_lock_time());
+}

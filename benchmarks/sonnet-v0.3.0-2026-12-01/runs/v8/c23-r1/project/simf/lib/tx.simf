@@ -1,0 +1,21 @@
+use std::lib::asserts::assert_eq_256;
+use std::lib::utxo::getters::asset_id::{get_explicit_input_asset_id, get_explicit_output_asset_id};
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+
+pub fn assert_output_asset(index: u32, asset: u256) {
+    assert_eq_256(get_explicit_output_asset_id(index), asset)
+}
+
+pub fn assert_input_asset(index: u32, asset: u256) {
+    assert_eq_256(get_explicit_input_asset_id(index), asset)
+}
+
+pub fn assert_output_is_current_script(index: u32) {
+    assert_eq_256(get_output_script_hash(index), jet::current_script_hash())
+}
+
+// Explicit issuance asset amount of an input; rejects if absent or confidential.
+pub fn issuance_amount(index: u32) -> u64 {
+    let amount: Amount1 = unwrap(unwrap(jet::issuance_asset_amount(index)));
+    unwrap_right::<(u1, u256)>(amount)
+}

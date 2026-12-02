@@ -1,0 +1,58 @@
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_input_asset_id_with_amount, get_explicit_output_asset_id_with_amount};
+
+/// Current input index is 0 or 1.
+pub fn require_index_0_or_1() {
+    let i: u32 = jet::current_index();
+    assert!(match jet::eq_32(i, 0) {
+        true => true,
+        false => jet::eq_32(i, 1),
+    });
+}
+
+/// Current input index is exactly 0.
+pub fn require_index_0() {
+    assert!(jet::eq_32(jet::current_index(), 0));
+}
+
+/// Input 1 has the same script hash as input 0.
+pub fn require_same_reserve_script() {
+    assert!(jet::eq_256(get_input_script_hash(1), get_input_script_hash(0)));
+}
+
+/// Subtraction that rejects on borrow.
+pub fn checked_sub(a: u64, b: u64) -> u64 {
+    let (borrow, d): (bool, u64) = jet::subtract_64(a, b);
+    match borrow {
+        true => panic!(),
+        false => d,
+    }
+}
+
+/// c * rate as 128-bit product; reject unless the high limb is zero.
+pub fn checked_mul(a: u64, b: u64) -> u64 {
+    let (hi, lo): (u64, u64) = <u128>::into(jet::multiply_64(a, b));
+    assert!(jet::eq_64(hi, 0));
+    lo
+}
+
+/// Explicit (asset, amount) of an input; panics if missing or confidential.
+pub fn input_pair(i: u32) -> (u256, u64) {
+    get_explicit_input_asset_id_with_amount(i)
+}
+
+/// Require output `i` to carry exactly `asset` and `amount` (explicit).
+pub fn require_output(i: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(i);
+    assert!(jet::eq_256(a, asset));
+    assert!(jet::eq_64(v, amount));
+}
+
+/// Require output `i` script hash to equal input `j` script hash.
+pub fn require_output_script_is_input(i: u32, j: u32) {
+    assert!(jet::eq_256(get_output_script_hash(i), get_input_script_hash(j)));
+}
+
+pub fn require_user_sig(sig: Signature) {
+    jet::bip_0340_verify((param::USER_PUBKEY, jet::sig_all_hash()), sig)
+}

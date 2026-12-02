@@ -1,0 +1,40 @@
+use std::lib::u64::math::{add_64, sub_64};
+
+// M(x, y, z): the u128 product must have a zero high half; divide_64 by zero returns zero.
+pub fn mdiv(x: u64, y: u64, z: u64) -> u64 {
+    let product: u128 = jet::multiply_64(x, y);
+    let (high, low): (u64, u64) = <u128>::into(product);
+    assert!(jet::eq_64(high, 0));
+    jet::divide_64(low, z)
+}
+
+pub fn min_64(a: u64, b: u64) -> u64 {
+    match jet::lt_64(a, b) {
+        true => a,
+        false => b,
+    }
+}
+
+// I = M(P, R, 10000)
+pub fn interest() -> u64 {
+    mdiv(param::P, param::R, 10000)
+}
+
+// T = P + I (checked)
+pub fn total_debt() -> u64 {
+    add_64(param::P, interest())
+}
+
+// Q(x) = M(x, 1000, 10000)
+pub fn protocol_share(x: u64) -> u64 {
+    mdiv(x, 1000, 10000)
+}
+
+// U(x) = M(x, C, T)
+pub fn unlocked(x: u64) -> u64 {
+    mdiv(x, param::C, total_debt())
+}
+
+pub fn paid_so_far(d: u64) -> u64 {
+    sub_64(total_debt(), d)
+}

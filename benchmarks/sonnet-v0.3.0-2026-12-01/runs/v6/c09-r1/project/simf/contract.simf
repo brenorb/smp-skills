@@ -1,0 +1,24 @@
+use crate::lib::auth::check_sig;
+use crate::lib::policy::{require_own_block_delay, require_refresh_shape};
+
+fn key_a() -> Pubkey { 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798 }
+fn key_b() -> Pubkey { 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5 }
+fn key_c() -> Pubkey { 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9 }
+
+fn main() {
+    // Left = inheritance (A), Right(Left) = cold (B), Right(Right) = refresh (C)
+    let action: Either<Signature, Either<Signature, Signature>> = witness::ACTION;
+    match action {
+        Left(sig: Signature) => {
+            check_sig(key_a(), sig);
+            require_own_block_delay(25920);
+        },
+        Right(rest: Either<Signature, Signature>) => match rest {
+            Left(sig: Signature) => check_sig(key_b(), sig),
+            Right(sig: Signature) => {
+                check_sig(key_c(), sig);
+                require_refresh_shape();
+            },
+        },
+    }
+}

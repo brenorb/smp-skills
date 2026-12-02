@@ -1,0 +1,17 @@
+use std::lib::utxo::asserts::asset_id_with_amount::assert_explicit_output_asset_id_with_amount;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use std::lib::asserts::assert_eq_256;
+use crate::lib::common::{assert_current_index_0_or_1, assert_inputs_share_script, check_user_sig};
+
+pub fn reclaim(sig: Signature) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    assert_current_index_0_or_1();
+    assert_inputs_share_script();
+    let (c_asset, c): (u256, u64) = get_explicit_input_asset_id_with_amount(0);
+    assert_eq_256(c_asset, param::COLLATERAL_ASSET);
+    let (p_asset, p): (u256, u64) = get_explicit_input_asset_id_with_amount(1);
+    assert_eq_256(p_asset, param::PREMIUM_ASSET);
+    check_user_sig(sig);
+    assert_explicit_output_asset_id_with_amount(0, param::COLLATERAL_ASSET, c);
+    assert_explicit_output_asset_id_with_amount(1, param::PREMIUM_ASSET, p);
+}

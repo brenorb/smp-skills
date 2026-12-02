@@ -1,0 +1,52 @@
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::{assert_explicit_output, assert_same_output_script};
+use crate::lib::reissuance::{verify_input_reissuance, verify_output_reissuance};
+use std::lib::asserts::assert_eq_256;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+
+// Explicit issuance asset amount at input `index` (rejects missing issuance slot/confidential).
+pub fn explicit_issuance_amount(index: u32) -> u64 {
+    let amount: Amount1 = unwrap(unwrap(jet::issuance_asset_amount(index)));
+    match amount {
+        Right(v: u64) => v,
+        Left(p: Point) => panic!(),
+    }
+}
+
+pub fn funding(
+    expected_settlement: u64,
+    in_option_abf: u256,
+    in_option_vbf: u256,
+    in_grantor_abf: u256,
+    in_grantor_vbf: u256,
+    out_option_abf: u256,
+    out_option_vbf: u256,
+    out_grantor_abf: u256,
+    out_grantor_vbf: u256,
+) {
+    // current input index is 0 or 1
+    assert!(jet::le_32(jet::current_index(), 1));
+
+    verify_input_reissuance(0, param::OPTION_TOKEN, in_option_abf, in_option_vbf);
+    verify_output_reissuance(0, param::OPTION_TOKEN, out_option_abf, out_option_vbf);
+    verify_input_reissuance(1, param::GRANTOR_TOKEN, in_grantor_abf, in_grantor_vbf);
+    verify_output_reissuance(1, param::GRANTOR_TOKEN, out_grantor_abf, out_grantor_vbf);
+
+    assert_eq_256(get_input_script_hash(0), get_output_script_hash(0));
+    assert_eq_256(get_input_script_hash(1), get_output_script_hash(1));
+    assert_same_output_script(0, 1);
+    assert_same_output_script(2, 0);
+
+    let n: u64 = explicit_issuance_amount(0);
+    assert!(jet::eq_64(explicit_issuance_amount(1), n));
+
+    // output 2: explicit collateral, quantity c, exactly n * COLLATERAL_PER_CONTRACT
+    let (collateral_asset, c): (u256, u64) = get_explicit_output_asset_id_with_amount(2);
+    assert_eq_256(collateral_asset, param::COLLATERAL_ASSET);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    exact_ratio(expected_settlement, param::SETTLEMENT_PER_CONTRACT, n);
+
+    assert_explicit_output(3, param::OPTION_ASSET, n);
+    assert_explicit_output(4, param::GRANTOR_ASSET, n);
+}

@@ -1,0 +1,14 @@
+// Predicate 3: reserve-B swap/add leaf.
+use crate::lib::util::{mul, le_128, input_amt, output_amt, current_amt, assert_output_asset, assert_output_is_current_script, fee_adjust};
+
+fn main() {
+    let r1: u64 = current_amt();
+    let r0: u64 = input_amt(param::IN_A);
+    let n0: u64 = output_amt(param::OUT_A);
+    let n1: u64 = output_amt(param::OUT_B);
+    assert_output_asset(param::OUT_A, param::ASSET0);
+    assert_output_asset(param::OUT_B, param::ASSET1);
+    assert_output_is_current_script(param::OUT_B);
+    let (adjusted, t3): (u64, u64) = fee_adjust(r1, n1, param::N, param::D, param::F);
+    assert!(le_128(mul(t3, r0), mul(adjusted, n0)));
+}

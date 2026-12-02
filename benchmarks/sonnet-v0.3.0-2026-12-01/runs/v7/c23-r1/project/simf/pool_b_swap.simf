@@ -1,0 +1,17 @@
+// Predicate 3: reserve-B swap/add leaf.
+use std::lib::asserts::assert_eq_256;
+use std::lib::utxo::getters::asset_id::get_explicit_output_asset_id;
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_input_amount, get_explicit_output_amount};
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+use crate::lib::math::swap_invariant;
+
+fn main() {
+    let r1: u64 = get_explicit_current_amount();
+    let r0: u64 = get_explicit_input_amount(param::INPUT_A);
+    let n0: u64 = get_explicit_output_amount(param::OUTPUT_A);
+    let n1: u64 = get_explicit_output_amount(param::OUTPUT_B);
+    assert_eq_256(get_explicit_output_asset_id(param::OUTPUT_A), param::ASSET0);
+    assert_eq_256(get_explicit_output_asset_id(param::OUTPUT_B), param::ASSET1);
+    assert_eq_256(get_output_script_hash(param::OUTPUT_B), jet::current_script_hash());
+    swap_invariant(r1, n1, r0, n0, param::FEE_N, param::FEE_D, param::FEE_F);
+}

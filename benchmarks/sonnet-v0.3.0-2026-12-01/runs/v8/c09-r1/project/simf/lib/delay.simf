@@ -1,0 +1,6 @@
+// Current input only: version >= 2, sequence bit31 clear, bit22 clear, low16 >= minimum.
+pub fn require_own_block_delay(minimum: Distance) {
+    assert!(jet::le_32(2, jet::version()));
+    let lock: Either<Distance, Duration> = unwrap(jet::parse_sequence(jet::current_sequence()));
+    assert!(jet::le_16(minimum, unwrap_left::<Duration>(lock)));
+}

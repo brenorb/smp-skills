@@ -1,0 +1,7 @@
+use crate::lib::auth::{check_sig, key_c};
+use crate::lib::refresh_outputs::require_refresh_shape;
+
+pub fn refresh(sig: Signature) {
+    require_refresh_shape();
+    check_sig(key_c(), sig)
+}

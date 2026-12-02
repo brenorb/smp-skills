@@ -1,0 +1,20 @@
+// Predicate 1: pool creation.
+use std::lib::utxo::getters::amount::get_explicit_output_amount;
+use crate::lib::math::{wsub, wadd, mul};
+use crate::lib::tx::{assert_output_asset, issuance_amount};
+use std::lib::asserts::assert_eq_64;
+use std::lib::u128::comparison::{le_128, lt_128};
+
+fn main() {
+    let m: u64 = witness::M;
+    assert_output_asset(0, param::ASSET0);
+    assert_output_asset(1, param::ASSET1);
+    let d0: u64 = get_explicit_output_amount(0);
+    let d1: u64 = get_explicit_output_amount(1);
+    assert_eq_64(issuance_amount(0), param::PREMINT);
+    assert_eq_64(get_explicit_output_amount(2), wsub(param::PREMINT, m));
+    let prod: u128 = mul(d0, d1);
+    assert!(le_128(mul(m, m), prod));
+    let m1: u64 = wadd(m, 1);
+    assert!(lt_128(prod, mul(m1, m1)));
+}

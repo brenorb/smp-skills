@@ -1,0 +1,27 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::op_return::assert_output_is_op_return;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+
+// Output `index` carries exactly this explicit asset and amount.
+pub fn assert_explicit_output(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+}
+
+// Output `index` is a burn (output_null_datum(index, 0) is Some) with explicit asset and amount.
+pub fn assert_burn(index: u32, asset: u256, amount: u64) {
+    assert_output_is_op_return(index);
+    assert_explicit_output(index, asset, amount);
+}
+
+// Script hash of output `out` equals script hash of output `other`.
+pub fn assert_same_output_script(out: u32, other: u32) {
+    assert_eq_256(get_output_script_hash(out), get_output_script_hash(other));
+}
+
+// Script hash of output `out` equals script hash of input `inp`.
+pub fn assert_output_script_is_input_script(out: u32, inp: u32) {
+    assert_eq_256(get_output_script_hash(out), get_input_script_hash(inp));
+}

@@ -1,0 +1,14 @@
+// Inheritance: version >= 2, and the CURRENT input's sequence must be a block-based
+// relative lock (bit31 clear, bit22 clear) whose low 16 bits are >= min.
+pub fn require_own_block_delay(minimum: u16) {
+    assert!(jet::le_32(2, jet::version()));
+    let lock: Either<u16, u16> = unwrap(jet::parse_sequence(jet::current_sequence()));
+    assert!(jet::le_16(minimum, unwrap_left::<u16>(lock)));
+}
+
+// Refresh: exactly two outputs; output0 keeps the spent script; output1 is a fee output.
+pub fn require_refresh_shape() {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(0)), jet::current_script_hash()));
+    assert!(unwrap(jet::output_is_fee(1)));
+    assert!(is_none::<u256>(jet::output_script_hash(2)));
+}

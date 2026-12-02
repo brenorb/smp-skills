@@ -1,0 +1,9 @@
+use crate::lib::common::{require_index_0, input_pair, require_output, require_user_sig};
+
+pub fn withdraw(sig: Signature) {
+    require_index_0();
+    let (asset, s): (u256, u64) = input_pair(0);
+    assert!(jet::eq_256(asset, param::SETTLEMENT_ASSET_ID));
+    require_user_sig(sig);
+    require_output(0, param::SETTLEMENT_ASSET_ID, s);
+}

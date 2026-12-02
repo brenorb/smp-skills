@@ -1,0 +1,29 @@
+pub fn out_asset(i: u32) -> u256 { unwrap_right::<Point>(unwrap(jet::output_asset(i))) }
+
+pub fn out_amt(i: u32) -> u64 {
+    let (_, a): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(a)
+}
+
+pub fn in_asset(i: u32) -> u256 { unwrap_right::<Point>(unwrap(jet::input_asset(i))) }
+
+pub fn in_amt(i: u32) -> u64 {
+    let (_, a): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    unwrap_right::<Point>(a)
+}
+
+pub fn cur_amt() -> u64 {
+    let (_, a): (Asset1, Amount1) = jet::current_amount();
+    unwrap_right::<Point>(a)
+}
+
+pub fn require_out_asset(i: u32, asset: u256) { assert!(jet::eq_256(out_asset(i), asset)); }
+
+pub fn require_out_self(i: u32) {
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(i)), jet::current_script_hash()));
+}
+
+pub fn issued_amount(i: u32) -> u64 {
+    let a: Amount1 = unwrap(unwrap(jet::issuance_asset_amount(i)));
+    unwrap_right::<Point>(a)
+}

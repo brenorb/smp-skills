@@ -1,0 +1,59 @@
+{
+ "fuzz": {
+  "task": "F2",
+  "bugs": 9,
+  "correct": "pass",
+  "fuzz_tests": 9,
+  "results": [
+   {
+    "bug": "assert!(jet::eq_32(jet::current_index(), 0)); -> (removed)",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_256(asset_in, asset_out)); -> (removed)",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_64(amount_in, amount_out)); -> (removed)",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_64(amount_in, amount_out)); -> assert!(jet::le_64(amount_in, amount_out));",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_64(amount_in, amount_out)); -> assert!(jet::le_64(amount_out, amount_in));",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "jet::eq_256(unwrap(jet::output_script_hash(0)), param::DEST) -> jet::eq_256(param::DEST, param::DEST)",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "unwrap(jet::output_amount(0)) -> unwrap(jet::output_amount(1))",
+    "result": "pass",
+    "finding": null
+   },
+   {
+    "bug": "unwrap(jet::output_script_hash(0)) -> unwrap(jet::output_script_hash(1))",
+    "result": "fail",
+    "finding": "liveness: "
+   },
+   {
+    "bug": "unwrap(jet::input_amount(0)) -> unwrap(jet::input_amount(1))",
+    "result": "fail",
+    "finding": "liveness: "
+   }
+  ],
+  "killed_by_any_test": 8,
+  "killed": 8,
+  "invalid": 0,
+  "score": 0.889
+ }
+}

@@ -1,0 +1,16 @@
+// Predicate 2: reserve A swap/add.
+use crate::lib::tx::{cur_amount, in_amount, out_amount, assert_out_asset, assert_out_is_current};
+use crate::lib::math::fee_check;
+
+fn main() {
+    let out_a: u32 = param::OUT_A;
+    let out_b: u32 = param::OUT_B;
+    let r0: u64 = cur_amount();
+    let r1: u64 = in_amount(param::IN_B);
+    let n0: u64 = out_amount(out_a);
+    let n1: u64 = out_amount(out_b);
+    assert_out_asset(out_a, param::ASSET0);
+    assert_out_asset(out_b, param::ASSET1);
+    assert_out_is_current(out_a);
+    fee_check(r0, n0, n1, r1, param::FEE_NUM, param::FEE_DEN, param::FEE_DIFF);
+}

@@ -1,0 +1,36 @@
+use std::lib::asserts::{assert_eq_64, assert_eq_256};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+
+// Output `index` is explicit `asset` with exactly `amount`.
+pub fn assert_explicit_output(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+}
+
+// A burn output: output_null_datum(index, 0) returns Some (inner None allowed).
+pub fn assert_burn_datum(index: u32) {
+    let _datum: Option<Either<(u2, u256), Either<u1, u4>>> = unwrap(jet::output_null_datum(index, 0));
+}
+
+// Explicit `asset` amount `n` at a burn output.
+pub fn assert_burn(index: u32, asset: u256, n: u64) {
+    assert_explicit_output(index, asset, n);
+    assert_burn_datum(index);
+}
+
+// Index of the first burn/payout output: 1 with change, 0 without.
+pub fn base_index(change: bool) -> u32 {
+    match change {
+        true => 1,
+        false => 0,
+    }
+}
+
+// Index after the base: 2 with change, 1 without.
+pub fn next_index(change: bool) -> u32 {
+    match change {
+        true => 2,
+        false => 1,
+    }
+}

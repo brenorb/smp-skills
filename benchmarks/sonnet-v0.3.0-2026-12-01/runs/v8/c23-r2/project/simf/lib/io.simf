@@ -1,0 +1,35 @@
+use std::lib::asserts::assert_eq_256;
+use std::lib::utxo::getters::amount::{get_explicit_input_amount, get_explicit_output_amount};
+use std::lib::utxo::getters::asset_id::{get_explicit_input_asset_id, get_explicit_output_asset_id};
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+use crate::lib::math::{wsub, premint, bounded};
+
+/// Output `index` carries `asset` (explicit).
+pub fn output_has_asset(index: u32, asset: u256) {
+    assert_eq_256(get_explicit_output_asset_id(index), asset)
+}
+
+/// Output `index` pays to the script currently executing.
+pub fn output_is_self(index: u32) {
+    assert_eq_256(get_output_script_hash(index), jet::current_script_hash())
+}
+
+/// Explicit issuance asset amount at input 0.
+pub fn issuance_amount_input0() -> u64 {
+    let amount: Amount1 = unwrap(unwrap(jet::issuance_asset_amount(0)));
+    unwrap_right::<(u1, u256)>(amount)
+}
+
+/// Removal arithmetic shared by pools A and B: `r` current reserve, `n` new reserve.
+/// Requires n < r, and p*s <= b*r <= (p+1)*s with p = r-n, s = L-l, b = l'-l (wrapping).
+/// Input `in_user` must carry the LP asset (its amount is not inspected).
+pub fn removal_check(r: u64, n: u64, in_lp: u32, out_lp: u32, in_user: u32, lp_asset: u256) {
+    assert!(jet::lt_64(n, r));
+    let l: u64 = get_explicit_input_amount(in_lp);
+    let l2: u64 = get_explicit_output_amount(out_lp);
+    let s: u64 = wsub(premint(), l);
+    let b: u64 = wsub(l2, l);
+    assert_eq_256(get_explicit_input_asset_id(in_user), lp_asset);
+    let p: u64 = wsub(r, n);
+    bounded(p, s, b, r)
+}

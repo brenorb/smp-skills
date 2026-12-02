@@ -1,0 +1,17 @@
+use std::lib::utxo::getters::script_hash::get_input_script_hash;
+use crate::lib::math::exact_ratio;
+use crate::lib::outputs::{assert_burn, assert_explicit_output, base_index, next_index};
+use crate::lib::withdraw::withdraw;
+use std::lib::asserts::assert_eq_256;
+use std::lib::utxo::getters::script_hash::get_output_script_hash;
+
+pub fn exercise(change: bool, n: u64, c: u64, s: u64) {
+    jet::check_lock_time(param::START_TIME);
+    withdraw(change, param::COLLATERAL_ASSET_ID, c);
+    exact_ratio(c, param::COLLATERAL_PER_CONTRACT, n);
+    exact_ratio(s, param::SETTLEMENT_PER_CONTRACT, n);
+    assert_burn(base_index(change), param::OPTION_ASSET_ID, n);
+    let pay: u32 = next_index(change);
+    assert_explicit_output(pay, param::SETTLEMENT_ASSET_ID, s);
+    assert_eq_256(get_output_script_hash(pay), get_input_script_hash(0));
+}

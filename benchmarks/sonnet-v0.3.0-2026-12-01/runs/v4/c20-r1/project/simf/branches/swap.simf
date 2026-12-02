@@ -1,0 +1,48 @@
+use crate::lib::tx::{require, no_flag, explicit_input, input_script, output_script, explicit_output, check_output, index_is_0_or_1, same_reserve_script};
+
+// Output i must have script `script`, asset `asset` and amount `amount`.
+fn check_reserve_output(i: u32, script: u256, asset: u256, amount: u64) {
+    require(jet::eq_256(output_script(i), script));
+    check_output(i, asset, amount);
+}
+
+pub fn swap(c: u64, change: bool) {
+    index_is_0_or_1();
+    same_reserve_script();
+    // Input asset IDs deliberately not compared.
+    let (_, c_available): (u256, u64) = explicit_input(0);
+    let (_, p_available): (u256, u64) = explicit_input(1);
+
+    let (high, p): (u64, u64) = <u128>::into(jet::multiply_64(c, param::PREMIUM_PER_COLLATERAL));
+    require(jet::eq_64(high, 0));
+
+    let base: u32 = match change {
+        true => {
+            let (b0, c_change): (bool, u64) = jet::subtract_64(c_available, c);
+            no_flag(b0);
+            let (b1, p_change): (bool, u64) = jet::subtract_64(p_available, p);
+            no_flag(b1);
+            check_reserve_output(0, input_script(0), param::COLLATERAL_ASSET, c_change);
+            check_reserve_output(1, input_script(1), param::PREMIUM_ASSET, p_change);
+            2
+        },
+        false => {
+            require(jet::eq_64(c, c_available));
+            require(jet::eq_64(p, p_available));
+            0
+        },
+    };
+
+    // Settlement output at `base`.
+    let (settle_asset, s): (u256, u64) = explicit_output(base);
+    require(jet::eq_256(settle_asset, param::SETTLEMENT_ASSET));
+    require(jet::eq_256(output_script(base), input_script(0)));
+    let (q, r): (u64, u64) = jet::div_mod_64(s, param::COLLATERAL_PER_CONTRACT);
+    require(jet::eq_64(q, c));
+    require(jet::eq_64(r, 0));
+
+    let (_, b1): (bool, u32) = jet::add_32(base, 1);
+    let (_, b2): (bool, u32) = jet::add_32(base, 2);
+    check_output(b1, param::COLLATERAL_ASSET, c);
+    check_output(b2, param::PREMIUM_ASSET, p);
+}

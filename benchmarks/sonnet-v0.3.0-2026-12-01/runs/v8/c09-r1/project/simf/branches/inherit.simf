@@ -1,0 +1,7 @@
+use crate::lib::auth::{check_sig, key_a};
+use crate::lib::delay::require_own_block_delay;
+
+pub fn inherit(sig: Signature) {
+    require_own_block_delay(25920);
+    check_sig(key_a(), sig)
+}

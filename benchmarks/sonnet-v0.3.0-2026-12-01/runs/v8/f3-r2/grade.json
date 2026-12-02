@@ -1,0 +1,59 @@
+{
+ "fuzz": {
+  "task": "F3",
+  "bugs": 9,
+  "correct": "pass",
+  "fuzz_tests": 16,
+  "results": [
+   {
+    "bug": "enforce_delay(param::DELAY); -> { let _: u16 = param::DELAY; };",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::le_16(minimum, unwrap_left::<Duration>(lock))); -> { let _: u16 = minimum; let _: Either<Distance, Duration> = ",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "jet::le_16(minimum, unwrap_left::<Duration>(lock)) -> jet::lt_16(minimum, unwrap_left::<Duration>(lock))",
+    "result": "fail",
+    "finding": "liveness: "
+   },
+   {
+    "bug": "assert!(jet::eq_32(jet::num_outputs(), 2)); -> (removed)",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_256(jet::current_script_hash(), unwrap(jet:: -> (removed)",
+    "result": "fail",
+    "finding": "lock bypass"
+   },
+   {
+    "bug": "assert!(unwrap(jet::output_is_fee(1))); -> (removed)",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "checksig(param::HOT, sig) -> { let _: u256 = param::HOT; let _: Signature = sig; }",
+    "result": "fail",
+    "finding": "authorization bypass"
+   },
+   {
+    "bug": "checksig(param::COLD, sig) -> { let _: u256 = param::COLD; let _: Signature = sig; }",
+    "result": "fail",
+    "finding": "authorization bypass"
+   },
+   {
+    "bug": "checksig(param::HEIR, sig) -> checksig(param::COLD, sig); let _: u256 = param::HEIR;",
+    "result": "fail",
+    "finding": "liveness: "
+   }
+  ],
+  "killed_by_any_test": 9,
+  "killed": 9,
+  "invalid": 0,
+  "score": 1.0
+ }
+}

@@ -1,0 +1,40 @@
+use crate::lib::math::{add, sub, min64, interest, total, q};
+use crate::lib::state::{input_amount, assert_output};
+
+// Vault rules for a repayment of x against debt d.
+pub fn apply_vaults(d: u64, x: u64, lender_in: u32, lender_out: u32, protocol_in: u32, protocol_out: u32) {
+    let i: u64 = interest();
+    let paid: u64 = sub(total(), d);
+    let fee_paid: u64 = min64(i, paid);
+    let protocol_paid: u64 = q(fee_paid);
+    let fee_left: u64 = sub(i, fee_paid);
+    let fee_this: u64 = min64(fee_left, x);
+    let protocol_this: u64 = q(fee_this);
+    let protocol_total: u64 = add(protocol_paid, protocol_this);
+    let lender_this: u64 = sub(x, protocol_this);
+    let lender_script: u256 = match jet::eq_64(d, x) {
+        true => param::LENDER_FINAL,
+        false => param::LENDER_ACTIVE,
+    };
+    let protocol_script: u256 = match jet::eq_64(protocol_total, q(i)) {
+        true => param::FEE_FINAL,
+        false => param::FEE_ACTIVE,
+    };
+    match jet::eq_64(paid, 0) {
+        true => {
+            assert_output(lender_out, param::PRINCIPAL_ASSET, lender_this, lender_script);
+            assert_output(protocol_out, param::PRINCIPAL_ASSET, protocol_this, protocol_script)
+        },
+        false => {
+            let lender_amount: u64 = input_amount(lender_in, param::PRINCIPAL_ASSET, param::LENDER_ACTIVE);
+            assert_output(lender_out, param::PRINCIPAL_ASSET, add(lender_amount, lender_this), lender_script);
+            match jet::lt_64(protocol_paid, q(i)) {
+                true => {
+                    let protocol_amount: u64 = input_amount(protocol_in, param::PRINCIPAL_ASSET, param::FEE_ACTIVE);
+                    assert_output(protocol_out, param::PRINCIPAL_ASSET, add(protocol_amount, protocol_this), protocol_script)
+                },
+                false => (),
+            }
+        },
+    }
+}

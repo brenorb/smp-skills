@@ -1,0 +1,23 @@
+// Predicate 5: reserve-B removal.
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_input_amount, get_explicit_output_amount};
+use crate::lib::math::{wsub, bounded};
+use crate::lib::tx::{assert_output_asset, assert_input_asset, assert_output_is_current_script};
+
+fn main() {
+    let r1: u64 = get_explicit_current_amount();
+    // Sibling reserve is read but imposes no constraint.
+    let _r0: u64 = get_explicit_input_amount(param::IN_A);
+    let _n0: u64 = get_explicit_output_amount(param::OUT_A);
+    let n1: u64 = get_explicit_output_amount(param::OUT_B);
+    assert_output_asset(param::OUT_A, param::ASSET0);
+    assert_output_asset(param::OUT_B, param::ASSET1);
+    assert_output_is_current_script(param::OUT_B);
+    assert!(jet::lt_64(n1, r1));
+    let l: u64 = get_explicit_input_amount(param::IN_LP);
+    let l2: u64 = get_explicit_output_amount(param::OUT_LP);
+    let s: u64 = wsub(param::PREMINT, l);
+    let b: u64 = wsub(l2, l);
+    assert_input_asset(param::IN_USER_LP, param::LP_ASSET);
+    let p1: u64 = wsub(r1, n1);
+    bounded(p1, s, b, r1);
+}

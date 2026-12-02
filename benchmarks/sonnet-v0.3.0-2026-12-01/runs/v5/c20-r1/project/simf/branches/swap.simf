@@ -1,0 +1,38 @@
+use crate::lib::common::{require_index_0_or_1, require_same_reserve_script, checked_sub, checked_mul, input_pair, require_output, require_output_script_is_input};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_output_asset_id_with_amount;
+
+/// Outputs base (settlement), base+1 (collateral), base+2 (premium).
+fn finish(base: u32, c: u64, p: u64) {
+    let (asset, s): (u256, u64) = get_explicit_output_asset_id_with_amount(base);
+    assert!(jet::eq_256(asset, param::SETTLEMENT_ASSET_ID));
+    require_output_script_is_input(base, 0);
+    let (q, r): (u64, u64) = jet::div_mod_64(s, param::COLLATERAL_PER_CONTRACT);
+    assert!(jet::eq_64(q, c));
+    assert!(jet::eq_64(r, 0));
+    let (_, b1): (bool, u32) = jet::add_32(base, 1);
+    let (_, b2): (bool, u32) = jet::add_32(base, 2);
+    require_output(b1, param::COLLATERAL_ASSET_ID, c);
+    require_output(b2, param::PREMIUM_ASSET_ID, p);
+}
+
+pub fn swap(c: u64, change: bool) {
+    require_index_0_or_1();
+    require_same_reserve_script();
+    let (_, c_available): (u256, u64) = input_pair(0);
+    let (_, p_available): (u256, u64) = input_pair(1);
+    let p: u64 = checked_mul(c, param::PREMIUM_PER_COLLATERAL);
+    match change {
+        true => {
+            require_output_script_is_input(0, 0);
+            require_output(0, param::COLLATERAL_ASSET_ID, checked_sub(c_available, c));
+            require_output_script_is_input(1, 1);
+            require_output(1, param::PREMIUM_ASSET_ID, checked_sub(p_available, p));
+            finish(2, c, p)
+        },
+        false => {
+            assert!(jet::eq_64(c, c_available));
+            assert!(jet::eq_64(p, p_available));
+            finish(0, c, p)
+        },
+    }
+}

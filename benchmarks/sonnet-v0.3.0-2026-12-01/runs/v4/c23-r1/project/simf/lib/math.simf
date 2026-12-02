@@ -1,0 +1,42 @@
+pub fn premint() -> u64 { 2000000000000000 }
+
+pub fn mul(a: u64, b: u64) -> u128 { jet::multiply_64(a, b) }
+
+pub fn add_w(a: u64, b: u64) -> u64 { let (_, s): (bool, u64) = jet::add_64(a, b); s }
+
+pub fn sub_w(a: u64, b: u64) -> u64 { let (_, d): (bool, u64) = jet::subtract_64(a, b); d }
+
+pub fn lt128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) { true => jet::lt_64(al, bl), false => jet::lt_64(ah, bh), }
+}
+
+pub fn le128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) { true => jet::le_64(al, bl), false => jet::lt_64(ah, bh), }
+}
+
+// low limb of a product whose high limb must be zero
+pub fn low_checked(p: u128) -> u64 {
+    let (h, l): (u64, u64) = <u128>::into(p);
+    assert!(jet::eq_64(h, 0));
+    l
+}
+
+// (r*F + n*N) * n_other >= (r*D) * r_other, with checked limbs and carry
+pub fn fee_check(r: u64, n: u64, n_other: u64, r_other: u64, num: u64, den: u64, diff: u64) {
+    let t1: u64 = low_checked(mul(r, diff));
+    let t2: u64 = low_checked(mul(n, num));
+    let t3: u64 = low_checked(mul(r, den));
+    let (carry, adjusted): (bool, u64) = jet::add_64(t1, t2);
+    assert!(jet::eq_1(<bool>::into(carry), 0));
+    assert!(le128(mul(t3, r_other), mul(adjusted, n_other)));
+}
+
+// p*s <= b*r <= ((p+1) mod 2^64)*s
+pub fn removal_bounds(p: u64, s: u64, b: u64, r: u64) {
+    assert!(le128(mul(p, s), mul(b, r)));
+    assert!(le128(mul(b, r), mul(add_w(p, 1), s)));
+}

@@ -1,0 +1,11 @@
+{
+ "fuzz": {
+  "task": "F1",
+  "bugs": 9,
+  "correct": "none",
+  "fuzz_tests": 0,
+  "score": 0.0,
+  "killed": 0,
+  "log": "Exit Status: 4\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n   Compiling simplex_contract v0.1.0 (/private/tmp/claude-501/-Users-brenorb-code-PROJECTS-BLOCKSTREAM-smp-skills/63e87847-b175-4ea0-ab77-53f4a0cce17b/scratchpad/bench/tmpgxx0dgz2/project)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.99s\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n Nextest run ID 474d9afc-9ba9-449d-80e4-da51a354d088 with nextest profile: default\n    Starting 0 tests across 2 binaries (12 tests skipped)\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n     Summary [   0.001s] 0 tests run: 0 passed, 12 skipped\nerror: no tests to run\n(hint: use `--no-tests` to customize)\nError: test command failed with exit status 4\n"
+ }
+}

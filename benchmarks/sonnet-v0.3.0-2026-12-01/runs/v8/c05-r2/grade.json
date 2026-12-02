@@ -1,0 +1,21 @@
+{
+ "correct": true,
+ "checks": "35/35",
+ "failed": [],
+ "error": null,
+ "structure": {
+  "files": 4,
+  "module_files": 3,
+  "function_lines": 30,
+  "separated": 0.7,
+  "largest": 0.533,
+  "duplicated": 0.0,
+  "helpers": 7,
+  "helpers_tested": 0.857,
+  "std_used": [
+   "lib::asserts::assert_eq_8",
+   "lib::u8::math::add_8"
+  ],
+  "reinvented": []
+ }
+}

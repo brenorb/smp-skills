@@ -1,0 +1,44 @@
+// Escrow: sender A, recipient B, escrow C.
+// Cooperation: three optional signatures (A, B, C order); every supplied one is
+// verified and exactly two must be present. No time restriction.
+// Recovery: sender A signature plus aggregate relative block distance >= 1000
+// (maximum over all inputs, so another input may satisfy it).
+
+fn key_a() -> Pubkey { 0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798 }
+fn key_b() -> Pubkey { 0xc6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5 }
+fn key_c() -> Pubkey { 0xf9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9 }
+
+fn verify(pk: Pubkey, sig: Signature) {
+    jet::bip_0340_verify((pk, jet::sig_all_hash()), sig)
+}
+
+// Verifies the signature when present; returns 1 if present, 0 otherwise.
+fn count(pk: Pubkey, signature: Option<Signature>) -> u8 {
+    match signature {
+        None => 0,
+        Some(sig: Signature) => { verify(pk, sig); 1 },
+    }
+}
+
+fn cooperate(sig_a: Option<Signature>, sig_b: Option<Signature>, sig_c: Option<Signature>) {
+    let (_, ab): (bool, u8) = jet::add_8(count(key_a(), sig_a), count(key_b(), sig_b));
+    let (_, total): (bool, u8) = jet::add_8(ab, count(key_c(), sig_c));
+    assert!(jet::eq_8(total, 2));
+}
+
+fn recover(sig: Signature) {
+    verify(key_a(), sig);
+    // Aggregate over all inputs (not the current input only).
+    jet::broken_do_not_use_check_lock_distance(1000);
+}
+
+fn main() {
+    let path: Either<(Option<Signature>, Option<Signature>, Option<Signature>), Signature> = witness::PATH;
+    match path {
+        Left(sigs: (Option<Signature>, Option<Signature>, Option<Signature>)) => {
+            let (a, b, c): (Option<Signature>, Option<Signature>, Option<Signature>) = sigs;
+            cooperate(a, b, c);
+        },
+        Right(sig: Signature) => recover(sig),
+    }
+}

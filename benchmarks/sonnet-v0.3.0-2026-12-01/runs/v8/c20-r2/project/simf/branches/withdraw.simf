@@ -1,0 +1,11 @@
+use crate::lib::checks::{assert_index_is_0, assert_input_asset, assert_output_asset, verify_user};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+
+/// Settlement withdrawal: input 0 (explicit settlement asset, amount s) -> output 0 with s.
+pub fn withdraw(sig: Signature) {
+    assert_index_is_0();
+    let (_, s): (u256, u64) = get_explicit_input_asset_id_with_amount(0);
+    assert_input_asset(0, param::SETTLEMENT_ASSET_ID, s);
+    verify_user(sig);
+    assert_output_asset(0, param::SETTLEMENT_ASSET_ID, s);
+}

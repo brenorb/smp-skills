@@ -1,0 +1,18 @@
+// Predicate 7: LP reserve remove (returns LP tokens to the reserve).
+use std::lib::utxo::getters::amount::{get_explicit_current_amount, get_explicit_output_amount};
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use std::lib::asserts::assert_eq_256;
+use crate::lib::math::wsub;
+use crate::lib::io::{output_has_asset, output_is_self};
+
+fn main() {
+    let l: u64 = get_explicit_current_amount();
+    let l2: u64 = get_explicit_output_amount(param::OUT_LP);
+    output_has_asset(param::OUT_LP, param::LP_ASSET);
+    output_is_self(param::OUT_LP);
+    assert!(jet::lt_64(l, l2));
+    let b: u64 = wsub(l2, l);
+    let (asset, u): (u256, u64) = get_explicit_input_asset_id_with_amount(param::IN_USER_LP);
+    assert_eq_256(asset, param::LP_ASSET);
+    assert!(jet::le_64(b, u))
+}

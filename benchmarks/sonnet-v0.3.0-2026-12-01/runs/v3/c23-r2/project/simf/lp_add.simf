@@ -1,0 +1,78 @@
+// Predicate 6: LP reserve add (LP leaves the reserve to a depositor).
+fn in_amt(i: u32) -> u64 {
+    let (_, a): (Asset1, Amount1) = unwrap(jet::input_amount(i));
+    unwrap_right::<Point>(a)
+}
+
+fn out_amt(i: u32) -> u64 {
+    let (_, a): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(a)
+}
+
+fn out_asset(i: u32) -> u256 {
+    let (a, _): (Asset1, Amount1) = unwrap(jet::output_amount(i));
+    unwrap_right::<Point>(a)
+}
+
+fn add64(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+fn sub64(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+fn le_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::le_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn lt_128(a: u128, b: u128) -> bool {
+    let (ah, al): (u64, u64) = <u128>::into(a);
+    let (bh, bl): (u64, u64) = <u128>::into(b);
+    match jet::eq_64(ah, bh) {
+        true => jet::lt_64(al, bl),
+        false => jet::lt_64(ah, bh),
+    }
+}
+
+fn main() {
+    let lp_asset: u256 = param::LP_ASSET;
+    let premint: u64 = param::PREMINT;
+    let in_a: u32 = param::INPUT_A;
+    let in_b: u32 = param::INPUT_B;
+    let pos_a: u32 = param::OUTPUT_A;
+    let pos_b: u32 = param::OUTPUT_B;
+    let pos_lp: u32 = param::OUTPUT_LP;
+
+    let (_, cur): (Asset1, Amount1) = jet::current_amount();
+    let l: u64 = unwrap_right::<Point>(cur);
+    let l2: u64 = out_amt(pos_lp);
+    assert!(jet::eq_256(out_asset(pos_lp), lp_asset));
+    assert!(jet::eq_256(unwrap(jet::output_script_hash(pos_lp)), jet::current_script_hash()));
+    assert!(jet::lt_64(l2, l));
+
+    let m: u64 = sub64(l, l2);
+    let s: u64 = sub64(premint, l);
+
+    let r0: u64 = in_amt(in_a);
+    let r1: u64 = in_amt(in_b);
+    let n0: u64 = out_amt(pos_a);
+    let n1: u64 = out_amt(pos_b);
+    let d0: u64 = sub64(n0, r0);
+    let d1: u64 = sub64(n1, r1);
+
+    let d0r1: u128 = jet::multiply_64(d0, r1);
+    assert!(le_128(jet::multiply_64(d1, r0), d0r1));
+    assert!(lt_128(d0r1, jet::multiply_64(add64(d1, 1), r0)));
+
+    let d0s: u128 = jet::multiply_64(d0, s);
+    assert!(le_128(jet::multiply_64(m, r0), d0s));
+    assert!(le_128(d0s, jet::multiply_64(add64(m, 1), r0)));
+}

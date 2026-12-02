@@ -1,0 +1,23 @@
+use std::lib::binary::or;
+use std::lib::asserts::{assert_eq_32, assert_eq_256};
+use std::lib::utxo::getters::script_hash::get_input_script_hash;
+
+/// Current input index must be 0.
+pub fn assert_current_index_0() {
+    assert_eq_32(jet::current_index(), 0);
+}
+
+/// Current input index must be 0 or 1.
+pub fn assert_current_index_0_or_1() {
+    assert!(or(jet::eq_32(jet::current_index(), 0), jet::eq_32(jet::current_index(), 1)));
+}
+
+/// Input 1 must have the same script hash as input 0.
+pub fn assert_inputs_share_script() {
+    assert_eq_256(get_input_script_hash(1), get_input_script_hash(0));
+}
+
+/// Verify the user's signature over sig_all_hash.
+pub fn check_user_sig(sig: Signature) {
+    jet::bip_0340_verify((param::USER_PUBKEY, jet::sig_all_hash()), sig)
+}

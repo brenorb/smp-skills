@@ -1,0 +1,59 @@
+{
+ "fuzz": {
+  "task": "F4",
+  "bugs": 9,
+  "correct": "pass",
+  "fuzz_tests": 7,
+  "results": [
+   {
+    "bug": "assert!(jet::eq_256(asset, param::BASE)); -> (removed)",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "output_is(0, param::QUOTE, cost, param::MAKER); -> { let _: u256 = param::QUOTE; let _: u256 = param::MAKER; le",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "false => assert!(jet::eq_64(take, available)), -> false => assert!(jet::le_64(take, available)),",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "output_is(1, param::BASE, left, jet::current_script_hash()) -> { let _: u64 = left; }",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_256(a, asset)); -> let _: u256 = a; let _: u256 = asset;",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_64(v, amount)); -> let _: u64 = v; let _: u64 = amount;",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_64(v, amount)); -> assert!(jet::le_64(v, amount));",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_256(unwrap(jet::output_script_hash(index)),  -> let _: u256 = script;",
+    "result": "fail",
+    "finding": "unsound: "
+   },
+   {
+    "bug": "assert!(jet::eq_256(asset, param::BASE)); -> assert!(jet::eq_256(asset, asset));",
+    "result": "fail",
+    "finding": "unsound: "
+   }
+  ],
+  "killed_by_any_test": 9,
+  "killed": 9,
+  "invalid": 0,
+  "score": 1.0
+ }
+}

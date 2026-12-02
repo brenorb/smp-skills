@@ -1,0 +1,84 @@
+use std::lib::u64::convert::u64_to_u256;
+use std::lib::asserts::{assert_eq_32, assert_eq_64, assert_eq_256};
+use std::lib::utxo::getters::asset_id_with_amount::{get_explicit_input_asset_id_with_amount, get_explicit_output_asset_id_with_amount};
+use std::lib::utxo::getters::script_hash::{get_input_script_hash, get_output_script_hash};
+use crate::lib::math::{add, sub, u, total};
+
+pub fn internal_key() -> u256 { 0x50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0 }
+
+pub fn tapdata_leaf(value: u256) -> u256 {
+    jet::sha_256_ctx_8_finalize(jet::sha_256_ctx_8_add_32(jet::tapdata_init(), value))
+}
+
+pub fn bool_to_u256(a: bool) -> u256 {
+    match a {
+        true => 1,
+        false => 0,
+    }
+}
+
+// S(a, d) = SHA256(0x5120 || tweaked_x)
+pub fn state_script(a: bool, d: u64) -> u256 {
+    let with_flag: u256 = jet::build_tapbranch(jet::tapleaf_hash(), tapdata_leaf(bool_to_u256(a)));
+    let root: u256 = jet::build_tapbranch(with_flag, tapdata_leaf(u64_to_u256(d)));
+    let tweaked: u256 = jet::build_taptweak(internal_key(), root);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_init();
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_2(ctx, 0x5120);
+    let ctx: Ctx8 = jet::sha_256_ctx_8_add_32(ctx, tweaked);
+    jet::sha_256_ctx_8_finalize(ctx)
+}
+
+pub fn assert_current_index(i: u32) { assert_eq_32(jet::current_index(), i) }
+
+pub fn assert_input(index: u32, asset: u256, amount: u64, script_hash: u256) {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+    assert_eq_256(get_input_script_hash(index), script_hash)
+}
+
+pub fn assert_output(index: u32, asset: u256, amount: u64, script_hash: u256) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount);
+    assert_eq_256(get_output_script_hash(index), script_hash)
+}
+
+// Reads an explicit input of `asset` at `script_hash`, returning its amount.
+pub fn input_amount(index: u32, asset: u256, script_hash: u256) -> u64 {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_256(get_input_script_hash(index), script_hash);
+    v
+}
+
+// Explicit asset/amount without constraining the script.
+pub fn assert_input_token(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount)
+}
+
+pub fn assert_output_token(index: u32, asset: u256, amount: u64) {
+    let (a, v): (u256, u64) = get_explicit_output_asset_id_with_amount(index);
+    assert_eq_256(a, asset);
+    assert_eq_64(v, amount)
+}
+
+// Input `in_index` and output `out_index` are explicit `asset` amount 1; the output is a null datum.
+pub fn assert_burn(in_index: u32, out_index: u32, asset: u256) {
+    assert_input_token(in_index, asset, 1);
+    assert_output_token(out_index, asset, 1);
+    let datum: Option<Either<(u2, u256), Either<u1, u4>>> = unwrap(jet::output_null_datum(out_index, 0));
+    let _: Either<(u2, u256), Either<u1, u4>> = unwrap(datum);
+}
+
+// Validates collateral at `index` against state (true, d); returns the input collateral amount c.
+pub fn validate_collateral(index: u32, d: u64) -> u64 {
+    let (asset, c): (u256, u64) = get_explicit_input_asset_id_with_amount(index);
+    assert_eq_256(asset, param::COLLATERAL_ASSET);
+    assert_eq_256(get_input_script_hash(index), state_script(true, d));
+    let already_paid: u64 = sub(total(), d);
+    assert_eq_64(add(c, u(already_paid)), param::COLLATERAL);
+    c
+}

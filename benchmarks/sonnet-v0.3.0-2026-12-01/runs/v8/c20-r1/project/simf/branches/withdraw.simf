@@ -1,0 +1,12 @@
+use std::lib::utxo::asserts::asset_id_with_amount::assert_explicit_output_asset_id_with_amount;
+use std::lib::utxo::getters::asset_id_with_amount::get_explicit_input_asset_id_with_amount;
+use std::lib::asserts::assert_eq_256;
+use crate::lib::common::{assert_current_index_0, check_user_sig};
+
+pub fn withdraw(sig: Signature) {
+    assert_current_index_0();
+    let (asset, s): (u256, u64) = get_explicit_input_asset_id_with_amount(0);
+    assert_eq_256(asset, param::SETTLEMENT_ASSET);
+    check_user_sig(sig);
+    assert_explicit_output_asset_id_with_amount(0, param::SETTLEMENT_ASSET, s);
+}

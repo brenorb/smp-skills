@@ -1,0 +1,10 @@
+use crate::lib::math::{exact_ratio, change_offset};
+use crate::lib::outputs::assert_burn;
+use crate::lib::withdraw::withdraw;
+
+pub fn expiry_reclaim(change: bool, n: u64, withdrawal: u64) {
+    jet::check_lock_time(param::EXPIRY_TIME);
+    withdraw(change, param::COLLATERAL_ASSET, withdrawal);
+    exact_ratio(withdrawal, param::COLLATERAL_PER_CONTRACT, n);
+    assert_burn(change_offset(change), param::GRANTOR_ASSET, n);
+}

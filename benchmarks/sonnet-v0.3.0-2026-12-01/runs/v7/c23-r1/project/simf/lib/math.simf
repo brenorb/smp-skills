@@ -1,0 +1,62 @@
+use std::lib::u128::comparison::{le_128, lt_128};
+
+/// Fixed premint L = 2,000,000,000,000,000.
+pub fn premint() -> u64 { 2000000000000000 }
+
+/// Wrapping u64 addition (carry discarded).
+pub fn wadd(a: u64, b: u64) -> u64 {
+    let (_, s): (bool, u64) = jet::add_64(a, b);
+    s
+}
+
+/// Wrapping u64 subtraction (borrow discarded).
+pub fn wsub(a: u64, b: u64) -> u64 {
+    let (_, d): (bool, u64) = jet::subtract_64(a, b);
+    d
+}
+
+/// Full 128-bit product.
+pub fn mul(a: u64, b: u64) -> u128 { jet::multiply_64(a, b) }
+
+/// Checked fee helper: low limb of a*b, rejecting a nonzero high limb.
+pub fn fee_mul(a: u64, b: u64) -> u64 {
+    let (high, low): (u64, u64) = <u128>::into(jet::multiply_64(a, b));
+    assert!(jet::eq_64(high, 0));
+    low
+}
+
+/// Checked fee helper: a+b, rejecting carry.
+pub fn fee_add(a: u64, b: u64) -> u64 {
+    let (carry, sum): (bool, u64) = jet::add_64(a, b);
+    match carry {
+        true => panic!(),
+        false => sum,
+    }
+}
+
+/// Swap invariant. `r_side`/`n_side` are the old/new reserve of the predicate's own asset,
+/// `r_other`/`n_other` the old/new reserve of the other asset:
+/// (r_side*F + n_side*N) * n_other >= (r_side*D) * r_other, with the checked fee helper.
+pub fn swap_invariant(r_side: u64, n_side: u64, r_other: u64, n_other: u64, fee_n: u64, fee_d: u64, fee_f: u64) {
+    let adjusted: u64 = fee_add(fee_mul(r_side, fee_f), fee_mul(n_side, fee_n));
+    let t3: u64 = fee_mul(r_side, fee_d);
+    assert!(le_128(mul(t3, r_other), mul(adjusted, n_other)));
+}
+
+/// p*s <= b*r <= ((p+1) mod 2^64)*s, full 128-bit.
+pub fn removal_bounds(p: u64, s: u64, b: u64, r: u64) {
+    assert!(le_128(mul(p, s), mul(b, r)));
+    assert!(le_128(mul(b, r), mul(wadd(p, 1), s)));
+}
+
+/// q*den <= num <= ((q+1) mod 2^64)*den, full 128-bit.
+pub fn inclusive_ratio(q: u64, den: u64, num: u128) {
+    assert!(le_128(mul(q, den), num));
+    assert!(le_128(num, mul(wadd(q, 1), den)));
+}
+
+/// lo <= mid < hi (all full products).
+pub fn le_then_lt(lo: u128, mid: u128, hi: u128) {
+    assert!(le_128(lo, mid));
+    assert!(lt_128(mid, hi));
+}

@@ -1,0 +1,7 @@
+// Relative-distance check on the CURRENT input's sequence:
+// bit31 clear, bit22 clear, low 16 bits >= min_distance.
+pub fn sequence_ok(sequence: u32, min_distance: u16) {
+    assert!(jet::eq_32(jet::and_32(sequence, 0x80400000), 0));
+    let (_, low): (u16, u16) = <u32>::into(sequence);
+    assert!(jet::le_16(min_distance, low));
+}
