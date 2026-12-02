@@ -13,6 +13,7 @@ use simplex::simplicityhl::{
     Arguments, TemplateAst, UnstableFeatures, Value, WitnessNameToValueMap, WitnessValues,
 };
 use std::collections::HashMap;
+use std::path::Path;
 use std::sync::Arc;
 
 /// One transaction input and the UTXO it spends.
@@ -341,16 +342,50 @@ impl<'a> Spend<'a> {
     }
 }
 
-/// Compiles a self-contained source. Errors carry line and column.
+/// Compiles `source` as if it were a file in `simf/`: `use crate::...` finds the project's modules and
+/// `use NAME::...` the dependencies of Simplex.toml. Errors carry file, line and column.
 pub fn compile(source: &str) -> Result<TemplateAst, String> {
-    let dir = std::env::temp_dir().join(format!("simf-{}-{:?}", std::process::id(), std::thread::current().id()));
-    std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    let path = dir.join("contract.simf");
-    std::fs::write(&path, source).map_err(|e| e.to_string())?;
-    let root = CanonPath::canonicalize(&dir).map_err(|e| e.to_string())?;
-    let deps = DependencyMapBuilder::new().build(root).map_err(|e| format!("{e:?}"))?;
-    let file = CanonPath::canonicalize(&path).map_err(|e| e.to_string())?;
-    let file = CanonSourceFile::new(file, source.into());
+    if source.trim_start().starts_with("mod unit_") {
+        // Already flattened by `simplex build`, such as `ContractProgram::SOURCE`.
+        return TemplateAst::new_with_unstable(source, &UnstableFeatures::all(), Box::new(ElementsJetHinter))
+            .map_err(|errors| errors.to_string());
+    }
+    let text = |e: std::io::Error| e.to_string();
+    let project = Path::new(env!("CARGO_MANIFEST_DIR"));
+    let root = std::env::temp_dir().join(format!("simf-{}-{:?}", std::process::id(), std::thread::current().id()));
+    let _ = std::fs::remove_dir_all(&root);
+    copy(&project.join("simf"), &root).map_err(text)?;
+    let path = root.join("entry_under_test.simf");
+    std::fs::write(&path, source).map_err(text)?;
+    let canon = |p: &Path| CanonPath::canonicalize(p).map_err(|e| e.to_string());
+    let mut deps = DependencyMapBuilder::new();
+    let config = std::fs::read_to_string(project.join("Simplex.toml")).unwrap_or_default();
+    for line in config.lines().filter(|l| !l.trim_start().starts_with('#')) {
+        let field = |key: &str| Some(line.split_once(&format!("{key} = \""))?.1.split_once('"')?.0.to_string());
+        let dir = match (field("path"), field("git")) {
+            (Some(path), _) => Some(project.join(path)),
+            (_, Some(url)) => {
+                let repo = url.trim_end_matches(".git").rsplit('/').next().unwrap_or("").to_string();
+                let found = std::fs::read_dir(project.join("deps")).map_err(|_| "run `simplex install` first")?;
+                found.flatten().map(|e| e.path()).find(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&repo)))
+            }
+            _ => continue,
+        };
+        let dir = dir.ok_or("run `simplex install` first")?.join("simf");
+        let alias = line.split_once('=').map(|(name, _)| name.trim().to_string()).unwrap_or_default();
+        deps.add_dependency(canon(&root)?, alias, canon(&dir)?);
+    }
+    let deps = deps.build(canon(&root)?).map_err(|e| e.to_string())?;
+    let file = CanonSourceFile::new(canon(&path)?, source.into());
     TemplateAst::new_with_dep(file, &deps, &UnstableFeatures::all(), Box::new(ElementsJetHinter))
         .map_err(|errors| format!("\n{}", errors.render_to_string()))
+}
+
+fn copy(from: &Path, to: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for entry in std::fs::read_dir(from)? {
+        let (from, to) = (entry.as_ref().unwrap().path(), to.join(entry?.file_name()));
+        if from.is_dir() { copy(&from, &to)? } else { std::fs::copy(&from, &to).map(|_| ())? }
+    }
+    Ok(())
 }

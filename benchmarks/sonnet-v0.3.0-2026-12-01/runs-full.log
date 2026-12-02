@@ -1,0 +1,63 @@
+v8 f2-r1 success 117.0 s 42 turns $ 0.36810499999999996
+v8 f1-r1 success 122.5 s 41 turns $ 0.3716325
+v8 c09-r1 success 79.7 s 36 turns $ 0.2685651
+v8 c05-r1 success 93.3 s 36 turns $ 0.30117079999999996
+v8 c20-r1 success 147.1 s 51 turns $ 0.46263869999999996
+v8 f3-r1 success 381.8 s 58 turns $ 0.6224223
+usage window five_hour at 0.9 - starting no more sessions
+v8 f4-r1 success 396.4 s 61 turns $ 0.7709970999999999
+usage window five_hour at 0.9 - starting no more sessions
+usage window five_hour at 0.91 - starting no more sessions
+v8 c23-r1 success 188.9 s 41 turns $ 0.6870757000000001
+usage window five_hour at 0.9 - starting no more sessions
+usage window five_hour at 0.9 - starting no more sessions
+usage window five_hour at 0.91 - starting no more sessions
+usage window five_hour at 0.92 - starting no more sessions
+usage window five_hour at 0.93 - starting no more sessions
+v8 c18-r1 success 64.2 s 30 turns $ 0.2137233
+usage window five_hour at 0.9 - starting no more sessions
+usage window five_hour at 0.91 - starting no more sessions
+usage window five_hour at 0.92 - starting no more sessions
+usage window five_hour at 0.93 - starting no more sessions
+v8 c13-r1 success 100.6 s 39 turns $ 0.3410877
+usage window five_hour at 0.94 - starting no more sessions
+usage window five_hour at 0.95 - starting no more sessions
+usage window five_hour at 0.96 - starting no more sessions
+usage window five_hour at 1.1 - starting no more sessions
+v3 c21-r1 ABORTED You've hit your 5-hour limit · resets 1:30am (America/Sao_Paulo)
+v8 c19-r1 success 269.2 s 79 turns $ 0.9278144
+v8 c21-r1 success 337.8 s 76 turns $ 1.0902207000000002
+v3 c21-r1 success 196.7 s 38 turns $ 0.6416825999999998
+v8 f1-r2 success 96.5 s 34 turns $ 0.2894987
+v8 f2-r2 success 102.0 s 35 turns $ 0.3223749
+v8 c09-r2 success 72.7 s 31 turns $ 0.22015659999999998
+v8 c05-r2 success 82.2 s 33 turns $ 0.25265
+v8 f4-r2 success 278.4 s 49 turns $ 0.6163025000000001
+v8 f3-r2 success 300.3 s 42 turns $ 0.35275569999999995
+v8 c20-r2 success 148.5 s 42 turns $ 0.4774885000000001
+v8 c18-r2 success 55.1 s 27 turns $ 0.1901365
+v8 c13-r2 success 103.1 s 45 turns $ 0.34046129999999997
+v8 c23-r2 success 202.2 s 47 turns $ 0.6790720999999998
+v8 c19-r2 success 181.3 s 49 turns $ 0.6449604999999999
+v8 c21-r2 success 275.5 s 70 turns $ 0.8787572000000001
+usage window five_hour at 0.85 - starting no more sessions
+usage window five_hour at 0.86 - starting no more sessions
+v3 f2-r2 success 85.5 s 30 turns $ 0.28737379999999996
+usage window five_hour at 0.85 - starting no more sessions
+usage window five_hour at 0.86 - starting no more sessions
+v3 f3-r2 success 88.9 s 26 turns $ 0.2991231
+usage window five_hour at 0.85 - starting no more sessions
+usage window five_hour at 0.86 - starting no more sessions
+usage window five_hour at 0.87 - starting no more sessions
+v3 f1-r2 success 115.2 s 44 turns $ 0.38236660000000006
+usage window five_hour at 0.87 - starting no more sessions
+usage window five_hour at 0.88 - starting no more sessions
+v3 f4-r2 success 183.1 s 37 turns $ 0.45918090000000006
+v3 c09-r2 success 64.6 s 28 turns $ 0.2546336
+v3 c05-r2 success 82.2 s 32 turns $ 0.47365179999999996
+v3 c20-r2 success 115.2 s 38 turns $ 0.5693590000000001
+v3 c13-r2 success 83.7 s 32 turns $ 0.32335389999999997
+v3 c18-r2 success 93.8 s 33 turns $ 0.35561620000000005
+v3 c23-r2 success 213.0 s 42 turns $ 0.8812083
+v3 c19-r2 success 172.4 s 33 turns $ 0.6062617000000001
+v3 c21-r2 success 191.5 s 30 turns $ 0.6592528999999999

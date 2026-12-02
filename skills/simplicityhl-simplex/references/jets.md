@@ -1,10 +1,10 @@
 # Jets
 
-Every jet in the compiler, with exact argument and result types, generated from the compiler. Call as `jet::NAME(...)`. A name that is not here does not exist: do not guess one, build it from these and the casts in [language.md](language.md). Search this file for the name or type you need.
+Every jet, generated from the compiler. A name that is not here does not exist: build it from these and the casts in language.md.
 
 ## Integer jets by width
 
-`N` is the width in the name, `u2N` is twice as wide. There is **no 128-bit or 256-bit arithmetic or comparison** except `eq_256` and `div_mod_128_64`; see "Wide integers" in language.md. `high_N()` and `low_N()` are constants (all ones, all zeros) without arguments: they do not split a value.
+`N` is the width in the name, `u2N` twice that. No 128- or 256-bit arithmetic except `eq_256` and `div_mod_128_64`.
 
 ```text
 add_N(uN, uN) -> (bool, uN)   N = 8, 16, 32, 64
@@ -62,42 +62,7 @@ xor_xor_N(uN, (uN, uN)) -> uN   N = 16, 32, 64
 Pad, extend and truncate: `NAME_FROM_TO(uFROM) -> uTO`
 
 ```text
-full_left_shift_16_1(u16, u1) -> (u1, u16)
-full_left_shift_16_2(u16, u2) -> (u2, u16)
-full_left_shift_16_4(u16, u4) -> (u4, u16)
-full_left_shift_16_8(u16, u8) -> (u8, u16)
-full_left_shift_32_1(u32, u1) -> (u1, u32)
-full_left_shift_32_16(u32, u16) -> (u16, u32)
-full_left_shift_32_2(u32, u2) -> (u2, u32)
-full_left_shift_32_4(u32, u4) -> (u4, u32)
-full_left_shift_32_8(u32, u8) -> (u8, u32)
-full_left_shift_64_1(u64, u1) -> (u1, u64)
-full_left_shift_64_16(u64, u16) -> (u16, u64)
-full_left_shift_64_2(u64, u2) -> (u2, u64)
-full_left_shift_64_32(u64, u32) -> (u32, u64)
-full_left_shift_64_4(u64, u4) -> (u4, u64)
-full_left_shift_64_8(u64, u8) -> (u8, u64)
-full_left_shift_8_1(u8, u1) -> (u1, u8)
-full_left_shift_8_2(u8, u2) -> (u2, u8)
-full_left_shift_8_4(u8, u4) -> (u4, u8)
-full_right_shift_16_1(u1, u16) -> (u16, u1)
-full_right_shift_16_2(u2, u16) -> (u16, u2)
-full_right_shift_16_4(u4, u16) -> (u16, u4)
-full_right_shift_16_8(u8, u16) -> (u16, u8)
-full_right_shift_32_1(u1, u32) -> (u32, u1)
-full_right_shift_32_16(u16, u32) -> (u32, u16)
-full_right_shift_32_2(u2, u32) -> (u32, u2)
-full_right_shift_32_4(u4, u32) -> (u32, u4)
-full_right_shift_32_8(u8, u32) -> (u32, u8)
-full_right_shift_64_1(u1, u64) -> (u64, u1)
-full_right_shift_64_16(u16, u64) -> (u64, u16)
-full_right_shift_64_2(u2, u64) -> (u64, u2)
-full_right_shift_64_32(u32, u64) -> (u64, u32)
-full_right_shift_64_4(u4, u64) -> (u64, u4)
-full_right_shift_64_8(u8, u64) -> (u64, u8)
-full_right_shift_8_1(u1, u8) -> (u8, u1)
-full_right_shift_8_2(u2, u8) -> (u8, u2)
-full_right_shift_8_4(u4, u8) -> (u8, u4)
+full_left_shift_A_B(uA, uB) -> (uB, uA)    full_right_shift_A_B(uB, uA) -> (uA, uB)    A = 8, 16, 32, 64; B = 1, 2, 4 ... below A, up to 32
 left_extend_  16_32 16_64 1_16 1_32 1_64 1_8 32_64 8_16 8_32 8_64
 left_pad_high_  16_32 16_64 1_16 1_32 1_64 1_8 32_64 8_16 8_32 8_64
 left_pad_low_  16_32 16_64 1_16 1_32 1_64 1_8 32_64 8_16 8_32 8_64

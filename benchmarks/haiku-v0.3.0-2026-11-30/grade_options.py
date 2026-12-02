@@ -65,7 +65,7 @@ def c20(s, engine):
     go('reclaim later', r, dict(X, locktime=1700000000), True)
 
 def c19(s, engine):
-    args = bind(s, [(r'COLLATERAL_PER', '10'), (r'SETTLEMENT_PER', '4'), (r'START', '1500000000'), (r'EXPIRY', '1600000000'), (r'OPTION.*(REISS|TOKEN_ID|RT)|REISS.*OPTION', '0x' + OT), (r'GRANTOR.*(REISS|TOKEN_ID|RT)|REISS.*GRANTOR', '0x' + GT), (r'COLLATERAL', '0x' + CO), (r'SETTLEMENT', '0x' + SE), (r'OPTION', '0x' + OP), (r'GRANTOR', '0x' + GR)])
+    args = bind(s, [(r'COLLATERAL_PER', '10'), (r'SETTLEMENT_PER', '4'), (r'START', '1500000000'), (r'EXPIRY', '1600000000'), (r'OPTION.*(REISS|_RT\b)|REISS.*OPTION|OPTION\w*TOKEN(_ID)?$', '0x' + OT), (r'GRANTOR.*(REISS|_RT\b)|REISS.*GRANTOR|GRANTOR\w*TOKEN(_ID)?$', '0x' + GT), (r'COLLATERAL', '0x' + CO), (r'SETTLEMENT', '0x' + SE), (r'OPTION', '0x' + OP), (r'GRANTOR', '0x' + GR)])
     sel, _ = wit(s)
     if args is None or not sel:
         s.checks.append(('interface follows the request', True, False)); return

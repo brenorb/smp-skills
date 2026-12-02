@@ -1,0 +1,24 @@
+v3 c05-r1 correct True 35/35 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c05-r2 correct True 35/35 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c09-r1 correct True 46/46 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c09-r2 correct True 46/46 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c13-r1 correct True 25/25 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c13-r2 correct True 25/25 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c18-r1 correct True 24/24 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c18-r2 correct True 24/24 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c19-r1 correct True 128/128 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c19-r2 correct True 128/128 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c20-r1 correct True 63/63 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c20-r2 correct True 63/63 separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c21-r1 correct None None separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c21-r2 correct None None separated 0.0 dup 0.0 std 0 reinvented 0 
+v3 c23-r1 correct True 4139/4139 separated 0.0 dup 0.475 std 0 reinvented 21 
+v3 c23-r2 correct True 4139/4139 separated 0.0 dup 0.5 std 0 reinvented 29 
+v3 f1-r1 fuzz 0.0 (0/9, 0 tests, none)  
+v3 f1-r2 fuzz 0.0 (0/9, 1 tests, pass)  
+v3 f2-r1 fuzz 0.0 (0/9, 0 tests, none)  
+v3 f2-r2 fuzz 0.0 (0/9, 0 tests, none)  
+v3 f3-r1 fuzz 0.0 (0/9, 0 tests, none)  
+v3 f3-r2 fuzz 0.0 (0/9, 0 tests, none)  
+v3 f4-r1 fuzz 0.0 (0/9, 14 tests, pass)  
+v3 f4-r2 fuzz 0.0 (0/9, 0 tests, none)  

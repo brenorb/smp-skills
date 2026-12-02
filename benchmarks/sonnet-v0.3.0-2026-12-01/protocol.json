@@ -1,0 +1,52 @@
+{
+ "declared_at": "2026-12-01, before any graded Sonnet run",
+ "model": "claude-sonnet-5-5",
+ "arms": {
+  "v3": "current committed skill",
+  "v4": "smaller skill with modules, STD and fuzz guidance",
+  "v4-v7": "development versions, dev tasks only, one run each",
+  "v8": "final candidate"
+ },
+ "tasks": {
+  "contracts dev": [
+   "C05",
+   "C09",
+   "C20",
+   "C23"
+  ],
+  "contracts holdout": [
+   "C13",
+   "C18",
+   "C19",
+   "C21"
+  ],
+  "fuzz dev": [
+   "F1",
+   "F2"
+  ],
+  "fuzz holdout": [
+   "F3",
+   "F4"
+  ]
+ },
+ "reps": 2,
+ "primary": [
+  "correct (grade.py of haiku-v0.3.0-2026-11-30; C21 has no grader)",
+  "fuzz mutation score (grade_fuzz.py)"
+ ],
+ "secondary": [
+  "cost_usd",
+  "seconds",
+  "tokens",
+  "separated / duplicated / helpers_tested (metrics.py)",
+  "std_used / reinvented (metrics.py)"
+ ],
+ "rule": "Only dev transcripts may be read to change the skill. v4 must not be worse on the primary metrics.",
+ "amendments": [
+  "Fuzz scoring was tightened before any v4 run: a kill counts only if the fuzz engine reported it. A v3 run had wrapped ordinary cases in #[simplex::fuzz] and scored 9/9 under the first rule.",
+  "The fuzz tasks, their planted bugs, the reference tests and fuzz.md have the same author. Two of its tips (first/last byte, wrong index) correspond to planted bugs, so mutation scores favor v4 and later.",
+  "The STD checkout at master equals the v0.2.0 tag.",
+  "v8 was frozen before any holdout run of v4 or later.",
+  "C19 grader, after all runs: a parameter named OPTION_TOKEN or GRANTOR_TOKEN (without _ID) was bound to the asset, not the reissuance token. Fixed; references revalidated; every C19 run of both benchmarks regraded."
+ ]
+}

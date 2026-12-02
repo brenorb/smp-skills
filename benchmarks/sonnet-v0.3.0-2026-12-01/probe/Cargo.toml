@@ -1,0 +1,8 @@
+[package]
+name = "simf-probe"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+smplx-std = "=0.3.0"
+serde_json = "1"
+[workspace]
