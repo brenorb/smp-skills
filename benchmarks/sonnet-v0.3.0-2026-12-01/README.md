@@ -2,7 +2,7 @@
 
 The question: can the skill get smaller while it learns three things a reviewer asked for, without getting worse at finishing tasks? The three things: split contracts into modules, use the standard library (STD), and write fuzz tests.
 
-v3 is the skill before this work. v8 is the result, now in `skills/simplicityhl-simplex`. v4 to v7 are the development steps, run only on dev tasks. Every session is a fresh `claude -p` session of `claude-sonnet-5-5` with two tools (its own workspace's files and the `simplex` CLI). It has no settings, memory, skills or network. `simplex install` reaches only a local mirror of `simplicityhl-std`. Isolation is as in [the Haiku benchmark](../haiku-v0.3.0-2026-11-30/README.md). 68 sessions, $28.76 at list price.
+v3 is the skill before this work. v8 is the result of the planned comparison. v9 is v8 without the rule that every helper gets its own test; it is now in `skills/simplicityhl-simplex` (see [v9](#v9-no-direct-helper-tests)). v4 to v7 are the development steps, run only on dev tasks. Every session is a fresh `claude -p` session of `claude-sonnet-5-5` with two tools (its own workspace's files and the `simplex` CLI). It has no settings, memory, skills or network. `simplex install` reaches only a local mirror of `simplicityhl-std`. Isolation is as in [the Haiku benchmark](../haiku-v0.3.0-2026-11-30/README.md). 68 sessions, $28.76 at list price, plus 16 v9 sessions, $7.63.
 
 ## Results
 
@@ -35,8 +35,25 @@ Two runs per task and version. Dev tasks were used to change the skill; holdout 
 - **Finishing did not get worse.** Every graded contract is correct in both versions. C21 has no grader; in all four runs the agent reports the full predicate built and its own tests passing (12–27 tests).
 - **Fuzzing is new.** With v3, Sonnet never wrote a test the fuzz engine ran. With v8 it caught 8 or 9 of 9 planted bugs on every task, including the two holdout tasks.
 - **Structure follows the request.** v8 contracts keep `main` in the entry file and the logic in modules. No function is duplicated. STD is used. Eight re-implementations remain over 16 runs, all one-line wrappers: checked `mul_64` and `sub_64` (three), a conversion (two), `not`, an OP_RETURN assertion and an asset assertion.
-- **It is slower, not cheaper.** The skill is half the size, but the agent now installs STD, writes more files and tests its helpers. Contracts take about 17% longer and 35% more turns, at the same cost. Fuzz tasks cost more because v8 writes real fuzz tests and v3 wrote none. If speed matters more than helper tests, the sentence that asks for `tests/helpers.rs` in `SKILL.md` step 5 is the first thing to remove. That has not been measured.
+- **It is slower, not cheaper.** The skill is half the size, but the agent now installs STD, writes more files and tests its helpers. Contracts take about 17% longer and 35% more turns, at the same cost. Fuzz tasks cost more because v8 writes real fuzz tests and v3 wrote none. The helper tests never caught a bug: in no v8 run did a failing `tests/helpers.rs` test lead to a change in `simf/lib/`. v9 removes that rule.
 - Two runs per task are evidence about these runs, not a precise estimate.
+
+## v9: no direct helper tests
+
+v8 asked for one direct test of every `pub fn` in `simf/lib/`, in `tests/helpers.rs`. Helpers are made of formally verified jets and STD functions, and the contract tests already run them through every path, so v9 drops that sentence from step 5. Everything else is v8. Only the 8 contract tasks were run, 2 runs each, after all v8 results were known.
+
+| Contract tasks | v3 | v8 | v9 |
+|---|---|---|---|
+| Correct (C21 has no grader) | 14/14 | 14/14 | 14/14 |
+| Turns per session | 32.7 | 45.8 | 39.1 |
+| Seconds per session | 122 | 150 | 149 |
+| Cost per session, USD | 0.47 | 0.50 | 0.48 |
+| Logic outside the entry file | 0.00 | 0.59 | 0.66 |
+| STD functions imported | 0.0 | 5.8 | 6.5 |
+| STD functions re-implemented | 3.1 | 0.5 | 0.3 |
+| Helpers tested directly by name | – | 0.90 | 0.28 |
+
+Paired by task (geometric mean), v9/v8: turns 0.87, seconds 1.03, cost 1.00. v9/v3: turns 1.17, seconds 1.21, cost 0.99. The rule cost about 7 turns per contract but almost no time or money: the extra turns were short test edits. Both C21 runs end with all tests passing (13 and 21). Fuzz tasks were not rerun; the removed sentence is about contract tests.
 
 ## Metrics
 
@@ -70,8 +87,10 @@ Provision as for the Haiku benchmark (Simplex 0.3.0 with offline `init`, strippe
 python3 metrics.py --self-test PATH/TO/simplicityhl-std
 python3 controls.py BENCH
 python3 run.py v8 inputs/v8 --bench BENCH --cases F1 F2 F3 F4 C05 C09 C20 C23 C13 C18 C19 C21 --reps 2
+python3 run.py v9 inputs/v9 --bench BENCH --cases C05 C09 C20 C23 C13 C18 C19 C21 --reps 2
 python3 grade_all.py BENCH PATH/TO/simplicityhl-std v8
-python3 report.py v3 v8
+python3 grade_all.py BENCH PATH/TO/simplicityhl-std v9
+python3 report.py v3 v8 v9
 python3 check_samples.py inputs/v8 WORKDIR
 ```
 

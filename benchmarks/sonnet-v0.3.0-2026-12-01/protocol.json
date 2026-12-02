@@ -5,7 +5,8 @@
   "v3": "current committed skill",
   "v4": "smaller skill with modules, STD and fuzz guidance",
   "v4-v7": "development versions, dev tasks only, one run each",
-  "v8": "final candidate"
+  "v8": "final candidate",
+  "v9": "v8 without the sentence asking for a direct test of every simf/lib function in tests/helpers.rs; contract tasks only, run after all v8 results were known"
  },
  "tasks": {
   "contracts dev": [
@@ -47,6 +48,7 @@
   "The fuzz tasks, their planted bugs, the reference tests and fuzz.md have the same author. Two of its tips (first/last byte, wrong index) correspond to planted bugs, so mutation scores favor v4 and later.",
   "The STD checkout at master equals the v0.2.0 tag.",
   "v8 was frozen before any holdout run of v4 or later.",
-  "C19 grader, after all runs: a parameter named OPTION_TOKEN or GRANTOR_TOKEN (without _ID) was bound to the asset, not the reissuance token. Fixed; references revalidated; every C19 run of both benchmarks regraded."
+  "C19 grader, after all runs: a parameter named OPTION_TOKEN or GRANTOR_TOKEN (without _ID) was bound to the asset, not the reissuance token. Fixed; references revalidated; every C19 run of both benchmarks regraded.",
+  "2026-12-02: v9 added after the results, at the user's request, to measure the cost of the helper-test rule. Only contract tasks were run (16 sessions); the fuzz tasks were not rerun because the removed sentence concerns contract tests. Since v9 is chosen after seeing holdout results, its holdout numbers are not a clean holdout."
  ]
 }
